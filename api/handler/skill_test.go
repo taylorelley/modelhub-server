@@ -9,7 +9,6 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/alibabacloud-go/tea/tea"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
@@ -212,7 +211,7 @@ func TestSkillHandler_Update(t *testing.T) {
 	})
 	tester.WithUser()
 
-	req := &types.UpdateSkillReq{UpdateRepoReq: types.UpdateRepoReq{Nickname: tea.String("ns")}}
+	req := &types.UpdateSkillReq{UpdateRepoReq: types.UpdateRepoReq{Nickname: new("ns")}}
 	tester.mocks.sensitive.EXPECT().CheckRequestV2(tester.Ctx(), req).Return(true, nil)
 	reqn := *req
 	reqn.Username = "u"

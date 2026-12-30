@@ -6,7 +6,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alibabacloud-go/tea/tea"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
@@ -202,7 +201,7 @@ func TestModelComponent_Update(t *testing.T) {
 	mc := initializeTestModelComponent(ctx, t)
 
 	req := &types.UpdateModelReq{
-		BaseModel:     tea.String("base2"),
+		BaseModel:     new("base2"),
 		UpdateRepoReq: types.UpdateRepoReq{RepoType: types.ModelRepo},
 	}
 	mc.mocks.components.repo.EXPECT().UpdateRepo(ctx, req.UpdateRepoReq).Return(&database.Repository{

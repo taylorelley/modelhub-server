@@ -7,7 +7,6 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/alibabacloud-go/tea/tea"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
@@ -197,7 +196,7 @@ func TestCodeHandler_Update(t *testing.T) {
 	})
 	tester.WithUser()
 
-	req := &types.UpdateCodeReq{UpdateRepoReq: types.UpdateRepoReq{Nickname: tea.String("nc")}}
+	req := &types.UpdateCodeReq{UpdateRepoReq: types.UpdateRepoReq{Nickname: new("nc")}}
 	tester.mocks.sensitive.EXPECT().CheckRequestV2(tester.Ctx(), req).Return(true, nil)
 	reqn := *req
 	reqn.Username = "u"

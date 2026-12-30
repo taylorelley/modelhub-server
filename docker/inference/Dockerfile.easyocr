@@ -4,9 +4,6 @@ SHELL ["/bin/bash", "-c"]
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Rewrite the base image's Ubuntu sources to the Aliyun mirror before installing:
-# archive.ubuntu.com through the build proxy stalls. Same rewrite as
-# Dockerfile.diffusers, which builds from the same pytorch base.
 RUN apt-get update && \
     apt-get install -y \
     curl \

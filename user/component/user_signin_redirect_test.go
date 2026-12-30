@@ -3,7 +3,6 @@ package component
 import (
 	"context"
 	"errors"
-	"sync"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -18,7 +17,6 @@ func TestUserComponent_BuildSigninRedirect(t *testing.T) {
 		ssomock := mockrpc.NewMockSSOInterface(t)
 		uc := &userComponentImpl{
 			sso:    ssomock,
-			once:   &sync.Once{},
 			config: &config.Config{},
 		}
 		ssomock.EXPECT().BuildAuthorizationURL(mock.Anything, "casdoor").Return("http://portico.example.com/authorize?state=ab", "ab", nil)
@@ -34,7 +32,6 @@ func TestUserComponent_BuildSigninRedirect(t *testing.T) {
 		ssomock := mockrpc.NewMockSSOInterface(t)
 		uc := &userComponentImpl{
 			sso:    ssomock,
-			once:   &sync.Once{},
 			config: &config.Config{},
 		}
 		ssomock.EXPECT().BuildAuthorizationURL(mock.Anything, "casdoor").Return("", "", errors.New("cache unavailable"))

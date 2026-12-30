@@ -7,7 +7,6 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/alibabacloud-go/tea/tea"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
@@ -36,8 +35,8 @@ func TestRepoComponent_DeployUpdate(t *testing.T) {
 	mockUserRepoAdminPermission(ctx, repo.mocks.stores, "user")
 
 	req := &types.DeployUpdateReq{
-		ResourceID: tea.Int64(111),
-		ClusterID:  tea.String("cluster"),
+		ResourceID: new(int64(111)),
+		ClusterID:  new("cluster"),
 	}
 
 	deploy := &database.Deploy{
@@ -101,8 +100,8 @@ func TestRepoComponent_DeployUpdate_RunningDeploy_StopFirst(t *testing.T) {
 	mockUserRepoAdminPermission(ctx, repo.mocks.stores, "user")
 
 	req := &types.DeployUpdateReq{
-		ResourceID: tea.Int64(111),
-		ClusterID:  tea.String("cluster"),
+		ResourceID: new(int64(111)),
+		ClusterID:  new("cluster"),
 	}
 
 	deploy := &database.Deploy{
@@ -165,8 +164,8 @@ func TestRepoComponent_DeployUpdate_StoppedDeploy(t *testing.T) {
 	mockUserRepoAdminPermission(ctx, repo.mocks.stores, "user")
 
 	req := &types.DeployUpdateReq{
-		ResourceID: tea.Int64(111),
-		ClusterID:  tea.String("cluster"),
+		ResourceID: new(int64(111)),
+		ClusterID:  new("cluster"),
 	}
 
 	deploy := &database.Deploy{
@@ -230,8 +229,8 @@ func TestRepoComponent_DeployUpdate_DeletedDeploy(t *testing.T) {
 	mockUserRepoAdminPermission(ctx, repo.mocks.stores, "user")
 
 	req := &types.DeployUpdateReq{
-		ResourceID: tea.Int64(111),
-		ClusterID:  tea.String("cluster"),
+		ResourceID: new(int64(111)),
+		ClusterID:  new("cluster"),
 	}
 
 	deploy := &database.Deploy{
@@ -300,8 +299,8 @@ func TestRepoComponent_DeployUpdate_UnhealthyCluster_ReturnsError(t *testing.T) 
 	mockUserRepoAdminPermission(ctx, repo.mocks.stores, "user")
 
 	req := &types.DeployUpdateReq{
-		ResourceID: tea.Int64(111),
-		ClusterID:  tea.String("bad-cluster"),
+		ResourceID: new(int64(111)),
+		ClusterID:  new("bad-cluster"),
 	}
 
 	deploy := &database.Deploy{
@@ -364,8 +363,8 @@ func TestRepoComponent_DeployUpdate_CheckClusterHealthyError_ReturnsError(t *tes
 	mockUserRepoAdminPermission(ctx, repo.mocks.stores, "user")
 
 	req := &types.DeployUpdateReq{
-		ResourceID: tea.Int64(111),
-		ClusterID:  tea.String("down-cluster"),
+		ResourceID: new(int64(111)),
+		ClusterID:  new("down-cluster"),
 	}
 
 	deploy := &database.Deploy{
@@ -629,9 +628,9 @@ func TestRepoComponentImpl_Update(t *testing.T) {
 			Name:        "test-repo",
 			Username:    "test-user",
 			RepoType:    types.ModelRepo,
-			Nickname:    tea.String("New Nickname"),
-			Description: tea.String("New Description"),
-			Private:     tea.Bool(false),
+			Nickname:    new("New Nickname"),
+			Description: new("New Description"),
+			Private:     new(false),
 		})
 
 		// Verify results
@@ -728,9 +727,9 @@ func TestRepoComponentImpl_Update(t *testing.T) {
 			Name:        "test-repo",
 			Username:    "test-user",
 			RepoType:    types.ModelRepo,
-			Nickname:    tea.String("New Nickname"),
-			Description: tea.String("New Description"),
-			Private:     tea.Bool(false),
+			Nickname:    new("New Nickname"),
+			Description: new("New Description"),
+			Private:     new(false),
 		})
 
 		// Verify results
@@ -781,9 +780,9 @@ func TestRepoComponentImpl_Update(t *testing.T) {
 			Name:        "test-repo",
 			Username:    "test-user",
 			RepoType:    types.ModelRepo,
-			Nickname:    tea.String("New Nickname"),
-			Description: tea.String("New Description"),
-			Private:     tea.Bool(false),
+			Nickname:    new("New Nickname"),
+			Description: new("New Description"),
+			Private:     new(false),
 		})
 
 		// Verify results
@@ -838,9 +837,9 @@ func TestRepoComponentImpl_Update(t *testing.T) {
 			Name:        "test-repo",
 			Username:    "test-user",
 			RepoType:    types.DatasetRepo,
-			Nickname:    tea.String("New Nickname"),
-			Description: tea.String("New Description"),
-			Private:     tea.Bool(false),
+			Nickname:    new("New Nickname"),
+			Description: new("New Description"),
+			Private:     new(false),
 		})
 
 		// Verify results
@@ -894,9 +893,9 @@ func TestRepoComponentImpl_Update(t *testing.T) {
 			Name:        "test-repo",
 			Username:    "test-user",
 			RepoType:    types.DatasetRepo,
-			Nickname:    tea.String("New Nickname"),
-			Description: tea.String("New Description"),
-			Private:     tea.Bool(false),
+			Nickname:    new("New Nickname"),
+			Description: new("New Description"),
+			Private:     new(false),
 		})
 
 		// Verify results

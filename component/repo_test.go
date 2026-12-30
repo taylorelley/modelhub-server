@@ -15,7 +15,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alibabacloud-go/tea/tea"
 	"github.com/gin-gonic/gin"
 	"github.com/minio/minio-go/v7"
 	"github.com/redis/go-redis/v9"
@@ -404,9 +403,9 @@ func TestRepoComponent_UpdateRepo(t *testing.T) {
 		Namespace:   "ns",
 		Name:        "n",
 		RepoType:    types.ModelRepo,
-		Nickname:    tea.String("nn2"),
-		Description: tea.String("desc2"),
-		Private:     tea.Bool(true),
+		Nickname:    new("nn2"),
+		Description: new("desc2"),
+		Private:     new(true),
 	})
 	require.Nil(t, err)
 	require.Equal(t, dbrepo, r1)
@@ -6184,7 +6183,7 @@ func TestRepoComponent_UpdateRepo_PermissionChecks(t *testing.T) {
 				Namespace: "org-ns",
 				Name:      "test-repo",
 				RepoType:  types.ModelRepo,
-				Private:   tea.Bool(false),
+				Private:   new(false),
 			},
 			setupMocks: func(repo *testRepoWithMocks, req types.UpdateRepoReq) {
 				repo.mocks.stores.RepoMock().EXPECT().Find(ctx, req.Namespace, string(req.RepoType), req.Name).Return(&database.Repository{
@@ -6265,7 +6264,7 @@ func TestRepoComponent_UpdateRepo_PermissionChecks(t *testing.T) {
 				Namespace: "test-user",
 				Name:      "test-repo",
 				RepoType:  types.ModelRepo,
-				Private:   tea.Bool(false),
+				Private:   new(false),
 			},
 			setupMocks: func(repo *testRepoWithMocks, req types.UpdateRepoReq) {
 				repo.mocks.stores.RepoMock().EXPECT().Find(ctx, req.Namespace, string(req.RepoType), req.Name).Return(&database.Repository{
@@ -6322,7 +6321,7 @@ func TestRepoComponent_UpdateRepoAdminAuthorized(t *testing.T) {
 			repository := &database.Repository{ID: 42, Private: true, DefaultBranch: "main", RepositoryType: repoType}
 			req := types.UpdateRepoReq{
 				Username: "module-admin", Namespace: "organization", Name: "repository", RepoType: repoType,
-				Private: tea.Bool(false), XnetEnabled: tea.Bool(true),
+				Private: new(false), XnetEnabled: new(true),
 			}
 			if types.SupportsLicenseCompliance(repoType) {
 				compliance := types.ComplianceStatusCompliant

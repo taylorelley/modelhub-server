@@ -10,7 +10,6 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alibabacloud-go/tea/tea"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
@@ -173,7 +172,7 @@ func TestSpaceComponent_Update(t *testing.T) {
 	}).Return(nil)
 
 	space, err := sc.Update(ctx, &types.UpdateSpaceReq{
-		ResourceID: tea.Int64(12),
+		ResourceID: new(int64(12)),
 		UpdateRepoReq: types.UpdateRepoReq{
 			Username:  "user",
 			Namespace: "ns",

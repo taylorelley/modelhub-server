@@ -12,7 +12,7 @@ import (
 	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
-// TextModerationResponseData refer to aliyun green text moderation response item
+// TextModerationResponseData describes one text moderation result
 type TextModerationResponseData struct {
 	// Labels.
 	//

@@ -8,10 +8,8 @@ import (
 	"fmt"
 	"log/slog"
 	"math/rand"
-	"sync"
 	"time"
 
-	"github.com/bwmarrin/snowflake"
 	"github.com/google/uuid"
 	"github.com/taylorelley/modelhub-server/builder/accounting"
 	"github.com/taylorelley/modelhub-server/builder/analytics"
@@ -55,8 +53,6 @@ type userComponentImpl struct {
 	// casc      *casdoorsdk.Client
 	// casConfig *casdoorsdk.AuthConfig
 	sso    rpc.SSOInterface
-	once   *sync.Once
-	sfnode *snowflake.Node
 	config *config.Config
 
 	cache           cache.RedisClient
@@ -173,7 +169,6 @@ func NewUserComponent(config *config.Config) (UserComponent, error) {
 		newError := fmt.Errorf("failed to create git server,error:%w", err)
 		return nil, newError
 	}
-	c.once = new(sync.Once)
 	c.config = config
 	c.sso, err = rpc.NewSSOClient(c.config)
 	if err != nil {
@@ -325,8 +320,6 @@ func (c *userComponentImpl) createFromSSOUser(ctx context.Context, cu *rpc.SSOUs
 // UpdateByUUID preserves profile validation and synchronizes only changed contact fields to SSO.
 // Local username changes must not overwrite the independent SSO login name, including during compensation.
 func (c *userComponentImpl) UpdateByUUID(ctx context.Context, req *types.UpdateUserRequest) error {
-	c.lazyInit()
-
 	if req.UUID == nil {
 		return errors.New("can not update user without uuid in request")
 	}
@@ -1042,8 +1035,6 @@ func (c *userComponentImpl) Index(ctx context.Context, req types.UserListReq) ([
 // Signin exchanges the OAuth callback code for a Casdoor access token and then
 // issues a local JWT for the mapped user.
 func (c *userComponentImpl) Signin(ctx context.Context, code, state string) (*types.JWTClaims, string, error) {
-	c.lazyInit()
-
 	casToken, err := c.sso.GetOAuthToken(ctx, code, state)
 	if err != nil {
 		return nil, "", fmt.Errorf("failed to get token from casdoor,error:%w", err)
@@ -1081,8 +1072,6 @@ func (c *userComponentImpl) signinError(ctx context.Context, user *rpc.SSOUserIn
 // returns the URL of the SSO authorization endpoint together with the OAuth
 // state token to bind to the initiating browser.
 func (c *userComponentImpl) BuildSigninRedirect(ctx context.Context, state string) (string, string, error) {
-	c.lazyInit()
-
 	redirectURL, oauthState, err := c.sso.BuildAuthorizationURL(ctx, state)
 	if err != nil {
 		return "", "", fmt.Errorf("failed to build sso signin redirect,error:%w", err)
@@ -1166,26 +1155,6 @@ func (c *userComponentImpl) updateUserLastLoginAsync(ctx context.Context, user *
 			slog.ErrorContext(ctx, "failed to update user login time", "error", err, "username", username)
 		}
 	}(user.ID, user.Username)
-}
-
-func (c *userComponentImpl) genUniqueName() (string, error) {
-	c.lazyInit()
-
-	if c.sfnode == nil {
-		return "", fmt.Errorf("user component sfnode is nil, %w", errorx.ErrInternalServerError)
-	}
-	id := c.sfnode.Generate().Base36()
-	return "user_" + id, nil
-}
-
-func (c *userComponentImpl) lazyInit() {
-	c.once.Do(func() {
-		var err error
-		c.sfnode, err = snowflake.NewNode(1)
-		if err != nil {
-			slog.Error("failed to create snowflake node", "error", err)
-		}
-	})
 }
 
 // UpdateUserLabels requires the user management route to authorize the label change.

@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"sync"
 	"testing"
 	"time"
 
@@ -435,7 +434,6 @@ func TestUserComponent_UpdateByUUID_UpdateUserName(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(false)
 	uc := &userComponentImpl{
@@ -443,7 +441,6 @@ func TestUserComponent_UpdateByUUID_UpdateUserName(t *testing.T) {
 		nsStore:    mockNamespaceStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -585,14 +582,12 @@ func TestUserComponent_UpdateByUUID_UpdateEmail(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(true)
 	uc := &userComponentImpl{
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		cache:      mockCache,
@@ -638,14 +633,12 @@ func TestUserComponent_UpdateByUUID_NoSyncWhenUsernameNotChanged(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(false)
 	uc := &userComponentImpl{
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -715,14 +708,12 @@ func TestUserComponent_UpdateByUUID_NoSyncWhenEmailNotChanged(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(false)
 	uc := &userComponentImpl{
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -770,14 +761,12 @@ func TestUserComponent_UpdateByUUID_NoSyncForNonSSOUser(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(false)
 	uc := &userComponentImpl{
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		cache:      mockCache,
@@ -823,14 +812,12 @@ func TestUserComponent_UpdateByUUID_NoSyncWhenOnlyOtherFieldsChanged(t *testing.
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(false)
 	uc := &userComponentImpl{
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -902,7 +889,6 @@ func TestUserComponent_UpdateByUUID_IgnoresLegacyRoles(t *testing.T) {
 				userStore:  mockUserStore,
 				sso:        mockrpc.NewMockSSOInterface(t),
 				config:     &config.Config{},
-				once:       &sync.Once{},
 				ts:         mockTagStore,
 				uts:        mockUserTagStore,
 				userPhonec: phonec,
@@ -956,14 +942,12 @@ func TestUserComponent_UpdateByUUID_RollbackWhenDBUpdateFails(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(true)
 	uc := &userComponentImpl{
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		cache:      mockCache,
@@ -1017,7 +1001,7 @@ func TestUserComponent_UpdateByUUID_CombinedContactChanges(t *testing.T) {
 			phone.EXPECT().CanChangePhone(mock.Anything, mock.Anything, "13800138000").Return(true, nil)
 			cfg := &config.Config{}
 			cfg.SSOType = "casdoor"
-			uc := &userComponentImpl{userStore: store, sso: sso, config: cfg, once: &sync.Once{}, ts: tags, uts: userTags, cache: cache, userPhonec: phone}
+			uc := &userComponentImpl{userStore: store, sso: sso, config: cfg, ts: tags, uts: userTags, cache: cache, userPhonec: phone}
 			waitForUpdate := func() {}
 			if !failDB {
 				waitForUpdate = expectProfileUpdate(t, uc)
@@ -1060,14 +1044,12 @@ func TestUserComponent_UpdateByUUID_NoRollbackWhenNoSync(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(false)
 	uc := &userComponentImpl{
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -1111,7 +1093,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithPhoneArea(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(true)
 	phonec.EXPECT().CanChangePhone(mock.Anything, mock.Anything, "13800138000").Return(true, nil)
@@ -1119,7 +1100,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithPhoneArea(t *testing.T) {
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -1165,7 +1145,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithPhoneAreaNormalization(t *tes
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(true)
 	phonec.EXPECT().CanChangePhone(mock.Anything, mock.Anything, "13800138000").Return(true, nil)
@@ -1173,7 +1152,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithPhoneAreaNormalization(t *tes
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -1219,7 +1197,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithoutPhoneArea(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(true)
 	phonec.EXPECT().CanChangePhone(mock.Anything, mock.Anything, "13800138000").Return(true, nil)
@@ -1227,7 +1204,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithoutPhoneArea(t *testing.T) {
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -1272,7 +1248,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithEmptyPhoneArea(t *testing.T) 
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(true)
 	phonec.EXPECT().CanChangePhone(mock.Anything, mock.Anything, "13800138000").Return(true, nil)
@@ -1280,7 +1255,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithEmptyPhoneArea(t *testing.T) 
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -1325,7 +1299,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithNewPhoneArea(t *testing.T) {
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(true)
 	phonec.EXPECT().CanChangePhone(mock.Anything, mock.Anything, "13800138000").Return(true, nil)
@@ -1333,7 +1306,6 @@ func TestUserComponent_UpdateByUUID_UpdatePhoneWithNewPhoneArea(t *testing.T) {
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -1385,7 +1357,6 @@ func TestUserComponent_UpdateByUUID_RollbackPhoneUpdateWhenDBUpdateFails(t *test
 	config := &config.Config{}
 	config.SSOType = "casdoor"
 
-	once := sync.Once{}
 	phonec := mockphone.NewMockUserPhoneComponent(t)
 	phonec.EXPECT().NeedPhoneChange().Return(true)
 	phonec.EXPECT().CanChangePhone(mock.Anything, mock.Anything, "13800138000").Return(true, nil)
@@ -1393,7 +1364,6 @@ func TestUserComponent_UpdateByUUID_RollbackPhoneUpdateWhenDBUpdateFails(t *test
 		userStore:  mockUserStore,
 		sso:        ssomock,
 		config:     config,
-		once:       &once,
 		ts:         mockTagStore,
 		uts:        mockUserTagStore,
 		userPhonec: phonec,
@@ -2408,7 +2378,7 @@ func TestUserComponent_UpdateByUUIDAdminAuthorization(t *testing.T) {
 				userTags.EXPECT().ResetUserTags(ctx, target.ID, req.TagIDs).Return(nil).Once()
 				phone.EXPECT().NeedPhoneChange().Return(false).Once()
 			}
-			uc := &userComponentImpl{userStore: us, ts: tags, uts: userTags, userPhonec: phone, once: &sync.Once{}, config: &config.Config{}, sso: mockrpc.NewMockSSOInterface(t)}
+			uc := &userComponentImpl{userStore: us, ts: tags, uts: userTags, userPhonec: phone, config: &config.Config{}, sso: mockrpc.NewMockSSOInterface(t)}
 			err := uc.UpdateByUUID(ctx, req)
 			if tc.allowed {
 				require.NoError(t, err)
@@ -2428,7 +2398,7 @@ func TestUserComponent_AdminAuthorizedUpdateKeepsValidation(t *testing.T) {
 			target := &database.User{ID: 1, UUID: "target-uuid", Username: "target", Email: "target@example.com"}
 			us := mockdb.NewMockUserStore(t)
 			req := &types.UpdateUserRequest{UUID: &target.UUID, OpUser: "operator"}
-			uc := &userComponentImpl{userStore: us, once: &sync.Once{}, config: &config.Config{}, sso: mockrpc.NewMockSSOInterface(t)}
+			uc := &userComponentImpl{userStore: us, config: &config.Config{}, sso: mockrpc.NewMockSSOInterface(t)}
 			if field == "missing target" {
 				us.EXPECT().FindByUUID(ctx, target.UUID).Return(nil, nil).Once()
 				require.ErrorIs(t, uc.UpdateByUUID(ctx, req), errorx.ErrUserNotFound)

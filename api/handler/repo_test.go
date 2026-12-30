@@ -14,7 +14,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alibabacloud-go/tea/tea"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
@@ -2222,8 +2221,8 @@ func TestRepoHandler_DeployUpdate(t *testing.T) {
 		tester.WithParam("id", "1")
 		tester.mocks.repo.EXPECT().AllowReadAccess(tester.Ctx(), types.ModelRepo, "u", "r", "u").Return(true, nil)
 		tester.WithBody(t, &types.DeployUpdateReq{
-			MinReplica: tea.Int(1),
-			MaxReplica: tea.Int(5),
+			MinReplica: new(1),
+			MaxReplica: new(5),
 		})
 		tester.mocks.repo.EXPECT().DeployUpdate(tester.Ctx(), types.DeployActReq{
 			RepoType:    types.ModelRepo,
@@ -2233,8 +2232,8 @@ func TestRepoHandler_DeployUpdate(t *testing.T) {
 			DeployID:    1,
 			DeployType:  types.InferenceType,
 		}, &types.DeployUpdateReq{
-			MinReplica: tea.Int(1),
-			MaxReplica: tea.Int(5),
+			MinReplica: new(1),
+			MaxReplica: new(5),
 		}).Return(nil)
 		tester.Execute()
 		tester.ResponseEq(t, 200, tester.OKText, nil)
@@ -2408,8 +2407,8 @@ func TestRepoHandler_ServelessUpdate(t *testing.T) {
 	tester.WithKV("repo_type", types.ModelRepo)
 	tester.WithParam("id", "1")
 	tester.WithBody(t, &types.DeployUpdateReq{
-		MinReplica: tea.Int(1),
-		MaxReplica: tea.Int(5),
+		MinReplica: new(1),
+		MaxReplica: new(5),
 	})
 	tester.mocks.repo.EXPECT().DeployUpdate(tester.Ctx(), types.DeployActReq{
 		RepoType:    types.ModelRepo,
@@ -2419,8 +2418,8 @@ func TestRepoHandler_ServelessUpdate(t *testing.T) {
 		DeployID:    1,
 		DeployType:  types.ServerlessType,
 	}, &types.DeployUpdateReq{
-		MinReplica: tea.Int(1),
-		MaxReplica: tea.Int(5),
+		MinReplica: new(1),
+		MaxReplica: new(5),
 	}).Return(nil)
 	tester.Execute()
 	tester.ResponseEq(t, 200, tester.OKText, nil)
@@ -2435,8 +2434,8 @@ func TestRepoHandler_ServelessUpdate_ComponentError(t *testing.T) {
 	tester.WithKV("repo_type", types.ModelRepo)
 	tester.WithParam("id", "1")
 	tester.WithBody(t, &types.DeployUpdateReq{
-		MinReplica: tea.Int(1),
-		MaxReplica: tea.Int(5),
+		MinReplica: new(1),
+		MaxReplica: new(5),
 	})
 	componentErr := errors.New("boom from component")
 	tester.mocks.repo.EXPECT().DeployUpdate(tester.Ctx(), types.DeployActReq{
@@ -2447,8 +2446,8 @@ func TestRepoHandler_ServelessUpdate_ComponentError(t *testing.T) {
 		DeployID:    1,
 		DeployType:  types.ServerlessType,
 	}, &types.DeployUpdateReq{
-		MinReplica: tea.Int(1),
-		MaxReplica: tea.Int(5),
+		MinReplica: new(1),
+		MaxReplica: new(5),
 	}).Return(componentErr)
 	tester.Execute()
 
@@ -2474,8 +2473,8 @@ func TestRepoHandler_ServelessUpdate_SpecificCustomErrorKept(t *testing.T) {
 	tester.WithKV("repo_type", types.ModelRepo)
 	tester.WithParam("id", "1")
 	tester.WithBody(t, &types.DeployUpdateReq{
-		MinReplica: tea.Int(1),
-		MaxReplica: tea.Int(5),
+		MinReplica: new(1),
+		MaxReplica: new(5),
 	})
 	tester.mocks.repo.EXPECT().DeployUpdate(tester.Ctx(), types.DeployActReq{
 		RepoType:    types.ModelRepo,
@@ -2485,8 +2484,8 @@ func TestRepoHandler_ServelessUpdate_SpecificCustomErrorKept(t *testing.T) {
 		DeployID:    1,
 		DeployType:  types.ServerlessType,
 	}, &types.DeployUpdateReq{
-		MinReplica: tea.Int(1),
-		MaxReplica: tea.Int(5),
+		MinReplica: new(1),
+		MaxReplica: new(5),
 	}).Return(errorx.ErrDeployStopFirst)
 	tester.Execute()
 
@@ -2507,8 +2506,8 @@ func TestRepoHandler_ServelessUpdate_Forbidden(t *testing.T) {
 	tester.WithKV("repo_type", types.ModelRepo)
 	tester.WithParam("id", "1")
 	tester.WithBody(t, &types.DeployUpdateReq{
-		MinReplica: tea.Int(1),
-		MaxReplica: tea.Int(5),
+		MinReplica: new(1),
+		MaxReplica: new(5),
 	})
 	tester.mocks.repo.EXPECT().DeployUpdate(tester.Ctx(), types.DeployActReq{
 		RepoType:    types.ModelRepo,
@@ -2518,8 +2517,8 @@ func TestRepoHandler_ServelessUpdate_Forbidden(t *testing.T) {
 		DeployID:    1,
 		DeployType:  types.ServerlessType,
 	}, &types.DeployUpdateReq{
-		MinReplica: tea.Int(1),
-		MaxReplica: tea.Int(5),
+		MinReplica: new(1),
+		MaxReplica: new(5),
 	}).Return(errorx.ErrForbidden)
 	tester.Execute()
 

@@ -28,7 +28,6 @@ type wsScript func(conn *websocket.Conn, eventType string, data []byte)
 type scriptedWSUpstream struct {
 	mu       sync.Mutex
 	received [][]byte
-	headers  http.Header
 	query    url.Values
 	script   wsScript
 }
@@ -42,7 +41,6 @@ func (s *scriptedWSUpstream) handle(w http.ResponseWriter, r *http.Request) {
 	defer conn.Close()
 
 	s.mu.Lock()
-	s.headers = r.Header.Clone()
 	s.query = r.URL.Query()
 	s.mu.Unlock()
 
@@ -66,12 +64,6 @@ func (s *scriptedWSUpstream) handle(w http.ResponseWriter, r *http.Request) {
 			script(conn, envelope.Type, data)
 		}
 	}
-}
-
-func (s *scriptedWSUpstream) getHeaders() http.Header {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.headers
 }
 
 func (s *scriptedWSUpstream) getQuery() url.Values {
