@@ -34,11 +34,11 @@ type Payment struct {
 	// Client IP address.
 	ClientIp string `bun:",skipupdate" json:"client_ip"`
 
-	// Total amount in the smallest currency unit (e.g., in CNY, this is expressed in cents).
+	// Total amount in the smallest currency unit (e.g., in USD, this is expressed in cents).
 	Amount float64 `bun:",notnull,skipupdate" json:"amount"`
 
 	// 3-letter ISO currency code, represented in uppercase letters.
-	Currency string `bun:",notnull,skipupdate,default:'CNY'" json:"currency"`
+	Currency string `bun:",notnull,skipupdate,default:'USD'" json:"currency"`
 
 	// Product title, limited to a maximum of 32 Unicode characters.
 	Subject string `bun:",notnull,skipupdate" json:"subject"`

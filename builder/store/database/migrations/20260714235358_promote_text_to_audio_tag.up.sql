@@ -6,7 +6,7 @@ UPDATE tags
 SET category = 'task',
     "group" = 'audio_processing',
     scope = 'model',
-    show_name = '文本转音频',
+    show_name = 'Text to audio',
     i18n_key = 'text-to-audio',
     built_in = TRUE,
     updated_at = CURRENT_TIMESTAMP
@@ -29,7 +29,7 @@ SELECT
     'task',
     'audio_processing',
     'model',
-    '文本转音频',
+    'Text to audio',
     'text-to-audio',
     TRUE
 WHERE NOT EXISTS (

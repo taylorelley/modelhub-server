@@ -6,7 +6,11 @@ ALTER TABLE tags ADD COLUMN IF NOT EXISTS i18n_key VARCHAR;
 
 UPDATE tags
 SET i18n_key = CASE
-    WHEN show_name ~ '[\u4e00-\u9fa5]$' OR show_name = '' THEN name
-    ELSE show_name
+    -- Only these tags use the display name as the translation key.
+    WHEN show_name <> '' AND (
+        category IN ('license', 'program_language', 'runtime_framework', 'resource')
+        OR name IN ('benchmark', 'agent-ui')
+    ) THEN show_name
+    ELSE name
 END
 WHERE built_in is true;

@@ -719,7 +719,7 @@ func TestTagHandler_AllCategories(t *testing.T) {
 }
 
 func TestTagHandler_AllCategories_WithSearch(t *testing.T) {
-	categories := []types.RepoTagCategory{{ID: 1, Name: "test1", ShowName: "测试分类", Scope: types.TagScope("scope")}}
+	categories := []types.RepoTagCategory{{ID: 1, Name: "test1", ShowName: "Test category", Scope: types.TagScope("scope")}}
 
 	req := httptest.NewRequest("get", "/tags/categories?search=test", nil)
 

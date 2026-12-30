@@ -295,7 +295,7 @@ func TestDataflowRuntimeTokenErrors(t *testing.T) {
 			engine.Use(middleware.LocalizedErrorMiddleware(), func(c *gin.Context) { httpbase.SetCurrentUser(c, "alice") })
 			engine.POST("/api/v1/dataflow/*any", h.Proxy)
 			req := httptest.NewRequest(http.MethodPost, "/api/v1/dataflow/jobs", nil)
-			req.Header.Set("Accept-Language", "zh-CN")
+			req.Header.Set("Accept-Language", "en-US")
 			rec := httptest.NewRecorder()
 			engine.ServeHTTP(rec, req)
 			require.Equal(t, tc.wantStatus, rec.Code)
@@ -303,7 +303,7 @@ func TestDataflowRuntimeTokenErrors(t *testing.T) {
 				var result httpbase.R
 				require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &result))
 				require.Equal(t, "USER-ERR-32", result.Code)
-				require.Equal(t, "USER-ERR-32: Access Token 数量已达上限，请删除不再使用的令牌后重试。", result.Msg)
+				require.Equal(t, "USER-ERR-32: Access token limit reached. Delete an unused token and try again.", result.Msg)
 			}
 		})
 	}

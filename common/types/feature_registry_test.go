@@ -92,8 +92,8 @@ func TestFeatureCatalogRules(t *testing.T) {
 
 func requireTexts(t *testing.T, text map[string]featureText, description bool, owner string) {
 	t.Helper()
-	require.Len(t, text, 3, owner)
-	for _, lang := range []string{"en-US", "zh-CN", "zh-HK"} {
+	require.Len(t, text, 1, owner)
+	for _, lang := range []string{"en-US"} {
 		require.NotEmpty(t, text[lang].Name, "%s: %s name", owner, lang)
 		if description {
 			require.NotEmpty(t, text[lang].Description, "%s: %s description", owner, lang)
@@ -106,13 +106,9 @@ func requireTexts(t *testing.T, text map[string]featureText, description bool, o
 func TestFeatureCatalogTextPerProduct(t *testing.T) {
 	require.Equal(t, map[string]featureText{
 		"en-US": {Name: "Mirror management", Description: "Allow administration of repository mirrors, mirror sources and synchronization tasks."},
-		"zh-CN": {Name: "镜像管理", Description: "允许管理仓库镜像、镜像源及同步任务。"},
-		"zh-HK": {Name: "鏡像管理", Description: "允許管理倉庫鏡像、鏡像源及同步任務。"},
 	}, registry.byKey[FeatureAssetMirror.Key].entry.Text)
 	require.Equal(t, map[string]featureText{
 		"en-US": {Name: "Maximum devices", Description: "Maximum number of devices a CSGLite license may activate."},
-		"zh-CN": {Name: "设备数量上限", Description: "单个 CSGLite License 可激活的设备数量上限。"},
-		"zh-HK": {Name: "裝置數量上限", Description: "單個 CSGLite License 可啟用的裝置數量上限。"},
 	}, registry.byKey[QuotaLiteMaxDevices.Key].entry.Text)
 }
 
@@ -130,7 +126,7 @@ func TestFeatureDefinitionsForProduct(t *testing.T) {
 }
 
 func TestLocalizedFeatureCatalog(t *testing.T) {
-	all := LocalizedFeatureCatalog("", "zh-CN")
+	all := LocalizedFeatureCatalog("", "en-US")
 	require.Len(t, all, len(FeatureDefinitions()))
 	require.Equal(t, LicenseFeatureDefinitionResp{
 		Key:          "feature.audit_log",
@@ -138,19 +134,19 @@ func TestLocalizedFeatureCatalog(t *testing.T) {
 		DefaultValue: true,
 		Product:      "CSGHub",
 		Category:     "system",
-		CategoryName: "系统",
+		CategoryName: "System",
 		Status:       FeatureStatusActive,
-		Name:         "审计日志",
-		Description:  "允许访问审计日志功能。",
+		Name:         "Audit log",
+		Description:  "Allow access to audit log functionality.",
 	}, all[0])
 
-	lite := LocalizedFeatureCatalog("CSGLite", "zh-HK")
+	lite := LocalizedFeatureCatalog("CSGLite", "en-US")
 	require.Len(t, lite, 8)
 	require.Equal(t, "CSGLite", lite[0].Product)
 	require.Empty(t, lite[0].Category)
 
 	// Accept-Language values are matched on their first tag.
-	require.Equal(t, "鏡像管理", LocalizedFeatureCatalog("CSGHub", "zh-HK,zh;q=0.9")[1].Name)
+	require.Equal(t, "Mirror management", LocalizedFeatureCatalog("CSGHub", "en-US,en;q=0.9")[1].Name)
 	// Unsupported languages fall back to en-US.
 	require.Equal(t, "Compute management", LocalizedFeatureCatalog("CSGHub", "fr-FR")[2].Name)
 	require.Equal(t, "Compute", LocalizedFeatureCatalog("CSGHub", "")[2].CategoryName)

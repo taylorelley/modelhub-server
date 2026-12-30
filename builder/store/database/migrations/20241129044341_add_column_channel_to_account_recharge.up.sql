@@ -16,5 +16,5 @@ WHERE ar.payment_uuid = pp.payment_uuid;
 
 --bun:split
 
--- 3. 确认数据迁移完成
+-- 3. report completion
 SELECT 'Data migration completed' AS status;

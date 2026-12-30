@@ -14,7 +14,7 @@ func init() {
 			// Keep the role, its grant, and legacy assignments atomic without overwriting existing records.
 			if _, err := tx.ExecContext(ctx, `INSERT INTO roles
 				(role_code, display_name, description, is_admin, is_builtin, can_delete, created_at, user_id) VALUES
-				('super_admin', '超级管理员', '总负责人、系统所有者', TRUE, TRUE, FALSE, CURRENT_TIMESTAMP, 0)
+				('super_admin', 'Super administrator', 'Overall owner of the system', TRUE, TRUE, FALSE, CURRENT_TIMESTAMP, 0)
 				ON CONFLICT (role_code) DO NOTHING`); err != nil {
 				return fmt.Errorf("seed super administrator role: %w", err)
 			}

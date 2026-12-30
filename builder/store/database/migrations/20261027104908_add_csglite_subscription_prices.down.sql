@@ -5,14 +5,14 @@ SET statement_timeout = 0;
 -- Remove only unused default-price rows; preserve subscription billing history.
 DELETE FROM account_prices AS price
 USING (VALUES
-    ('csglite_sub_bymonth', 3900, 1, 'CSGLite 企业版月付订阅'),
-    ('csglite_sub_byquarter', 8900, 3, 'CSGLite 企业版季付订阅'),
-    ('csglite_sub_byyear', 33900, 12, 'CSGLite 企业版年付订阅')
+    ('csglite_sub_bymonth', 3900, 1, 'CSGLite Enterprise, billed monthly'),
+    ('csglite_sub_byquarter', 8900, 3, 'CSGLite Enterprise, billed quarterly'),
+    ('csglite_sub_byyear', 33900, 12, 'CSGLite Enterprise, billed yearly')
 ) AS plan(resource_id, sku_price, sku_unit, sku_desc)
 WHERE price.sku_type = 4
   AND price.sku_kind = 2
   AND price.sku_unit_type = 'month'
-  AND price.sku_price_currency = 'CNY'
+  AND price.sku_price_currency = 'USD'
   AND price.discount = 1.0
   AND price.resource_id = plan.resource_id
   AND price.sku_price = plan.sku_price

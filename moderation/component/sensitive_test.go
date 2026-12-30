@@ -21,12 +21,12 @@ func TestSensitiveComponentImpl_PassTextCheck(t *testing.T) {
 	cfg := &config.Config{}
 	cfg.SensitiveCheck.Enable = true
 	checker.InitWithContentChecker(cfg, mockSensitive)
-	mockSensitive.EXPECT().PassTextCheck(mock.Anything, types.ScenarioNicknameDetection, "你好").
+	mockSensitive.EXPECT().PassTextCheck(mock.Anything, types.ScenarioNicknameDetection, "hello").
 		Return(&ss_type.CheckResult{
 			IsSensitive: false,
 		}, nil)
 	result, err := component.PassTextCheck(context.Background(),
-		types.ScenarioNicknameDetection, "你好")
+		types.ScenarioNicknameDetection, "hello")
 	assert.NoError(t, err)
 	assert.False(t, result.IsSensitive)
 }
@@ -36,12 +36,12 @@ func TestSensitiveComponentImpl_PassImageURLCheck(t *testing.T) {
 	component := SensitiveComponentImpl{
 		checker: mockSensitive,
 	}
-	mockSensitive.EXPECT().PassImageURLCheck(mock.Anything, types.ScenarioNicknameDetection, "你好").
+	mockSensitive.EXPECT().PassImageURLCheck(mock.Anything, types.ScenarioNicknameDetection, "hello").
 		Return(&ss_type.CheckResult{
 			IsSensitive: false,
 		}, nil)
 	result, err := component.PassImageURLCheck(context.Background(),
-		types.ScenarioNicknameDetection, "你好")
+		types.ScenarioNicknameDetection, "hello")
 	assert.NoError(t, err)
 	assert.False(t, result.IsSensitive)
 }
@@ -55,7 +55,7 @@ func TestSensitiveComponentImpl_PassLLMQueryCheck(t *testing.T) {
 	}
 	mockSeneitive.EXPECT().PassLLMCheck(mock.Anything, &types.LLMCheckRequest{
 		Scenario:  types.ScenarioNicknameDetection,
-		Text:      "你好",
+		Text:      "hello",
 		AccountId: "123",
 		MaxTokens: 0,
 		RawJSON:   "",
@@ -66,7 +66,7 @@ func TestSensitiveComponentImpl_PassLLMQueryCheck(t *testing.T) {
 		}, nil)
 	result, err := component.PassLLMQueryCheck(context.Background(), &types.LLMCheckRequest{
 		Scenario:  types.ScenarioNicknameDetection,
-		Text:      "你好",
+		Text:      "hello",
 		AccountId: "123",
 		MaxTokens: 0,
 		RawJSON:   "",
@@ -84,7 +84,7 @@ func TestSensitiveComponentImpl_PassLLMQueryCheck_Stream(t *testing.T) {
 	}
 	mockSeneitive.EXPECT().PassLLMCheck(mock.Anything, &types.LLMCheckRequest{
 		Scenario:             types.ScenarioNicknameDetection,
-		Text:                 "你好",
+		Text:                 "hello",
 		AccountId:            "123",
 		MaxTokens:            0,
 		RawJSON:              "",
@@ -97,7 +97,7 @@ func TestSensitiveComponentImpl_PassLLMQueryCheck_Stream(t *testing.T) {
 		}, nil)
 	result, err := component.PassLLMQueryCheck(context.Background(), &types.LLMCheckRequest{
 		Scenario:  types.ScenarioNicknameDetection,
-		Text:      "你好",
+		Text:      "hello",
 		AccountId: "123",
 		MaxTokens: 0,
 		RawJSON:   "",
@@ -116,7 +116,7 @@ func TestSensitiveComponentImpl_PassStreamCheck(t *testing.T) {
 	}
 	mockSeneitive.EXPECT().PassLLMCheck(mock.Anything, &types.LLMCheckRequest{
 		Scenario:  types.ScenarioNicknameDetection,
-		Text:      "你好",
+		Text:      "hello",
 		SessionId: "123",
 		MaxTokens: 0,
 		RawJSON:   "",
@@ -128,7 +128,7 @@ func TestSensitiveComponentImpl_PassStreamCheck(t *testing.T) {
 		}, nil)
 	result, err := component.PassStreamCheck(context.Background(), &types.LLMCheckRequest{
 		Scenario:  types.ScenarioNicknameDetection,
-		Text:      "你好",
+		Text:      "hello",
 		SessionId: "123",
 		MaxTokens: 0,
 		RawJSON:   "",

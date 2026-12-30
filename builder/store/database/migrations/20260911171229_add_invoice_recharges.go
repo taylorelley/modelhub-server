@@ -17,7 +17,7 @@ type AccountInvoiceRecharge struct {
 	RechargeUUID   string `bun:"recharge_uuid,notnull"`
 	UserUUID       string `bun:"user_uuid,notnull"`
 	AmountCents    int64  `bun:"amount_cents,notnull"`
-	Currency       string `bun:"currency,notnull,default:'CNY'"`
+	Currency       string `bun:"currency,notnull,default:'USD'"`
 	OrderNo        string `bun:"order_no,notnull"`
 	RechargeTime   bun.NullTime
 	PaymentChannel string `bun:"payment_channel,notnull,default:''"`

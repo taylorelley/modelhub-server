@@ -20,7 +20,7 @@ type PaymentNotifyEvent struct {
 
 type CreatePaymentReq struct {
 	OrderNo string                `json:"order_no"`
-	Amount  float64               `json:"amount"` //unit yuan
+	Amount  float64               `json:"amount"` //in major units, for example dollars
 	Channel consts.PaymentChannel `json:"channel"`
 	Subject string                `json:"subject"`
 	Body    string                `json:"body"`

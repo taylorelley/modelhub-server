@@ -45,7 +45,7 @@ type AccountRecharge struct {
 	UserUUID      string                `bun:",notnull,skipupdate" json:"user_uuid"`              // Target UserUUID for the recharge
 	FromUserUUID  string                `bun:",notnull,skipupdate" json:"from_user_uuid"`         // Source UserUUID for the recharge
 	Amount        int64                 `bun:",notnull,skipupdate" json:"amount"`                 // Actual balance received by the user, in cents
-	Currency      string                `bun:",notnull,skipupdate,default:'CNY'" json:"currency"` // 3-letter ISO currency code in uppercase letters
+	Currency      string                `bun:",notnull,skipupdate,default:'USD'" json:"currency"` // 3-letter ISO currency code in uppercase letters
 	Channel       consts.PaymentChannel `bun:",notnull,skipupdate" json:"channel"`
 	PaymentUUID   string                `bun:",notnull,skipupdate,unique" json:"payment_uuid"`
 	Succeeded     bool                  `json:"succeeded"`

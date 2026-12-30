@@ -16,7 +16,7 @@ SELECT
     'task',
     'computer_vision',
     'model',
-    '光学字符识别',
+    'Optical character recognition',
     'optical-character-recognition',
     TRUE
 WHERE NOT EXISTS (

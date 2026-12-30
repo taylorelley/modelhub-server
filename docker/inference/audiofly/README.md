@@ -1,6 +1,6 @@
 # AudioFly inference image
 
-[iFLYTEK AudioFly](https://modelscope.cn/models/iflytek/AudioFly) is an open source text-to-audio model from iFLYTEK. It is a latent diffusion model with 1 billion parameters that turns a text description into high-fidelity 44.1 kHz sound effects and ambient sound.
+iFLYTEK AudioFly (`iflytek/AudioFly`) is an open source text-to-audio model from iFLYTEK. It is a latent diffusion model with 1 billion parameters that turns a text description into high-fidelity 44.1 kHz sound effects and ambient sound.
 
 The model repository contains its own inference code (the `ldm/` package), `config/config.yaml`, the `flan-t5-large` text encoder and the `models/ldm/model.ckpt` weights. General engines such as vLLM-Omni cannot run it, so it has this dedicated image. The image has a FastAPI service with the same OpenAI-compatible Speech API as vLLM-Omni, so the ModelHub aigateway can proxy `/v1/audio/speech` to it without changes.
 

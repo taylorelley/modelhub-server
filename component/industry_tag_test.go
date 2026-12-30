@@ -30,7 +30,7 @@ func TestIndustryTagComponent_IdentifyIndustryTags(t *testing.T) {
 		{Name: "healthcare", ID: 2},
 	}, nil)
 	promptStore.EXPECT().Get(ctx, IndustryRepoPromptPrefixKind).Return(&database.PromptPrefix{
-		ZH: "prompt",
+		EN: "prompt",
 	}, nil)
 	llmConfigStore.EXPECT().GetModelForSummaryReadme(ctx).Return(&database.LLMConfig{
 		ModelName:   "mock",
@@ -92,7 +92,7 @@ func TestIndustryTagComponent_RefreshRepoAutoIndustryTags(t *testing.T) {
 		{Name: "finance", ID: 2},
 	}, nil)
 	promptStore.EXPECT().Get(ctx, IndustryRepoPromptPrefixKind).Return(&database.PromptPrefix{
-		ZH: "prompt",
+		EN: "prompt",
 	}, nil)
 	llmConfigStore.EXPECT().GetModelForSummaryReadme(ctx).Return(&database.LLMConfig{
 		ModelName:   "mock",
@@ -148,7 +148,7 @@ func TestIndustryTagComponent_IdentifyIndustryTags_ModelRepo(t *testing.T) {
 		{Name: "finance", ID: 1},
 	}, nil)
 	promptStore.EXPECT().Get(ctx, IndustryRepoPromptPrefixKind).Return(&database.PromptPrefix{
-		ZH: "prompt",
+		EN: "prompt",
 	}, nil)
 	llmConfigStore.EXPECT().GetModelForSummaryReadme(ctx).Return(&database.LLMConfig{
 		ModelName:   "mock",
@@ -204,7 +204,7 @@ func TestIndustryTagComponent_IdentifyIndustryTags_ChineseDescriptionMatchesEngl
 		{Name: "healthcare", ID: 2},
 	}, nil)
 	promptStore.EXPECT().Get(ctx, IndustryRepoPromptPrefixKind).Return(&database.PromptPrefix{
-		ZH: "prompt",
+		EN: "prompt",
 	}, nil)
 	llmConfigStore.EXPECT().GetModelForSummaryReadme(ctx).Return(&database.LLMConfig{
 		ModelName:   "mock",
@@ -222,7 +222,7 @@ func TestIndustryTagComponent_IdentifyIndustryTags_ChineseDescriptionMatchesEngl
 		},
 		Stream:      false,
 		Temperature: 0.0,
-	}).Return(`{"tag_names":["finance"],"reason":"银行风控和信贷评估属于金融行业"}`, nil)
+	}).Return(`{"tag_names":["finance"],"reason":"Bank risk control and credit assessment belong to finance"}`, nil)
 
 	c := &industryTagComponentImpl{
 		tagStore:          tagStore,
@@ -241,5 +241,5 @@ func TestIndustryTagComponent_IdentifyIndustryTags_ChineseDescriptionMatchesEngl
 	require.NoError(t, err)
 	require.Equal(t, []int64{1}, result.TagIDs)
 	require.Equal(t, []string{"finance"}, result.TagNames)
-	require.Equal(t, "银行风控和信贷评估属于金融行业", result.Reason)
+	require.Equal(t, "Bank risk control and credit assessment belong to finance", result.Reason)
 }

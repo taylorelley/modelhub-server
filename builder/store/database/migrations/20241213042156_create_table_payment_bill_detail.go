@@ -22,7 +22,7 @@ type BillDetailDB struct {
 	OrderAmount     float64   `bun:",notnull" json:"order_amount"`
 	MerchantReceive float64   `bun:",notnull" json:"merchant_receive"`
 	ServiceFee      float64   `bun:",notnull" json:"service_fee"`
-	Currency        string    `bun:",nullzero,default:'CNY'" json:"currency"`
+	Currency        string    `bun:",nullzero,default:'USD'" json:"currency"`
 	Remark          string    `json:"remark"`
 	CreatedAt       time.Time `bun:",nullzero,default:current_timestamp" json:"created_at"`
 	UpdatedAt       time.Time `bun:",nullzero,default:current_timestamp" json:"updated_at"`

@@ -1,14 +1,14 @@
 # Contribution Guidelines
 
-Welcome to the CSGHub Server project! We appreciate your interest in contributing to this open-source project.
+Welcome to the ModelHub Server project! We appreciate your interest in contributing to this open-source project.
 
-CSGHub Server is the open-source backend part of the CSGHub, a large-scale model asset management platform. It provides functionalities for managing large-scale model assets, including models and datasets, through a REST API.
+ModelHub Server is the open-source backend part of ModelHub, a large-scale model asset management platform. It provides functionalities for managing large-scale model assets, including models and datasets, through a REST API.
 
 ## Contribution Workflow
 
 To contribute to the project, follow the "fork and pull request" workflow outlined below. Please don't push changes directly to this repository unless you are a maintainer.
 
-1. Fork the repository on GitHub (https://github.com/OpenCSGs/csghub-server) to your own account.
+1. Fork the repository on GitHub (https://github.com/taylorelley/modelhub-server) to your own account.
 2. Clone your forked repository, make modifications or improvements.
 3. Create a new branch in your forked repository to hold your changes. It's recommended to create a new branch based on the main branch.
 4. Make your modifications and improvements on the new branch.
@@ -24,7 +24,7 @@ Ensure your contributions meet the following requirements:
 
 ## Reporting Issues and Making Suggestions
 
-If you find issues, improvements, or feature requests, report them on our [Issues page](https://github.com/OpenCSGs/csghub-server/issues). We regularly review and respond to your concerns.
+If you find issues, improvements, or feature requests, report them on our [Issues page](https://github.com/taylorelley/modelhub-server/issues). We regularly review and respond to your concerns.
 
 When reporting issues or making suggestions, follow these guidelines:
 
@@ -33,9 +33,9 @@ When reporting issues or making suggestions, follow these guidelines:
 
 ## Tag Descriptions
 
-We use tags to categorize and classify issues and pull requests. For detailed tag descriptions, please refer to [this page](https://github.com/OpenCSGs/csghub-server/labels).
+We use tags to categorize and classify issues and pull requests. For detailed tag descriptions, please refer to [this page](https://github.com/taylorelley/modelhub-server/labels).
 
 ## Local Development
-You can use `docker-compose` to launch the CSGHub Server project. After launching, it will start the CSGHub Server project, which is a backend project providing API support for [CSGHub](https://github.com/OpenCSGs/CSGHub). You can also configure and compile locally based on the [configuration documentation](config.md) and [database migration documentation](migration.md).
+Run `scripts/setup-compose.sh` and then `docker compose up -d`. This starts the ModelHub Server project, which is a backend project providing API support for [ModelHub](https://github.com/taylorelley/modelhub). You can also configure and compile locally based on the [configuration documentation](config.md) and [database migration documentation](migration.md).
 
-Thank you for contributing to the CSGHub Server project! We look forward to your participation and suggestions.
+Thank you for contributing to the ModelHub Server project! We look forward to your participation and suggestions.

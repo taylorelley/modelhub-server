@@ -22,7 +22,7 @@ func init() {
 			Category: "task",
 			Group:    "natural_language_processing",
 			Scope:    "model",
-			ShowName: "文本排序",
+			ShowName: "Text ranking",
 			BuiltIn:  true,
 		}
 		_, err = db.NewInsert().Model(&tag).Exec(ctx)

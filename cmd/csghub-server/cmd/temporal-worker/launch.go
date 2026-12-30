@@ -166,7 +166,7 @@ var cmdLaunch = &cobra.Command{
 			return fmt.Errorf("failed to start worker, error: %w", err)
 		}
 
-		slog.Info("all worker started～～～")
+		slog.Info("all workers started")
 
 		<-cmd.Context().Done()
 

@@ -1,27 +1,27 @@
-# 仓库列表可见性修复方案对比：path 前缀匹配 vs namespace_id 列
+# Fixing repository list visibility: path prefix match or namespace_id column
 
-## 背景
+## Background
 
-`PublicToUser`（各类仓库列表接口）与 `BatchGetRepoExtra` 原来按 `repository.user_id` 过滤私有仓库可见性：
+`PublicToUser` (the repository list endpoints) and `BatchGetRepoExtra` used to filter private repositories by `repository.user_id`:
 
 ```sql
-repository.private = false OR repository.user_id IN (自己的用户ID, 各组织创建者的用户ID)
+repository.private = false OR repository.user_id IN (own user ID, user IDs of the creators of each organization)
 ```
 
-由于 `repository.user_id` 是**仓库创建者的个人用户 ID**、`org.UserID` 是**组织创建者的个人用户 ID**，二者都不表达"命名空间归属"，导致：
+`repository.user_id` is the **personal user ID of the repository's creator** and `org.UserID` is the **personal user ID of the organization's creator**. Neither says which namespace owns the repository, so:
 
-1. **越权泄露**：组织任意成员可看到组织创建者名下所有私有仓库（含其个人命名空间及其他无关组织下的）
-2. **漏显示**：组织内其他成员创建的组织私有仓库，当前用户反而看不到
+1. **Private data leaked**: any member of an organization could see every private repository of the organization's creator, including those in the creator's personal namespace and in unrelated organizations
+2. **Repositories were missing**: private organization repositories created by other members were not shown
 
-正确语义应与单仓库鉴权的权威实现（`GetUserRepoPermission` / `CheckCurrentUserPermission`）一致：**私有仓库可见 ⇔ 当前用户是仓库所在命名空间的属主，或该组织命名空间的成员**。
+The correct rule matches the authoritative check for a single repository (`GetUserRepoPermission` / `CheckCurrentUserPermission`): **a private repository is visible if and only if the current user owns the repository's namespace or is a member of the organization that has that namespace**.
 
-围绕"如何在 SQL 中表达命名空间归属"，有两种方案。
+There are two ways to express namespace ownership in SQL.
 
-## 方案一：path 前缀匹配（已采用）
+## Option 1: path prefix match (chosen)
 
-### 做法
+### Approach
 
-利用 `repository.path` 的既有约定（`<namespace>/<name>`），过滤条件改为：
+Use the existing convention for `repository.path` (`<namespace>/<name>`) and change the filter to:
 
 ```sql
 repository.private = false
@@ -30,91 +30,91 @@ OR repository.path LIKE '<org1>/%'     ESCAPE '\'
 OR ...
 ```
 
-component 层收集 `user.Username` + 各 `org.Name`（组织路径）传给 store 层；`escapeLikePattern` 转义命名空间中的 `_` / `%`。
+The component layer collects `user.Username` and each `org.Name` (the organization path) and passes them to the store layer. `escapeLikePattern` escapes `_` and `%` in namespaces.
 
-### 改动范围
+### Scope
 
-- `component/repo.go`：`PublicToUser`、`BatchGetRepoExtra`
-- `builder/store/database/repository.go`：`PublicToUser`、`publicToUserTrending`（接口签名 `[]int64` → `[]string`）
-- mock 重新生成 + 对应单测
+- `component/repo.go`: `PublicToUser`, `BatchGetRepoExtra`
+- `builder/store/database/repository.go`: `PublicToUser`, `publicToUserTrending` (signature changes from `[]int64` to `[]string`)
+- Regenerated mocks and matching unit tests
 
-**纯读路径改动，无 schema 变更、无数据回填、无写入路径改动。**
+**Only the read path changes: no schema change, no backfill and no change to write paths.**
 
-### 优点
+### Advantages
 
-- **单一真相来源**：整个代码库中命名空间的权威编码就是 path 前缀（`NamespaceAndName()`、`namespaceStore.FindByPath()`、`filter.Owner` 过滤、git_path 派生均如此），本方案与之完全一致，不引入需要同步维护的冗余数据
-- **改动小、风险低**：不涉及迁移、回填、写入路径，安全修复可快速合入
-- **数据库兼容**：`LIKE 'prefix/%'` 在 PG 与 sqlite（测试路径）下行为一致；同一查询中 `filter.Owner` 已长期使用相同模式
-- 前缀 LIKE 是可索引化（sargable）谓词，后续可加 `text_pattern_ops` 索引优化
+- **Single source of truth**: throughout the codebase the path prefix defines the namespace (`NamespaceAndName()`, `namespaceStore.FindByPath()`, the `filter.Owner` filter and the derived git_path). This option follows that and adds no redundant data to keep in sync
+- **Small and low risk**: no migration, backfill or write path is involved, so the security fix can be merged quickly
+- **Database compatibility**: `LIKE 'prefix/%'` behaves the same in PostgreSQL and sqlite (used by tests), and `filter.Owner` in the same query has long used the same pattern
+- A prefix LIKE is sargable, so a `text_pattern_ops` index can be added later
 
-### 缺点
+### Disadvantages
 
-- 归属语义耦合于"path 第一段"这一字符串约定；命名空间改名依赖所有 repo path 被正确重写
-- 逐行字符串前缀比较，理论开销高于整型等值比较（见下文性能分析）
-- 命名空间数量多时（用户加入大量组织）OR 条件变长
+- Ownership depends on the convention that the first path segment is the namespace; renaming a namespace relies on every repository path being rewritten correctly
+- Comparing string prefixes row by row costs more in theory than comparing integers (see below)
+- The OR condition gets long for a user who belongs to many organizations
 
-### 性能分析
+### Performance
 
-影响可忽略：
+The effect is negligible:
 
-- 原条件 `private = false OR user_id IN (...)` 因 OR 上低选择性的 `private = false`，本来就是**逐行 filter 而非索引驱动**（`repositories` 表虽有 `user_id` 索引，但从未被此查询使用）；新条件执行计划形状相同，不存在"索引退化为全表扫描"
-- OR 短路求值：绝大多数行（公开仓库）在 `private = false` 即返回，LIKE 仅对私有行求值；前缀不匹配时只比较头几个字符
-- 每行最多 N 次前缀比较（N = 1 + 所属组织数，通常个位数），相对查询中的 join、排序、count 完全不在一个量级
+- The original condition `private = false OR user_id IN (...)` was already a **row filter, not driven by an index**, because `private = false` in the OR has low selectivity. The `repositories` table has an index on `user_id`, but this query never used it. The new plan has the same shape, so no index lookup turns into a full scan
+- OR is short-circuited: most rows (public repositories) match `private = false`, so LIKE only runs for private rows, and a non-matching prefix is rejected after a few characters
+- Each row needs at most N prefix comparisons (N = 1 + number of organizations, usually a single digit), which is far cheaper than the joins, sort and count in the query
 
-## 方案二：repositories 表增加 namespace_id 列
+## Option 2: add a namespace_id column to repositories
 
-### 做法
+### Approach
 
-`repositories` 增加 `namespace_id` 外键指向 `namespaces` 表（GitLab `projects.namespace_id` 同款设计），过滤条件变为：
+Add a `namespace_id` foreign key from `repositories` to `namespaces` (the same design as GitLab's `projects.namespace_id`) and change the filter to:
 
 ```sql
 repository.private = false OR repository.namespace_id IN (?, ?, ...)
 ```
 
-### 改动范围（远大于方案一）
+### Scope (much larger than option 1)
 
-1. **Schema 迁移 + 数据回填**：加可空列 → `UPDATE repositories r SET namespace_id = n.id FROM namespaces n WHERE split_part(r.path,'/',1) = n.path` → 校验 NULL（重点排查 mirror / multisync 来源仓库）→ 加 NOT NULL + FK
-2. **所有写入路径补齐**（每漏一处就是一个权限 bug）：
-   - `repoStore.CreateRepo` 直接调用点 2 处（`component/repo.go:277`、`:544`）
-   - `UpdateOrCreateRepo` 在 `component/multi_sync.go` 中 6 处
-   - 8 个业务 store 的 `CreateAndUpdateRepoPath`（skill/code/model/mcp_server/dataset/space/prompt 等）
-   - 仓库路径变更/转移流程需同步更新 namespace_id
-3. **读路径多一跳**：用户服务 `rpc.User.Orgs` 只有组织 path 没有 namespace id，需额外查询 `namespaces` 表或扩展 user 服务返回结构
-4. 一致性保障：需要对账机制（或触发器）防止 path 前缀与 namespace_id 漂移
+1. **Schema migration and backfill**: add a nullable column → `UPDATE repositories r SET namespace_id = n.id FROM namespaces n WHERE split_part(r.path,'/',1) = n.path` → check for NULLs (especially repositories from mirrors and multi-sync) → add NOT NULL and the foreign key
+2. **Update every write path** (each one missed is a permission bug):
+   - 2 direct callers of `repoStore.CreateRepo` (`component/repo.go:277` and `:544`)
+   - 6 uses of `UpdateOrCreateRepo` in `component/multi_sync.go`
+   - `CreateAndUpdateRepoPath` in 8 business stores (skill, code, model, mcp_server, dataset, space, prompt and others)
+   - Changing a repository's path or transferring it must also update namespace_id
+3. **One more step on the read path**: `rpc.User.Orgs` from the user service has organization paths but no namespace IDs, so either query `namespaces` as well or extend the user service's response
+4. Consistency: reconciliation (or a trigger) is needed to stop the path prefix and namespace_id drifting apart
 
-### 优点
+### Advantages
 
-- **建模正确**：归属关系显式化为外键，不依赖字符串约定
-- 整型等值匹配，可索引，无 LIKE 转义问题
-- 命名空间改名/仓库转移时归属判断更健壮
+- **Correct model**: ownership is an explicit foreign key and does not depend on a string convention
+- Integer equality can be indexed and has no LIKE escaping issues
+- Ownership checks are more robust when a namespace is renamed or a repository is transferred
 
-### 缺点
+### Disadvantages
 
-- **引入第二真相来源**：path 前缀与 namespace_id 必须永远同步，任何写入路径遗漏都会产生新的权限 bug——而本次要修的恰恰是权限 bug
-- 改动面大：迁移 + 回填 + 十余处写入路径 + 读路径扩展 + 全链路测试
-- 对本查询的性能收益有限：瓶颈在 `private = false OR ...` 的低选择性 OR 结构，换成整型 IN 依然是逐行 filter，除非配合 partial index / UNION 重写
-- 回填期间的历史脏数据风险（path 与 namespaces 表不一致的存量数据）
+- **Second source of truth**: the path prefix and namespace_id must always stay in sync, and any write path missed creates a new permission bug, which is exactly the kind of bug being fixed here
+- Large change: migration, backfill, more than ten write paths, a wider read path and end-to-end tests
+- Little performance gain for this query: the bottleneck is the low selectivity of `private = false OR ...`. An integer IN is still a row filter unless combined with a partial index or a UNION rewrite
+- Existing rows whose path does not match the namespaces table are a risk during the backfill
 
-## 对比总结
+## Summary
 
-| 维度 | 方案一：path LIKE 前缀 | 方案二：namespace_id 列 |
+| Aspect | Option 1: path LIKE prefix | Option 2: namespace_id column |
 |---|---|---|
-| 修复正确性 | ✅ 与权威权限模型一致 | ✅ 与权威权限模型一致 |
-| 改动范围 | 2 个文件的读路径 + 测试 | 迁移/回填 + 10+ 写入路径 + 读路径 |
-| 真相来源 | 单一（path） | 双份（path + namespace_id），需持续保证同步 |
-| 新增权限 bug 风险 | 低 | 中（任一写入路径遗漏即越权/漏显示） |
-| 查询性能 | 与原实现相当（逐行 filter，短路求值） | 略优，但计划形状不变，收益有限 |
-| 数据库兼容性 | PG / sqlite 通用 | 迁移为 PG 编写；测试路径需适配 |
-| 命名空间改名健壮性 | 依赖 path 重写 | 更健壮 |
-| 上线周期 | 立即 | 需分阶段（回填→双写→对账→切读→加约束） |
+| Correct fix | ✅ Matches the authoritative permission model | ✅ Matches the authoritative permission model |
+| Scope | Read paths in 2 files, plus tests | Migration and backfill, 10+ write paths, read path |
+| Source of truth | One (path) | Two (path and namespace_id), always to be kept in sync |
+| Risk of new permission bugs | Low | Medium (any missed write path leaks or hides repositories) |
+| Query performance | Same as before (row filter, short-circuited) | Slightly better, but the plan has the same shape |
+| Database compatibility | PostgreSQL and sqlite | Migration written for PostgreSQL; tests need adapting |
+| Namespace renames | Rely on rewriting paths | More robust |
+| Time to release | Immediate | In stages (backfill → dual write → reconcile → switch reads → add constraints) |
 
-## 结论与建议
+## Conclusion and recommendations
 
-- **本次安全修复采用方案一**：与现有权限模型和代码约定完全一致，改动小、可快速合入堵住越权漏洞
-- **方案二作为独立重构项另行评估**：若未来确有命名空间改名健壮性或查询性能诉求，再按"加列→回填→双写→对账→切读"分阶段实施
-- 折中优化（如后续列表查询确有性能压力）：PG 生成列 `namespace text GENERATED ALWAYS AS (split_part(path,'/',1)) STORED` + 索引——从 path 自动派生、不可能不同步，可获得方案二的大部分查询收益而无双写风险（注意 sqlite 测试路径需兜底）
+- **This security fix uses option 1**: it matches the existing permission model and code conventions, is small and closes the leak quickly
+- **Evaluate option 2 separately as a refactoring**: if namespace renames or query performance ever require it, do it in stages: add column → backfill → dual write → reconcile → switch reads
+- A compromise, if list queries do come under load: a PostgreSQL generated column `namespace text GENERATED ALWAYS AS (split_part(path,'/',1)) STORED` with an index. It is derived from path, so it cannot drift, and gives most of the query benefit of option 2 without dual writes (sqlite tests need a fallback)
 
-## 附：本次修复验证结果
+## Appendix: verification of this fix
 
-- `go build ./...`（含 `-tags ee` / `-tags saas`）通过
-- `go test ./component/ ./builder/store/database/` 全部通过（含真实测试库上的私有可见性、trending、search、owner filter 用例）
+- `go build ./...` passes (also with `-tags ee` and `-tags saas`)
+- `go test ./component/ ./builder/store/database/` passes, including cases for private visibility, trending, search and the owner filter on a real test database

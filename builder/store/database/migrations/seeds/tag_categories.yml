@@ -1,42 +1,42 @@
 categories:
   - name: task
     scope: model
-    show_name: 任务
+    show_name: Task
     enabled: true
   - name: license
     scope: model
-    show_name: 许可证
+    show_name: License
     enabled: true
   - name: framework
     scope: model
-    show_name: 框架
+    show_name: Framework
     enabled: true
   - name: task
     scope: dataset
-    show_name: 任务
+    show_name: Task
     enabled: true
   - name: license
     scope: dataset
-    show_name: 许可证
+    show_name: License
     enabled: true
   - name: size
     scope: dataset
-    show_name: 大小
+    show_name: Size
     enabled: false
   - name: evaluation
     scope: dataset
     enabled: false
   - name: license
     scope: code
-    show_name: 许可证
+    show_name: License
     enabled: true
   - name: language
     scope: model
-    show_name: 语言
+    show_name: Language
     enabled: true
   - name: language
     scope: dataset
-    show_name: 语言
+    show_name: Language
     enabled: true
   - name: language
     scope: code
@@ -49,7 +49,7 @@ categories:
     enabled: false
   - name: industry
     scope: model
-    show_name: 行业
+    show_name: Industry
     enabled: false
   - name: industry
     scope: dataset
@@ -74,9 +74,9 @@ categories:
     enabled: false
   - name: task
     scope: skill
-    show_name: 任务
+    show_name: Task
     enabled: true
   - name: user
     scope: user
-    show_name: 用户标签
+    show_name: User tag
     enabled: true

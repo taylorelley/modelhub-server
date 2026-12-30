@@ -6,7 +6,7 @@ import (
 	"github.com/google/uuid"
 )
 
-const DEFAULT_CURRENCY = "CNY"
+const DEFAULT_CURRENCY = "USD"
 const DEFAULT_PERIOD_UNIT = "month"
 
 type RunWay string

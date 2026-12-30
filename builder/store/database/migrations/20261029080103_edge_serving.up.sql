@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS edge_serving_applications (
     description TEXT NOT NULL DEFAULT '',
     prompt_price BIGINT NOT NULL DEFAULT 0,
     completion_price BIGINT NOT NULL DEFAULT 0,
-    currency VARCHAR(16) NOT NULL DEFAULT 'CNY',
+    currency VARCHAR(16) NOT NULL DEFAULT 'USD',
     max_concurrency INT NOT NULL DEFAULT 0,
     status VARCHAR(20) NOT NULL DEFAULT 'pending',
     commission_rate DOUBLE PRECISION NOT NULL DEFAULT 0,
@@ -124,7 +124,7 @@ CREATE TABLE IF NOT EXISTS edge_serving_usages (
     amount DOUBLE PRECISION NOT NULL DEFAULT 0,
     commission_rate DOUBLE PRECISION NOT NULL DEFAULT 0,
     owner_earning DOUBLE PRECISION NOT NULL DEFAULT 0,
-    currency VARCHAR(16) NOT NULL DEFAULT 'CNY',
+    currency VARCHAR(16) NOT NULL DEFAULT 'USD',
     created_at TIMESTAMPTZ NOT NULL DEFAULT current_timestamp,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT current_timestamp
 );

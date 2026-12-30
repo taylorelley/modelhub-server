@@ -40,25 +40,22 @@ var docGenCmd = &cobra.Command{
 }
 
 const (
-	errorxSourceGlob    = "common/errorx/error_*.go"
-	i18nBaseDir         = "common/i18n"
-	descriptionPrefix   = "Description"
-	descriptionZHPrefix = "Description_ZH"
+	errorxSourceGlob  = "common/errorx/error_*.go"
+	i18nBaseDir       = "common/i18n"
+	descriptionPrefix = "Description"
 
-	outputMarkdownPath   = "docs/error_codes_en.md"
-	outputMarkdownZHPath = "docs/error_codes_zh.md"
+	outputMarkdownPath = "docs/error_codes_en.md"
 	// templatePath       = "docgen/template.md"
 )
 
 var langCodeRegex = regexp.MustCompile(`^[a-z]+(?:-[A-Z]+)?$`)
 
 type ErrorInfo struct {
-	Code           int
-	ConstName      string
-	Description    string // Description from comments
-	Description_ZH string
-	FullCode       string
-	Translations   map[string]string // language code to translation
+	Code         int
+	ConstName    string
+	Description  string // Description from comments
+	FullCode     string
+	Translations map[string]string // language code to translation
 }
 
 // DocData for error code documentation
@@ -73,7 +70,6 @@ type MarkdownConfig struct {
 	IntroText     string
 	ChapterFormat string
 	DetailLabels  map[string]string // e.g., "Full Code", "Constant Name", "Description"
-	Lang          string            // "en" or "zh"
 }
 
 func docGen(projectRoot string) {
@@ -123,7 +119,7 @@ func docGen(projectRoot string) {
 		slog.Error("generate i18n json error", slog.Any("error", err))
 	}
 
-	// 1. Configure and generate English documentation
+	// Generate the documentation
 	enConfig := MarkdownConfig{
 		OutputPath:    filepath.Join(projectRoot, outputMarkdownPath),
 		Title:         "# Error Codes",
@@ -134,39 +130,14 @@ func docGen(projectRoot string) {
 			"ConstantName": "Error Name",
 			"Description":  "Description",
 		},
-		Lang: "en",
 	}
 	enDoc, err := generateMarkdownDoc(infosByFile, enConfig)
 	if err != nil {
-		slog.Error("Failed to generate English markdown documentation", slog.Any("error", err))
+		slog.Error("Failed to generate markdown documentation", slog.Any("error", err))
 	}
 
 	if err := os.WriteFile(enConfig.OutputPath, enDoc, 0644); err != nil {
-		slog.Error("Failed to generate English markdown documentation", slog.Any("error", err))
-	}
-
-	slog.Info("Successfully generated markdown documentation", "path", enConfig.OutputPath)
-
-	// 2. Configure and generate Chinese documentation
-	zhConfig := MarkdownConfig{
-		OutputPath:    filepath.Join(projectRoot, outputMarkdownZHPath),
-		Title:         "# 错误代码",
-		IntroText:     "本文档列出了项目中定义的所有自定义错误码，按模块分类。",
-		ChapterFormat: "## %s 错误",
-		DetailLabels: map[string]string{
-			"FullCode":     "错误代码",
-			"ConstantName": "错误名",
-			"Description":  "描述",
-		},
-		Lang: "zh",
-	}
-	zhDoc, err := generateMarkdownDoc(infosByFile, zhConfig)
-	if err != nil {
-		slog.Error("Failed to generate Chinese markdown documentation", slog.Any("error", err))
-	}
-
-	if err := os.WriteFile(zhConfig.OutputPath, zhDoc, 0644); err != nil {
-		slog.Error("Failed to generate Chinese markdown documentation", slog.Any("error", err))
+		slog.Error("Failed to generate markdown documentation", slog.Any("error", err))
 	}
 
 	slog.Info("Successfully generated markdown documentation", "path", enConfig.OutputPath)
@@ -208,7 +179,7 @@ func parseGoSource(filePath string) (map[int]*ErrorInfo, error) {
 			if x.Tok == token.VAR {
 				for _, spec := range x.Specs {
 					if vs, ok := spec.(*ast.ValueSpec); ok {
-						description, description_zh, translation := extractComment(vs.Doc)
+						description, translation := extractComment(vs.Doc)
 
 						if cl, ok := vs.Values[0].(*ast.CompositeLit); ok {
 							for _, elt := range cl.Elts {
@@ -218,7 +189,6 @@ func parseGoSource(filePath string) (map[int]*ErrorInfo, error) {
 											for _, existingInfo := range infos {
 												if existingInfo.ConstName == val.Name {
 													existingInfo.Description = description
-													existingInfo.Description_ZH = description_zh
 													existingInfo.Translations = translation
 													break
 												}
@@ -246,11 +216,11 @@ func parseGoSource(filePath string) (map[int]*ErrorInfo, error) {
 	return infos, nil
 }
 
-func extractComment(doc *ast.CommentGroup) (string, string, map[string]string) {
+func extractComment(doc *ast.CommentGroup) (string, map[string]string) {
 	if doc == nil {
-		return "", "", nil
+		return "", nil
 	}
-	var description, description_zh = "", ""
+	var description string
 	var translations = make(map[string]string)
 	var lastKey string
 	for _, commentLine := range doc.List {
@@ -272,17 +242,12 @@ func extractComment(doc *ast.CommentGroup) (string, string, map[string]string) {
 			} else if key == descriptionPrefix {
 				description = value
 				lastKey = descriptionPrefix
-			} else if key == descriptionZHPrefix {
-				description_zh = value
-				lastKey = descriptionZHPrefix
 			}
 		} else if lastKey != "" {
 			// continuation line: append to last captured field
 			switch lastKey {
 			case descriptionPrefix:
 				description += " " + line
-			case descriptionZHPrefix:
-				description_zh += " " + line
 			default:
 				if _, ok := translations[lastKey]; ok {
 					translations[lastKey] += " " + line
@@ -290,7 +255,7 @@ func extractComment(doc *ast.CommentGroup) (string, string, map[string]string) {
 			}
 		}
 	}
-	return description, description_zh, translations
+	return description, translations
 }
 
 func getOrCreate(m map[int]*ErrorInfo, code int) *ErrorInfo {
@@ -416,17 +381,7 @@ func generateMarkdownDoc(infosByFile map[string][]ErrorInfo, config MarkdownConf
 			fmt.Fprintf(&builder, "- **%s:** `%s`\n", config.DetailLabels["FullCode"], info.FullCode)
 			fmt.Fprintf(&builder, "- **%s:** `%s`\n", config.DetailLabels["ConstantName"], info.ConstName)
 
-			var description string
-			if config.Lang == "zh" {
-				description = info.Description_ZH
-				// Fallback to English description if Chinese one is not provided
-				if description == "" {
-					description = info.Description
-				}
-			} else {
-				description = info.Description
-			}
-
+			description := info.Description
 			placeholderRegex := regexp.MustCompile(`\{([a-zA-Z0-9_]+)\}`)
 			description = placeholderRegex.ReplaceAllString(description, "`$0`")
 			fmt.Fprintf(&builder, "- **%s:** %s\n", config.DetailLabels["Description"], description)

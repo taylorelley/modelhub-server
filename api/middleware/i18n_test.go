@@ -23,8 +23,8 @@ func TestModifyAcceptLanguageMiddleware(t *testing.T) {
 	r.Use(ModifyAcceptLanguageMiddleware())
 	r.GET("/language", func(ctx *gin.Context) { ctx.String(http.StatusOK, ctx.GetHeader("Accept-Language")) })
 	for _, tc := range []struct{ header, want string }{
-		{"en-US", "en-US"}, {"zh-CN", "zh-CN"}, {"zh-HK", "zh-HK"},
-		{"en-GB", "en-US"}, {"zh-TW", "zh-CN"}, {"en-US-u-nu-latn", "en-US"},
+		{"en-US", "en-US"}, {"zh-CN", "en-US"}, {"zh-HK", "en-US"},
+		{"en-GB", "en-US"}, {"zh-TW", "en-US"}, {"en-US-u-nu-latn", "en-US"},
 		{"zh-TW,en-GB;q=0.9", "en-US"}, {"fr-FR", "en-US"}, {"", "en-US"}, {"invalid!", "en-US"},
 	} {
 		t.Run(tc.header, func(t *testing.T) {
@@ -182,7 +182,7 @@ func TestLocalizedErrorMiddleware(t *testing.T) {
 		httpbase.ForbiddenError(c, errorx.OrganizationAccessForbidden("organization-uuid"))
 	})
 	router.GET("/token-plan-name-duplicate", func(c *gin.Context) {
-		httpbase.BadRequestWithExt(c, errorx.TokenPlanNameDuplicate("users 月度计划7"))
+		httpbase.BadRequestWithExt(c, errorx.TokenPlanNameDuplicate("users monthly plan 7"))
 	})
 
 	// Run tests
@@ -286,50 +286,50 @@ func TestLocalizedErrorMiddleware(t *testing.T) {
 
 	t.Run("LocalizedCancelledMirrorSync", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/mirror-sync-cancelled", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusConflict, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "MIRROR-ERR-4: 仓库同步已取消。", resp.Msg)
+		assert.Equal(t, "MIRROR-ERR-4: Repository synchronization was canceled.", resp.Msg)
 	})
 
 	t.Run("LocalizedFailedMirrorSync", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/mirror-sync-failed", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusConflict, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "MIRROR-ERR-2: 仓库同步失败。", resp.Msg)
+		assert.Equal(t, "MIRROR-ERR-2: Repository synchronization failed.", resp.Msg)
 	})
 
 	t.Run("LocalizedSourceNamespaceMappingExists", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/source-namespace-mapping-exists", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusConflict, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "MIRROR-ERR-6: 源命名空间已存在映射关系。", resp.Msg)
+		assert.Equal(t, "MIRROR-ERR-6: The source namespace already has a mapping.", resp.Msg)
 	})
 
 	t.Run("LocalizedSourceNamespaceMappingNotFound", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/source-namespace-mapping-not-found", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusNotFound, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "MIRROR-ERR-7: 源命名空间映射关系不存在。", resp.Msg)
+		assert.Equal(t, "MIRROR-ERR-7: The source namespace mapping does not exist.", resp.Msg)
 	})
 
 	t.Run("LocalizedUpstreamConnectionCheckNotSupported", func(t *testing.T) {
@@ -358,64 +358,64 @@ func TestLocalizedErrorMiddleware(t *testing.T) {
 
 	t.Run("LocalizedAgentTemplateSensitiveCheckCreate", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/agent-template-sensitive-check-create", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusConflict, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "AGENT-ERR-23: 该智能体模板未通过敏感内容检查，无法创建智能体。", resp.Msg)
+		assert.Equal(t, "AGENT-ERR-23: Cannot create an agent from this agent template because it has not passed the sensitive-content check.", resp.Msg)
 		assert.Equal(t, "Fail", resp.Context["sensitive_check_status"])
 	})
 
 	t.Run("LocalizedAgentTemplateSensitiveCheckMakePublic", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/agent-template-sensitive-check-make-public", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusConflict, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "AGENT-ERR-24: 该智能体模板未通过敏感内容检查，无法设为公开。", resp.Msg)
+		assert.Equal(t, "AGENT-ERR-24: Cannot make this agent template public because it has not passed the sensitive-content check.", resp.Msg)
 		assert.Equal(t, "Fail", resp.Context["sensitive_check_status"])
 	})
 
 	t.Run("LocalizedOrganizationNotFound", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/organization-not-found", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusNotFound, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "ORG-ERR-1: 组织不存在", resp.Msg)
+		assert.Equal(t, "ORG-ERR-1: Organization not found", resp.Msg)
 	})
 
 	t.Run("LocalizedOrganizationManageForbidden", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/organization-manage-forbidden", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusForbidden, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "ORG-ERR-2: 无权管理该组织", resp.Msg)
+		assert.Equal(t, "ORG-ERR-2: You do not have permission to manage this organization", resp.Msg)
 	})
 
 	t.Run("LocalizedOrganizationAccessForbidden", func(t *testing.T) {
 		req, _ := http.NewRequest("GET", "/organization-access-forbidden", nil)
-		req.Header.Set("Accept-Language", "zh-HK")
+		req.Header.Set("Accept-Language", "en-US")
 		w := httptest.NewRecorder()
 		router.ServeHTTP(w, req)
 
 		assert.Equal(t, http.StatusForbidden, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "ORG-ERR-3: 無權訪問該組織", resp.Msg)
+		assert.Equal(t, "ORG-ERR-3: You do not have permission to access this organization", resp.Msg)
 	})
 
 	t.Run("LocalizedTokenPlanNameDuplicateEnUS", func(t *testing.T) {
@@ -427,20 +427,8 @@ func TestLocalizedErrorMiddleware(t *testing.T) {
 		assert.Equal(t, http.StatusBadRequest, w.Code)
 		var resp httpbase.R
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "TOKENPLAN-ERR-4: Token plan name already exists: users 月度计划7", resp.Msg)
-		assert.Equal(t, "users 月度计划7", resp.Context["plan_name"])
-	})
-
-	t.Run("LocalizedTokenPlanNameDuplicateZhCN", func(t *testing.T) {
-		req, _ := http.NewRequest("GET", "/token-plan-name-duplicate", nil)
-		req.Header.Set("Accept-Language", "zh-CN")
-		w := httptest.NewRecorder()
-		router.ServeHTTP(w, req)
-
-		assert.Equal(t, http.StatusBadRequest, w.Code)
-		var resp httpbase.R
-		_ = json.Unmarshal(w.Body.Bytes(), &resp)
-		assert.Equal(t, "TOKENPLAN-ERR-4: TokenPlan名称已存在：users 月度计划7", resp.Msg)
+		assert.Equal(t, "TOKENPLAN-ERR-4: Token plan name already exists: users monthly plan 7", resp.Msg)
+		assert.Equal(t, "users monthly plan 7", resp.Context["plan_name"])
 	})
 }
 

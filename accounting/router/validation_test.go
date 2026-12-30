@@ -64,3 +64,22 @@ func TestValidation_OptionalYearAndMonthFormat(t *testing.T) {
 		})
 	}
 }
+
+func TestValidation_OptionalPhoneFormat(t *testing.T) {
+	validate := validator.New()
+	require.NoError(t, validate.RegisterValidation("phone_format", OptionalPhoneFormat))
+
+	for phone, valid := range map[string]bool{
+		"+1 555 010 0199":     true,
+		"+44 (20) 7946-0958":  true,
+		"13800000000":         true,
+		"":                    false,
+		"12345":               false,
+		"+1234567890123456":   false,
+		"555-CALL-NOW":        false,
+		"+1 555 010 0199 x12": false,
+	} {
+		err := validate.Var(phone, "phone_format")
+		assert.Equal(t, valid, err == nil, phone)
+	}
+}

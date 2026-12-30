@@ -53,15 +53,15 @@ func initSensitiveWordSetCategory(ctx context.Context, db *bun.DB) error {
 	var categories = []SensitiveWordSetCategory{
 		{
 			Name:     "politic",
-			ShowName: "政治敏感",
+			ShowName: "Political",
 		},
 		{
 			Name:     "porn",
-			ShowName: "色情敏感",
+			ShowName: "Sexual content",
 		},
 		{
 			Name:     "violence",
-			ShowName: "暴力",
+			ShowName: "Violence",
 		},
 	}
 

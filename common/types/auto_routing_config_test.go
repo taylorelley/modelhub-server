@@ -81,7 +81,7 @@ func TestIsAutoRoutingModelID(t *testing.T) {
 
 func TestAutoRoutingDynamicProfiles(t *testing.T) {
 	cfg := DefaultAutoRoutingConfig()
-	cfg.Profiles = append([]AutoRoutingProfile{{ID: "custom-fast", Name: "快速", Weights: AutoRoutingWeights{TTFT: 1}}}, cfg.Profiles[1])
+	cfg.Profiles = append([]AutoRoutingProfile{{ID: "custom-fast", Name: "Fast", Weights: AutoRoutingWeights{TTFT: 1}}}, cfg.Profiles[1])
 	parsed, err := ParseAutoRoutingConfig(map[string]any{AutoRoutingMetadataKey: cfg})
 	require.NoError(t, err)
 	require.Equal(t, cfg.Profiles, parsed.Profiles)

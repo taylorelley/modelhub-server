@@ -147,7 +147,7 @@ func OKWithTotalAmount(c *gin.Context, data interface{}, total int, totalAmount 
 
 // OKWithTotalAmountAndCost responds the client with standard JSON for a
 // paginated result whose matching records also have a summed amount and a
-// summed cost. Both sums are floats because they are reported in yuan.
+// summed cost. Both sums are floats because they are reported in major currency units.
 func OKWithTotalAmountAndCost(c *gin.Context, data interface{}, total int, totalAmount int64, totalCost float64) {
 	normalizedData := normalizeEmptySlice(data)
 	respData := R{

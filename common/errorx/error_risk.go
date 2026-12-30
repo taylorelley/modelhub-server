@@ -13,13 +13,7 @@ var (
 	//
 	// Description: The contact (email domain or phone number) is not allowed by the risk rules.
 	//
-	// Description_ZH: 联系方式（邮箱域名或手机号）不在风控规则允许范围内。
-	//
 	// en-US: Contact is not allowed by risk rules
-	//
-	// zh-CN: 联系方式不在风控允许范围内
-	//
-	// zh-HK: 聯繫方式不在風控允許範圍內
 	ErrContactBlocked error = CustomError{prefix: errRiskPrefix, code: contactBlocked}
 )
 

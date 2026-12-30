@@ -14,7 +14,7 @@ type AccountTokenPlanCommon struct {
 	Details       string                             `bun:",nullzero" json:"details"`
 	SubjectType   NamespaceType                      `bun:",notnull,default:''" json:"subject_type"` // user or organization
 	PriceAmount   int64                              `bun:",notnull,default:0" json:"price_amount"`  // cent
-	Currency      string                             `bun:",notnull,default:'CNY'" json:"currency"`
+	Currency      string                             `bun:",notnull,default:'USD'" json:"currency"`
 	BillingPeriod int                                `bun:",notnull,default:1" json:"billing_period"`    // period count
 	PeriodUnit    types.SkuUnitType                  `bun:",notnull,default:'month'" json:"period_unit"` // period unit
 	Status        types.TokenPlanStatus              `bun:",notnull,default:0" json:"status"`
@@ -70,7 +70,7 @@ type AccountTokenPlanInstance struct {
 	NamespacePath string `bun:"-" json:"namespace_path"`
 	// TotalAmount and TotalCost are not persisted. They are the summed amount
 	// paid and the summed metered cost of every billing period of this instance,
-	// in cents as stored; converting them to yuan is the caller's job.
+	// in cents as stored; converting them to dollars is the caller's job.
 	TotalAmount       float64                         `bun:"-" json:"total_amount"`
 	TotalCost         float64                         `bun:"-" json:"total_cost"`
 	LatestPeriod      *AccountTokenPlanInstancePeriod `bun:"-" json:"latest_period,omitempty"`

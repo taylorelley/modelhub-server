@@ -53,7 +53,7 @@ func GetEmailDataFunc(userSvc rpc.UserSvcClient) scenariomgr.GetDataFunc {
 
 		receiver := &notifychannel.Receiver{IsBroadcast: false}
 		receiver.AddRecipients(notifychannel.RecipientKeyUserEmails, adminEmails)
-		receiver.SetLanguage("zh-CN")
+		receiver.SetLanguage("en-US")
 
 		return &scenariomgr.NotificationData{
 			Message: types.EmailReq{

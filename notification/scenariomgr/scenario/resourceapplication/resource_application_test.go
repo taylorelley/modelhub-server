@@ -114,7 +114,7 @@ func TestGetEmailDataFuncSendsToAdminEmails(t *testing.T) {
 
 	require.NoError(t, err)
 	require.False(t, data.Receiver.IsBroadcast)
-	require.Equal(t, "zh-CN", data.Receiver.GetLanguage())
+	require.Equal(t, "en-US", data.Receiver.GetLanguage())
 	require.Equal(t, adminEmails, data.Receiver.GetRecipients(notifychannel.RecipientKeyUserEmails))
 
 	emailReq, ok := data.Message.(types.EmailReq)
@@ -136,7 +136,7 @@ func TestGetEmailDataFuncSendsToAdminEmails(t *testing.T) {
 		data.Receiver.GetLanguage(),
 	)
 	require.NoError(t, err)
-	require.Equal(t, "资源申请 [staging]", formatted.Title)
+	require.Equal(t, "Resource request [staging]", formatted.Title)
 	require.Contains(t, formatted.Content, "alice")
 	require.Contains(t, formatted.Content, "user-1")
 	require.Contains(t, formatted.Content, "A100")

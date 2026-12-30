@@ -986,7 +986,7 @@ func TestTagStore_Category_CURD(t *testing.T) {
 	require.Len(t, byName, 1)
 	require.Equal(t, "framework", byName[0].Name)
 
-	byShowName, err := ts.AllCategories(ctx, "", "许可证")
+	byShowName, err := ts.AllCategories(ctx, "", "License")
 	require.Empty(t, err)
 	require.Len(t, byShowName, 4)
 	for _, category := range byShowName {
@@ -996,7 +996,7 @@ func TestTagStore_Category_CURD(t *testing.T) {
 	catetory, err := ts.CreateCategory(ctx, database.TagCategory{
 		Name:     "test-category",
 		Scope:    "test-scope",
-		ShowName: "测试分类",
+		ShowName: "Test category",
 		Enabled:  true,
 	})
 	require.Empty(t, err)
@@ -1008,7 +1008,7 @@ func TestTagStore_Category_CURD(t *testing.T) {
 		ID:       1,
 		Name:     "test-category1",
 		Scope:    "test-scope1",
-		ShowName: "测试分类1",
+		ShowName: "Test category 1",
 		Enabled:  false,
 	})
 	require.Empty(t, err)
@@ -1019,7 +1019,7 @@ func TestTagStore_Category_CURD(t *testing.T) {
 	require.NotEmpty(t, categories)
 	require.Equal(t, "test-category1", categories[0].Name)
 	require.Equal(t, "test-scope1", string(categories[0].Scope))
-	require.Equal(t, "测试分类1", categories[0].ShowName)
+	require.Equal(t, "Test category 1", categories[0].ShowName)
 	require.Equal(t, false, categories[0].Enabled)
 
 	err = ts.DeleteCategory(ctx, id)
@@ -1233,127 +1233,127 @@ var sqlFixturesTag = testutil.NewSharedSQLFixtures(testutil.SQLFixtureDefinition
 		"TestTagStore_Category_CURD": {
 			"default": `[
 {"sql_ref":"selectTagCategories_d7b6eef","columns_ref":"tagCategoriesFields_f3abc42","rows":[
-  [1,"task","任务","model",true,false],
-  [2,"license","许可证","model",true,false],
-  [3,"framework","框架","model",true,true],
-  [4,"task","任务","dataset",true,false],
-  [5,"license","许可证","dataset",true,false],
-  [6,"size","大小","dataset",true,false],
+  [1,"task","Task","model",true,false],
+  [2,"license","License","model",true,false],
+  [3,"framework","Framework","model",true,true],
+  [4,"task","Task","dataset",true,false],
+  [5,"license","License","dataset",true,false],
+  [6,"size","Size","dataset",true,false],
   [7,"evaluation","","dataset",true,true],
-  [8,"license","许可证","code",true,false],
-  [9,"language","语言","model",true,false],
-  [10,"language","语言","dataset",true,false],
+  [8,"license","License","code",true,false],
+  [9,"language","Language","model",true,false],
+  [10,"language","Language","dataset",true,false],
   [11,"language","","code",true,false],
   [12,"language","","space",true,false],
   [13,"license","","space",true,false],
-  [14,"industry","行业","model",true,false],
+  [14,"industry","Industry","model",true,false],
   [15,"industry","","dataset",true,false],
   [16,"industry","","code",true,false],
   [17,"industry","","space",true,false],
   [18,"task","Task","space",true,false],
   [19,"resource","resource","model",true,false],
   [20,"runtime_framework","runtime_framework","model",true,true],
-  [21,"task","任务","skill",true,false],
-  [22,"user","用户标签","user",true,false],
-  [30,"program_language","编程语言","mcp",true,false],
-  [31,"runmode","运行模式","mcp",true,false],
-  [32,"publisher","发布者","mcp",true,false],
-  [33,"task","任务","mcp",true,false],
-  [34,"license","许可证","mcp",true,false]
+  [21,"task","Task","skill",true,false],
+  [22,"user","User tag","user",true,false],
+  [30,"program_language","Programming language","mcp",true,false],
+  [31,"runmode","Run mode","mcp",true,false],
+  [32,"publisher","Publisher","mcp",true,false],
+  [33,"task","Task","mcp",true,false],
+  [34,"license","License","mcp",true,false]
 ]},
 {"sql":"SELECT \"tag_category\".\"id\", \"tag_category\".\"name\", \"tag_category\".\"show_name\", \"tag_category\".\"scope\", \"tag_category\".\"enabled\", \"tag_category\".\"auto_detected\" FROM \"tag_categories\" AS \"tag_category\" WHERE (name like '%frame%' OR show_name like '%frame%') ORDER BY \"id\"","columns_ref":"tagCategoriesFields_f3abc42","rows":[
-  [3,"framework","框架","model",true,true]
+  [3,"framework","Framework","model",true,true]
 ]},
-{"sql":"SELECT \"tag_category\".\"id\", \"tag_category\".\"name\", \"tag_category\".\"show_name\", \"tag_category\".\"scope\", \"tag_category\".\"enabled\", \"tag_category\".\"auto_detected\" FROM \"tag_categories\" AS \"tag_category\" WHERE (name like '%许可证%' OR show_name like '%许可证%') ORDER BY \"id\"","columns_ref":"tagCategoriesFields_f3abc42","rows":[
-  [2,"license","许可证","model",true,false],
-  [5,"license","许可证","dataset",true,false],
-  [8,"license","许可证","code",true,false],
-  [34,"license","许可证","mcp",true,false]
+{"sql":"SELECT \"tag_category\".\"id\", \"tag_category\".\"name\", \"tag_category\".\"show_name\", \"tag_category\".\"scope\", \"tag_category\".\"enabled\", \"tag_category\".\"auto_detected\" FROM \"tag_categories\" AS \"tag_category\" WHERE (name like '%License%' OR show_name like '%License%') ORDER BY \"id\"","columns_ref":"tagCategoriesFields_f3abc42","rows":[
+  [2,"license","License","model",true,false],
+  [5,"license","License","dataset",true,false],
+  [8,"license","License","code",true,false],
+  [34,"license","License","mcp",true,false]
 ]},
-{"sql":"INSERT INTO \"tag_categories\" (\"id\", \"name\", \"show_name\", \"scope\", \"enabled\", \"auto_detected\") VALUES (DEFAULT, 'test-category', '测试分类', 'test-scope', TRUE, DEFAULT) RETURNING \"id\", \"auto_detected\"","columns":["id","auto_detected"],"rows":[[47,false]]},
-{"sql":"UPDATE \"tag_categories\" AS \"tag_category\" SET \"name\" = 'test-category1', \"show_name\" = '测试分类1', \"scope\" = 'test-scope1', \"enabled\" = FALSE, \"auto_detected\" = FALSE WHERE (\"tag_category\".\"id\" = 1)","affected":1},
+{"sql":"INSERT INTO \"tag_categories\" (\"id\", \"name\", \"show_name\", \"scope\", \"enabled\", \"auto_detected\") VALUES (DEFAULT, 'test-category', 'Test category', 'test-scope', TRUE, DEFAULT) RETURNING \"id\", \"auto_detected\"","columns":["id","auto_detected"],"rows":[[47,false]]},
+{"sql":"UPDATE \"tag_categories\" AS \"tag_category\" SET \"name\" = 'test-category1', \"show_name\" = 'Test category 1', \"scope\" = 'test-scope1', \"enabled\" = FALSE, \"auto_detected\" = FALSE WHERE (\"tag_category\".\"id\" = 1)","affected":1},
 {"sql_ref":"selectTagCategories_d7b6eef","columns_ref":"tagCategoriesFields_f3abc42","rows":[
-  [1,"test-category1","测试分类1","test-scope1",false,false],
-  [2,"license","许可证","model",true,false],
-  [3,"framework","框架","model",true,true],
-  [4,"task","任务","dataset",true,false],
-  [5,"license","许可证","dataset",true,false],
-  [6,"size","大小","dataset",true,false],
+  [1,"test-category1","Test category 1","test-scope1",false,false],
+  [2,"license","License","model",true,false],
+  [3,"framework","Framework","model",true,true],
+  [4,"task","Task","dataset",true,false],
+  [5,"license","License","dataset",true,false],
+  [6,"size","Size","dataset",true,false],
   [7,"evaluation","","dataset",true,true],
-  [8,"license","许可证","code",true,false],
-  [9,"language","语言","model",true,false],
-  [10,"language","语言","dataset",true,false],
+  [8,"license","License","code",true,false],
+  [9,"language","Language","model",true,false],
+  [10,"language","Language","dataset",true,false],
   [11,"language","","code",true,false],
   [12,"language","","space",true,false],
   [13,"license","","space",true,false],
-  [14,"industry","行业","model",true,false],
+  [14,"industry","Industry","model",true,false],
   [15,"industry","","dataset",true,false],
   [16,"industry","","code",true,false],
   [17,"industry","","space",true,false],
   [18,"task","Task","space",true,false],
   [19,"resource","resource","model",true,false],
   [20,"runtime_framework","runtime_framework","model",true,true],
-  [21,"task","任务","skill",true,false],
-  [22,"user","用户标签","user",true,false],
-  [30,"program_language","编程语言","mcp",true,false],
-  [31,"runmode","运行模式","mcp",true,false],
-  [32,"publisher","发布者","mcp",true,false],
-  [33,"task","任务","mcp",true,false],
-  [34,"license","许可证","mcp",true,false],
-  [47,"test-category","测试分类","test-scope",true,false]
+  [21,"task","Task","skill",true,false],
+  [22,"user","User tag","user",true,false],
+  [30,"program_language","Programming language","mcp",true,false],
+  [31,"runmode","Run mode","mcp",true,false],
+  [32,"publisher","Publisher","mcp",true,false],
+  [33,"task","Task","mcp",true,false],
+  [34,"license","License","mcp",true,false],
+  [47,"test-category","Test category","test-scope",true,false]
 ]},
 {"sql":"DELETE FROM \"tag_categories\" AS \"tag_category\" WHERE (id = 47)","affected":1},
 {"sql_ref":"selectTagCategories_d7b6eef","columns_ref":"tagCategoriesFields_f3abc42","rows":[
-  [1,"test-category1","测试分类1","test-scope1",false,false],
-  [2,"license","许可证","model",true,false],
-  [3,"framework","框架","model",true,true],
-  [4,"task","任务","dataset",true,false],
-  [5,"license","许可证","dataset",true,false],
-  [6,"size","大小","dataset",true,false],
+  [1,"test-category1","Test category 1","test-scope1",false,false],
+  [2,"license","License","model",true,false],
+  [3,"framework","Framework","model",true,true],
+  [4,"task","Task","dataset",true,false],
+  [5,"license","License","dataset",true,false],
+  [6,"size","Size","dataset",true,false],
   [7,"evaluation","","dataset",true,true],
-  [8,"license","许可证","code",true,false],
-  [9,"language","语言","model",true,false],
-  [10,"language","语言","dataset",true,false],
+  [8,"license","License","code",true,false],
+  [9,"language","Language","model",true,false],
+  [10,"language","Language","dataset",true,false],
   [11,"language","","code",true,false],
   [12,"language","","space",true,false],
   [13,"license","","space",true,false],
-  [14,"industry","行业","model",true,false],
+  [14,"industry","Industry","model",true,false],
   [15,"industry","","dataset",true,false],
   [16,"industry","","code",true,false],
   [17,"industry","","space",true,false],
   [18,"task","Task","space",true,false],
   [19,"resource","resource","model",true,false],
   [20,"runtime_framework","runtime_framework","model",true,true],
-  [21,"task","任务","skill",true,false],
-  [22,"user","用户标签","user",true,false],
-  [30,"program_language","编程语言","mcp",true,false],
-  [31,"runmode","运行模式","mcp",true,false],
-  [32,"publisher","发布者","mcp",true,false],
-  [33,"task","任务","mcp",true,false],
-  [34,"license","许可证","mcp",true,false]
+  [21,"task","Task","skill",true,false],
+  [22,"user","User tag","user",true,false],
+  [30,"program_language","Programming language","mcp",true,false],
+  [31,"runmode","Run mode","mcp",true,false],
+  [32,"publisher","Publisher","mcp",true,false],
+  [33,"task","Task","mcp",true,false],
+  [34,"license","License","mcp",true,false]
 ]}
 ]`,
 		},
 		"TestTagStore_CheckTagIDsExist": {
 			"default": `[
 {"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (id IN (1, 2, 3))","columns_ref":"tagsFields_e59c01e","rows":[
-  [1,"image-classification","task","computer_vision","model",true,"单标签图像分类","image-classification",{"time":"2026-11-04T17:18:35.436922Z"},{"time":"2026-11-04T17:18:35.436922Z"}],
-  [2,"image-segmentation","task","computer_vision","model",true,"通用图像分割","image-segmentation",{"time":"2026-11-04T17:18:35.436922Z"},{"time":"2026-11-04T17:18:35.436922Z"}],
-  [3,"ocr","task","computer_vision","model",true,"通用字符文字识别","ocr",{"time":"2026-11-04T17:18:35.436922Z"},{"time":"2026-11-04T17:18:35.436922Z"}]
+  [1,"image-classification","task","computer_vision","model",true,"Image classification","image-classification",{"time":"2026-11-04T17:18:35.436922Z"},{"time":"2026-11-04T17:18:35.436922Z"}],
+  [2,"image-segmentation","task","computer_vision","model",true,"Image segmentation","image-segmentation",{"time":"2026-11-04T17:18:35.436922Z"},{"time":"2026-11-04T17:18:35.436922Z"}],
+  [3,"ocr","task","computer_vision","model",true,"OCR","ocr",{"time":"2026-11-04T17:18:35.436922Z"},{"time":"2026-11-04T17:18:35.436922Z"}]
 ]}
 ]`,
 		},
 		"TestTagStore_CheckTagIDsExistInScope": {
 			"default": `[
-{"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (name = 'internet' AND category = 'industry' AND scope = 'organization')","rows":[[294,"internet","industry","industry","organization",true,"互联网","org_industry_internet",{"time":"2026-11-04T17:18:36.012563Z"},{"time":"2026-11-04T17:18:36.012563Z"}]],"columns_ref":"tagsFields_e59c01e"},
-{"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (name = 'finance' AND category = 'industry' AND scope = 'organization')","rows":[[295,"finance","industry","industry","organization",true,"金融","org_industry_finance",{"time":"2026-11-04T17:18:36.013211Z"},{"time":"2026-11-04T17:18:36.013211Z"}]],"columns_ref":"tagsFields_e59c01e"},
+{"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (name = 'internet' AND category = 'industry' AND scope = 'organization')","rows":[[294,"internet","industry","industry","organization",true,"Internet","org_industry_internet",{"time":"2026-11-04T17:18:36.012563Z"},{"time":"2026-11-04T17:18:36.012563Z"}]],"columns_ref":"tagsFields_e59c01e"},
+{"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (name = 'finance' AND category = 'industry' AND scope = 'organization')","rows":[[295,"finance","industry","industry","organization",true,"Finance","org_industry_finance",{"time":"2026-11-04T17:18:36.013211Z"},{"time":"2026-11-04T17:18:36.013211Z"}]],"columns_ref":"tagsFields_e59c01e"},
 {"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (id IN (294, 295)) AND (scope = 'organization') AND (category = 'industry')","columns_ref":"tagsFields_e59c01e","rows":[
-  [294,"internet","industry","industry","organization",true,"互联网","org_industry_internet",{"time":"2026-11-04T17:18:36.012563Z"},{"time":"2026-11-04T17:18:36.012563Z"}],
-  [295,"finance","industry","industry","organization",true,"金融","org_industry_finance",{"time":"2026-11-04T17:18:36.013211Z"},{"time":"2026-11-04T17:18:36.013211Z"}]
+  [294,"internet","industry","industry","organization",true,"Internet","org_industry_internet",{"time":"2026-11-04T17:18:36.012563Z"},{"time":"2026-11-04T17:18:36.012563Z"}],
+  [295,"finance","industry","industry","organization",true,"Finance","org_industry_finance",{"time":"2026-11-04T17:18:36.013211Z"},{"time":"2026-11-04T17:18:36.013211Z"}]
 ]},
 {"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (id IN (99999)) AND (scope = 'organization')","columns_ref":"tagsFields_e59c01e"},
 {"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (id IN (294)) AND (scope = 'model')","columns_ref":"tagsFields_e59c01e"},
-{"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (id IN (294)) AND (scope = 'organization')","rows":[[294,"internet","industry","industry","organization",true,"互联网","org_industry_internet",{"time":"2026-11-04T17:18:36.012563Z"},{"time":"2026-11-04T17:18:36.012563Z"}]],"columns_ref":"tagsFields_e59c01e"}
+{"sql":"SELECT \"tag\".\"id\", \"tag\".\"name\", \"tag\".\"category\", \"tag\".\"group\", \"tag\".\"scope\", \"tag\".\"built_in\", \"tag\".\"show_name\", \"tag\".\"i18n_key\", \"tag\".\"created_at\", \"tag\".\"updated_at\" FROM \"tags\" AS \"tag\" WHERE (id IN (294)) AND (scope = 'organization')","rows":[[294,"internet","industry","industry","organization",true,"Internet","org_industry_internet",{"time":"2026-11-04T17:18:36.012563Z"},{"time":"2026-11-04T17:18:36.012563Z"}]],"columns_ref":"tagsFields_e59c01e"}
 ]`,
 		},
 		"TestTagStore_CreateTag": {

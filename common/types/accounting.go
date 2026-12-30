@@ -41,7 +41,7 @@ const (
 	// MeterUpstreamID is the ai_gateway_upstreams.id that served the request;
 	// it keys the upstream procurement-cost lookup at charge time.
 	MeterUpstreamID = "upstream_id"
-	// MeterProvider is the serving upstream's provider (服务商) display string.
+	// MeterProvider is the serving upstream's provider display string.
 	MeterProvider = "provider"
 	// MeterRequestModel is the model ID the client asked for, before automatic
 	// routing replaced it with the serving model (e.g. the virtual "auto"
@@ -545,7 +545,7 @@ type TokenReportReq struct {
 }
 
 // TokenReportItem is one report row (date × namespace × API key × model ×
-// provider). Money is yuan; rates are 0 when the denominator is 0.
+// provider). Money is in major currency units; rates are 0 when the denominator is 0.
 type TokenReportItem struct {
 	Date            string  `json:"date"`
 	UserName        string  `json:"user_name"`
@@ -565,7 +565,7 @@ type TokenReportItem struct {
 	MarginRate      float64 `json:"margin_rate"`
 }
 
-// TokenReportResp is the paged report plus the 合计 (totals) row.
+// TokenReportResp is the paged report plus the totals row.
 type TokenReportResp struct {
 	Data    []TokenReportItem `json:"data"`
 	Total   int               `json:"total"`
@@ -735,7 +735,7 @@ type AcctPriceDetail struct {
 
 type AcctRechargeReq struct {
 	ChannelCode    consts.PaymentChannel `json:"channelCode"`
-	RechargeAmount float64               `json:"rechargeAmount"` //unit yuan
+	RechargeAmount float64               `json:"rechargeAmount"` //in major units, for example dollars
 	OrgName        string                `json:"orgName"`
 }
 
@@ -1047,7 +1047,7 @@ type AccInvoicableResp struct {
 type AccInvoicable struct {
 	OrderNo      string    `json:"order_no"`
 	RechargeTime time.Time `json:"recharge_time"`
-	Amount       float64   `json:"amount"` // Actual paid amount in yuan
+	Amount       float64   `json:"amount"` // Actual paid amount in major currency units
 }
 
 // AccInvoiceRechargeOrder is a recharge order included in an invoice.
@@ -1055,7 +1055,7 @@ type AccInvoiceRechargeOrder struct {
 	OrderNo      string    `json:"order_no"`
 	RechargeTime time.Time `json:"recharge_time"`
 	PaymentType  string    `json:"payment_type"`
-	Amount       float64   `json:"amount"` // Actual paid amount in yuan
+	Amount       float64   `json:"amount"` // Actual paid amount in major currency units
 }
 
 type AdminUpdateInvoiceReq struct {

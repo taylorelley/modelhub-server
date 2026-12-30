@@ -781,7 +781,7 @@ func (a *accountTokenPlanStoreImpl) fillInstanceDisplayFields(ctx context.Contex
 // fillInstancePeriodTotals sums the amount paid and the metered cost of every
 // billing period of each instance with one grouped query, so a page of
 // instances does not fan out into per-row period lookups. Both totals stay in
-// cents, as stored; converting them to yuan is the caller's job. An instance
+// cents, as stored; converting them to dollars is the caller's job. An instance
 // without any period keeps both totals at zero.
 func (a *accountTokenPlanStoreImpl) fillInstancePeriodTotals(ctx context.Context, tx bun.Tx, instances []AccountTokenPlanInstance) error {
 	if len(instances) == 0 {

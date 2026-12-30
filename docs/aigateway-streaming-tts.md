@@ -1,73 +1,72 @@
-# AI Gateway 流式语音合成（Streaming TTS）接入说明
+# AI Gateway: streaming text to speech
 
-网关以 OpenAI Create Speech API（`POST /v1/audio/speech`）作为统一入口，复用网关鉴权与模型 ID。
-流式与非流式共用同一路径，只由请求参数决定响应形态。
+The gateway uses the OpenAI Create Speech API (`POST /v1/audio/speech`) as its single entry point and reuses gateway authentication and model IDs.
+Streaming and non-streaming requests share the same path. Only the request parameters decide the form of the response.
 
-## 1. 三种响应形态
+## 1. Response forms
 
-| 模式 | 请求 | 响应 | 结束信号 |
+| Mode | Request | Response | End signal |
 |---|---|---|---|
-| 非流式（默认） | 不带 `stream_format` / `stream` | 完整音频体，`Content-Type` 为音频编码 | HTTP body 结束 |
-| 原始音频流 | `stream_format: "audio"` | chunked 音频字节，如 `audio/wav`、`audio/pcm` | HTTP body 结束 |
-| SSE 事件流 | `stream_format: "sse"` 或 `stream: true` | `text/event-stream`，`speech.audio.*` 事件 | `speech.audio.done` 或 `speech.audio.error` |
+| Non-streaming (default) | No `stream_format` or `stream` | Complete audio body; `Content-Type` is the audio encoding | End of the HTTP body |
+| Raw audio stream | `stream_format: "audio"` | Chunked audio bytes, e.g. `audio/wav` or `audio/pcm` | End of the HTTP body |
+| SSE event stream | `stream_format: "sse"` or `stream: true` | `text/event-stream` with `speech.audio.*` events | `speech.audio.done` or `speech.audio.error` |
 
-`stream: true` 是兼容旧客户端 / 厂商的别名，等价于 `stream_format: "sse"`。
-需要边生成边播放时优先使用 OpenAI 标准的 `stream_format`。
+`stream: true` is an alias for older clients and vendors, equivalent to `stream_format: "sse"`.
+To play audio while it is being generated, prefer OpenAI's standard `stream_format`.
 
-## 2. 请求参数
+## 2. Request parameters
 
-| 参数 | 必填 | 说明 |
+| Parameter | Required | Description |
 |---|---|---|
-| `model` | 是 | 网关模型 ID |
-| `input` | 是 | 待合成文本 |
-| `voice` | 否 | 预设音色名（字符串），或自定义音色引用 `{"id":"<custom-voice-id>"}` |
-| `response_format` | 否 | `mp3`、`opus`、`aac`、`flac`、`wav`、`pcm`，默认由模型决定 |
-| `speed` | 否 | 语速，范围 `0.25`–`4.0` |
-| `instructions` | 否 | 情绪 / 风格指令，如“用平静语气朗读”，是否生效取决于模型 |
-| `stream_format` | 否 | `audio` 或 `sse` |
-| `stream` | 否 | 兼容别名，`true` 等价 `stream_format: "sse"` |
+| `model` | Yes | Gateway model ID |
+| `input` | Yes | Text to synthesise |
+| `voice` | No | Name of a preset voice (string), or a reference to a custom voice: `{"id":"<custom-voice-id>"}` |
+| `response_format` | No | `mp3`, `opus`, `aac`, `flac`, `wav` or `pcm`; the model decides the default |
+| `speed` | No | Speaking speed, from `0.25` to `4.0` |
+| `instructions` | No | Emotion or style instruction, such as "read in a calm tone"; whether it has an effect depends on the model |
+| `stream_format` | No | `audio` or `sse` |
+| `stream` | No | Compatibility alias; `true` is equivalent to `stream_format: "sse"` |
 
-模型专属参数（如 `task_type`、`language`、`sample_rate`、`ref_audio`、`ref_text`）按原样透传给上游，
-网关只校验具有固定 OpenAI 语义的参数。取值不在上表范围内的 `response_format`、
-`stream_format`，越界的 `speed`，或非法的 `voice` 会直接返回 `400 invalid_request_error`，
-不会转发到上游。
+Model-specific parameters (such as `task_type`, `language`, `sample_rate`, `ref_audio` and `ref_text`) are passed to the upstream unchanged.
+The gateway only validates parameters with a fixed OpenAI meaning. A `response_format` or `stream_format` not listed above,
+a `speed` out of range, or an invalid `voice` returns `400 invalid_request_error` straight away and is not forwarded to the upstream.
 
-预设音色列表由模型能力决定：`GET /v1/audio/voices?model=<model-id>`。
-自定义音色创建 / 管理由业务层通过 `/v1/audio/voices`（POST/PUT/DELETE）完成，合成时用
-`{"id":"<custom-voice-id>"}` 或上游返回的音色名引用。
+The model decides which preset voices exist: `GET /v1/audio/voices?model=<model-id>`.
+The business layer creates and manages custom voices through `/v1/audio/voices` (POST/PUT/DELETE). Refer to them in a synthesis request with
+`{"id":"<custom-voice-id>"}` or with the voice name returned by the upstream.
 
-## 3. 示例
+## 3. Examples
 
-非流式：
+Non-streaming:
 
 ```bash
 curl -sS https://<gateway>/v1/audio/speech \
-  -H "Authorization: Bearer $OPENCSG_API_KEY" \
+  -H "Authorization: Bearer $MODELHUB_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"<tts-model>","input":"你好，今天想聊些什么？","voice":"<preset-voice>","response_format":"mp3"}' \
+  -d '{"model":"<tts-model>","input":"Hello, what would you like to talk about today?","voice":"<preset-voice>","response_format":"mp3"}' \
   -o reply.mp3
 ```
 
-原始音频流（边生成边播放）：
+Raw audio stream (plays while generating):
 
 ```bash
 curl -sS https://<gateway>/v1/audio/speech \
-  -H "Authorization: Bearer $OPENCSG_API_KEY" \
+  -H "Authorization: Bearer $MODELHUB_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"<tts-model>","input":"...","voice":{"id":"<custom-voice-id>"},"response_format":"pcm","stream_format":"audio"}' \
   | ffplay -f s16le -ar 24000 -ac 1 -
 ```
 
-SSE 事件流：
+SSE event stream:
 
 ```bash
 curl -sS -N https://<gateway>/v1/audio/speech \
-  -H "Authorization: Bearer $OPENCSG_API_KEY" \
+  -H "Authorization: Bearer $MODELHUB_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"<tts-model>","input":"...","voice":"<preset-voice>","response_format":"pcm","stream_format":"sse"}'
 ```
 
-## 4. SSE 事件契约
+## 4. SSE event contract
 
 ```
 event: speech.audio.delta
@@ -80,35 +79,32 @@ event: speech.audio.error
 data: {"type":"speech.audio.error","error":{"message":"...","type":"server_error","code":500}}
 ```
 
-- 音频分块在 `audio` 字段中，base64 编码；按到达顺序拼接即为完整音频。
-- `speech.audio.done` 是正常结束信号，可能附带 `duration`（秒）与 `usage`。
-- `speech.audio.error` 表示生成中途失败；此前收到的分块可能不完整，应丢弃。
+- Audio chunks are base64-encoded in the `audio` field. Joined in order of arrival, they form the complete audio.
+- `speech.audio.done` signals a normal end and may include `duration` (seconds) and `usage`.
+- `speech.audio.error` means that generation failed part-way. Chunks received so far may be incomplete and should be discarded.
 
-## 5. 错误与取消
+## 5. Errors and cancellation
 
-- 响应头发出前的错误（鉴权、模型不存在、参数非法、内容安全）返回标准 OpenAI 错误 JSON 与对应 HTTP 状态码。
-- SSE 模式下网关透传上游发出的 `speech.audio.error`。如果连接在终止事件之前断开，客户端应视为合成未完成。
-- 客户端断开连接时，网关取消发往上游的 HTTP 请求并终止响应。上游停止生成的时机取决于其取消实现。
+- Errors before the response headers are sent (authentication, unknown model, invalid parameters, content safety) return standard OpenAI error JSON and the matching HTTP status code.
+- In SSE mode the gateway passes on any `speech.audio.error` sent by the upstream. If the connection closes before a terminating event, the client should treat the synthesis as incomplete.
+- When the client disconnects, the gateway cancels the HTTP request to the upstream and ends the response. When the upstream stops generating depends on how it implements cancellation.
 
-## 6. 厂商兼容对照
+## 6. Vendor compatibility
 
-| 能力 | OpenAI | vLLM-Omni | DashScope Qwen3-TTS（原生） | Volcengine / ElevenLabs |
-|---|---|---|---|---|
-| 非流式 HTTP | `POST /v1/audio/speech` | 同左 | DashScope HTTP，返回音频 URL | HTTP 单次 |
-| 原始音频流 | `stream_format:"audio"` | `stream_format:"audio"`（需 `pcm`/`wav`） | SSE 内嵌 Base64 音频 | `/stream` chunked |
-| SSE 事件流 | `stream_format:"sse"` | `stream_format:"sse"` 或 `stream:true` | `X-DashScope-SSE: enable` | — |
-| 增量文本输入 | 不支持 | 暂不支持 | WebSocket 双工 | WebSocket 双工 |
-| 结束信号 | `speech.audio.done` | `speech.audio.done` | `output.finish_reason: "stop"` | body EOF / WS 结束事件 |
+| Capability | OpenAI | vLLM-Omni | ElevenLabs |
+|---|---|---|---|
+| Non-streaming HTTP | `POST /v1/audio/speech` | Same | Single HTTP request |
+| Raw audio stream | `stream_format:"audio"` | `stream_format:"audio"` (needs `pcm` or `wav`) | `/stream`, chunked |
+| SSE event stream | `stream_format:"sse"` | `stream_format:"sse"` or `stream:true` | — |
+| Incremental text input | Not supported | Not yet supported | Bidirectional WebSocket |
+| End signal | `speech.audio.done` | `speech.audio.done` | Body EOF or WebSocket end event |
 
-DashScope Qwen3-TTS 使用原生 `input.text` / `input.voice` 请求体，并在 SSE 的 `output.audio.data` 中返回音频。通过网关的 OpenAI 兼容合成入口接入时，需要适配请求体和 SSE 事件。参见[阿里云 Qwen-TTS API 文档](https://help.aliyun.com/en/model-studio/qwen-tts-api)。
+Incremental text input (speaking before the LLM has finished its reply) is not part of the OpenAI HTTP protocol: `/v1/audio/speech`
+accepts only the whole `input` with both OpenAI and vLLM-Omni. If you need it, use the upstream vendor's bidirectional WebSocket session
+(such as ElevenLabs `/v1/text-to-speech/{voice_id}/stream-input`). The gateway does not change its message format.
 
-增量文本输入（LLM 回复未生成完就开始朗读）不属于 OpenAI HTTP 协议：OpenAI 与 vLLM-Omni 的
-`/v1/audio/speech` 都只接受整段 `input`。需要该能力时使用上游厂商的 WebSocket 双工会话
-（如 DashScope `client.audio.tts.connect`、ElevenLabs `/v1/text-to-speech/{voice_id}/stream-input`），
-网关不改造其消息格式。
+## 7. Billing
 
-## 7. 计费
-
-- SSE：网关从 `speech.audio.done` 采集 `usage` 和音频时长。缺少 `usage` 时，网关按输入文本记录用量。
-- 音频响应：网关优先读取 `X-Audio-Duration-Seconds`，并兼容旧的 `Audio-Duration-Seconds`。原始音频流的响应头可能没有时长。
-- 按秒 SKU 需要有效的正时长。输入文本用量不会换算成音频时长。
+- SSE: the gateway takes `usage` and the audio duration from `speech.audio.done`. Without `usage`, it records usage based on the input text.
+- Audio responses: the gateway reads `X-Audio-Duration-Seconds` first and also accepts the older `Audio-Duration-Seconds`. The headers of a raw audio stream may not include a duration.
+- SKUs billed by the second need a valid positive duration. Input text usage is not converted into audio duration.

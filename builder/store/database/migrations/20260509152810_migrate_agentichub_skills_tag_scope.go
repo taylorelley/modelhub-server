@@ -24,7 +24,7 @@ func init() {
 			tagCategory := &TagCategory{
 				Name:     "task",
 				Scope:    "skill",
-				ShowName: "任务",
+				ShowName: "Task",
 				Enabled:  true,
 			}
 			_, err = db.NewInsert().Model(tagCategory).Exec(ctx)

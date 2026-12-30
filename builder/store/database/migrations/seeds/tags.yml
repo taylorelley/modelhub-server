@@ -3,457 +3,457 @@ tags:
   group: computer_vision
   name: image-classification
   scope: model
-  show_name: 单标签图像分类
+  show_name: Image classification
   built_in: true
 - category: task
   group: computer_vision
   name: image-segmentation
   scope: model
-  show_name: 通用图像分割
+  show_name: Image segmentation
   built_in: true
 - category: task
   group: computer_vision
   name: ocr
   scope: model
-  show_name: 通用字符文字识别
+  show_name: OCR
   built_in: true
 - category: task
   group: computer_vision
   name: optical-character-recognition
   scope: model
-  show_name: 光学字符识别
+  show_name: Optical character recognition
   built_in: true
 - category: task
   group: computer_vision
   name: skin-retouching
   scope: model
-  show_name: 人像美肤
+  show_name: Skin retouching
   built_in: true
 - category: task
   group: computer_vision
   name: image-to-image
   scope: model
-  show_name: 图生图
+  show_name: Image to image
   built_in: true
 - category: task
   group: computer_vision
   name: video-detection
   scope: model
-  show_name: 视频检测
+  show_name: Video detection
   built_in: true
 - category: task
   group: computer_vision
   name: video-segmentation
   scope: model
-  show_name: 视频分割
+  show_name: Video segmentation
   built_in: true
 - category: task
   group: computer_vision
   name: video-generation
   scope: model
-  show_name: 视频生成
+  show_name: Video generation
   built_in: true
 - category: task
   group: computer_vision
   name: video-captioning
   scope: model
-  show_name: 视频到文本生成
+  show_name: Video captioning
   built_in: true
 - category: task
   group: computer_vision
   name: face-detection
   scope: model
-  show_name: 人脸检测
+  show_name: Face detection
   built_in: true
 - category: task
   group: computer_vision
   name: face-recognition
   scope: model
-  show_name: 人脸识别
+  show_name: Face recognition
   built_in: true
 - category: task
   group: computer_vision
   name: face-image-generation
   scope: model
-  show_name: 人脸生成
+  show_name: Face image generation
   built_in: true
 - category: task
   group: computer_vision
   name: image-object-detection
   scope: model
-  show_name: 通用目标检测
+  show_name: Image object detection
   built_in: true
 - category: task
   group: computer_vision
   name: image-super-resolution
   scope: model
-  show_name: 图像超分辨
+  show_name: Image super resolution
   built_in: true
 - category: task
   group: computer_vision
   name: action-detection
   scope: model
-  show_name: 行为检测
+  show_name: Action detection
   built_in: true
 - category: task
   group: computer_vision
   name: semantic-segmentation
   scope: model
-  show_name: 语义分割
+  show_name: Semantic segmentation
   built_in: true
 - category: task
   group: natural_language_processing
   name: word-segmentation
   scope: model
-  show_name: 分词
+  show_name: Word segmentation
   built_in: true
 - category: task
   group: natural_language_processing
   name: named-entity-recognition
   scope: model
-  show_name: 命名实体识别
+  show_name: Named entity recognition
   built_in: true
 - category: task
   group: natural_language_processing
   name: part-of-speech
   scope: model
-  show_name: 词性标注
+  show_name: Part of speech
   built_in: true
 - category: task
   group: natural_language_processing
   name: document-segmentation
   scope: model
-  show_name: 文本分割
+  show_name: Document segmentation
   built_in: true
 - category: task
   group: natural_language_processing
   name: text-classification
   scope: model
-  show_name: 文本分类
+  show_name: Text classification
   built_in: true
 - category: task
   group: natural_language_processing
   name: sentiment-classification
   scope: model
-  show_name: 情感分类
+  show_name: Sentiment classification
   built_in: true
 - category: task
   group: natural_language_processing
   name: nli
   scope: model
-  show_name: 自然语言推理
+  show_name: Natural language inference
   built_in: true
 - category: task
   group: natural_language_processing
   name: conversational
   scope: model
-  show_name: 对话
+  show_name: Conversational
   built_in: true
 - category: task
   group: natural_language_processing
   name: translation
   scope: model
-  show_name: 翻译
+  show_name: Translation
   built_in: true
 - category: task
   group: natural_language_processing
   name: text-generation
   scope: model
-  show_name: 文本生成
+  show_name: Text generation
   built_in: true
 - category: task
   group: natural_language_processing
   name: text-summarization
   scope: model
-  show_name: 文本摘要
+  show_name: Text summarization
   built_in: true
 - category: task
   group: natural_language_processing
   name: feature-extraction
   scope: model
-  show_name: 特征抽取
+  show_name: Feature extraction
   built_in: true
 - category: task
   group: natural_language_processing
   name: text-ranking
   scope: model
-  show_name: 文本排序
+  show_name: Text ranking
   built_in: true
 - category: task
   group: natural_language_processing
   name: relation-extraction
   scope: model
-  show_name: 关系抽取
+  show_name: Relation extraction
   built_in: true
 - category: task
   group: natural_language_processing
   name: typed-decisions
   scope: model
-  show_name: 类型化决策
+  show_name: Typed decisions
   built_in: true
 - category: task
   group: audio_processing
   name: auto-speech-recognition
   scope: model
-  show_name: 语音识别
+  show_name: Automatic speech recognition
   built_in: true
 - category: task
   group: audio_processing
   name: automatic-speech-recognition
   scope: model
-  show_name: 语音识别
+  show_name: Automatic speech recognition
   built_in: true
 - category: task
   group: audio_processing
   name: text-to-speech
   scope: model
-  show_name: 语音合成
+  show_name: Text to speech
   built_in: true
 - category: task
   group: audio_processing
   name: text-to-audio
   scope: model
-  show_name: 文本转音频
+  show_name: Text to audio
   built_in: true
 - category: task
   group: audio_processing
   name: audio-classification
   scope: model
-  show_name: 音频分类
+  show_name: Audio classification
   built_in: true
 - category: task
   group: multimodal
   name: text-to-image
   scope: model
-  show_name: 文本生成图片
+  show_name: Text to image
   built_in: true
 - category: task
   group: multimodal
   name: visual-question-answering
   scope: model
-  show_name: 视觉问答
+  show_name: Visual question answering
   built_in: true
 - category: task
   group: multimodal
   name: image-text-retrieval
   scope: model
-  show_name: 图文检索
+  show_name: Image text retrieval
   built_in: true
 - name: text-classification
   category: task
   group: text_processing
   scope: dataset
-  show_name: 文本分类
+  show_name: Text classification
   built_in: true
 - name: relation-extraction
   category: task
   group: text_processing
   scope: dataset
-  show_name: 关系抽取
+  show_name: Relation extraction
   built_in: true
 - name: zero-shot
   category: task
   group: text_processing
   scope: dataset
-  show_name: 零样本学习
+  show_name: Zero-shot
   built_in: true
 - name: translation
   category: task
   group: text_processing
   scope: dataset
-  show_name: 机器翻译
+  show_name: Translation
   built_in: true
 - name: token-classification
   category: task
   group: text_processing
   scope: dataset
-  show_name: 词分类
+  show_name: Token classification
   built_in: true
 - name: conversational
   category: task
   group: text_processing
   scope: dataset
-  show_name: 智能对话
+  show_name: Conversational
   built_in: true
 - name: text-generation
   category: task
   group: text_processing
   scope: dataset
-  show_name: 文本生成
+  show_name: Text generation
   built_in: true
 - name: table-question-answering
   category: task
   group: text_processing
   scope: dataset
-  show_name: 表格问答
+  show_name: Table question answering
   built_in: true
 - name: sentence-similarity
   category: task
   group: text_processing
   scope: dataset
-  show_name: 句子相似度
+  show_name: Sentence similarity
   built_in: true
 - name: fill-mask
   category: task
   group: text_processing
   scope: dataset
-  show_name: 完形填空
+  show_name: Fill mask
   built_in: true
 - name: summarization
   category: task
   group: text_processing
   scope: dataset
-  show_name: 摘要总结
+  show_name: Summarization
   built_in: true
 - name: question-answering
   category: task
   group: text_processing
   scope: dataset
-  show_name: 问答
+  show_name: Question answering
   built_in: true
 - name: image-to-text
   category: task
   group: graphics
   scope: dataset
-  show_name: 文字识别
+  show_name: Image to text
   built_in: true
 - name: image-classification
   category: task
   group: graphics
   scope: dataset
-  show_name: 图像分类
+  show_name: Image classification
   built_in: true
 - name: object-detection
   category: task
   group: graphics
   scope: dataset
-  show_name: 通用检测
+  show_name: Object detection
   built_in: true
 - name: image-segmentation
   category: task
   group: graphics
   scope: dataset
-  show_name: 图像分割
+  show_name: Image segmentation
   built_in: true
 - name: image-editing
   category: task
   group: graphics
   scope: dataset
-  show_name: 图像编辑
+  show_name: Image editing
   built_in: true
 - name: image-generation
   category: task
   group: graphics
   scope: dataset
-  show_name: 图像生成
+  show_name: Image generation
   built_in: true
 - name: auto-speech-recognition
   category: task
   group: audio
   scope: dataset
-  show_name: 语音识别
+  show_name: Automatic speech recognition
   built_in: true
 - name: automatic-speech-recognition
   category: task
   group: audio
   scope: dataset
-  show_name: 语音识别
+  show_name: Automatic speech recognition
   built_in: true
 - name: text-to-speech
   category: task
   group: audio
   scope: dataset
-  show_name: 语音合成
+  show_name: Text to speech
   built_in: true
 - name: speech-signal-process
   category: task
   group: audio
   scope: dataset
-  show_name: 语音信号处理
+  show_name: Speech signal processing
   built_in: true
 - name: keyword-spotting
   category: task
   group: audio
   scope: dataset
-  show_name: 语音唤醒
+  show_name: Keyword spotting
   built_in: true
 - name: audio-classification
   category: task
   group: audio
   scope: dataset
-  show_name: 音频分类
+  show_name: Audio classification
   built_in: true
 - name: voice-activity-detection
   category: task
   group: audio
   scope: dataset
-  show_name: 语音端点检测
+  show_name: Voice activity detection
   built_in: true
 - name: object-tracking
   category: task
   group: video
   scope: dataset
-  show_name: 目标追踪
+  show_name: Object tracking
   built_in: true
 - name: autonomous-driving
   category: task
   group: video
   scope: dataset
-  show_name: 自动驾驶
+  show_name: Autonomous driving
   built_in: true
 - name: video-generation
   category: task
   group: video
   scope: dataset
-  show_name: 视频生成
+  show_name: Video generation
   built_in: true
 - name: video-super-resolution
   category: task
   group: video
   scope: dataset
-  show_name: 视频超分辨率
+  show_name: Video super resolution
   built_in: true
 - name: video-segmentation
   category: task
   group: video
   scope: dataset
-  show_name: 视频分割
+  show_name: Video segmentation
   built_in: true
 - name: image-captioning
   category: task
   group: multimodal
   scope: dataset
-  show_name: 图像描述
+  show_name: Image captioning
   built_in: true
 - name: visual-grounding
   category: task
   group: multimodal
   scope: dataset
-  show_name: 视觉定位
+  show_name: Visual grounding
   built_in: true
 - name: text-to-image
   category: task
   group: multimodal
   scope: dataset
-  show_name: 文本生成图片
+  show_name: Text to image
   built_in: true
 - name: feature-extraction
   category: task
   group: multimodal
   scope: dataset
-  show_name: 特征抽取
+  show_name: Feature extraction
   built_in: true
 - name: biomedicine
   category: task
   group: scientific_computing
   scope: dataset
-  show_name: 生物医学
+  show_name: Biomedicine
   built_in: true
 - name: protein-structure
   category: task
   group: scientific_computing
   scope: dataset
-  show_name: 蛋白质结构生成
+  show_name: Protein structure
   built_in: true
 - name: apache-2.0
   category: license
@@ -772,5 +772,5 @@ tags:
   group: user
   name: low_priority
   scope: user
-  show_name: 低优先级
+  show_name: Low priority
   built_in: true

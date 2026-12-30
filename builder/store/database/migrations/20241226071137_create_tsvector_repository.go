@@ -49,7 +49,7 @@ func upAddSearchVector(ctx context.Context, db *bun.DB) error {
 			return fmt.Errorf("failed to create text search configuration: %w", err)
 		}
 
-		// critical：mapping chinese lexical to simple dictionary
+		// critical: map Chinese lexemes to the simple dictionary
 		if _, err := db.Exec(`
 			ALTER TEXT SEARCH CONFIGURATION ` + searchConfiguration + `
 			ADD MAPPING FOR 

@@ -36,7 +36,7 @@ func TestBillDetailDBStore_CreateBillDetails_OverlappingOrders(t *testing.T) {
 			OrderAmount:     100.0,
 			MerchantReceive: 90.0,
 			ServiceFee:      10.0,
-			Currency:        "CNY",
+			Currency:        "USD",
 		},
 		{
 			BillSummaryID:   billSummaryID,
@@ -50,7 +50,7 @@ func TestBillDetailDBStore_CreateBillDetails_OverlappingOrders(t *testing.T) {
 			OrderAmount:     200.0,
 			MerchantReceive: 180.0,
 			ServiceFee:      20.0,
-			Currency:        "CNY",
+			Currency:        "USD",
 		},
 	}
 
@@ -68,7 +68,7 @@ func TestBillDetailDBStore_CreateBillDetails_OverlappingOrders(t *testing.T) {
 			OrderAmount:     200.0,
 			MerchantReceive: 180.0,
 			ServiceFee:      20.0,
-			Currency:        "CNY",
+			Currency:        "USD",
 		},
 		{
 			BillSummaryID:   billSummaryID,
@@ -82,7 +82,7 @@ func TestBillDetailDBStore_CreateBillDetails_OverlappingOrders(t *testing.T) {
 			OrderAmount:     300.0,
 			MerchantReceive: 270.0,
 			ServiceFee:      30.0,
-			Currency:        "CNY",
+			Currency:        "USD",
 		},
 	}
 
@@ -119,20 +119,20 @@ var sqlFixturesPaymentBillDetailTestContracts = testutil.NewSharedSQLFixtures(te
 		"TestBillDetailDBStore_CreateBillDetails_OverlappingOrders": {
 			"default": `[
 {"rows":[],"sql_ref":"selectPaymentBillDetail_789641e","columns_ref":"paymentBillDetailFields_b34381d"},
-{"columns":["id","created_at","updated_at"],"sql":"INSERT INTO \"payment_bill_detail\" AS \"pbd\" (\"id\", \"bill_summary_id\", \"pay_order_id\", \"merchant_order_id\", \"business_type\", \"product_name\", \"create_time\", \"complete_time\", \"pay_user\", \"order_amount\", \"merchant_receive\", \"service_fee\", \"currency\", \"remark\", \"created_at\", \"updated_at\") VALUES (DEFAULT, 12345, 'order-100', 'merchant-100', 'typeA', 'ProductA', '{{timestamp}}', '{{timestamp}}', 'user1', 100, 90, 10, 'CNY', '', DEFAULT, DEFAULT), (DEFAULT, 12345, 'order-101', 'merchant-101', 'typeB', 'ProductB', '{{timestamp}}', '{{timestamp}}', 'user2', 200, 180, 20, 'CNY', '', DEFAULT, DEFAULT) ON CONFLICT (bill_summary_id, pay_order_id) DO NOTHING RETURNING \"id\", \"created_at\", \"updated_at\"","bindings":[{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"},{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"},{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"},{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"}],"rows":[
+{"columns":["id","created_at","updated_at"],"sql":"INSERT INTO \"payment_bill_detail\" AS \"pbd\" (\"id\", \"bill_summary_id\", \"pay_order_id\", \"merchant_order_id\", \"business_type\", \"product_name\", \"create_time\", \"complete_time\", \"pay_user\", \"order_amount\", \"merchant_receive\", \"service_fee\", \"currency\", \"remark\", \"created_at\", \"updated_at\") VALUES (DEFAULT, 12345, 'order-100', 'merchant-100', 'typeA', 'ProductA', '{{timestamp}}', '{{timestamp}}', 'user1', 100, 90, 10, 'USD', '', DEFAULT, DEFAULT), (DEFAULT, 12345, 'order-101', 'merchant-101', 'typeB', 'ProductB', '{{timestamp}}', '{{timestamp}}', 'user2', 200, 180, 20, 'USD', '', DEFAULT, DEFAULT) ON CONFLICT (bill_summary_id, pay_order_id) DO NOTHING RETURNING \"id\", \"created_at\", \"updated_at\"","bindings":[{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"},{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"},{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"},{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"}],"rows":[
   [1,{"clock_offset_us":2853},{"clock_offset_us":2853}],
   [2,{"clock_offset_us":2853},{"clock_offset_us":2853}]
 ]},
-{"rows":[[2,12345,"order-101","merchant-101","typeB","ProductB",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user2",{"float":200},{"float":180},{"float":20},"CNY","",{"clock_offset_us":2853},{"clock_offset_us":2853}]],"sql":"SELECT \"pbd\".\"id\", \"pbd\".\"bill_summary_id\", \"pbd\".\"pay_order_id\", \"pbd\".\"merchant_order_id\", \"pbd\".\"business_type\", \"pbd\".\"product_name\", \"pbd\".\"create_time\", \"pbd\".\"complete_time\", \"pbd\".\"pay_user\", \"pbd\".\"order_amount\", \"pbd\".\"merchant_receive\", \"pbd\".\"service_fee\", \"pbd\".\"currency\", \"pbd\".\"remark\", \"pbd\".\"created_at\", \"pbd\".\"updated_at\" FROM \"payment_bill_detail\" AS \"pbd\" WHERE (bill_summary_id = 12345) AND (pay_order_id IN ('order-101', 'order-102'))","columns_ref":"paymentBillDetailFields_b34381d"},
-{"columns":["id","created_at","updated_at"],"rows":[[3,{"clock_offset_us":2853},{"clock_offset_us":2853}]],"sql":"INSERT INTO \"payment_bill_detail\" AS \"pbd\" (\"id\", \"bill_summary_id\", \"pay_order_id\", \"merchant_order_id\", \"business_type\", \"product_name\", \"create_time\", \"complete_time\", \"pay_user\", \"order_amount\", \"merchant_receive\", \"service_fee\", \"currency\", \"remark\", \"created_at\", \"updated_at\") VALUES (DEFAULT, 12345, 'order-102', 'merchant-102', 'typeC', 'ProductC', '{{timestamp}}', '{{timestamp}}', 'user3', 300, 270, 30, 'CNY', '', DEFAULT, DEFAULT) ON CONFLICT (bill_summary_id, pay_order_id) DO NOTHING RETURNING \"id\", \"created_at\", \"updated_at\"","bindings":[{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"},{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"}]},
+{"rows":[[2,12345,"order-101","merchant-101","typeB","ProductB",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user2",{"float":200},{"float":180},{"float":20},"USD","",{"clock_offset_us":2853},{"clock_offset_us":2853}]],"sql":"SELECT \"pbd\".\"id\", \"pbd\".\"bill_summary_id\", \"pbd\".\"pay_order_id\", \"pbd\".\"merchant_order_id\", \"pbd\".\"business_type\", \"pbd\".\"product_name\", \"pbd\".\"create_time\", \"pbd\".\"complete_time\", \"pbd\".\"pay_user\", \"pbd\".\"order_amount\", \"pbd\".\"merchant_receive\", \"pbd\".\"service_fee\", \"pbd\".\"currency\", \"pbd\".\"remark\", \"pbd\".\"created_at\", \"pbd\".\"updated_at\" FROM \"payment_bill_detail\" AS \"pbd\" WHERE (bill_summary_id = 12345) AND (pay_order_id IN ('order-101', 'order-102'))","columns_ref":"paymentBillDetailFields_b34381d"},
+{"columns":["id","created_at","updated_at"],"rows":[[3,{"clock_offset_us":2853},{"clock_offset_us":2853}]],"sql":"INSERT INTO \"payment_bill_detail\" AS \"pbd\" (\"id\", \"bill_summary_id\", \"pay_order_id\", \"merchant_order_id\", \"business_type\", \"product_name\", \"create_time\", \"complete_time\", \"pay_user\", \"order_amount\", \"merchant_receive\", \"service_fee\", \"currency\", \"remark\", \"created_at\", \"updated_at\") VALUES (DEFAULT, 12345, 'order-102', 'merchant-102', 'typeC', 'ProductC', '{{timestamp}}', '{{timestamp}}', 'user3', 300, 270, 30, 'USD', '', DEFAULT, DEFAULT) ON CONFLICT (bill_summary_id, pay_order_id) DO NOTHING RETURNING \"id\", \"created_at\", \"updated_at\"","bindings":[{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"},{"kind":"timestamp","value":"2026-11-14 06:00:00.502866+00:00"}]},
 {"sql_ref":"selectPaymentBillDetail_789641e","columns_ref":"paymentBillDetailFields_b34381d","rows":[
-  [1,12345,"order-100","merchant-100","typeA","ProductA",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user1",{"float":100},{"float":90},{"float":10},"CNY","",{"clock_offset_us":2853},{"clock_offset_us":2853}],
-  [2,12345,"order-101","merchant-101","typeB","ProductB",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user2",{"float":200},{"float":180},{"float":20},"CNY","",{"clock_offset_us":2853},{"clock_offset_us":2853}]
+  [1,12345,"order-100","merchant-100","typeA","ProductA",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user1",{"float":100},{"float":90},{"float":10},"USD","",{"clock_offset_us":2853},{"clock_offset_us":2853}],
+  [2,12345,"order-101","merchant-101","typeB","ProductB",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user2",{"float":200},{"float":180},{"float":20},"USD","",{"clock_offset_us":2853},{"clock_offset_us":2853}]
 ]},
 {"sql":"SELECT \"pbd\".\"id\", \"pbd\".\"bill_summary_id\", \"pbd\".\"pay_order_id\", \"pbd\".\"merchant_order_id\", \"pbd\".\"business_type\", \"pbd\".\"product_name\", \"pbd\".\"create_time\", \"pbd\".\"complete_time\", \"pbd\".\"pay_user\", \"pbd\".\"order_amount\", \"pbd\".\"merchant_receive\", \"pbd\".\"service_fee\", \"pbd\".\"currency\", \"pbd\".\"remark\", \"pbd\".\"created_at\", \"pbd\".\"updated_at\" FROM \"payment_bill_detail\" AS \"pbd\" WHERE (bill_summary_id = 12345) ORDER BY \"pay_order_id\" ASC","columns_ref":"paymentBillDetailFields_b34381d","rows":[
-  [1,12345,"order-100","merchant-100","typeA","ProductA",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user1",{"float":100},{"float":90},{"float":10},"CNY","",{"clock_offset_us":2853},{"clock_offset_us":2853}],
-  [2,12345,"order-101","merchant-101","typeB","ProductB",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user2",{"float":200},{"float":180},{"float":20},"CNY","",{"clock_offset_us":2853},{"clock_offset_us":2853}],
-  [3,12345,"order-102","merchant-102","typeC","ProductC",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user3",{"float":300},{"float":270},{"float":30},"CNY","",{"clock_offset_us":2853},{"clock_offset_us":2853}]
+  [1,12345,"order-100","merchant-100","typeA","ProductA",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user1",{"float":100},{"float":90},{"float":10},"USD","",{"clock_offset_us":2853},{"clock_offset_us":2853}],
+  [2,12345,"order-101","merchant-101","typeB","ProductB",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user2",{"float":200},{"float":180},{"float":20},"USD","",{"clock_offset_us":2853},{"clock_offset_us":2853}],
+  [3,12345,"order-102","merchant-102","typeC","ProductC",{"time":"2026-11-14T06:00:00.502866Z"},{"time":"2026-11-14T06:00:00.502866Z"},"user3",{"float":300},{"float":270},{"float":30},"USD","",{"clock_offset_us":2853},{"clock_offset_us":2853}]
 ]}
 ]`,
 		},

@@ -184,7 +184,7 @@ func TestSpaceStore_ListByPath(t *testing.T) {
 	for _, sp := range sps {
 		names = append(names, sp.Repository.Name)
 	}
-	// 忽略顺序，只检查内容是否一致
+	// ignore the order; only compare the contents
 	require.ElementsMatch(t, []string{"repo2", "repo", "repo3"}, names)
 
 }

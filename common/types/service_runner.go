@@ -8,7 +8,7 @@ import (
 	knative "knative.dev/serving/pkg/client/clientset/versioned"
 )
 
-// todo  删除
+// TODO: remove
 const (
 	StrategyTypeBlueGreen StrategyType = "blue_green"
 	StrategyTypeCanary    StrategyType = "canary"

@@ -38,8 +38,8 @@ func TestAccountAutoUsageStore_AggregateByRequestModel(t *testing.T) {
 		"stat_date", "model", "resource_id", "currency", "request_count",
 		"prompt_token", "prompt_cached_token", "completion_token", "value",
 	}).
-		AddRow(day, "fake-chat-b", "thirdparty://fake-chat-b", "CNY", int64(22), 5280.0, 3520.0, 1056.0, -0.002816).
-		AddRow(day, "fake-chat", "thirdparty://fake-chat", "CNY", int64(11), 1320.0, 660.0, 264.0, -0.000924)
+		AddRow(day, "fake-chat-b", "thirdparty://fake-chat-b", "USD", int64(22), 5280.0, 3520.0, 1056.0, -0.002816).
+		AddRow(day, "fake-chat", "thirdparty://fake-chat", "USD", int64(11), 1320.0, 660.0, 264.0, -0.000924)
 
 	mock.ExpectQuery(autoUsageAggregatePattern()).WillReturnRows(rows)
 
@@ -51,7 +51,7 @@ func TestAccountAutoUsageStore_AggregateByRequestModel(t *testing.T) {
 	require.Equal(t, "2026-11-18", got[0].StatDate.Format("2006-01-02"))
 	require.Equal(t, "fake-chat-b", got[0].Model)
 	require.Equal(t, "thirdparty://fake-chat-b", got[0].ResourceID)
-	require.Equal(t, "CNY", got[0].Currency)
+	require.Equal(t, "USD", got[0].Currency)
 	require.Equal(t, int64(22), got[0].RequestCount)
 	require.Equal(t, 5280.0, got[0].PromptToken)
 	require.Equal(t, 3520.0, got[0].PromptCachedToken)

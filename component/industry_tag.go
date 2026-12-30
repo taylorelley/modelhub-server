@@ -156,7 +156,7 @@ func (c *industryTagComponentImpl) IdentifyIndustryTags(ctx context.Context, req
 
 	resp, err := c.llmClient.WithLLMConfig(llmConfig).Chat(ctx, "", "", nil, types.LLMReqBody{
 		Messages: []types.LLMMessage{
-			{Role: SystemRole, Content: prompt.ZH},
+			{Role: SystemRole, Content: prompt.EN},
 			{Role: UserRole, Content: string(input)},
 		},
 		Stream:      false,

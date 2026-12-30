@@ -52,10 +52,10 @@ func TestUserVerifyStore(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, types.VerifyStatusPending, created.Status)
 
-	updated, err := verifyStore.UpdateUserVerify(ctx, created.ID, types.VerifyStatusApproved, "已通过审核")
+	updated, err := verifyStore.UpdateUserVerify(ctx, created.ID, types.VerifyStatusApproved, "Approved")
 	require.NoError(t, err)
 	require.Equal(t, types.VerifyStatusApproved, updated.Status)
-	require.Equal(t, "已通过审核", updated.Reason)
+	require.Equal(t, "Approved", updated.Reason)
 
 	freshUser, err := userStore.FindByUUID(ctx, user.UUID)
 	require.NoError(t, err)
@@ -114,7 +114,7 @@ func TestIdentityStoreLifecycle(t *testing.T) {
 	require.NotContains(t, string(encoded), "new-cipher")
 	require.NotContains(t, string(encoded), "hmac-value")
 	require.NotContains(t, string(encoded), "cert-two")
-	require.NotContains(t, string(encoded), "测试用户")
+	require.NotContains(t, string(encoded), "Test User")
 	require.NotContains(t, string(encoded), "real_name")
 }
 
@@ -907,7 +907,7 @@ var sqlFixturesUserVerify = testutil.NewSharedSQLFixtures(testutil.SQLFixtureDef
 {"rows":[["manual",null,null,1,"uuid-verify-user","","front_img_url","back_img_url","pending",null,{"time":"2026-11-05T13:58:28.906066Z"},{"time":"2026-11-05T13:58:28.908861Z"}]],"sql_ref":"selectUserVerifies_4d5cb76","columns_ref":"userVerifiesFields_3ba18ba"},
 {"tx":"begin"},
 {"sql":"SELECT \"id\" FROM \"users\" WHERE (uuid = 'uuid-verify-user') FOR UPDATE","columns":["id"],"rows":[[252]]},
-{"sql":"UPDATE \"user_verifies\" SET status = 'approved', reason = '已通过审核', updated_at = '{{timestamp}}' WHERE (id = 1 AND uuid = 'uuid-verify-user' AND provider = 'manual') AND (status = 'pending' AND updated_at = '{{timestamp}}') AND (COALESCE(verification_id, '') = '')","bindings":[{"kind":"timestamp","value":"2026-11-05 13:58:28.910941+00:00"},{"kind":"timestamp","value":"2026-11-05 13:58:28.908861+00:00"}],"affected":1},
+{"sql":"UPDATE \"user_verifies\" SET status = 'approved', reason = 'Approved', updated_at = '{{timestamp}}' WHERE (id = 1 AND uuid = 'uuid-verify-user' AND provider = 'manual') AND (status = 'pending' AND updated_at = '{{timestamp}}') AND (COALESCE(verification_id, '') = '')","bindings":[{"kind":"timestamp","value":"2026-11-05 13:58:28.910941+00:00"},{"kind":"timestamp","value":"2026-11-05 13:58:28.908861+00:00"}],"affected":1},
 {"sql":"UPDATE \"users\" SET verify_status = 'approved' WHERE (uuid = 'uuid-verify-user')","affected":1},
 {"tx":"commit"},
 {"sql":"SELECT \"user\".\"id\", \"user\".\"git_id\", \"user\".\"name\", \"user\".\"username\", \"user\".\"email\", \"user\".\"password\", \"user\".\"namespace_id\", \"user\".\"uuid\", \"user\".\"account_status\", \"user\".\"status_id\", \"user\".\"reg_provider\", \"user\".\"gender\", \"user\".\"role_mask\", \"user\".\"phone\", \"user\".\"phone_area\", \"user\".\"phone_verified\", \"user\".\"email_verified\", \"user\".\"last_login_at\", \"user\".\"avatar\", \"user\".\"company_verified\", \"user\".\"password_hash\", \"user\".\"homepage\", \"user\".\"bio\", \"user\".\"can_change_user_name\", \"user\".\"verify_status\", \"user\".\"labels\", \"user\".\"deleted_at\", \"user\".\"login_frozen\", \"user\".\"retain_data\", \"user\".\"created_at\", \"user\".\"updated_at\", \"namespace\".\"id\" AS \"namespace__id\", \"namespace\".\"path\" AS \"namespace__path\", \"namespace\".\"user_id\" AS \"namespace__user_id\", \"namespace\".\"namespace_type\" AS \"namespace__namespace_type\", \"namespace\".\"mirrored\" AS \"namespace__mirrored\", \"namespace\".\"deleted_at\" AS \"namespace__deleted_at\", \"namespace\".\"uuid\" AS \"namespace__uuid\", \"namespace\".\"created_at\" AS \"namespace__created_at\", \"namespace\".\"updated_at\" AS \"namespace__updated_at\" FROM \"users\" AS \"user\" LEFT JOIN \"namespaces\" AS \"namespace\" ON (\"namespace\".\"id\" = \"user\".\"namespace_id\") AND \"namespace\".\"deleted_at\" IS NULL WHERE (\"user\".uuid = 'uuid-verify-user') AND \"user\".\"deleted_at\" IS NULL","rows":[[252,1001,"tester","verify_user","verify_user@example.com","secret123",330,"uuid-verify-user","active",null,"","","","","",false,false,"","",false,"","","",false,"approved",{"text":"null"},null,false,null,{"time":"2026-11-05T13:58:28.906066Z"},{"time":"2026-11-05T13:58:28.906066Z"},330,"verify_user",252,"user",false,null,null,{"time":"2026-11-05T13:58:28.906066Z"},{"time":"2026-11-05T13:58:28.906066Z"}]],"columns_ref":"usersFields_c304ed0_personalNamespace"},

@@ -5,7 +5,7 @@ SET statement_timeout = 0;
 -- User-scope tag category: user identity tags (upstream channel routing
 -- tiers and future user-level labels) reuse the existing tags machinery.
 INSERT INTO tag_categories (name, show_name, scope, enabled, auto_detected)
-VALUES ('user', '用户标签', 'user', true, false)
+VALUES ('user', 'User tag', 'user', true, false)
 ON CONFLICT (name, scope) DO NOTHING;
 
 --bun:split
@@ -13,7 +13,7 @@ ON CONFLICT (name, scope) DO NOTHING;
 -- Built-in low-priority channel tag. Operators assign it (and dynamic
 -- priority:<n> tags they create) through user_tags.
 INSERT INTO tags (name, category, "group", scope, built_in, show_name, created_at, updated_at)
-VALUES ('low_priority', 'user', 'user', 'user', true, '低优先级', now(), now())
+VALUES ('low_priority', 'user', 'user', 'user', true, 'Low priority', now(), now())
 ON CONFLICT (name, category, scope) DO UPDATE
     SET built_in = EXCLUDED.built_in,
         show_name = EXCLUDED.show_name;

@@ -39,7 +39,7 @@ func (plugin *toolPoisoningPlugin) Check(ctx context.Context, files []*types.Fil
 		// 2. Check the code content, file by file
 		reqData := types.LLMReqBody{
 			Messages: []types.LLMMessage{
-				{Role: SystemRole, Content: plugin.prompt.ZH},
+				{Role: SystemRole, Content: plugin.prompt.EN},
 				{Role: UserRole, Content: file.Content},
 			},
 			Stream:      false,

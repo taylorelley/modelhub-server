@@ -53,7 +53,7 @@ func newAdminHandlerTestRouter(t *testing.T, currentUser string) (*gin.Engine, *
 func TestAdminHandlerRoles(t *testing.T) {
 	engine, admin := newAdminHandlerTestRouter(t, "operator")
 	admin.EXPECT().Roles(mock.Anything).Return([]types.AdminRoleDetail{{
-		AdminRoleSummary: types.AdminRoleSummary{RoleCode: "asset_admin", DisplayName: "资产管理员", Description: "Asset management"},
+		AdminRoleSummary: types.AdminRoleSummary{RoleCode: "asset_admin", DisplayName: "Asset administrator", Description: "Asset management"},
 		UUID:             adminRoleTestUUID, IsAdmin: true,
 		IsBuiltin:   true,
 		CanDelete:   true,
@@ -64,7 +64,7 @@ func TestAdminHandlerRoles(t *testing.T) {
 	response := httptest.NewRecorder()
 	engine.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/admin/account/admin/roles", nil))
 	require.Equal(t, http.StatusOK, response.Code)
-	require.JSONEq(t, `{"msg":"OK","data":[{"role_code":"asset_admin","display_name":"资产管理员","description":"Asset management","uuid":"135adfaa-839f-4bcd-9823-a2d684c70dfa","is_admin":true,"is_builtin":true,"can_delete":true,"created_at":"2026-09-29T08:00:00Z","user_id":7,"permissions":["asset/*","system/dashboard"]}]}`, response.Body.String())
+	require.JSONEq(t, `{"msg":"OK","data":[{"role_code":"asset_admin","display_name":"Asset administrator","description":"Asset management","uuid":"135adfaa-839f-4bcd-9823-a2d684c70dfa","is_admin":true,"is_builtin":true,"can_delete":true,"created_at":"2026-09-29T08:00:00Z","user_id":7,"permissions":["asset/*","system/dashboard"]}]}`, response.Body.String())
 }
 
 // TestAdminHandlerCurrentRoles verifies multiple roles and ignores client-supplied identity filters.
@@ -105,15 +105,15 @@ func TestAdminHandlerUsers(t *testing.T) {
 			users := []types.AdminUser{{
 				UserID: 42, UUID: "user-uuid", Username: "alice", Nickname: "Alice", Avatar: "https://example.com/alice.png",
 				Roles: []types.AdminRoleSummary{
-					{RoleCode: "asset_admin", DisplayName: "资产管理员", Description: "Asset management"},
-					{RoleCode: "sec_admin", DisplayName: "安全管理员", Description: "Security management"},
+					{RoleCode: "asset_admin", DisplayName: "Asset administrator", Description: "Asset management"},
+					{RoleCode: "sec_admin", DisplayName: "Security administrator", Description: "Security management"},
 				},
 			}}
 			admin.EXPECT().Users(mock.Anything, tc.want).Return(users, 3, nil).Once()
 			response := httptest.NewRecorder()
 			engine.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/admin/account/admin/users"+tc.query, nil))
 			require.Equal(t, http.StatusOK, response.Code)
-			require.JSONEq(t, `{"msg":"OK","total":3,"data":[{"user_id":42,"uuid":"user-uuid","username":"alice","nickname":"Alice","avatar":"https://example.com/alice.png","roles":[{"role_code":"asset_admin","display_name":"资产管理员","description":"Asset management"},{"role_code":"sec_admin","display_name":"安全管理员","description":"Security management"}]}]}`, response.Body.String())
+			require.JSONEq(t, `{"msg":"OK","total":3,"data":[{"user_id":42,"uuid":"user-uuid","username":"alice","nickname":"Alice","avatar":"https://example.com/alice.png","roles":[{"role_code":"asset_admin","display_name":"Asset administrator","description":"Asset management"},{"role_code":"sec_admin","display_name":"Security administrator","description":"Security management"}]}]}`, response.Body.String())
 		})
 	}
 	t.Run("empty page", func(t *testing.T) {
@@ -267,8 +267,6 @@ func TestAdminHandlerErrors(t *testing.T) {
 func TestAdminHandlerRemoveLastAccountAdmin(t *testing.T) {
 	i18n.InitLocalizersFromEmbedFile()
 	for _, tc := range []struct{ language, message string }{
-		{"zh-CN", "无法执行此操作：至少需要保留一名可登录且有权管理管理员的用户。"},
-		{"zh-HK", "無法執行此操作：至少需要保留一名可登入且有權管理管理員的使用者。"},
 		{"en-US", "Cannot perform this operation: at least one user must be able to sign in and manage administrators."},
 	} {
 		t.Run(tc.language, func(t *testing.T) {

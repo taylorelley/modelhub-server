@@ -54,7 +54,7 @@ type TokenReportRow struct {
 	TotalCount        int       `bun:"total_count" json:"-"`
 }
 
-// TokenReportTotals is the 合计 row over the same filters (no grouping).
+// TokenReportTotals is the totals row over the same filters (no grouping).
 type TokenReportTotals struct {
 	CallCount         int64   `json:"call_count"`
 	PromptToken       float64 `json:"prompt_token"`

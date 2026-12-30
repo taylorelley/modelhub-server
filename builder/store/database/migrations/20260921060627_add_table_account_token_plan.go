@@ -17,7 +17,7 @@ type AccountTokenPlanCommon struct {
 	Details       string                             `bun:",nullzero" json:"details"`
 	SubjectType   NamespaceType                      `bun:",notnull,default:''" json:"subject_type"` // user or organization
 	PriceAmount   int64                              `bun:",notnull,default:0" json:"price_amount"`  // cent
-	Currency      string                             `bun:",notnull,default:'CNY'" json:"currency"`
+	Currency      string                             `bun:",notnull,default:'USD'" json:"currency"`
 	BillingPeriod int                                `bun:",notnull,default:1" json:"billing_period"`    // period count
 	PeriodUnit    string                             `bun:",notnull,default:'month'" json:"period_unit"` // period unit
 	Status        types.TokenPlanStatus              `bun:",notnull,default:0" json:"status"`

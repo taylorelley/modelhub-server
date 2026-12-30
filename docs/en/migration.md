@@ -1,6 +1,6 @@
 # Migration
 
-We use `Golang`'s [bun](https://bun.uptrace.dev/guide/migrations.html) package to manage database migrations. Migration files can be either a `.go` file or a `.sql` file.
+We use Go's [bun](https://bun.uptrace.dev/guide/migrations.html) package to manage database migrations. Migration files can be either a `.go` file or a `.sql` file.
 
 ## Migration Naming
 
@@ -8,13 +8,13 @@ A migration file has two parts in its name: a timestamp and a migration name (in
 
 ## Creating the Database
 
-Before using Starhub Server locally, it is necessary to manually create the database and configure three environment variables in the system.
+Before using ModelHub Server locally, it is necessary to manually create the database and configure three environment variables in the system.
 
 | Variable | Meaning | Default Value |
 | --- | --- | --- |
 | STARHUB_DATABASE_DRIVER | Database driver, e.g., pg | pg |
-| STARHUB_DATABASE_DSN | Database connection DSN | postgresql://postgres:postgres@localhost:5432/starhub_server?sslmode=disable |
-| STARHUB_SERVER_TIMEZONE | Application-wide timezone (used for formatting Loki log timestamps) | Asia/Shanghai |
+| STARHUB_DATABASE_DSN | Database connection DSN | none; e.g. `postgresql://modelhub:<password>@localhost:5432/modelhub_server?sslmode=disable` |
+| STARHUB_SERVER_TIMEZONE | Application-wide timezone (used for formatting Loki log timestamps) | UTC |
 
 ## Initializing Database Migrations
 
@@ -40,7 +40,7 @@ After initializing database migrations, it's necessary to execute them to initia
 
 ## Creating Database Migrations
 
-During the contribution process to Starhub Server, there might be a need to add fields or tables. In such cases, create database migration files to expand or modify the existing database. There are two commands for creating migration files.
+During the contribution process to ModelHub Server, there might be a need to add fields or tables. In such cases, create database migration files to expand or modify the existing database. There are two commands for creating migration files.
 
 ```bash
 # Create a .sql format migration file
@@ -50,7 +50,7 @@ During the contribution process to Starhub Server, there might be a need to add 
 ./bin/starhub migration create_go <migration_name>
 ```
 
-For example, to create a migration file named `create_users` for creating a `users` table, you can execute `./bin/starhub migration create_go create_users`. This command will create a migration file in the `builder/store/migrations` directory with a format like `20240103065315_create_users.go`.
+For example, to create a migration file named `create_users` for creating a `users` table, you can execute `./bin/starhub migration create_go create_users`. This command will create a migration file in the `builder/store/database/migrations` directory with a format like `20240103065315_create_users.go`.
 
 Then, you can add the following content to this file:
 
@@ -89,7 +89,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username);
 In `20240104063114_add_index_for_users.down.sql`, add the following content:
 
 ```sql
-CREATE INDEX IF EXISTS idx_users_username;
+DROP INDEX IF EXISTS idx_users_username;
 ```
 
 This way, executing `./bin/starhub migration migrate` will create an index named `idx_users_username`, and executing `./bin/starhub migration rollback` will remove the index named `idx_users_username`.

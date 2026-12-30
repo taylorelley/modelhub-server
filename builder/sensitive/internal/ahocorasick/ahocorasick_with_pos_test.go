@@ -27,12 +27,12 @@ func TestSuffixesWithPos(t *testing.T) {
 	m := NewStringMatcher([]string{"Superman", "uperman", "perman", "erman"})
 	hits := m.MatchThreadSafeWithPos([]byte("The Man Of Steel: Superman"))
 	assert(t, len(hits) == 4)
-	// 验证返回的hint正确
+	// check the returned hint
 	assert(t, hits[0].Hint == 0 || hits[1].Hint == 0 || hits[2].Hint == 0 || hits[3].Hint == 0)
 	assert(t, hits[0].Hint == 1 || hits[1].Hint == 1 || hits[2].Hint == 1 || hits[3].Hint == 1)
 	assert(t, hits[0].Hint == 2 || hits[1].Hint == 2 || hits[2].Hint == 2 || hits[3].Hint == 2)
 	assert(t, hits[0].Hint == 3 || hits[1].Hint == 3 || hits[2].Hint == 3 || hits[3].Hint == 3)
-	// 验证位置计算合理
+	// check the positions
 	for _, hit := range hits {
 		assert(t, hit.StartPos >= 0)
 		assert(t, hit.EndPos >= hit.StartPos)
@@ -44,12 +44,12 @@ func TestPrefixesWithPos(t *testing.T) {
 	m := NewStringMatcher([]string{"Superman", "Superma", "Superm", "Super"})
 	hits := m.MatchThreadSafeWithPos([]byte("The Man Of Steel: Superman"))
 	assert(t, len(hits) == 4)
-	// 验证返回的hint正确
+	// check the returned hint
 	assert(t, hits[0].Hint == 0 || hits[1].Hint == 0 || hits[2].Hint == 0 || hits[3].Hint == 0)
 	assert(t, hits[0].Hint == 1 || hits[1].Hint == 1 || hits[2].Hint == 1 || hits[3].Hint == 1)
 	assert(t, hits[0].Hint == 2 || hits[1].Hint == 2 || hits[2].Hint == 2 || hits[3].Hint == 2)
 	assert(t, hits[0].Hint == 3 || hits[1].Hint == 3 || hits[2].Hint == 3 || hits[3].Hint == 3)
-	// 验证位置计算合理
+	// check the positions
 	for _, hit := range hits {
 		assert(t, hit.StartPos >= 0)
 		assert(t, hit.EndPos >= hit.StartPos)
@@ -61,11 +61,11 @@ func TestInteriorWithPos(t *testing.T) {
 	m := NewStringMatcher([]string{"Steel", "tee", "e"})
 	hits := m.MatchThreadSafeWithPos([]byte("The Man Of Steel: Superman"))
 	assert(t, len(hits) == 3)
-	// 验证返回的hint正确
+	// check the returned hint
 	assert(t, hits[0].Hint == 0 || hits[1].Hint == 0 || hits[2].Hint == 0)
 	assert(t, hits[0].Hint == 1 || hits[1].Hint == 1 || hits[2].Hint == 1)
 	assert(t, hits[0].Hint == 2 || hits[1].Hint == 2 || hits[2].Hint == 2)
-	// 验证位置计算合理
+	// check the positions
 	for _, hit := range hits {
 		assert(t, hit.StartPos >= 0)
 		assert(t, hit.EndPos >= hit.StartPos)
@@ -92,11 +92,11 @@ func TestMatchAtEndWithPos(t *testing.T) {
 	m := NewStringMatcher([]string{"teel", "eel", "el"})
 	hits := m.MatchThreadSafeWithPos([]byte("The Man Of Steel"))
 	assert(t, len(hits) == 3)
-	// 验证返回的hint正确
+	// check the returned hint
 	assert(t, hits[0].Hint == 0 || hits[1].Hint == 0 || hits[2].Hint == 0)
 	assert(t, hits[0].Hint == 1 || hits[1].Hint == 1 || hits[2].Hint == 1)
 	assert(t, hits[0].Hint == 2 || hits[1].Hint == 2 || hits[2].Hint == 2)
-	// 验证位置计算合理
+	// check the positions
 	for _, hit := range hits {
 		assert(t, hit.StartPos >= 0)
 		assert(t, hit.EndPos >= hit.StartPos)
@@ -123,11 +123,11 @@ func TestMultipleMatchesWithPos(t *testing.T) {
 	m := NewStringMatcher([]string{"The", "Man", "an"})
 	hits := m.MatchThreadSafeWithPos([]byte("A Man A Plan A Canal: Panama, which Man Planned The Canal"))
 	assert(t, len(hits) == 3)
-	// 验证返回的hint正确
+	// check the returned hint
 	assert(t, hits[0].Hint == 0 || hits[1].Hint == 0 || hits[2].Hint == 0)
 	assert(t, hits[0].Hint == 1 || hits[1].Hint == 1 || hits[2].Hint == 1)
 	assert(t, hits[0].Hint == 2 || hits[1].Hint == 2 || hits[2].Hint == 2)
-	// 验证位置计算合理
+	// check the positions
 	for _, hit := range hits {
 		assert(t, hit.StartPos >= 0)
 		assert(t, hit.EndPos >= hit.StartPos)
@@ -139,10 +139,10 @@ func TestSingleCharacterMatchesWithPos(t *testing.T) {
 	m := NewStringMatcher([]string{"a", "M", "z"})
 	hits := m.MatchThreadSafeWithPos([]byte("A Man A Plan A Canal: Panama, which Man Planned The Canal"))
 	assert(t, len(hits) == 2)
-	// 验证返回的hint正确
+	// check the returned hint
 	assert(t, hits[0].Hint == 0 || hits[1].Hint == 0)
 	assert(t, hits[0].Hint == 1 || hits[1].Hint == 1)
-	// 验证位置计算合理
+	// check the positions
 	for _, hit := range hits {
 		assert(t, hit.StartPos >= 0)
 		assert(t, hit.EndPos >= hit.StartPos)
@@ -214,7 +214,7 @@ func TestMatchThreadSafeWithPos(t *testing.T) {
 
 		hits := m.MatchThreadSafeWithPos([]byte("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_7_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/30.0.1599.101 Safari/537.36"))
 		assert(t, len(hits) == 4)
-		// 验证返回的hint正确
+		// check the returned hint
 		assert(t, hits[0].Hint == 0 || hits[1].Hint == 0 || hits[2].Hint == 0 || hits[3].Hint == 0)
 		assert(t, hits[0].Hint == 1 || hits[1].Hint == 1 || hits[2].Hint == 1 || hits[3].Hint == 1)
 		assert(t, hits[0].Hint == 2 || hits[1].Hint == 2 || hits[2].Hint == 2 || hits[3].Hint == 2)
@@ -226,7 +226,7 @@ func TestMatchThreadSafeWithPos(t *testing.T) {
 
 		hits := m.MatchThreadSafeWithPos([]byte("Mozilla/5.0 (Mac; Intel Mac OS X 10_7_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/30.0.1599.101 Safari/537.36"))
 		assert(t, len(hits) == 3)
-		// 验证返回的hint正确
+		// check the returned hint
 		assert(t, hits[0].Hint == 0 || hits[1].Hint == 0 || hits[2].Hint == 0)
 		assert(t, hits[0].Hint == 1 || hits[1].Hint == 1 || hits[2].Hint == 1)
 		assert(t, hits[0].Hint == 3 || hits[1].Hint == 3 || hits[2].Hint == 3)
@@ -237,7 +237,7 @@ func TestMatchThreadSafeWithPos(t *testing.T) {
 
 		hits := m.MatchThreadSafeWithPos([]byte("Mozilla/5.0 (Moc; Intel Computer OS X 10_7_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/30.0.1599.101 Safari/537.36"))
 		assert(t, len(hits) == 2)
-		// 验证返回的hint正确
+		// check the returned hint
 		assert(t, hits[0].Hint == 0 || hits[1].Hint == 0)
 		assert(t, hits[0].Hint == 3 || hits[1].Hint == 3)
 	}()
@@ -260,7 +260,7 @@ func TestMatchThreadSafeWithPos(t *testing.T) {
 	wg.Wait()
 }
 
-// 基准测试
+// benchmark
 func BenchmarkMatchThreadSafeWithPosWorks(b *testing.B) {
 	m := NewStringMatcher([]string{"Mozilla", "Mac", "Macintosh", "Safari", "Sausage"})
 	input := []byte("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_7_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/30.0.1599.101 Safari/537.36")

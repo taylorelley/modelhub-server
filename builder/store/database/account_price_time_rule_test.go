@@ -117,7 +117,7 @@ func TestAccountPriceStore_ListGatewayModelTimePrices(t *testing.T) {
 	require.Len(t, got, 1)
 	require.Equal(t, database.GatewayModelTimePrice{
 		ResourceID: "r", SkuKind: types.SKUPromptToken, SkuPrice: 2, SkuUnit: 1_000_000,
-		SkuPriceCurrency: "CNY", SkuCachedPrice: -1, SkuUnitType: types.UnitToken, SkuDesc: "new",
+		SkuPriceCurrency: "USD", SkuCachedPrice: -1, SkuUnitType: types.UnitToken, SkuDesc: "new",
 		TimeRuleID: 1, RuleName: "night", RuleTimezone: "Asia/Shanghai", RuleWeekdays: 127,
 		RuleStartMinute: 1320, RuleEndMinute: 480, RulePriority: 1,
 	}, got[0])
@@ -271,7 +271,7 @@ func TestAccountPriceStore_UpdateBaseAndRetireTimeRulePrices(t *testing.T) {
 	previous := database.AccountPrice{
 		ID: 10, SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: types.UnitToken, SkuUnit: 1000000, SkuDesc: "base", SkuPrice: 100,
-		SkuPriceCurrency: "CNY", SkuStatus: types.SkuStatusEnabled,
+		SkuPriceCurrency: "USD", SkuStatus: types.SkuStatusEnabled,
 	}
 	updated := previous
 	updated.SkuStatus = types.SkuStatusDisabled
@@ -354,7 +354,7 @@ var sqlFixturesAccountPriceTimeRule = testutil.NewSharedSQLFixtures(testutil.SQL
 		},
 		"TestAccountPriceStore_ListGatewayModelTimePrices": {
 			"default": `[
-{"sql": "SELECT DISTINCT ON (ap.resource_id, ap.sku_kind, ap.time_rule_id, COALESCE(ap.sku_unit_type, ''), COALESCE(ap.resolution, '')) ap.resource_id, ap.sku_kind, ap.sku_price, ap.sku_unit, ap.sku_price_currency, ap.sku_cached_price, ap.sku_unit_type, ap.resolution, ap.sku_desc, ap.time_rule_id, r.name AS rule_name, r.timezone AS rule_timezone, r.weekdays AS rule_weekdays, r.start_minute AS rule_start_minute, r.end_minute AS rule_end_minute, r.priority AS rule_priority FROM account_prices ap JOIN account_price_time_rules r ON r.id = ap.time_rule_id WHERE ap.sku_type = 1 AND ap.sku_kind IN (4, 5, 7) AND ap.sku_status = 1 AND ap.time_rule_id > 0 AND ap.resource_id IN ('r') ORDER BY ap.resource_id, ap.sku_kind, ap.time_rule_id, COALESCE(ap.sku_unit_type, ''), COALESCE(ap.resolution, ''), ap.created_at DESC", "columns": ["resource_id", "sku_kind", "sku_price", "sku_unit", "sku_price_currency", "sku_cached_price", "sku_unit_type", "resolution", "sku_desc", "time_rule_id", "rule_name", "rule_timezone", "rule_weekdays", "rule_start_minute", "rule_end_minute", "rule_priority"], "rows": [["r", 4, 2, 1000000, "CNY", -1, "token", "", "new", 1, "night", "Asia/Shanghai", 127, 1320, 480, 1]]}
+{"sql": "SELECT DISTINCT ON (ap.resource_id, ap.sku_kind, ap.time_rule_id, COALESCE(ap.sku_unit_type, ''), COALESCE(ap.resolution, '')) ap.resource_id, ap.sku_kind, ap.sku_price, ap.sku_unit, ap.sku_price_currency, ap.sku_cached_price, ap.sku_unit_type, ap.resolution, ap.sku_desc, ap.time_rule_id, r.name AS rule_name, r.timezone AS rule_timezone, r.weekdays AS rule_weekdays, r.start_minute AS rule_start_minute, r.end_minute AS rule_end_minute, r.priority AS rule_priority FROM account_prices ap JOIN account_price_time_rules r ON r.id = ap.time_rule_id WHERE ap.sku_type = 1 AND ap.sku_kind IN (4, 5, 7) AND ap.sku_status = 1 AND ap.time_rule_id > 0 AND ap.resource_id IN ('r') ORDER BY ap.resource_id, ap.sku_kind, ap.time_rule_id, COALESCE(ap.sku_unit_type, ''), COALESCE(ap.resolution, ''), ap.created_at DESC", "columns": ["resource_id", "sku_kind", "sku_price", "sku_unit", "sku_price_currency", "sku_cached_price", "sku_unit_type", "resolution", "sku_desc", "time_rule_id", "rule_name", "rule_timezone", "rule_weekdays", "rule_start_minute", "rule_end_minute", "rule_priority"], "rows": [["r", 4, 2, 1000000, "USD", -1, "token", "", "new", 1, "night", "Asia/Shanghai", 127, 1320, 480, 1]]}
 ]`,
 		},
 		"TestAccountPriceTimeRuleStore_CRUD": {
@@ -437,7 +437,7 @@ var sqlFixturesAccountPriceTimeRule = testutil.NewSharedSQLFixtures(testutil.SQL
 		"TestAccountPriceStore_UpdateBaseAndRetireTimeRulePrices": {
 			"default": `[
 {"tx": "begin"},
-{"sql": "UPDATE \"account_prices\" AS \"account_price\" SET \"sku_type\" = 1, \"sku_price\" = 100, \"sku_unit\" = 1000000, \"sku_desc\" = 'base', \"resource_id\" = 'r', \"sku_unit_type\" = 'token', \"sku_price_currency\" = 'CNY', \"sku_kind\" = 4, \"quota\" = '', \"sku_price_id\" = 0, \"discount\" = 0, \"use_limit_price\" = 0, \"resolution\" = '', \"sku_status\" = 9, \"sku_cached_price\" = 0, \"time_rule_id\" = 0, \"updated_at\" = '{{timestamp}}' WHERE (\"account_price\".\"id\" = 10)", "affected": 1},
+{"sql": "UPDATE \"account_prices\" AS \"account_price\" SET \"sku_type\" = 1, \"sku_price\" = 100, \"sku_unit\" = 1000000, \"sku_desc\" = 'base', \"resource_id\" = 'r', \"sku_unit_type\" = 'token', \"sku_price_currency\" = 'USD', \"sku_kind\" = 4, \"quota\" = '', \"sku_price_id\" = 0, \"discount\" = 0, \"use_limit_price\" = 0, \"resolution\" = '', \"sku_status\" = 9, \"sku_cached_price\" = 0, \"time_rule_id\" = 0, \"updated_at\" = '{{timestamp}}' WHERE (\"account_price\".\"id\" = 10)", "affected": 1},
 {"sql": "UPDATE \"account_prices\" AS \"account_price\" SET sku_status = 9 WHERE (sku_type = 1) AND (sku_kind = 4) AND (resource_id = 'r') AND (sku_unit_type = 'token') AND (resolution = '') AND (time_rule_id > 0) AND (sku_status = 1)", "affected": 2},
 {"tx": "commit"}
 ]`,

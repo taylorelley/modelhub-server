@@ -3,7 +3,7 @@ package money
 type Currency string
 
 const (
-	CurrencyCNY Currency = "CNY" // Chinese Yuan
+	CurrencyCNY Currency = "CNY" // Chinese yuan
 	CurrencyUSD Currency = "USD" // US Dollar
 	CurrencyEUR Currency = "EUR" // Euro
 	CurrencyJPY Currency = "JPY" // Japanese Yen

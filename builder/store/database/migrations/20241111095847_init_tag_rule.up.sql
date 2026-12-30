@@ -5,17 +5,17 @@ SET statement_timeout = 0;
 INSERT INTO public.tag_categories ("name", "scope") VALUES( 'evaluation', 'dataset') ON CONFLICT ("name", scope) DO NOTHING;
 
 --bun:split
-INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Knowledge', 'evaluation', '', 'dataset', true, '知识', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
+INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Knowledge', 'evaluation', '', 'dataset', true, 'Knowledge', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
 
-INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Reasoning', 'evaluation', '', 'dataset', true, '推理', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
+INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Reasoning', 'evaluation', '', 'dataset', true, 'Reasoning', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
 
-INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Examination', 'evaluation', '', 'dataset', true, '考试', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
+INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Examination', 'evaluation', '', 'dataset', true, 'Examination', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
 
-INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Understanding', 'evaluation', '', 'dataset', true, '理解', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
+INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Understanding', 'evaluation', '', 'dataset', true, 'Understanding', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
 
-INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Code', 'evaluation', '', 'dataset', true, '代码', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
+INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Code', 'evaluation', '', 'dataset', true, 'Code', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
 
-INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Other', 'evaluation', '', 'dataset', true, '其他', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
+INSERT INTO public.tags ("name", category, "group", "scope", built_in, show_name, created_at, updated_at) VALUES('Other', 'evaluation', '', 'dataset', true, 'Other', '2024-11-11 10:42:12.939', '2024-11-11 10:42:12.939') ON CONFLICT ("name", category, scope) DO NOTHING;
 
 --bun:split
 ALTER TABLE public.tag_rules ADD CONSTRAINT unique_tag_rules UNIQUE (repo_name, category);

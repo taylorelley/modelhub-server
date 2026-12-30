@@ -7,7 +7,7 @@ SET statement_timeout = 0;
 -- existing model pages do not change.
 UPDATE tags
 SET "group" = COALESCE(NULLIF("group", ''), 'computer_vision'),
-    show_name = COALESCE(NULLIF(show_name, ''), '零样本目标检测'),
+    show_name = COALESCE(NULLIF(show_name, ''), 'Zero-shot object detection'),
     i18n_key = COALESCE(NULLIF(i18n_key, ''), 'zero-shot-object-detection'),
     updated_at = CURRENT_TIMESTAMP
 WHERE name = 'zero-shot-object-detection'
@@ -23,7 +23,7 @@ WHERE name = 'zero-shot-object-detection'
 
 UPDATE tags
 SET "group" = COALESCE(NULLIF("group", ''), 'computer_vision'),
-    show_name = COALESCE(NULLIF(show_name, ''), '通用掩码生成'),
+    show_name = COALESCE(NULLIF(show_name, ''), 'Mask generation'),
     i18n_key = COALESCE(NULLIF(i18n_key, ''), 'mask-generation'),
     updated_at = CURRENT_TIMESTAMP
 WHERE name = 'mask-generation'
@@ -43,7 +43,7 @@ SELECT
     'task',
     'computer_vision',
     'model',
-    '零样本目标检测',
+    'Zero-shot object detection',
     'zero-shot-object-detection',
     true
 WHERE NOT EXISTS (
@@ -62,7 +62,7 @@ SELECT
     'task',
     'computer_vision',
     'model',
-    '通用掩码生成',
+    'Mask generation',
     'mask-generation',
     true
 WHERE NOT EXISTS (

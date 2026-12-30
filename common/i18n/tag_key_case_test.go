@@ -17,12 +17,9 @@ func TestTranslateTextTagKeyCaseInsensitive(t *testing.T) {
 		messageID string
 		want      string
 	}{
-		{"zh-CN", "Tag.I18nKey.automotive", "汽车"},
-		{"zh-HK", "Tag.I18nKey.automotive", "汽車"},
 		{"en-US", "Tag.I18nKey.automotive", "automotive"},
-		{"zh-CN", "Tag.I18nKey.manufacturing", "制造业"},
 		// Exact matches must keep their existing behaviour.
-		{"zh-CN", "Tag.I18nKey.Automotive", "汽车"},
+		{"en-US", "Tag.I18nKey.org_industry_real_estate", "Real Estate"},
 	}
 	for _, c := range cases {
 		t.Run(c.lang+"/"+c.messageID, func(t *testing.T) {
@@ -38,8 +35,8 @@ func TestTranslateTextTagKeyCaseInsensitive(t *testing.T) {
 func TestTranslateTextWithDataTagKeyCaseInsensitive(t *testing.T) {
 	InitLocalizersFromEmbedFile()
 
-	got := TranslateTextWithData("zh-CN", "Tag.I18nKey.automotive", nil)
-	require.Equal(t, "汽车", got)
+	got := TranslateTextWithData("en-US", "Tag.I18nKey.automotive", nil)
+	require.Equal(t, "automotive", got)
 }
 
 // TestTranslateTextUnknownTagKey ensures the fallback never invents a
@@ -47,7 +44,7 @@ func TestTranslateTextWithDataTagKeyCaseInsensitive(t *testing.T) {
 func TestTranslateTextUnknownTagKey(t *testing.T) {
 	InitLocalizersFromEmbedFile()
 
-	got, ok := TranslateText("zh-CN", "Tag.I18nKey.no-such-tag", "fallback")
+	got, ok := TranslateText("en-US", "Tag.I18nKey.no-such-tag", "fallback")
 	require.False(t, ok)
 	require.Equal(t, "fallback", got)
 }
@@ -57,10 +54,10 @@ func TestTranslateTextUnknownTagKey(t *testing.T) {
 func TestTranslateTextNonTagKeysStayCaseSensitive(t *testing.T) {
 	InitLocalizersFromEmbedFile()
 
-	_, ok := TranslateText("zh-CN", "error.user-err-31", "fallback")
+	_, ok := TranslateText("en-US", "error.user-err-31", "fallback")
 	require.False(t, ok, "non-tag message IDs must not be resolved case-insensitively")
 
-	got, ok := TranslateText("zh-CN", "error.USER-ERR-31", "fallback")
+	got, ok := TranslateText("en-US", "error.USER-ERR-31", "fallback")
 	require.True(t, ok)
 	require.NotEqual(t, "fallback", got)
 }
@@ -92,13 +89,13 @@ func TestTranslateInterfaceTagShowName(t *testing.T) {
 		ShowName string `json:"show_name" i18n:"Tag.I18nKey"`
 	}
 
-	translated := TranslateInterface(repoTag{ShowName: "automotive"}, "zh-CN")
+	translated := TranslateInterface(repoTag{ShowName: "automotive"}, "en-US")
 	got, ok := translated.(repoTag)
 	require.True(t, ok)
-	require.Equal(t, "汽车", got.ShowName)
+	require.Equal(t, "automotive", got.ShowName)
 
 	// Unknown keys keep falling back to the stored value.
-	translated = TranslateInterface(repoTag{ShowName: "no-such-tag"}, "zh-CN")
+	translated = TranslateInterface(repoTag{ShowName: "no-such-tag"}, "en-US")
 	got, ok = translated.(repoTag)
 	require.True(t, ok)
 	require.Equal(t, "no-such-tag", got.ShowName)

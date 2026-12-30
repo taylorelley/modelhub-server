@@ -446,7 +446,7 @@ type AccountInvoiceRecharge struct {
 	RechargeUUID   string `bun:"recharge_uuid,notnull"`
 	UserUUID       string `bun:"user_uuid,notnull"`
 	AmountCents    int64  `bun:"amount_cents,notnull"`
-	Currency       string `bun:"currency,notnull,default:'CNY'"`
+	Currency       string `bun:"currency,notnull,default:'USD'"`
 	OrderNo        string `bun:"order_no,notnull"`
 	RechargeTime   bun.NullTime
 	PaymentChannel string `bun:"payment_channel,notnull,default:''"`
@@ -558,7 +558,7 @@ func (a *accountInvoiceImpl) GetBillingSummary(ctx context.Context, params Billi
 	}
 
 	// Sum all invoices of the user, excluding failed ones. invoice_amount is
-	// stored in yuan.
+	// stored in major currency units.
 	invoicedAmount, err := a.sumInvoicedAmount(ctx, params.UserUUID)
 	if err != nil {
 		return nil, err

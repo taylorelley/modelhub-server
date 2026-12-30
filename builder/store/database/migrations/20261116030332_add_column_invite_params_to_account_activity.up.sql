@@ -15,7 +15,7 @@ ALTER TABLE account_activities ADD COLUMN IF NOT EXISTS reward_release_day   INT
 --bun:split
 
 -- The inviter gift now follows the activity configuration, so keep the reward
--- existing deployments grant today as data: one 80 CNY (8000 cents) token
+-- existing deployments grant today as data: one 80 USD (8000 cents) token
 -- voucher plus one CSGLite month, both valid for 90 days. Deployments that
 -- already configured the inviter activity (1004) are left untouched.
 UPDATE account_activities
@@ -32,7 +32,7 @@ WHERE act_id = 1004
 --bun:split
 
 -- The invitee gift follows its own activity (1003) configuration too, so keep
--- the 99 CNY (9900 cents) reward existing deployments grant today as one token
+-- the 99 USD (9900 cents) reward existing deployments grant today as one token
 -- voucher valid for the configured 90 days. Without this backfill the invitee
 -- activity would configure no gift and every invitee award would be refused.
 UPDATE account_activities

@@ -62,31 +62,28 @@ func TestGenerateMarkdownDoc(t *testing.T) {
 		// This file should appear second in the output due to alphabetical sorting.
 		"error_user.go": {
 			{
-				Code:           101,
-				ConstName:      "ErrUserNotFound",
-				Description:    "The requested user was not found.",
-				Description_ZH: "未找到请求的用户。",
-				FullCode:       "USER-101",
-				Translations:   map[string]string{"en-US": "User not found."},
+				Code:         101,
+				ConstName:    "ErrUserNotFound",
+				Description:  "The requested user was not found.",
+				FullCode:     "USER-101",
+				Translations: map[string]string{"en-US": "User not found."},
 			},
 			{
-				Code:           102,
-				ConstName:      "ErrUserInvalid",
-				Description:    "User data for {userID} is invalid.", // Contains a placeholder
-				Description_ZH: "用户{userID}的数据无效。",
-				FullCode:       "USER-102",
-				Translations:   map[string]string{"en-US": "User data for {userID} is invalid."},
+				Code:         102,
+				ConstName:    "ErrUserInvalid",
+				Description:  "User data for {userID} is invalid.", // Contains a placeholder
+				FullCode:     "USER-102",
+				Translations: map[string]string{"en-US": "User data for {userID} is invalid."},
 			},
 		},
 		// This file should appear first.
 		"error_auth.go": {
 			{
-				Code:           201,
-				ConstName:      "ErrAuthTokenExpired",
-				Description:    "Authentication token has expired.",
-				Description_ZH: "", // Empty Chinese description to test fallback
-				FullCode:       "AUTH-201",
-				Translations:   map[string]string{"en-US": "Token expired."},
+				Code:         201,
+				ConstName:    "ErrAuthTokenExpired",
+				Description:  "Authentication token has expired.",
+				FullCode:     "AUTH-201",
+				Translations: map[string]string{"en-US": "Token expired."},
 			},
 		},
 		"error_empty.go": {}, // This file should be ignored in the output.
@@ -100,7 +97,7 @@ func TestGenerateMarkdownDoc(t *testing.T) {
 		expectedOutput string
 	}{
 		{
-			name:        "English Documentation Generation",
+			name:        "Documentation Generation",
 			infosByFile: sampleInfos,
 			config: MarkdownConfig{
 				Title:         "# Error Codes",
@@ -111,7 +108,6 @@ func TestGenerateMarkdownDoc(t *testing.T) {
 					"ConstantName": "Constant Name",
 					"Description":  "Description",
 				},
-				Lang: "en",
 			},
 			expectedOutput: buildExpectedOutput(
 				"# Error Codes\n\n",
@@ -136,48 +132,11 @@ func TestGenerateMarkdownDoc(t *testing.T) {
 			),
 		},
 		{
-			name:        "Chinese Documentation Generation with Fallback",
-			infosByFile: sampleInfos,
-			config: MarkdownConfig{
-				Title:         "# 错误代码",
-				IntroText:     "这是一个错误代码列表。",
-				ChapterFormat: "## %s 错误",
-				DetailLabels: map[string]string{
-					"FullCode":     "错误代码",
-					"ConstantName": "常量名",
-					"Description":  "描述",
-				},
-				Lang: "zh",
-			},
-			expectedOutput: buildExpectedOutput(
-				"# 错误代码\n\n",
-				"这是一个错误代码列表。\n\n",
-				// Chapter 1: Auth
-				"## Auth 错误\n\n",
-				"### `AUTH-201`\n\n",
-				"- **错误代码:** `AUTH-201`\n",
-				"- **常量名:** `ErrAuthTokenExpired`\n",
-				"- **描述:** Authentication token has expired.\n\n", // Fallback to English description
-				// Chapter 2: User
-				"## User 错误\n\n",
-				"### `USER-101`\n\n",
-				"- **错误代码:** `USER-101`\n",
-				"- **常量名:** `ErrUserNotFound`\n",
-				"- **描述:** 未找到请求的用户。\n", // Using Chinese description
-				"\n---\n\n",
-				"### `USER-102`\n\n",
-				"- **错误代码:** `USER-102`\n",
-				"- **常量名:** `ErrUserInvalid`\n",
-				"- **描述:** 用户`{userID}`的数据无效。\n\n", // Chinese description with formatted placeholder
-			),
-		},
-		{
 			name:        "Empty Input Data",
 			infosByFile: map[string][]ErrorInfo{},
 			config: MarkdownConfig{
 				Title:     "# Empty Test",
 				IntroText: "No errors to show.",
-				Lang:      "en",
 			},
 			expectedOutput: "# Empty Test\n\nNo errors to show.\n\n",
 		},

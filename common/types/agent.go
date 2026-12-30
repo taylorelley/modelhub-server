@@ -1120,7 +1120,7 @@ type AgentMCPServerListItem struct {
 	BuiltIn      bool           `json:"built_in"`
 	NeedInstall  bool           `json:"need_install"`
 	Installed    bool           `json:"installed"`
-	Status       string         `json:"status,omitempty"` // Connection status: 'connected'，'error'
+	Status       string         `json:"status,omitempty"` // Connection status: 'connected', 'error'
 	Capabilities map[string]any `json:"capabilities,omitempty"`
 	IsPinned     bool           `json:"is_pinned"` // Whether the MCP server is pinned by the user
 	CreatedAt    time.Time      `json:"created_at"`

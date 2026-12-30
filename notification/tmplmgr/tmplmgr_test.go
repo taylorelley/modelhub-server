@@ -424,16 +424,6 @@ func TestTemplateManager_Format_AssetManagementEmailTemplate_DifferentLanguages(
 			expectedTitle:   "[model] Created",
 			expectedContent: "[testuser/awesome-model] created successfully.",
 		},
-		{
-			language:        "zh-CN",
-			expectedTitle:   "[model] 已创建",
-			expectedContent: "[testuser/awesome-model] 创建成功。",
-		},
-		{
-			language:        "zh-HK",
-			expectedTitle:   "[model] 已創建",
-			expectedContent: "[testuser/awesome-model] 創建成功。",
-		},
 	}
 
 	data := map[string]any{

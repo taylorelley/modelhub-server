@@ -9,7 +9,8 @@ import (
 )
 
 var (
-	phoneRegex = regexp.MustCompile(`^1[3-9]\d{9}$`)
+	// An international number, with optional "+" and separators.
+	phoneRegex = regexp.MustCompile(`^\+?(?:[ ().-]{0,2}\d){6,15}$`)
 )
 
 func OptionalDateFormat(fl validator.FieldLevel) bool {

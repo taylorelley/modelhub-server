@@ -43,7 +43,7 @@ var AutoHubNewUser = ActivityReq{
 
 var InviteeCredit = ActivityReq{
 	ID:     1003,
-	Value:  0,  // 0 CNY, can be updated by config
+	Value:  0,  // 0 USD, can be updated by config
 	OpUID:  "", // fill in user name
 	OpDesc: "present credit to invitee",
 	// ValidDuration:   90 * 24 * time.Hour, // 90 days
@@ -52,7 +52,7 @@ var InviteeCredit = ActivityReq{
 
 var InviterCredit = ActivityReq{
 	ID:     1004,
-	Value:  0,  // 0 CNY, can be updated by config
+	Value:  0,  // 0 USD, can be updated by config
 	OpUID:  "", // fill in user name
 	OpDesc: "present credit to inviter",
 	// ValidDuration:   90 * 24 * time.Hour, // 90 days

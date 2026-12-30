@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS edge_serving_settlements (
     amount BIGINT NOT NULL DEFAULT 0,
     owner_amount BIGINT NOT NULL,
     platform_amount BIGINT NOT NULL DEFAULT 0,
-    currency VARCHAR(16) NOT NULL DEFAULT 'CNY',
+    currency VARCHAR(16) NOT NULL DEFAULT 'USD',
     status VARCHAR(20) NOT NULL DEFAULT 'settled',
     reference VARCHAR(255) NOT NULL DEFAULT '',
     note TEXT NOT NULL DEFAULT '',
