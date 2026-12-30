@@ -21,12 +21,7 @@ access_token = os.environ.get("ACCESS_TOKEN", "")
 if not upload_via_gateway:
     from minio import Minio
     from minio.error import S3Error
-    import oss2
-    if endpoint.find("aliyuncs.com") == -1:
-        client = Minio(endpoint, access_key=access_key_id, secret_key=access_key_secret, secure=s3_ssl_enabled)
-    else:
-        auth = oss2.Auth(access_key_id, access_key_secret)
-        bucket = oss2.Bucket(auth, endpoint, bucket_name)
+    client = Minio(endpoint, access_key=access_key_id, secret_key=access_key_secret, secure=s3_ssl_enabled)
 
 
 def generate_file_name(name):
@@ -52,11 +47,6 @@ def upload_to_minio(object_name, location_file):
     client.fput_object(
         bucket_name, object_name, location_file,
     )
-
-
-def upload_to_ali(object_name, location_file):
-    # Upload the file, renaming it in the process
-    bucket.put_object_from_file(object_name, location_file)
 
 
 def upload_via_gateway_func(object_name, location_file):
@@ -86,13 +76,9 @@ def upload(files):
     else:
         schema = "https" if s3_ssl_enabled else "http"
         def upload_fn(object_name, location_file):
-            if endpoint.find("aliyuncs.com") != -1:
-                upload_to_ali(object_name, location_file)
-                return f"https://{bucket_name}.{endpoint}/{object_name}"
-            else:
-                upload_to_minio(object_name, location_file)
-                return f"{schema}://{endpoint}/{bucket_name}/{object_name}"
-        print("Using direct S3/OSS upload")
+            upload_to_minio(object_name, location_file)
+            return f"{schema}://{endpoint}/{bucket_name}/{object_name}"
+        print("Using direct S3 upload")
 
     for file in files.split(','):
         suffix = Path(file).suffix
@@ -152,7 +138,6 @@ def run_of(runs, report_path):
 column = [
     {
         "title": {
-            "zh-CN": "数据集",
             "en-US": "Dataset"
         },
         "width": 220,
@@ -161,7 +146,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "指标",
             "en-US": "Metric"
         },
         "width": 130,
@@ -170,7 +154,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "模式",
             "en-US": "Mode"
         },
         "width": 100,
@@ -179,7 +162,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "模型",
             "en-US": "Model"
         },
         "width": 220,
@@ -188,7 +170,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "版本",
             "en-US": "Revision"
         },
         "width": 120,
@@ -197,7 +178,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "评分",
             "en-US": "Score"
         },
         "width": 100,

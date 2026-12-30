@@ -15,25 +15,20 @@ s3_ssl_enabled = json.loads(os.environ.get("S3_SSL_ENABLED", "false"))
 
 # Gateway upload configuration
 # When UPLOAD_VIA_GATEWAY=true, files are uploaded through the csghub-server
-# storageGateway proxy endpoint instead of direct S3/OSS access.
+# storageGateway proxy endpoint instead of direct S3 access.
 # GATEWAY_URL is read from STARHUB_SERVER_PUBLIC_DOMAIN (the csghub-server
 # public domain configured in config.go APIServer.PublicDomain).
 upload_via_gateway = os.environ.get("UPLOAD_VIA_GATEWAY", "false").lower() == "true"
 gateway_url = os.environ.get("STARHUB_SERVER_PUBLIC_DOMAIN", "").rstrip("/")
 access_token = os.environ.get("ACCESS_TOKEN", "")
 
-# Initialize S3/OSS clients only when not using gateway mode.
+# Initialize S3 clients only when not using gateway mode.
 # In gateway mode, S3_ACCESS_ID/SECRET are not injected into the container,
 # so os.environ.get returns empty strings — this is expected.
 if not upload_via_gateway:
     from minio import Minio
     from minio.error import S3Error
-    import oss2
-    if endpoint.find("aliyuncs.com") == -1:
-        client = Minio(endpoint, access_key=access_key_id, secret_key=access_key_secret, secure=s3_ssl_enabled)
-    else:
-        auth = oss2.Auth(access_key_id, access_key_secret)
-        bucket = oss2.Bucket(auth, endpoint, bucket_name)
+    client = Minio(endpoint, access_key=access_key_id, secret_key=access_key_secret, secure=s3_ssl_enabled)
 
 
 def generate_file_name(name):
@@ -61,25 +56,15 @@ def upload_to_minio(object_name, location_file):
     )
 
 
-def upload_to_ali(object_name, location_file):
-    # Upload the file, renaming it in the process
-    bucket.put_object_from_file(object_name, location_file)
-
-
 def upload_direct(object_name, location_file):
-    """Upload file directly to S3/OSS using S3 credentials.
+    """Upload file directly to S3 using S3 credentials.
 
     This is the original upload logic. The returned URL points
-    directly to the S3/OSS endpoint.
+    directly to the S3 endpoint.
     """
     schema = "https" if s3_ssl_enabled else "http"
-    if endpoint.find("aliyuncs.com") != -1:
-        upload_to_ali(object_name, location_file)
-        file_url = f"https://{bucket_name}.{endpoint}/{object_name}"
-    else:
-        upload_to_minio(object_name, location_file)
-        file_url = f"{schema}://{endpoint}/{bucket_name}/{object_name}"
-    return file_url
+    upload_to_minio(object_name, location_file)
+    return f"{schema}://{endpoint}/{bucket_name}/{object_name}"
 
 
 def upload_via_gateway_func(object_name, location_file):
@@ -87,7 +72,7 @@ def upload_via_gateway_func(object_name, location_file):
 
     Uses the proxy-mode PUT endpoint (PUT /api/v1/storage/{bucket}/{key}).
     Authentication is via the user's ACCESS_TOKEN (Bearer).
-    The gateway forwards the file to S3/OSS using its own S3 credentials.
+    The gateway forwards the file to S3 using its own S3 credentials.
     The returned URL points to the gateway endpoint so downloads also
     go through the gateway (proxy-mode GET, no auth required).
     """
@@ -130,7 +115,7 @@ def upload(files):
         print("Using storageGateway proxy mode for upload")
     else:
         upload_fn = upload_direct
-        print("Using direct S3/OSS upload")
+        print("Using direct S3 upload")
 
     for file in files.split(','):
         suffix = Path(file).suffix
@@ -190,7 +175,6 @@ def report_score(report):
 column = [
     {
         "title": {
-            "zh-CN": "数据集",
             "en-US": "Dataset"
         },
         "width": 220,
@@ -199,7 +183,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "指标",
             "en-US": "Metric"
         },
         "width": 130,
@@ -208,7 +191,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "模型仓库",
             "en-US": "Repository"
         },
         "width": 260,
@@ -217,7 +199,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "模型",
             "en-US": "Model"
         },
         "width": 220,
@@ -226,7 +207,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "版本",
             "en-US": "Revision"
         },
         "width": 120,
@@ -235,7 +215,6 @@ column = [
     },
     {
         "title": {
-            "zh-CN": "评分",
             "en-US": "Score"
         },
         "width": 100,

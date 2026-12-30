@@ -31,19 +31,19 @@ resources:
     profile_storage:
       provider: postgres
       config:
-        host: postgres
+        host: memmachine_postgres
         port: 5432
         user: memmachine
-        password: memmachine_password
+        password: _MEMMACHINE_DB_PASSWORD
         db_name: memmachine
         pool_size: 5
         max_overflow: 10
     graph_storage:
       provider: neo4j
       config:
-        uri: 'bolt://neo4j:7687'
+        uri: 'bolt://memmachine_neo4j:7687'
         username: neo4j
-        password: neo4j_password
+        password: _NEO4J_PASSWORD
         max_connection_pool_size: 100
         connection_acquisition_timeout: 60.0
         range_index_creation_threshold: 10000
@@ -53,7 +53,7 @@ resources:
       provider: openai
       config:
         model: "text-embedding-3-small"
-        api_key: <YOUR_API_KEY>
+        api_key: _OPENAI_API_KEY
         base_url: "https://api.openai.com/v1"
         dimensions: 1536
 
@@ -62,7 +62,7 @@ resources:
       provider: openai-chat-completions
       config:
         model: "gpt-5-mini"
-        api_key: <YOUR_API_KEY>
+        api_key: _OPENAI_API_KEY
         base_url: "https://api.openai.com/v1"
 
   rerankers:

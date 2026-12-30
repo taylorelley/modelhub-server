@@ -1,7 +1,6 @@
 FROM rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-LABEL maintainer="opencsg"
 
 ARG LONGCAT_COMMIT=6b3f4b8582a8bc3f20f795735f5383716c4ba794
 ARG FLASH_ATTN_COMMIT=b02b07e1a10238fe12831b80a8937ed59b1353a5
@@ -11,15 +10,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     FLASH_ATTENTION_TRITON_AMD_ENABLE=TRUE \
     AITER_TRITON_ONLY=1
 
-RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \
-      if [ -f "$sourceFile" ]; then \
-        sed -i \
-          -e 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-          -e 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-          -e '/repo.radeon.com\/rocm\/apt/s|^|# |' \
-          "$sourceFile"; \
-      fi; \
-    done && \
+RUN sed -i '/repo.radeon.com\/rocm\/apt/s|^|# |' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true; \
     apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     dumb-init \
@@ -52,7 +43,7 @@ RUN cd /opt/LongCat-Video && \
     sed -e '/^sympy==/d' -e '/^nvidia-ml-py==/d' -e '/^libsndfile1==/d' -e '/^tritonserverclient==/d' requirements_avatar.txt > /tmp/requirements-avatar.txt && \
     python -c "import torch; print('torch==' + torch.__version__.split('+', 1)[0])" > /tmp/torch-constraints.txt && \
     pip install --constraint /tmp/torch-constraints.txt -r /tmp/requirements.txt -r /tmp/requirements-avatar.txt \
-      "tritonclient[all]==2.64.0" fastapi "uvicorn[standard]" python-multipart csghub-sdk==0.7.10 minio oss2 && \
+      "tritonclient[all]==2.64.0" fastapi "uvicorn[standard]" python-multipart csghub-sdk==0.7.10 minio && \
     python -c "import flash_attn, torch; assert torch.version.hip; assert torch.__version__.startswith('2.10.0')"
 
 COPY ./longcat-video/ /etc/csghub/

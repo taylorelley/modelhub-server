@@ -6,11 +6,10 @@ RUN apt-get update && apt-get install -y \
     unzip dumb-init
 # alias python='python3'
 RUN ln -s /usr/bin/python3 /usr/bin/python
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple/ && \
-    pip install --no-cache-dir \
+RUN pip install --no-cache-dir \
     torch==2.4.0 torchvision==0.19.0 torchaudio==2.4.0 \
     packaging ninja cpufeature numpy csghub-sdk
-RUN pip install https://git-devops.opencsg.com/opensource/public_files/-/raw/main/flash_attn-2.7.4.post1+cu12torch2.4cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+RUN pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.4cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
 
 WORKDIR /etc/csghub/
 #download ktransformers with ISA

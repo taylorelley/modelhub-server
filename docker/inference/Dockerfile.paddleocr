@@ -1,7 +1,6 @@
-FROM docker.m.daocloud.io/pytorch/pytorch:2.9.1-cuda12.8-cudnn9-devel AS paddleocr-base
+FROM docker.io/pytorch/pytorch:2.9.1-cuda12.8-cudnn9-devel AS paddleocr-base
 SHELL ["/bin/bash", "-c"]
 
-LABEL maintainer="opencsg"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -19,10 +18,8 @@ WORKDIR /etc/csghub
 # huggingface-hub pinned <1.0: hf_hub 1.x snapshot_download lists files via the
 # /tree API, which CSGHub's /hf endpoint does not implement (0.x uses
 # model_info + siblings, which works).
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
-    pip install --no-cache-dir paddlepaddle-gpu==3.3.1 \
-        -i https://www.paddlepaddle.org.cn/packages/stable/cu126/ \
-        --extra-index-url https://mirrors.aliyun.com/pypi/simple && \
+RUN pip install --no-cache-dir paddlepaddle-gpu==3.3.1 \
+        -i https://www.paddlepaddle.org.cn/packages/stable/cu126/ && \
     pip install --no-cache-dir "paddleocr[doc-parser]==3.7.0" "paddlex[serving]==3.7.2" csghub-sdk==0.7.10 \
         huggingface-hub==0.36.2
 # paddlepaddle-gpu==3.3.1 downgrades nvidia-nccl-cu12 to 2.25.1, but torch 2.9.1

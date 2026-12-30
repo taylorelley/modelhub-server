@@ -2,7 +2,7 @@
 bin_dir = "/usr/local/bin"
 
 # Optional if socket_path is set. TCP address for Gitaly to listen on. This is insecure (unencrypted connection).
-listen_addr = "0.0.0.0:9999"
+listen_addr = "0.0.0.0:8075"
 
 [git]
 use_bundled_binaries = true
@@ -15,7 +15,7 @@ value = "false"
 # Gitaly rejects requests that do not contain the authentication token in their headers.
 # Authentication is disabled when the token setting is absent or an empty string.
 [auth]
-token = 'abc123secret'
+token = '_GITALY_TOKEN'
 
 [[storage]]
 # The name of the storage
@@ -32,11 +32,10 @@ sentry_environment = ""
 # Gitaly must connect to the GitLab application to perform access checks when a user performs a change.
 [gitlab]
 # URL of the GitLab server.
-# Update the following url to point to your csghub server IP or domain name
-url = "http://www.csghub-server.com:8080"
+url = "http://api:8080"
 
 # Secret token used to authenticate with GitLab.
-secret = "signing-key"
+secret = "_GITLAB_SHELL_SECRET"
 
 [gitlab.http-settings]
 self_signed_cert = false

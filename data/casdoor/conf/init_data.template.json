@@ -1,0 +1,455 @@
+{
+  "organizations": [
+    {
+      "owner": "admin",
+      "name": "ModelHub",
+      "displayName": "ModelHub",
+      "websiteUrl": "_SERVER_PROTOCOL://_SERVER_DOMAIN:_SERVER_PORT",
+      "favicon": "_PORTAL_URL/images/favicon.ico",
+      "logo": "_PORTAL_URL/images/modelhub_logo.svg",
+      "passwordType": "bcrypt",
+      "passwordSalt": "",
+      "passwordOptions": [
+        "AtLeast8",
+        "Aa123",
+        "SpecialChar"
+      ],
+      "countryCodes": [
+        "US",
+        "GB",
+        "CA",
+        "AU",
+        "NZ",
+        "IE",
+        "DE",
+        "FR",
+        "ES",
+        "IT",
+        "NL",
+        "SE"
+      ],
+      "defaultAvatar": "_PORTAL_URL/images/default_avatar.svg",
+      "defaultApplication": "ModelHub",
+      "tags": [],
+      "languages": [
+        "en"
+      ],
+      "themeData": {
+        "themeType": "default",
+        "colorPrimary": "#3250BD",
+        "borderRadius": 6,
+        "isCompact": false,
+        "isEnabled": true
+      },
+      "masterPassword": "",
+      "defaultPassword": "",
+      "initScore": 2000,
+      "enableSoftDeletion": true,
+      "isProfilePublic": true,
+      "mfaItems": [],
+      "useEmailAsUsername": false,
+      "enableTour": false,
+      "accountItems": [
+        {
+          "name": "Organization",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Admin",
+          "regex": ""
+        },
+        {
+          "name": "ID",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Immutable",
+          "regex": ""
+        },
+        {
+          "name": "Name",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Admin",
+          "regex": ""
+        },
+        {
+          "name": "Display name",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Self",
+          "regex": ""
+        },
+        {
+          "name": "Avatar",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Self",
+          "regex": ""
+        },
+        {
+          "name": "User type",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Admin",
+          "regex": ""
+        },
+        {
+          "name": "Password",
+          "visible": true,
+          "viewRule": "Self",
+          "modifyRule": "Self",
+          "regex": ""
+        },
+        {
+          "name": "Email",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Self",
+          "regex": ""
+        },
+        {
+          "name": "Phone",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Self",
+          "regex": ""
+        },
+        {
+          "name": "Country/Region",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Self",
+          "regex": ""
+        },
+        {
+          "name": "Location",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Self",
+          "regex": ""
+        },
+        {
+          "name": "Address",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Self",
+          "regex": ""
+        },
+        {
+          "name": "Language",
+          "visible": true,
+          "viewRule": "Public",
+          "modifyRule": "Admin",
+          "regex": ""
+        },
+        {
+          "name": "Is admin",
+          "visible": true,
+          "viewRule": "Admin",
+          "modifyRule": "Admin",
+          "regex": ""
+        }
+      ]
+    }
+  ],
+  "applications": [
+    {
+      "owner": "admin",
+      "name": "ModelHub",
+      "displayName": "ModelHub",
+      "logo": "_PORTAL_URL/images/modelhub_logo.svg",
+      "homepageUrl": "_SERVER_PROTOCOL://_SERVER_DOMAIN:_SERVER_PORT",
+      "organization": "ModelHub",
+      "cert": "modelhub-cert",
+      "enablePassword": true,
+      "enableSignUp": true,
+      "enableSigninSession": false,
+      "enableAutoSignin": false,
+      "enableCodeSignin": false,
+      "enableSamlCompress": false,
+      "enableSamlC14n10": false,
+      "enableSamlPostBinding": false,
+      "enableWebAuthn": false,
+      "enableLinkWithEmail": true,
+      "orgChoiceMode": "Select",
+      "samlReplyUrl": "",
+      "clientId": "_CASDOOR_CLIENT_ID",
+      "clientSecret": "_CASDOOR_CLIENT_SECRET",
+      "providers": [
+        {
+          "owner": "",
+          "name": "Email_Provider",
+          "canSignUp": true,
+          "canSignIn": true,
+          "canUnlink": true,
+          "prompted": false,
+          "rule": "all"
+        },
+        {
+          "owner": "",
+          "name": "Captcha_Provider",
+          "canSignUp": true,
+          "canSignIn": true,
+          "canUnlink": true,
+          "prompted": false,
+          "rule": "None"
+        }
+      ],
+      "signinMethods": [
+        {
+          "name": "Password",
+          "displayName": "Password",
+          "rule": "All"
+        }
+      ],
+      "signupItems": [
+        {
+          "name": "ID",
+          "visible": false,
+          "required": true,
+          "prompted": false,
+          "label": "",
+          "placeholder": "",
+          "regex": "",
+          "rule": "Random"
+        },
+        {
+          "name": "Username",
+          "visible": true,
+          "required": true,
+          "prompted": false,
+          "label": "",
+          "placeholder": "",
+          "regex": "",
+          "rule": "None"
+        },
+        {
+          "name": "Display name",
+          "visible": true,
+          "required": true,
+          "prompted": false,
+          "label": "",
+          "placeholder": "",
+          "regex": "",
+          "rule": "None"
+        },
+        {
+          "name": "Password",
+          "visible": true,
+          "required": true,
+          "prompted": false,
+          "label": "",
+          "placeholder": "",
+          "regex": "",
+          "rule": "None"
+        },
+        {
+          "name": "Confirm password",
+          "visible": true,
+          "required": true,
+          "prompted": false,
+          "label": "",
+          "placeholder": "",
+          "regex": "",
+          "rule": "None"
+        },
+        {
+          "name": "Email",
+          "visible": true,
+          "required": true,
+          "prompted": false,
+          "label": "",
+          "placeholder": "",
+          "regex": "",
+          "rule": "No verification"
+        },
+        {
+          "name": "Agreement",
+          "visible": false,
+          "required": false,
+          "prompted": false,
+          "label": "",
+          "placeholder": "",
+          "regex": "",
+          "rule": "None"
+        }
+      ],
+      "signinItems": [
+        {
+          "name": "Back button",
+          "visible": false,
+          "label": "\n<style>\n  .back-button {\n      top: 65px;\n      left: 15px;\n      position: absolute;\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Languages",
+          "visible": true,
+          "label": "\n<style>\n  .login-languages {\n      top: 55px;\n      right: 5px;\n      position: absolute;\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Logo",
+          "visible": true,
+          "label": "\n<style>\n  .login-logo-box {\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Signin methods",
+          "visible": true,
+          "label": "\n<style>\n  .signin-methods {\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Username",
+          "visible": true,
+          "label": "\n<style>\n  .login-username {\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Password",
+          "visible": true,
+          "label": "\n<style>\n  .login-password {\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Agreement",
+          "visible": true,
+          "label": "\n<style>\n  .login-agreement {\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Forgot password?",
+          "visible": true,
+          "label": "\n<style>\n  .login-forget-password {\n    display: inline-flex;\n    justify-content: space-between;\n    width: 320px;\n    margin-bottom: 25px;\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Login button",
+          "visible": true,
+          "label": "\n<style>\n  .login-button-box {\n    margin-bottom: 5px;\n  }\n  .login-button {\n    width: 100%;\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Signup link",
+          "visible": true,
+          "label": "\n<style>\n  .login-signup-link {\n    margin-bottom: 24px;\n    display: flex;\n    justify-content: end;\n}\n</style>\n",
+          "placeholder": "",
+          "rule": "None",
+          "isCustom": false
+        },
+        {
+          "name": "Providers",
+          "visible": true,
+          "label": "\n<style>\n  .provider-img {\n      width: 30px;\n      margin: 5px;\n  }\n  .provider-big-img {\n      margin-bottom: 10px;\n  }\n</style>\n",
+          "placeholder": "",
+          "rule": "small",
+          "isCustom": false
+        }
+      ],
+      "grantTypes": [
+        "authorization_code",
+        "id_token"
+      ],
+      "redirectUris": [
+        "_SERVER_PROTOCOL://_SERVER_DOMAIN:_SERVER_PORT/api/v1/callback/casdoor"
+      ],
+      "tokenFormat": "JWT",
+      "tokenFields": [],
+      "expireInHours": 168,
+      "refreshExpireInHours": 168,
+      "themeData": {
+        "themeType": "default",
+        "colorPrimary": "#3250BD",
+        "borderRadius": 6,
+        "isCompact": false,
+        "isEnabled": true
+      },
+      "footerHtml": "ModelHub",
+      "formCSS": "",
+      "formOffset": 2,
+      "formSideHtml": "",
+      "failedSigninLimit": 5,
+      "failedSigninFrozenTime": 15
+    }
+  ],
+  "certs": [
+    {
+      "owner": "admin",
+      "name": "modelhub-cert",
+      "displayName": "ModelHub Cert",
+      "scope": "JWT",
+      "type": "x509",
+      "cryptoAlgorithm": "RS256",
+      "bitSize": 4096,
+      "expireInYears": 20,
+      "certificate": "_CASDOOR_CERTIFICATE",
+      "privateKey": "_CASDOOR_PRIVATE_KEY"
+    }
+  ],
+  "users": [
+    {
+      "owner": "ModelHub",
+      "name": "root",
+      "password": "_ADMIN_PASSWORD_HASH",
+      "passwordSalt": "",
+      "passwordType": "bcrypt",
+      "displayName": "root",
+      "email": "root@example.com",
+      "type": "normal-user",
+      "avatar": "_PORTAL_URL/images/default_avatar.svg",
+      "isAdmin": true,
+      "signupApplication": "ModelHub"
+    }
+  ],
+  "providers": [
+    {
+      "owner": "admin",
+      "name": "Captcha_Provider",
+      "displayName": "Captcha Provider",
+      "category": "Captcha",
+      "type": "Default"
+    },
+    {
+      "owner": "admin",
+      "name": "Email_Provider",
+      "displayName": "Email Provider",
+      "category": "Email",
+      "type": "Default",
+      "method": "POST",
+      "clientId": "",
+      "clientSecret": "",
+      "clientId2": "",
+      "clientSecret2": "",
+      "userMapping": {
+        "avatarUrl": "avatarUrl",
+        "displayName": "displayName",
+        "email": "email",
+        "id": "id",
+        "username": "username"
+      },
+      "host": "",
+      "port": 465,
+      "disableSsl": false,
+      "title": "ModelHub verification code",
+      "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Verification Code Email</title>\n<style>body { font-family: Arial, sans-serif; } .email-container { width: 600px; margin: 0 auto; } .header { text-align: center; } .code { font-size: 24px; margin: 20px 0; text-align: center; } .footer { font-size: 12px; text-align: center; margin-top: 50px; } .footer a { color: #000; text-decoration: none; } .center { text-align: center; } .center a { text-decoration: none; color: #1C8B7F; }</style>\n</head>\n<body>\n<div class=\"email-container\">\n  <div class=\"header\">\n    <img src=\"_PORTAL_URL/images/modelhub_logo.svg\" alt=\"ModelHub\" width=\"300\">\n  </div>\n    <p><strong>%{user.friendlyName}</strong>, here is your verification code</p>\n    <p>It is valid for 5 minutes.</p>\n    <div class=\"code\">\n        %s\n    </div>\n  </div>\n</body>\n</html>",
+      "enableSignAuthnRequest": false
+    }
+  ]
+}

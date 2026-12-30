@@ -1,4 +1,4 @@
-FROM docker.1ms.run/fishaudio/fish-speech:server-cuda
+FROM docker.io/fishaudio/fish-speech:server-cuda
 
 USER root
 RUN apt-get update && \
@@ -8,16 +8,13 @@ RUN apt-get update && \
 # Install directly into the virtual environment to avoid uv sync delays
 USER 1000:1000
 WORKDIR /app
-RUN uv pip install --index-url https://mirrors.aliyun.com/pypi/simple --no-cache-dir csghub-sdk==0.7.10
+RUN uv pip install --no-cache-dir csghub-sdk==0.7.10
 
 USER root
 COPY ./fishaudio/ /etc/csghub/
 RUN chmod +x /etc/csghub/*.sh
 
 WORKDIR /workspace/
-RUN curl -L -o references.tar.gz https://git-devops.opencsg.com/opensource/public_files/-/raw/main/references.tar.gz && \
-    tar -xzf references.tar.gz && \
-    rm references.tar.gz
 ENV HUGGINGFACE_HUB_CACHE=/workspace/ \
     HF_HUB_ENABLE_HF_TRANSFER=0
 ENV PORT=8000

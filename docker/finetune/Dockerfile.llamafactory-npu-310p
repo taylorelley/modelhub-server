@@ -7,7 +7,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV SHELL=/bin/bash
 ENV JUPYTERHUB_SERVICE_PREFIX=/proxy/
 ENV GRADIO_ROOT_PATH=/proxy/7860/
-ENV TZ=Asia/Shanghai
+ENV TZ=UTC
 ENV NCCL_IB_DISABLE=1 NCCL_P2P_DISABLE=1
 ENV HF_HOME=/workspace/.cache
 
@@ -32,14 +32,13 @@ RUN apt-get install -y tzdata \
 
 # alias python='python3'
 #RUN ln -s /usr/bin/python3 /usr/bin/python
-RUN pip config set global.index-url https://mirrors.huaweicloud.com/repository/pypi/simple
 
 # Install the appropriate torch version
 RUN pip install --no-cache-dir jupyterlab jupyter-server-proxy==4.2.0
 
 # Set the working directory
 WORKDIR /etc/csghub
-RUN git clone https://gitee.com/xzgan/LLaMA-Factory.git --branch v0.9.5 --single-branch
+RUN git clone https://github.com/hiyouga/LLaMA-Factory.git --branch v0.9.5 --single-branch
 
 # Install the build and Ascend dependencies provided by LLaMA-Factory v0.9.5.
 # torch-npu x86_64 wheels require the torch +cpu build, which is only published
@@ -88,7 +87,7 @@ RUN mkdir -p /var/log/supervisord && \
 	echo '{"codeCellConfig":{"lineNumbers":true }}' > /root/.jupyter/lab/user-settings/@jupyterlab/notebook-extension/tracker.jupyterlab-settings
 
 #fix gradio proxy issue
-RUN pip install https://git-devops.opencsg.com/opensource/gradio/-/raw/main/gradio-5.31.0-py3-none-any.whl --force-reinstall --no-deps
+RUN pip install gradio==5.31.0 --force-reinstall --no-deps
 # Create a working directory
 WORKDIR /workspace/
 ENTRYPOINT ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

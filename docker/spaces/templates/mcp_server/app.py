@@ -1,17 +1,21 @@
+import os
+
 import requests
 from mcp.server.fastmcp import FastMCP
+
+HUB_URL = os.environ.get("HUB_URL", "http://localhost:8080").rstrip("/")
 
 mcp = FastMCP(name="Echo", host="0.0.0.0", port=8000, log_level="INFO")
 
 @mcp.resource(uri="datasource://sites", description="List supported websites")
 def get_sources() -> str:
     """List supported websites"""
-    return f"https://www.opencsg.com"
+    return HUB_URL
 
 @mcp.tool(name="top_models", description="List the most popular models")
 def top_models(num: int) -> str:
     """List the most popular models"""
-    resp = requests.get(f"https://hub.opencsg.com/api/v1/models?page=1&per={num}&search=&sort=most_download")
+    resp = requests.get(f"{HUB_URL}/api/v1/models?page=1&per={num}&search=&sort=most_download")
     data = resp.json()
     models = []
     for model in data['data']:

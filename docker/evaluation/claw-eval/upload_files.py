@@ -16,13 +16,8 @@ gateway_url = os.environ.get("STARHUB_SERVER_PUBLIC_DOMAIN", "").rstrip("/")
 access_token = os.environ.get("ACCESS_TOKEN", "")
 
 if not upload_via_gateway:
-    import oss2
     from minio import Minio
-    if endpoint.find("aliyuncs.com") == -1:
-        client = Minio(endpoint, access_key=access_key_id, secret_key=access_key_secret, secure=s3_ssl_enabled)
-    else:
-        auth = oss2.Auth(access_key_id, access_key_secret)
-        bucket = oss2.Bucket(auth, endpoint, bucket_name)
+    client = Minio(endpoint, access_key=access_key_id, secret_key=access_key_secret, secure=s3_ssl_enabled)
 
 
 def generate_file_name(name: str) -> str:
@@ -35,10 +30,6 @@ def upload_to_minio(object_name: str, location_file: str) -> None:
     if not found:
         client.make_bucket(bucket_name)
     client.fput_object(bucket_name, object_name, location_file)
-
-
-def upload_to_ali(object_name: str, location_file: str) -> None:
-    bucket.put_object_from_file(object_name, location_file)
 
 
 def upload_via_gateway_func(object_name: str, location_file: str) -> str:
@@ -67,13 +58,9 @@ def upload(files: str) -> None:
     else:
         schema = "https" if s3_ssl_enabled else "http"
         def upload_fn(object_name, location_file):
-            if endpoint.find("aliyuncs.com") != -1:
-                upload_to_ali(object_name, location_file)
-                return f"https://{bucket_name}.{endpoint}/{object_name}"
-            else:
-                upload_to_minio(object_name, location_file)
-                return f"{schema}://{endpoint}/{bucket_name}/{object_name}"
-        print("Using direct S3/OSS upload")
+            upload_to_minio(object_name, location_file)
+            return f"{schema}://{endpoint}/{bucket_name}/{object_name}"
+        print("Using direct S3 upload")
 
     base_name = generate_file_name("claw_eval_result")
     for file in files.split(","):

@@ -172,30 +172,21 @@ def _object_download_url(object_key: str) -> str:
     endpoint_host = _s3_endpoint_host()
     encoded_key = quote(object_key, safe="/")
     scheme = "https" if S3_SSL_ENABLED else "http"
-    if "aliyuncs.com" in endpoint_host:
-        return f"{scheme}://{S3_BUCKET}.{endpoint_host}/{encoded_key}"
     return f"{scheme}://{endpoint_host}/{quote(S3_BUCKET, safe='')}/{encoded_key}"
 
 
 def _upload_video(path: Path, task_id: str) -> tuple[str, str]:
     object_key = f"aigateway/generated/videos/{task_id}.mp4"
     endpoint_host = _s3_endpoint_host()
-    if "aliyuncs.com" in endpoint_host:
-        import oss2
+    from minio import Minio
 
-        endpoint = f"{'https' if S3_SSL_ENABLED else 'http'}://{endpoint_host}"
-        bucket = oss2.Bucket(oss2.Auth(S3_ACCESS_ID, S3_ACCESS_SECRET), endpoint, S3_BUCKET)
-        bucket.put_object_from_file(object_key, str(path))
-    else:
-        from minio import Minio
-
-        client = Minio(
-            endpoint_host,
-            access_key=S3_ACCESS_ID,
-            secret_key=S3_ACCESS_SECRET,
-            secure=S3_SSL_ENABLED,
-        )
-        client.fput_object(S3_BUCKET, object_key, str(path), content_type="video/mp4")
+    client = Minio(
+        endpoint_host,
+        access_key=S3_ACCESS_ID,
+        secret_key=S3_ACCESS_SECRET,
+        secure=S3_SSL_ENABLED,
+    )
+    client.fput_object(S3_BUCKET, object_key, str(path), content_type="video/mp4")
     return object_key, _object_download_url(object_key)
 
 

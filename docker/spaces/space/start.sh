@@ -31,8 +31,8 @@ REPO_ID=$(get_env_var "REPO_ID")
 DOWNLOAD_DIR="/home/user/app/${REPO_ID}"
 REVISION=$(get_env_var "REVISION" "main" "false") 
 TOKEN=$(get_env_var "ACCESS_TOKEN") 
-ENDPOINT=$(get_env_var "HF_ENDPOINT" "https://hub.opencsg.com" "false") 
-PIP_INDEX_URL=$(get_env_var "PIP_INDEX_URL" "https://mirrors.aliyun.com/pypi/simple/" "false")
+ENDPOINT=$(get_env_var "HF_ENDPOINT") 
+PIP_INDEX_URL=$(get_env_var "PIP_INDEX_URL" "https://pypi.org/simple/" "false")
 
 REPO_TYPE=$(get_env_var "REPO_TYPE" "space" "false") 
 IGNORE_PATTERNS=$(get_env_var "IGNORE_PATTERNS" "*.bin,.venv,venv,.git,.DS_Store,.gitignore,.python-version" "false") 
@@ -111,7 +111,7 @@ if [ "$SDK" != "nginx" ]; then
 fi
 
 cd "$DOWNLOAD_DIR"
-echo -e "\n[$(date +'%Y-%m-%d %H:%M:%S')] 🚀 start application (SDK: $SDK)："
+echo -e "\n[$(date +'%Y-%m-%d %H:%M:%S')] 🚀 start application (SDK: $SDK):"
 case "$SDK" in
     "gradio")
         run_command "$HOME/app/.venv/bin/python $app_path" "start gradio application"

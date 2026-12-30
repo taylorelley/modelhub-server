@@ -1,12 +1,9 @@
-FROM docker.1ms.run/rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0
+FROM docker.io/rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0
 
-RUN sed -i 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' /etc/apt/sources.list && \
-    sed -i 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' /etc/apt/sources.list && \
-    sed -i 's|http://ports.ubuntu.com/ubuntu-ports|https://mirrors.aliyun.com/ubuntu-ports/|g' /etc/apt/sources.list && \
-    apt-get update && apt-get -y install dumb-init \
+RUN apt-get update && apt-get -y install dumb-init \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN pip install --no-cache-dir minio oss2 openpyxl csghub-sdk==0.7.2
+RUN pip install --no-cache-dir minio openpyxl csghub-sdk==0.7.2
 RUN pip install -U --no-cache-dir evalscope==1.11.1 accelerate
 
 # Download NLTK resources required for BLEU and other metrics

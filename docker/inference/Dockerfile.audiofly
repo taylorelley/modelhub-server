@@ -9,7 +9,7 @@ RUN apt-get update && \
 
 # Dependency versions follow the requirements.txt in the AudioFly model repo
 # (torch/torchaudio/torchvision come from the base image).
-RUN pip install --index-url https://mirrors.aliyun.com/pypi/simple --no-cache-dir \
+RUN pip install --no-cache-dir \
     transformers==4.30.2 \
     pytorch_lightning==2.3.0 \
     xformers==0.0.27 \

@@ -1,4 +1,4 @@
-ARG SPACE_BASE_IMAGE=opencsg-registry.cn-beijing.cr.aliyuncs.com
+ARG SPACE_BASE_IMAGE=ghcr.io/taylorelley
 ARG NAMESPACE=opencsghq
 FROM ${SPACE_BASE_IMAGE}/${NAMESPACE}/vllm-cpu-chatui-base:1.0
 

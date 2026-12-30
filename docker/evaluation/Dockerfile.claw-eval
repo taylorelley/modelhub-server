@@ -1,4 +1,4 @@
-ARG PYTHON_IMAGE=docker.m.daocloud.io/python:3.11-slim
+ARG PYTHON_IMAGE=docker.io/python:3.11-slim
 ARG CLAW_EVAL_REPO=https://github.com/claw-eval/claw-eval.git
 ARG CLAW_EVAL_REF=main
 
@@ -10,9 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN sed -i 's|http://deb.debian.org/debian-security|https://mirrors.aliyun.com/debian-security|g' /etc/apt/sources.list.d/* 2>/dev/null || true \
-    && sed -i 's|http://deb.debian.org/debian|https://mirrors.aliyun.com/debian|g' /etc/apt/sources.list.d/* 2>/dev/null || true \
-    && apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
         dumb-init \
@@ -35,12 +33,8 @@ RUN git clone --depth 1 --branch "${CLAW_EVAL_REF}" "${CLAW_EVAL_REPO}" /tmp/cla
     && rm -rf /tmp/claw-eval-src
 
 RUN pip install -e ".[mock,sandbox,web]" \
-        minio oss2 openpyxl pandas \
-        -i https://mirrors.aliyun.com/pypi/simple/ \
-        --trusted-host mirrors.aliyun.com \
-    && pip install -r requirements-sandbox-server.txt \
-        -i https://mirrors.aliyun.com/pypi/simple/ \
-        --trusted-host mirrors.aliyun.com
+        minio openpyxl pandas \
+    && pip install -r requirements-sandbox-server.txt
 
 COPY ./claw-eval/config_csghub.yaml /app/config_csghub.yaml
 COPY ./claw-eval/docker-entrypoint.py /usr/local/bin/claw-eval-docker

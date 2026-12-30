@@ -21,7 +21,7 @@ from starlette.datastructures import UploadFile
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="OpenCSG Diffusers API", version="0.38.0")
+app = FastAPI(title="ModelHub Diffusers API", version="0.38.0")
 
 PIPELINE = None
 MODEL_ID = "local"

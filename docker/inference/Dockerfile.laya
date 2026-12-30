@@ -1,7 +1,6 @@
-FROM docker.m.daocloud.io/pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime
+FROM docker.io/pytorch/pytorch:2.9.1-cuda12.8-cudnn9-runtime
 SHELL ["/bin/bash", "-c"]
 
-LABEL maintainer="opencsg"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -10,8 +9,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /etc/csghub
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
-    pip install --no-cache-dir "laya[serve]==0.3.22" csghub-sdk==0.7.10 huggingface-hub==0.36.2
+RUN pip install --no-cache-dir "laya[serve]==0.3.22" csghub-sdk==0.7.10 huggingface-hub==0.36.2
 
 COPY ./laya/ /etc/csghub/
 RUN chmod +x /etc/csghub/*.sh

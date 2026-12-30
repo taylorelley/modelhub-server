@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/space-base:python3.10-cuda11.8.0-1.0.4
+ARG BASE_IMAGE=ghcr.io/taylorelley/opencsghq/space-base:python3.10-cuda11.8.0-1.0.4
 FROM ${BASE_IMAGE} 
 USER root
 
@@ -22,7 +22,7 @@ USER user
 WORKDIR /home/user/app
 RUN uv venv --clear .venv
 COPY --chown=user:user ./base_requirements.txt /home/user/app/
-RUN uv pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r base_requirements.txt --python .venv/bin/python
+RUN uv pip install -r base_requirements.txt --python .venv/bin/python
 
 COPY --chown=user:user ./start.sh /home/user/app/
 

@@ -1,6 +1,5 @@
 FROM ghcr.io/huggingface/text-generation-inference:3.3.6-rocm@sha256:a73ea01a3be9c04336e4e4b2f67faf3c5707d34dfe9e0d779718128d6259f3dd
 
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple
 # python3-venv provides ensurepip, which the base image's python3 lacks.
 RUN apt-get update && apt-get install -y dumb-init python3-venv && apt-get clean && rm -rf /var/lib/apt/lists/*
 # Keep the downloader out of the environments TGI runs in: installing it there

@@ -2,55 +2,55 @@
 
 ## Login Container Registry
 ```bash
-OPENCSG_ACR="opencsg-registry.cn-beijing.cr.aliyuncs.com"
-OPENCSG_ACR_USERNAME=""
-OPENCSG_ACR_PASSWORD=""
-echo "$OPENCSG_ACR_PASSWORD" | docker login $OPENCSG_ACR -u $OPENCSG_ACR_USERNAME --password-stdin
+MODELHUB_REGISTRY="ghcr.io/taylorelley"
+MODELHUB_REGISTRY_USERNAME=""
+MODELHUB_REGISTRY_PASSWORD=""
+echo "$MODELHUB_REGISTRY_PASSWORD" | docker login $MODELHUB_REGISTRY -u $MODELHUB_REGISTRY_USERNAME --password-stdin
 ```
 
 ## Build Multi-Platform Images
 ```bash
 export BUILDX_NO_DEFAULT_ATTESTATIONS=1
 
-# For vllm: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/vllm:v0.32.0
+# For vllm: ghcr.io/taylorelley/opencsghq/vllm:v0.32.0
 export IMAGE_TAG=v0.32.0
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/vllm:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/vllm:${IMAGE_TAG} \
   -f Dockerfile.vllm \
   --push .
 
-# For amd-vllm: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/amd-vllm:rocm7.2.3_vllm_0.32.0
+# For amd-vllm: ghcr.io/taylorelley/opencsghq/amd-vllm:rocm7.2.3_vllm_0.32.0
 export IMAGE_TAG=rocm7.2.3_vllm_0.32.0
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/amd-vllm:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/amd-vllm:${IMAGE_TAG} \
   -f Dockerfile.vllm-amd \
   --push .
   
-# For vllm cpu only: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/vllm-cpu:v0.24.0
+# For vllm cpu only: ghcr.io/taylorelley/opencsghq/vllm-cpu:v0.24.0
 export IMAGE_TAG=v0.24.0
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/vllm-cpu:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/vllm-cpu:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/vllm-cpu:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/vllm-cpu:latest \
   -f Dockerfile.vllm-cpu \
   --push .
 
-# For tgi: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/tgi:3.2
+# For tgi: ghcr.io/taylorelley/opencsghq/tgi:3.2
 export IMAGE_TAG=3.2
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/tgi:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/tgi:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/tgi:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/tgi:latest \
   -f Dockerfile.tgi \
   --push .
 
-# For TGI ROCm: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/tgi-rocm:rocm6.3.1_tgi_3.3.6
+# For TGI ROCm: ghcr.io/taylorelley/opencsghq/tgi-rocm:rocm6.3.1_tgi_3.3.6
 export IMAGE_TAG=rocm6.3.1_tgi_3.3.6
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/tgi-rocm:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/tgi-rocm:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/tgi-rocm:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/tgi-rocm:latest \
   -f Dockerfile.tgi-rocm \
   --push .
 
-# For sglang: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/sglang:v0.5.22-cu130
+# For sglang: ghcr.io/taylorelley/opencsghq/sglang:v0.5.22-cu130
 # The same image serves LLMs and SGLang Diffusion video models (MiniMax-H3,
 # FastH3); serve.sh switches on HF_TASK (text-to-video or image-to-video). sglang/overlays/ bundles the FastH3
 # overlay (kevin-mi/FastH3-8step-V2-overlay@308e2dd) so deploys stay offline.
@@ -58,87 +58,87 @@ docker buildx build --platform linux/amd64 \
 # and sglang/patches/ backports FastH3 Omni support onto v0.5.22.
 export IMAGE_TAG=v0.5.22-cu130
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/sglang:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/sglang:${IMAGE_TAG} \
   -f Dockerfile.sglang \
   --push .
 
-# For nvidia-vllm: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/vllm-nvidia:25.11-py3
+# For nvidia-vllm: ghcr.io/taylorelley/opencsghq/vllm-nvidia:25.11-py3
 export IMAGE_TAG=25.11-py3
 docker buildx build --platform linux/amd64,linux/arm64 \
-   -t ${OPENCSG_ACR}/opencsghq/nvidia-vllm:${IMAGE_TAG} \
+   -t ${MODELHUB_REGISTRY}/opencsghq/nvidia-vllm:${IMAGE_TAG} \
   -f Dockerfile.vllm-nvidia \
   --push .
 
-# For mindie: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/mindie:2.0-csg-1.0.RC2
+# For mindie: ghcr.io/taylorelley/opencsghq/mindie:2.0-csg-1.0.RC2
 export IMAGE_TAG=2.0-csg-1.0.RC2
 docker buildx build --platform linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/mindie:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/mindie:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/mindie:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/mindie:latest \
   -f Dockerfile.mindie \
   --push .
 
-# For hf-inference-toolkit: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/hf-inference-toolkit:0.5.3
+# For hf-inference-toolkit: ghcr.io/taylorelley/opencsghq/hf-inference-toolkit:0.5.3
 export IMAGE_TAG=0.5.3
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/hf-inference-toolkit:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/hf-inference-toolkit:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/hf-inference-toolkit:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/hf-inference-toolkit:latest \
   -f Dockerfile.hf-inference-toolkit \
   --push .
-# For FunASR CUDA: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/funasr:cuda12.8
+# For FunASR CUDA: ghcr.io/taylorelley/opencsghq/funasr:cuda12.8
 export IMAGE_TAG=cuda12.8
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/funasr:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/funasr:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/funasr:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/funasr:latest \
   -f Dockerfile.funasr \
   --push .
-# For FunASR ROCm: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/funasr-rocm:rocm7.2.2
+# For FunASR ROCm: ghcr.io/taylorelley/opencsghq/funasr-rocm:rocm7.2.2
 export IMAGE_TAG=rocm7.2.2
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/funasr-rocm:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/funasr-rocm:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/funasr-rocm:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/funasr-rocm:latest \
   -f Dockerfile.funasr-rocm \
   --push .
-# For FunASR CPU: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/funasr-cpu:latest
+# For FunASR CPU: ghcr.io/taylorelley/opencsghq/funasr-cpu:latest
 export IMAGE_TAG=latest
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/funasr-cpu:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/funasr-cpu:${IMAGE_TAG} \
   -f Dockerfile.funasr-cpu \
   --push .
-# For Laya GPU: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/laya:0.3.22
+# For Laya GPU: ghcr.io/taylorelley/opencsghq/laya:0.3.22
 export IMAGE_TAG=0.3.22
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/laya:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/laya:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/laya:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/laya:latest \
   -f Dockerfile.laya \
   --push .
-# For Laya CPU: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/laya-cpu:0.3.22
+# For Laya CPU: ghcr.io/taylorelley/opencsghq/laya-cpu:0.3.22
 export IMAGE_TAG=0.3.22
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/laya-cpu:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/laya-cpu:${IMAGE_TAG} \
   -f Dockerfile.laya-cpu \
   --push .
-# For PaddleOCR CUDA: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/paddleocr:3.7.0
+# For PaddleOCR CUDA: ghcr.io/taylorelley/opencsghq/paddleocr:3.7.0
 export IMAGE_TAG=3.7.0
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/paddleocr:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/paddleocr:${IMAGE_TAG} \
   --target paddleocr \
   -f Dockerfile.paddleocr \
   --push .
-# For PaddleOCR-VL CUDA: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/paddleocr-vl:3.7.0
+# For PaddleOCR-VL CUDA: ghcr.io/taylorelley/opencsghq/paddleocr-vl:3.7.0
 export IMAGE_TAG=3.7.0
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/paddleocr-vl:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/paddleocr-vl:${IMAGE_TAG} \
   --target paddleocr-vl \
   -f Dockerfile.paddleocr \
   --push .
-# For PaddleOCR CPU: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/paddleocr-cpu:3.7.0
+# For PaddleOCR CPU: ghcr.io/taylorelley/opencsghq/paddleocr-cpu:3.7.0
 # (paddlepaddle pinned to 3.2.2: 3.3.1 crashes on CPU in the oneDNN path, PaddleOCR issue #18162)
 export IMAGE_TAG=3.7.0
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/paddleocr-cpu:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/paddleocr-cpu:${IMAGE_TAG} \
   -f Dockerfile.paddleocr-cpu \
   --push .
-# For vision (Grounding DINO / OWLv2 / SAM): opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/vision:1.0.0
+# For vision (Grounding DINO / OWLv2 / SAM): ghcr.io/taylorelley/opencsghq/vision:1.0.0
 # Only the version tag is published; configs/inference/vision.json pins it.
 # --provenance=false --sbom=false keeps the tag a single-platform manifest, the
 # same shape as the easyocr GPU tag; without them buildx pushes an index that
@@ -146,51 +146,51 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 export IMAGE_TAG=1.0.0
 docker buildx build --platform linux/amd64 \
   --provenance=false --sbom=false \
-  -t ${OPENCSG_ACR}/opencsghq/vision:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/vision:${IMAGE_TAG} \
   -f Dockerfile.vision \
   --push .
-# For EasyOCR GPU: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/easyocr:1.7.2
+# For EasyOCR GPU: ghcr.io/taylorelley/opencsghq/easyocr:1.7.2
 export IMAGE_TAG=1.7.2
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/easyocr:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/easyocr:${IMAGE_TAG} \
   -f Dockerfile.easyocr \
   --push .
-# For EasyOCR CPU: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/easyocr-cpu:1.7.2
+# For EasyOCR CPU: ghcr.io/taylorelley/opencsghq/easyocr-cpu:1.7.2
 # The CPU image ships amd64 and arm64, like the other -cpu images.
 export IMAGE_TAG=1.7.2
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/easyocr-cpu:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/easyocr-cpu:${IMAGE_TAG} \
   -f Dockerfile.easyocr-cpu \
   --push .
-# For Diffusers image generation and editing: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/diffusers:0.39.0
+# For Diffusers image generation and editing: ghcr.io/taylorelley/opencsghq/diffusers:0.39.0
 export IMAGE_TAG=0.39.0
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/diffusers:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/diffusers:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/diffusers:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/diffusers:latest \
   -f Dockerfile.diffusers \
   --push .
-# For Diffusers image generation and editing ROCm: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/diffusers-rocm:0.39.0
+# For Diffusers image generation and editing ROCm: ghcr.io/taylorelley/opencsghq/diffusers-rocm:0.39.0
 export IMAGE_TAG=0.39.0
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/diffusers-rocm:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/diffusers-rocm:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/diffusers-rocm:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/diffusers-rocm:latest \
   -f Dockerfile.diffusers-rocm \
   --push .
-# For Text Embeddings Inference: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/tei:cpu-1.6
+# For Text Embeddings Inference: ghcr.io/taylorelley/opencsghq/tei:cpu-1.6
 export IMAGE_TAG=cpu-1.6
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/tei:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/tei:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/tei:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/tei:latest \
   -f Dockerfile.tei-cpu \
   --push .
-# For Text Embeddings Inference: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/tei:1.6
+# For Text Embeddings Inference: ghcr.io/taylorelley/opencsghq/tei:1.6
 export IMAGE_TAG=1.6
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/tei:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/tei:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/tei:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/tei:latest \
   -f Dockerfile.tei \
   --push .
-# For Text Llama.cpp Inference: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/llama.cpp:b11785
+# For Text Llama.cpp Inference: ghcr.io/taylorelley/opencsghq/llama.cpp:b11785
 # b11785 drops the deprecated --mmap/--no-mmap/--mlock/--direct-io flags and the
 # LLAMA_ARG_MMAP/LLAMA_ARG_MLOCK env vars; use --load-mode (auto|none|mmap|mlock|mmap+mlock|dio)
 # instead. Deployments that pass the old flags through custom options fail to start.
@@ -198,53 +198,53 @@ docker buildx build --platform linux/amd64 \
 # DECISION_BATCH_SIZE overrides both explicitly for models with a longer context.
 export IMAGE_TAG=b11785
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/llama.cpp:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/llama.cpp:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/llama.cpp:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/llama.cpp:latest \
   -f Dockerfile.llama.cpp \
   --push .
-# For Text Llama.cpp CPU Inference: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/llama.cpp:b11785-cpu
+# For Text Llama.cpp CPU Inference: ghcr.io/taylorelley/opencsghq/llama.cpp:b11785-cpu
 # The CPU image shares the llama.cpp repository, so it uses a -cpu tag instead of latest.
 export IMAGE_TAG=b11785-cpu
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/llama.cpp:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/llama.cpp:${IMAGE_TAG} \
   -f Dockerfile.llama.cpp-cpu \
   --push .
-# For Text Llama.cpp ROCm Inference: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/llama.cpp-rocm:rocm7.2.2-b11785
+# For Text Llama.cpp ROCm Inference: ghcr.io/taylorelley/opencsghq/llama.cpp-rocm:rocm7.2.2-b11785
 # AMDGPU_TARGETS keeps the legacy gfx803/gfx900/gfx906/gfx1010 targets for parity with the
 # previous image; ROCm 7.2.2 may warn about or skip them, check the build log.
 export IMAGE_TAG=rocm7.2.2-b11785
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/llama.cpp-rocm:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/llama.cpp-rocm:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/llama.cpp-rocm:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/llama.cpp-rocm:latest \
   -f Dockerfile.llama.cpp-rocm \
   --push .
-# For Text ktransformers Inference: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/ktransformers:0.2.1.post1  
+# For Text ktransformers Inference: ghcr.io/taylorelley/opencsghq/ktransformers:0.2.1.post1  
 export IMAGE_TAG=0.2.3
 docker build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/ktransformers:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/ktransformers:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/ktransformers:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/ktransformers:latest \
   -f Dockerfile.ktransformers \
   --push .
-# For iFLYTEK AudioFly text-to-audio: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/audiofly:1.0
+# For iFLYTEK AudioFly text-to-audio: ghcr.io/taylorelley/opencsghq/audiofly:1.0
 export IMAGE_TAG=1.0
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/audiofly:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/audiofly:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/audiofly:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/audiofly:latest \
   -f Dockerfile.audiofly \
   --push .
 # AMD ROCm variant
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/audiofly-rocm:${IMAGE_TAG} \
-  -t ${OPENCSG_ACR}/opencsghq/audiofly-rocm:latest \
+  -t ${MODELHUB_REGISTRY}/opencsghq/audiofly-rocm:${IMAGE_TAG} \
+  -t ${MODELHUB_REGISTRY}/opencsghq/audiofly-rocm:latest \
   -f Dockerfile.audiofly-rocm \
   --push .
 
 # LongCat Video Avatar models (CUDA 12.4 and ROCm 7.2.2)
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/longcat-video:1.5-cu124 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/longcat-video:1.5-cu124 \
   -f Dockerfile.longcat-video --push .
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/longcat-video-rocm:1.5-rocm7.2.2 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/longcat-video-rocm:1.5-rocm7.2.2 \
   -f Dockerfile.longcat-video-rocm --push .
 ```
 *Note: The above command will create `linux/amd64` and `linux/arm64` images with the tags `${IMAGE_TAG}` and `latest` at the same time.*
@@ -255,20 +255,20 @@ docker buildx build --platform linux/amd64 \
 docker run -d \
   -e ACCESS_TOKEN=xxx \
   -e REPO_ID="xzgan001/csg-wukong-1B" \
-  -e HF_ENDPOINT=https://hub.opencsg.com \
+  -e HF_ENDPOINT=https://hub.example.com \
   --gpus device=1 \
   -p 8000:8000 \
-  ${OPENCSG_ACR}/opencsghq/vllm:v0.32.0
+  ${MODELHUB_REGISTRY}/opencsghq/vllm:v0.32.0
 
 # Run TGI
 docker run -d \
   -e ACCESS_TOKEN=xxx  \
   -e REPO_ID="xzgan001/csg-wukong-1B" \
-  -e HF_ENDPOINT=https://hub.opencsg.com \
+  -e HF_ENDPOINT=https://hub.example.com \
   -v llm:/workspace \
   --gpus device=7 \
   -p 8000:8000
-  ${OPENCSG_ACR}/opencsghq/tgi:2.2
+  ${MODELHUB_REGISTRY}/opencsghq/tgi:2.2
 
 # Run TGI on AMD ROCm (the image supports gfx90a and gfx942)
 docker run -d \
@@ -279,20 +279,20 @@ docker run -d \
   --shm-size 256g \
   -e ACCESS_TOKEN=xxx \
   -e REPO_ID="xzgan001/csg-wukong-1B" \
-  -e HF_ENDPOINT=https://hub.opencsg.com \
+  -e HF_ENDPOINT=https://hub.example.com \
   -v llm-rocm:/workspace \
   -p 8000:8000 \
-  ${OPENCSG_ACR}/opencsghq/tgi-rocm:rocm6.3.1_tgi_3.3.6
+  ${MODELHUB_REGISTRY}/opencsghq/tgi-rocm:rocm6.3.1_tgi_3.3.6
 
 # Run MINDIE
 docker run -d \
   -e ACCESS_TOKEN=xxx  \
   -e REPO_ID="xzgan001/csg-wukong-1B" \
-  -e HF_ENDPOINT=https://hub.opencsg.com \
+  -e HF_ENDPOINT=https://hub.example.com \
   -v llm:/workspace \
   --gpus device=7 \
   -p 8000:8000
-  ${OPENCSG_ACR}/opencsghq/mindie:1.8-csg-1.0.RC2
+  ${MODELHUB_REGISTRY}/opencsghq/mindie:1.8-csg-1.0.RC2
 
 # Run FunASR CPU with a CSGHub model
 docker run --rm -it \
@@ -302,7 +302,7 @@ docker run --rm -it \
   -e REVISION="master" \
   -e ACCESS_TOKEN="xxx" \
   -e HF_ENDPOINT="https://opencsg-stg.com" \
-  opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/funasr-cpu:latest
+  ghcr.io/taylorelley/opencsghq/funasr-cpu:latest
 
 # Call FunASR OpenAI-compatible transcription API
 curl --max-time 600 -X POST http://127.0.0.1:8000/v1/audio/transcriptions \
@@ -328,8 +328,8 @@ docker run -d \
   -e REPO_ID="convaiinnovations/laya" \
   -e REVISION="main" \
   -e ACCESS_TOKEN="xxx" \
-  -e HF_ENDPOINT="https://hub.opencsg.com" \
-  opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/laya:0.3.22
+  -e HF_ENDPOINT="https://hub.example.com" \
+  ghcr.io/taylorelley/opencsghq/laya:0.3.22
 
 # Call Laya System-1 decision API
 curl -X POST http://127.0.0.1:8000/v1/systemone \
@@ -346,9 +346,9 @@ docker run -d \
   -e REPO_ID="IDEA-Research/grounding-dino-tiny" \
   -e REVISION="main" \
   -e ACCESS_TOKEN="xxx" \
-  -e HF_ENDPOINT="https://hub.opencsg.com" \
+  -e HF_ENDPOINT="https://hub.example.com" \
   -e HF_TASK=zero-shot-object-detection \
-  opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/vision:1.0.0
+  ghcr.io/taylorelley/opencsghq/vision:1.0.0
 
 # Call the detection endpoint (the gateway forwards the same multipart fields)
 curl -X POST http://127.0.0.1:8000/detect \
@@ -373,8 +373,8 @@ docker run -d \
   -e REPO_ID="facebook/sam-vit-base" \
   -e REVISION="main" \
   -e ACCESS_TOKEN="xxx" \
-  -e HF_ENDPOINT="https://hub.opencsg.com" \
-  opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/vision:1.0.0
+  -e HF_ENDPOINT="https://hub.example.com" \
+  ghcr.io/taylorelley/opencsghq/vision:1.0.0
 
 # Call the automatic segmentation endpoint
 curl -X POST http://127.0.0.1:8000/segment \
@@ -391,8 +391,8 @@ docker run -d \
   -e REPO_ID="Ceceliachenen/EasyOCR" \
   -e REVISION="master" \
   -e ACCESS_TOKEN="xxx" \
-  -e HF_ENDPOINT="https://hub.opencsg.com" \
-  opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/easyocr-cpu:1.7.2
+  -e HF_ENDPOINT="https://hub.example.com" \
+  ghcr.io/taylorelley/opencsghq/easyocr-cpu:1.7.2
 
 # Call the OCR endpoint
 curl -X POST http://127.0.0.1:8000/ocr \
@@ -407,8 +407,8 @@ docker run -d \
   -e REPO_ID="Qwen/Qwen-Image-Edit" \
   -e REVISION="main" \
   -e ACCESS_TOKEN="xxx" \
-  -e HF_ENDPOINT="https://hub.opencsg.com" \
-  opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/diffusers:0.39.0
+  -e HF_ENDPOINT="https://hub.example.com" \
+  ghcr.io/taylorelley/opencsghq/diffusers:0.39.0
 
 # Call OpenAI-compatible image edit API
 curl --max-time 600 -X POST http://127.0.0.1:8000/v1/images/edits \
@@ -422,11 +422,11 @@ curl --max-time 600 -X POST http://127.0.0.1:8000/v1/images/edits \
 docker run -d \
   -e ACCESS_TOKEN=xxx \
   -e REPO_ID="Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice" \
-  -e HF_ENDPOINT=https://hub.opencsg.com \
+  -e HF_ENDPOINT=https://hub.example.com \
   -e HF_TASK=text-to-speech \
   --gpus device=0 \
   -p 8000:8000 \
-  ${OPENCSG_ACR}/opencsghq/vllm:v0.32.0
+  ${MODELHUB_REGISTRY}/opencsghq/vllm:v0.32.0
 
 # Call OpenAI-compatible speech API
 curl --max-time 600 -X POST http://127.0.0.1:8000/v1/audio/speech \
@@ -438,10 +438,10 @@ curl --max-time 600 -X POST http://127.0.0.1:8000/v1/audio/speech \
 docker run -d \
   -e ACCESS_TOKEN=xxx \
   -e REPO_ID="iflytek/AudioFly" \
-  -e HF_ENDPOINT=https://hub.opencsg.com \
+  -e HF_ENDPOINT=https://hub.example.com \
   --gpus device=0 \
   -p 8000:8000 \
-  ${OPENCSG_ACR}/opencsghq/audiofly:1.0
+  ${MODELHUB_REGISTRY}/opencsghq/audiofly:1.0
 
 # Call AudioFly with the same speech API (voice/speed are ignored; cfg and
 # ddim_steps are optional AudioFly-specific parameters)
@@ -454,21 +454,21 @@ curl --max-time 600 -X POST http://127.0.0.1:8000/v1/audio/speech \
 # separately because Avatar inference consumes both checkpoint repositories.
 # BASE_MODEL_ID is inferred from the REPO_ID namespace unless overridden.
 docker run --rm --gpus all -p 8000:8000 \
-  -e HF_ENDPOINT=https://hub.opencsg.com \
+  -e HF_ENDPOINT=https://hub.example.com \
   -e ACCESS_TOKEN=xxx \
   -e REPO_ID=meituan-longcat/LongCat-Video-Avatar-1.5 \
   -e GPU_NUM=1 \
   -v longcat-models:/workspace \
-  ${OPENCSG_ACR}/opencsghq/longcat-video:1.5-cu124
+  ${MODELHUB_REGISTRY}/opencsghq/longcat-video:1.5-cu124
 
 # ROCm uses the same API and environment variables.
 docker run --rm --device=/dev/kfd --device=/dev/dri \
   --group-add video --ipc=host -p 8000:8000 \
-  -e HF_ENDPOINT=https://hub.opencsg.com \
+  -e HF_ENDPOINT=https://hub.example.com \
   -e ACCESS_TOKEN=xxx \
   -e GPU_NUM=1 \
   -v longcat-models-rocm:/workspace \
-  ${OPENCSG_ACR}/opencsghq/longcat-video-rocm:1.5-rocm7.2.2
+  ${MODELHUB_REGISTRY}/opencsghq/longcat-video-rocm:1.5-rocm7.2.2
 
 # Submit an asynchronous single-audio AT2V task. Add image_file for AI2V;
 # repeat audio twice (and require image_file) for multi-person generation.
@@ -547,7 +547,7 @@ ROCm-specific limits:
 ## API to Call Inference
 ```
 curl -H "Content-type: application/json" -X POST -d '{
-  "model": "OpenCSG/csg-wukong-1B",
+  "model": "<namespace>/<model>",
   "messages": [
     {
       "role": "system",

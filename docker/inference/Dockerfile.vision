@@ -1,22 +1,13 @@
-FROM docker.m.daocloud.io/pytorch/pytorch:2.9.1-cuda12.8-cudnn9-devel
+FROM docker.io/pytorch/pytorch:2.9.1-cuda12.8-cudnn9-devel
 SHELL ["/bin/bash", "-c"]
 
-LABEL maintainer="opencsg"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Rewrite the base image's Ubuntu sources to the Aliyun mirror before installing:
 # archive.ubuntu.com through the build proxy stalls. Same rewrite as
 # Dockerfile.diffusers, which builds from the same pytorch base.
-RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \
-        if [ -f "$sourceFile" ]; then \
-            sed -i \
-                -e 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                "$sourceFile"; \
-        fi; \
-    done && \
-    apt-get update && \
+RUN apt-get update && \
     apt-get install -y \
     curl \
     git \
@@ -32,8 +23,7 @@ WORKDIR /etc/csghub
 # huggingface-hub pinned <1.0: hf_hub 1.x snapshot_download lists files via the
 # /tree API, which CSGHub's /hf endpoint does not implement (0.x uses
 # model_info + siblings, which works). Same note as Dockerfile.paddleocr.
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
-    pip install --no-cache-dir torchvision==0.24.1 \
+RUN pip install --no-cache-dir torchvision==0.24.1 \
         --index-url https://download.pytorch.org/whl/cu128 && \
     pip install --no-cache-dir transformers==4.57.6 accelerate scipy Pillow==11.3.0 \
         fastapi uvicorn python-multipart \

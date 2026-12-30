@@ -1,22 +1,13 @@
-FROM docker.m.daocloud.io/pytorch/pytorch:2.9.1-cuda12.8-cudnn9-devel
+FROM docker.io/pytorch/pytorch:2.9.1-cuda12.8-cudnn9-devel
 SHELL ["/bin/bash", "-c"]
 
-LABEL maintainer="opencsg"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Rewrite the base image's Ubuntu sources to the Aliyun mirror before installing:
 # archive.ubuntu.com through the build proxy stalls. Same rewrite as
 # Dockerfile.diffusers, which builds from the same pytorch base.
-RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \
-        if [ -f "$sourceFile" ]; then \
-            sed -i \
-                -e 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                "$sourceFile"; \
-        fi; \
-    done && \
-    apt-get update && \
+RUN apt-get update && \
     apt-get install -y \
     curl \
     git \
@@ -30,8 +21,7 @@ WORKDIR /etc/csghub
 # Pin torchvision to the base image's torch 2.9.1+cu128 pairing first, then install
 # easyocr: this lets easyocr's dependency resolution reuse the installed
 # torch/torchvision instead of pulling a CUDA build from PyPI over it.
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
-    pip install --no-cache-dir torchvision==0.24.1 \
+RUN pip install --no-cache-dir torchvision==0.24.1 \
         --index-url https://download.pytorch.org/whl/cu128 && \
     pip install --no-cache-dir easyocr==1.7.2 Pillow==11.3.0 fastapi uvicorn python-multipart \
         csghub-sdk==0.7.10 huggingface-hub==0.36.2

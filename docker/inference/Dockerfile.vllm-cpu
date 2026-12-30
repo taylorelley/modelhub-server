@@ -1,5 +1,4 @@
 FROM vllm/vllm-openai-cpu:v0.24.0
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple
 RUN pip install --no-cache-dir csghub-sdk==0.7.3
 
 WORKDIR /workspace/

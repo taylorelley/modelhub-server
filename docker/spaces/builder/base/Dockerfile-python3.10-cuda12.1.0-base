@@ -2,14 +2,7 @@ FROM nvidia/cuda:12.1.0-cudnn8-devel-ubuntu22.04 AS base
 
 # BEGIN Static part
 ENV DEBIAN_FRONTEND=noninteractive \
-	TZ=Asia/Shanghai
-
-# Update the package list to use Alibaba Cloud source
-# RUN cp /etc/apt/sources.list /etc/apt/sources.list.bak && \
-#     echo "deb http://mirrors.aliyun.com/ubuntu/ jammy main restricted universe multiverse " > /etc/apt/sources.list && \
-#     echo "deb http://mirrors.aliyun.com/ubuntu/ jammy-security main restricted universe multiverse" >> /etc/apt/sources.list && \
-#     echo "deb http://mirrors.aliyun.com/ubuntu/ jammy-updates main restricted universe multiverse" >> /etc/apt/sources.list && \
-#     echo "deb http://mirrors.aliyun.com/ubuntu/ jammy-backports main restricted universe multiverse" >> /etc/apt/sources.list
+	TZ=UTC
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
 	git make build-essential libssl-dev zlib1g-dev \
@@ -27,12 +20,12 @@ ENV HOME=/home/user \
 WORKDIR /home/user/app
 
 # Pyenv
-RUN curl https://pyenv.run | bash
+RUN git clone --depth 1 --branch v2.6.12 https://github.com/pyenv/pyenv.git $HOME/.pyenv
 ENV PATH=$HOME/.pyenv/shims:$HOME/.pyenv/bin:$PATH
 
 ARG PYTHON_VERSION=3.10.0
 # Python ( download and cache specific python package)
-RUN wget https://mirrors.huaweicloud.com/python/${PYTHON_VERSION}/Python-${PYTHON_VERSION}.tar.xz -P ~/.pyenv/cache/
+RUN wget https://www.python.org/ftp/python/${PYTHON_VERSION}/Python-${PYTHON_VERSION}.tar.xz -P ~/.pyenv/cache/
 
 # pyenv install use cache python package (default pyenv source: https://www.python.org/ftp/python/)
 RUN pyenv install ${PYTHON_VERSION} && \
@@ -40,10 +33,7 @@ RUN pyenv install ${PYTHON_VERSION} && \
     pyenv rehash && \
     rm -rf ~/.pyenv/cache/*
 
-# use domestic pip source
-RUN pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple/ && \
-    pip config set global.extra-index-url https://mirrors.aliyun.com/pypi/simple/ && \
-    pip install --no-cache-dir --default-timeout=60 \
+RUN pip install --no-cache-dir --default-timeout=60 \
         pip==22.3.1 \
         pydantic==2.10.6 \
         streamlit==1.33.0 && \

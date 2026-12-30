@@ -1,20 +1,12 @@
 ARG ROCM_IMAGE_PLATFORM=linux/amd64
-FROM --platform=${ROCM_IMAGE_PLATFORM} docker.m.daocloud.io/rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0 AS build
+FROM --platform=${ROCM_IMAGE_PLATFORM} docker.io/rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0 AS build
 SHELL ["/bin/bash", "-c"]
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/rocm/bin:${PATH} \
     LD_LIBRARY_PATH=/opt/rocm/lib:${LD_LIBRARY_PATH}
 
-RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \
-        if [ -f "$sourceFile" ]; then \
-            sed -i \
-                -e 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e '/repo.radeon.com\/rocm\/apt/s|^|# |' \
-                "$sourceFile"; \
-        fi; \
-    done && \
+RUN sed -i '/repo.radeon.com\/rocm\/apt/s|^|# |' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true; \
     apt-get update && \
     apt-get install -y \
         build-essential \
@@ -27,28 +19,20 @@ RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace/
-RUN git clone --depth 1 -b b11785 https://gitee.com/xzgan/llama.cpp.git \
+RUN git clone --depth 1 -b b11785 https://github.com/ggml-org/llama.cpp.git \
     && cd llama.cpp \
     && HIPCXX="$(hipconfig -l)/clang" HIP_PATH="$(hipconfig -R)" \
         cmake -S . -B build -DGGML_HIP=ON -DAMDGPU_TARGETS=gfx803,gfx900,gfx906,gfx908,gfx90a,gfx942,gfx1010,gfx1030,gfx1032,gfx1100,gfx1101,gfx1102 -DBUILD_SHARED_LIBS=off -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
     && cmake --build build --config Release --target llama-cli llama-server -j$(nproc)
 
-FROM --platform=${ROCM_IMAGE_PLATFORM} docker.m.daocloud.io/rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0 AS base
+FROM --platform=${ROCM_IMAGE_PLATFORM} docker.io/rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0 AS base
 SHELL ["/bin/bash", "-c"]
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/opt/rocm/bin:${PATH} \
     LD_LIBRARY_PATH=/opt/rocm/lib:${LD_LIBRARY_PATH}
 
-RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \
-        if [ -f "$sourceFile" ]; then \
-            sed -i \
-                -e 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e '/repo.radeon.com\/rocm\/apt/s|^|# |' \
-                "$sourceFile"; \
-        fi; \
-    done && \
+RUN sed -i '/repo.radeon.com\/rocm\/apt/s|^|# |' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true; \
     apt-get update && apt-get install -y \
         apt-utils \
         curl \
@@ -63,7 +47,6 @@ RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/
     rm -rf /var/lib/apt/lists/*
 
 RUN ln -sf /usr/bin/python3 /usr/bin/python
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple
 
 WORKDIR /workspace/
 COPY --from=build /workspace/llama.cpp/build/bin/llama-cli /usr/local/bin/llama-cli

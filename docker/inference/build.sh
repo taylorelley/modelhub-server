@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 if [ -z "$1" ] || [ -z "$2" ] || [ -z "$3" ]; then
-    echo "Usage: $0 <OPENCSG_ACR_USERNAME> <OPENCSG_ACR_PASSWORD> <IMAGE>"
+    echo "Usage: $0 <MODELHUB_REGISTRY_USERNAME> <MODELHUB_REGISTRY_PASSWORD> <IMAGE>"
     echo -e "IMAGE example: \n  vllm-local:2.9\n  vllm-cpu:2.5\n  tgi:2.3"
     exit 1
 fi
@@ -27,14 +27,14 @@ else
     docker buildx create --name container-builder --driver docker-container --use --bootstrap
 fi
 
-OPENCSG_ACR_USERNAME=$1
-OPENCSG_ACR_PASSWORD=$2
-OPENCSG_ACR=${OPENCSG_ACR:-"opencsg-registry.cn-beijing.cr.aliyuncs.com"}
-OPENCSG_ACR_NAMESPACE=${OPENCSG_ACR_NAMESPACE:-"public"}
-DOCKER_IMAGE_PREFIX="$OPENCSG_ACR/$OPENCSG_ACR_NAMESPACE"
+MODELHUB_REGISTRY_USERNAME=$1
+MODELHUB_REGISTRY_PASSWORD=$2
+MODELHUB_REGISTRY=${MODELHUB_REGISTRY:-"ghcr.io/taylorelley"}
+MODELHUB_REGISTRY_NAMESPACE=${MODELHUB_REGISTRY_NAMESPACE:-"public"}
+DOCKER_IMAGE_PREFIX="$MODELHUB_REGISTRY/$MODELHUB_REGISTRY_NAMESPACE"
 
-echo "Logging in to OpenCSG ACR..."
-echo "$OPENCSG_ACR_PASSWORD" | docker login "$OPENCSG_ACR" -u "$OPENCSG_ACR_USERNAME" --password-stdin
+echo "Logging in to the registry..."
+echo "$MODELHUB_REGISTRY_PASSWORD" | docker login "$MODELHUB_REGISTRY" -u "$MODELHUB_REGISTRY_USERNAME" --password-stdin
 
 echo "Building images..."
 export IMAGE=$3

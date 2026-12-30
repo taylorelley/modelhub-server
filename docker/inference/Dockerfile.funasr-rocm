@@ -1,19 +1,10 @@
-FROM docker.m.daocloud.io/rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0
+FROM docker.io/rocm/pytorch:rocm7.2.2_ubuntu22.04_py3.10_pytorch_release_2.10.0
 SHELL ["/bin/bash", "-c"]
 
-LABEL maintainer="opencsg"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \
-        if [ -f "$sourceFile" ]; then \
-            sed -i \
-                -e 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e '/repo.radeon.com\/rocm\/apt/s|^|# |' \
-                "$sourceFile"; \
-        fi; \
-    done && \
+RUN sed -i '/repo.radeon.com\/rocm\/apt/s|^|# |' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true; \
     apt-get update && \
     apt-get install -y \
     build-essential \
@@ -32,8 +23,7 @@ RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /etc/csghub
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
-    pip install --no-cache-dir --no-deps torchcodec && \
+RUN pip install --no-cache-dir --no-deps torchcodec && \
     pip install --no-cache-dir funasr fastapi uvicorn python-multipart csghub-sdk==0.7.10
 
 COPY ./funasr/ /etc/csghub/

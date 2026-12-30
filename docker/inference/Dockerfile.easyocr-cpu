@@ -1,15 +1,10 @@
-FROM docker.m.daocloud.io/python:3.10-slim
+FROM docker.io/python:3.10-slim
 SHELL ["/bin/bash", "-c"]
 
-LABEL maintainer="opencsg"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN sed -i \
-        -e 's|http://deb.debian.org/debian|http://mirrors.aliyun.com/debian|g' \
-        -e 's|http://security.debian.org/debian-security|http://mirrors.aliyun.com/debian-security|g' \
-        /etc/apt/sources.list.d/debian.sources && \
-    apt-get update && \
+RUN apt-get update && \
     apt-get install -y \
     build-essential \
     curl \
@@ -21,11 +16,9 @@ RUN sed -i \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /etc/csghub
-# CPU wheels come from the Aliyun mirror, same as Dockerfile.funasr-cpu / Dockerfile.laya-cpu.
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
-    pip install --no-cache-dir "torch==2.9.1" "torchvision==0.24.1" \
-        -i https://mirrors.aliyun.com/pypi/simple \
-        --find-links https://mirrors.aliyun.com/pytorch-wheels/cpu && \
+# CPU-only wheels come from the PyTorch index.
+RUN pip install --no-cache-dir "torch==2.9.1" "torchvision==0.24.1" \
+        --extra-index-url https://download.pytorch.org/whl/cpu && \
     pip install --no-cache-dir easyocr==1.7.2 Pillow==11.3.0 fastapi uvicorn python-multipart \
         csghub-sdk==0.7.10 huggingface-hub==0.36.2
 

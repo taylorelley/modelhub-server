@@ -1,19 +1,20 @@
-# space_base_images
+# Space base images
 
-## 说明
-这些 image 会被 space 中自动为用户应用生成的 Dockerfile 引用，针对不同类型，不同应用会有不同的 base image
+## About
 
-生成基础镜像后，会推送到传神社区的 registry 中（当前是`registry.cn-beijing.aliyuncs.com`的`opencsghq`命名空间）
+The Dockerfiles that are generated for users' spaces build on these images. Which one is used depends on the type of space.
 
-base image 命名格式如下：
+Push the images to the registry that your runner uses (`STARHUB_SERVER_DOCKER_REG_BASE`), in the `opencsghq` namespace. The examples use `ghcr.io/taylorelley`.
 
-`registry.cn-beijing.aliyuncs.com/opencsghq/space-base:[python_version]-[cuda_version]`。
+Base images are named:
 
-例如：
-- `registry.cn-beijing.aliyuncs.com/opencsghq/space-base:python3.10`
-- `registry.cn-beijing.aliyuncs.com/opencsghq/space-base:python3.10-cuda11.8.0`
+`ghcr.io/taylorelley/opencsghq/space-base:[python_version]-[cuda_version]`
 
-## 构建
+For example:
+- `ghcr.io/taylorelley/opencsghq/space-base:python3.10`
+- `ghcr.io/taylorelley/opencsghq/space-base:python3.10-cuda11.8.0`
+
+## Building
 
 ### MacOS/Linux
 
@@ -38,7 +39,7 @@ docker buildx build \
   --provenance false \
   --platform linux/amd64,linux/arm64 \
   -f docker/spaces/builder/base/Dockerfile-python3.10-base \
-  -t opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/space-base:python3.10-1.0.4 \
+  -t ghcr.io/taylorelley/opencsghq/space-base:python3.10-1.0.4 \
   --push .
 
 ## Python with cuda
@@ -48,7 +49,7 @@ docker buildx build \
   --provenance false \
   --platform linux/amd64,linux/arm64 \
   -f docker/spaces/builder/base/Dockerfile-python3.10-cuda11.8.0-base \
-  -t opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/space-base:python3.10-cuda11.8.0-1.0.4 \
+  -t ghcr.io/taylorelley/opencsghq/space-base:python3.10-cuda11.8.0-1.0.4 \
   --push .
 
 export DOCKER_BUILDKIT=1
@@ -57,6 +58,6 @@ docker buildx build \
   --provenance false \
   --platform linux/amd64,linux/arm64 \
   -f docker/spaces/builder/base/Dockerfile-python3.10-cuda12.1.0-base \
-  -t opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/space-base:python3.10-cuda12.1.0-1.0.4 \
+  -t ghcr.io/taylorelley/opencsghq/space-base:python3.10-cuda12.1.0-1.0.4 \
   --push .
 ```

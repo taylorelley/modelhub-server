@@ -3,10 +3,10 @@
 ## Login Container Registry
 
 ```bash
-OPENCSG_ACR="opencsg-registry.cn-beijing.cr.aliyuncs.com"
-OPENCSG_ACR_USERNAME=""
-OPENCSG_ACR_PASSWORD=""
-echo "$OPENCSG_ACR_PASSWORD" | docker login $OPENCSG_ACR -u $OPENCSG_ACR_USERNAME --password-stdin
+MODELHUB_REGISTRY="ghcr.io/taylorelley"
+MODELHUB_REGISTRY_USERNAME=""
+MODELHUB_REGISTRY_PASSWORD=""
+echo "$MODELHUB_REGISTRY_PASSWORD" | docker login $MODELHUB_REGISTRY -u $MODELHUB_REGISTRY_USERNAME --password-stdin
 ```
 
 ## Build Multi-Platform Images
@@ -19,7 +19,7 @@ export BUILDX_NO_DEFAULT_ATTESTATIONS=1
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-22.04-py311-torch2.3.1 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-22.04-py311-torch2.3.1 \
   -f Dockerfile.pytorch-cpu \
   --push .
 ```
@@ -28,7 +28,7 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-22.04-py311-torch2.15.0 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-22.04-py311-torch2.15.0 \
   -f Dockerfile.pytorch-cpu \
   --push .
 ```
@@ -37,7 +37,7 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-24.04-cuda11.8-py313-torch2.7.1 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-24.04-cuda11.8-py313-torch2.7.1 \
   -f Dockerfile.pytorch-cu118 \
   --push .
 ```
@@ -46,7 +46,7 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-24.04-cuda12.8-py313-torch2.8.0 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-24.04-cuda12.8-py313-torch2.8.0 \
   -f Dockerfile.pytorch-cu12 \
   --push .
 ```
@@ -55,7 +55,7 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 
 ```bash
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-26.04-cuda12.8-py313-torch2.11.0 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-26.04-cuda12.8-py313-torch2.11.0 \
   -f Dockerfile.pytorch-cu12 \
   --push .
 ```
@@ -64,7 +64,7 @@ docker buildx build --platform linux/amd64 \
 
 ```bash
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:rocm7.1_ubuntu22.04_py3.11_pytorch_release_2.9.1 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:rocm7.1_ubuntu22.04_py3.11_pytorch_release_2.9.1 \
   -f Dockerfile.pytorch-amd \
   --push .
 ```
@@ -73,7 +73,7 @@ docker buildx build --platform linux/amd64 \
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-22.04-cuda12.3-py311-tensorflow2.20.0 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-22.04-cuda12.3-py311-tensorflow2.20.0 \
   -f Dockerfile.tensorflow \
   --push .
 ```
@@ -82,7 +82,7 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 
 ```bash
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-22.04-cuda12.3-py311-tensorflow2.21.0 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-22.04-cuda12.3-py311-tensorflow2.21.0 \
   -f Dockerfile.tensorflow \
   --push .
 ```
@@ -91,7 +91,7 @@ docker buildx build --platform linux/amd64 \
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-22.04-cuda12.6-py311-unsloth2025.8.10 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-22.04-cuda12.6-py311-unsloth2025.8.10 \
   -f Dockerfile.unsloth \
   --push .
 ```
@@ -100,7 +100,7 @@ docker buildx build --platform linux/amd64,linux/arm64 \
 
 ```bash
 docker buildx build --platform linux/amd64 \
-  -t ${OPENCSG_ACR}/opencsghq/notebook:ubuntu-24.04-cuda12.8-py312-unsloth2026.10.28 \
+  -t ${MODELHUB_REGISTRY}/opencsghq/notebook:ubuntu-24.04-cuda12.8-py312-unsloth2026.10.28 \
   -f Dockerfile.unsloth \
   --push .
 ```

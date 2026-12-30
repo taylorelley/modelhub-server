@@ -3,7 +3,7 @@ FROM cr.metax-tech.com/public-ai-release/maca/ms-swift:4.4.3-maca.ai3.8.0.109-to
 ENV SHELL=/bin/bash \
     JUPYTERHUB_SERVICE_PREFIX=/proxy/ \
     GRADIO_ROOT_PATH=/proxy/7860/ \
-    TZ=Asia/Shanghai \
+    TZ=UTC \
     NCCL_IB_DISABLE=1 NCCL_P2P_DISABLE=1 \
     HF_HOME=/workspace/.cache \
     DEBIAN_FRONTEND=noninteractive
@@ -12,10 +12,9 @@ RUN apt-get update && apt-get install -y \
     supervisor && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
-    pip install --no-cache-dir jupyterlab jupyter-server-proxy==4.4.0 && \
+RUN pip install --no-cache-dir jupyterlab jupyter-server-proxy==4.4.0 && \
     pip uninstall -y gradio && \
-    pip install --no-cache-dir https://git-devops.opencsg.com/opensource/gradio/-/raw/main/gradio-5.31.0-py3-none-any.whl
+    pip install --no-cache-dir gradio==5.31.0
 
 RUN mkdir -p /var/log/supervisord
 COPY swift/supervisord.conf /etc/supervisor/conf.d/supervisord.conf

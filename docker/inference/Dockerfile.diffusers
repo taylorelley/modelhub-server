@@ -1,19 +1,10 @@
 FROM pytorch/pytorch:2.9.1-cuda12.8-cudnn9-devel
 SHELL ["/bin/bash", "-c"]
 
-LABEL maintainer="opencsg"
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do \
-        if [ -f "$sourceFile" ]; then \
-            sed -i \
-                -e 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                -e 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
-                "$sourceFile"; \
-        fi; \
-    done && \
-    apt-get update && \
+RUN apt-get update && \
     apt-get install software-properties-common -y && \
     add-apt-repository ppa:deadsnakes/ppa && \
     apt-get install -y \
@@ -33,8 +24,7 @@ RUN for sourceFile in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /etc/csghub
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple && \
-    pip install --no-cache-dir \
+RUN pip install --no-cache-dir \
     fastapi \
     uvicorn \
     python-multipart \

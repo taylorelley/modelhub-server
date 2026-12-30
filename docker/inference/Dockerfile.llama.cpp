@@ -1,15 +1,15 @@
 
 ARG CUDA_VERSION=12.4.1
-FROM docker.m.daocloud.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu22.04 AS build
+FROM docker.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu22.04 AS build
 RUN apt-get update && \
     apt-get install -y build-essential cmake python3 python3-pip git libssl-dev libgomp1
 WORKDIR /workspace/
-RUN git clone --depth 1 -b b11785 https://gitee.com/xzgan/llama.cpp.git \
+RUN git clone --depth 1 -b b11785 https://github.com/ggml-org/llama.cpp.git \
     && cd llama.cpp \
     && cmake -B build -DGGML_CUDA=on -DBUILD_SHARED_LIBS=off \
     && cmake --build build --config Release --target llama-cli llama-server -j$(nproc)
 
-FROM docker.m.daocloud.io/nvidia/cuda:${CUDA_VERSION}-runtime-ubuntu22.04 AS base
+FROM docker.io/nvidia/cuda:${CUDA_VERSION}-runtime-ubuntu22.04 AS base
 # Set bash as the default shell
 
 # Build with some basic utilities
@@ -20,7 +20,6 @@ RUN apt-get update && apt-get install -y \
 
 # alias python='python3'
 RUN ln -s /usr/bin/python3 /usr/bin/python
-RUN pip config set global.index-url https://mirrors.aliyun.com/pypi/simple
 
 # Build llama.cpp
 WORKDIR /workspace/

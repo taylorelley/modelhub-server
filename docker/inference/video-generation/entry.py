@@ -39,7 +39,8 @@ if not os.path.exists(loras_dir):
     os.makedirs(loras_dir, exist_ok=True)
 
 # Download lora files based on HF_TASK (always attempt download regardless of directory existence)
-lora_repo_id = "AIWizards/Wan2.2-Distill-Loras"
+# (the repository has to be mirrored to this hub, or set LORA_REPO_ID to its path there)
+lora_repo_id = os.getenv("LORA_REPO_ID", "lightx2v/Wan2.2-Distill-Loras")
 lora_pattern = None
 
 if HF_TASK == "text-to-video":
@@ -51,15 +52,13 @@ elif HF_TASK == "image-to-video":
 
 if lora_pattern:
     retry_count = 0
-    # Save the original CSGHUB_DOMAIN and override it for lora download
-    original_csghub_domain = os.environ.get('CSGHUB_DOMAIN')
-    os.environ['CSGHUB_DOMAIN'] = "https://hub.opencsg.com"
     while retry_count < max_retries:
         try:
             snapshot_download(
                 lora_repo_id,
                 cache_dir=DOWNLOAD_DIR,
-                endpoint="https://hub.opencsg.com",
+                endpoint=ENDPOINT,
+                token=TOKEN,
                 allow_patterns=[lora_pattern]
             )
 
@@ -84,8 +83,3 @@ if lora_pattern:
             print(
                 f"exception occurred while downloading lora files: {e}. Retrying in 10 seconds... (Attempt {retry_count}/{max_retries})")
             time.sleep(10)
-    # Restore the original CSGHUB_DOMAIN if it existed
-    if original_csghub_domain:
-        os.environ['CSGHUB_DOMAIN'] = original_csghub_domain
-    elif 'CSGHUB_DOMAIN' in os.environ:
-        del os.environ['CSGHUB_DOMAIN']

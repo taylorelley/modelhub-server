@@ -1,349 +1,292 @@
-version: "3.8"
+# Runs ModelHub and everything it needs on one machine, for evaluation and
+# development. Run scripts/setup-compose.sh first: it writes .env and the files
+# under data/ that hold secrets. Nothing here has a default password.
+
+x-server-image: &server-image ${MODELHUB_SERVER_IMAGE:-ghcr.io/taylorelley/modelhub-server:latest}
+
+x-server-env: &server-env
+  GIN_MODE: release
+  STARHUB_DATABASE_DSN: postgresql://postgres:${POSTGRES_PASSWORD:?run scripts/setup-compose.sh}@postgres:5432/modelhub_server?sslmode=disable
+  STARHUB_SERVER_API_TOKEN: ${STARHUB_SERVER_API_TOKEN:?run scripts/setup-compose.sh}
+  STARHUB_JWT_SIGNING_KEY: ${STARHUB_JWT_SIGNING_KEY:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_PUBLIC_DOMAIN: ${STARHUB_SERVER_PUBLIC_DOMAIN:-http://localhost:8080}
+  STARHUB_SERVER_SSH_DOMAIN: ${STARHUB_SERVER_SSH_DOMAIN:-ssh://git@localhost:2223}
+  STARHUB_SERVER_REDIS_ENDPOINT: redis:6379
+  STARHUB_SERVER_GITSERVER_TYPE: gitaly
+  STARHUB_SERVER_GITALY_SERVER_SOCKET: tcp://gitaly:8075
+  STARHUB_SERVER_GITALY_STORAGE: default
+  STARHUB_SERVER_GITALY_TOKEN: ${STARHUB_SERVER_GITALY_TOKEN:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_GITALY_JWT_SECRET: ${GITLAB_SHELL_SECRET:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_GIT_SIGNATURE_SECRET_KEY: ${STARHUB_SERVER_GIT_SIGNATURE_SECRET_KEY:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_MIRRORSERVER_ENABLE: "false"
+  STARHUB_SERVER_MIRROR_SESSION_SECRET_KEY: ${STARHUB_SERVER_MIRROR_SESSION_SECRET_KEY:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_SPACE_SESSION_SECRET_KEY: ${STARHUB_SERVER_SPACE_SESSION_SECRET_KEY:?run scripts/setup-compose.sh}
+  OPENCSG_CREDENTIAL_MASTER_KEY_BASE64: ${OPENCSG_CREDENTIAL_MASTER_KEY_BASE64:?run scripts/setup-compose.sh}
+  OPENCSG_CREDENTIAL_RUNTIME_SESSION_SIGNING_KEY: ${OPENCSG_CREDENTIAL_RUNTIME_SESSION_SIGNING_KEY:?run scripts/setup-compose.sh}
+  OPENCSG_AIGATEWAY_RESPONSES_ID_SECRET: ${OPENCSG_AIGATEWAY_RESPONSES_ID_SECRET:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_S3_ACCESS_KEY_SECRET: ${MINIO_ROOT_PASSWORD:?run scripts/setup-compose.sh}
+  # Also used in download links, so it must be reachable from the browser.
+  STARHUB_SERVER_S3_ENDPOINT: ${STARHUB_SERVER_S3_ENDPOINT:-localhost:9000}
+  STARHUB_SERVER_S3_INTERNAL_ENDPOINT: minio:9000
+  STARHUB_SERVER_S3_BUCKET: modelhub-server-lfs
+  STARHUB_SERVER_S3_REGION: us-east-1
+  STARHUB_SERVER_S3_ENABLE_SSL: "false"
+  OPENCSG_ACCOUNTING_NATS_URL: nats://natsadmin:${NATS_PASSWORD:?run scripts/setup-compose.sh}@natsmaster:4222
+  OPENCSG_ACCOUNTING_SERVER_HOST: http://account_server
+  OPENCSG_ACCOUNTING_SERVER_PORT: 8086
+  OPENCSG_USER_SERVER_HOST: http://user_server
+  OPENCSG_USER_SERVER_PORT: 8088
+  OPENCSG_MODERATION_SERVER_HOST: http://moderation_server
+  OPENCSG_MODERATION_SERVER_PORT: 8089
+  OPENCSG_DATAVIEWER_SERVER_HOST: http://dataviewer
+  OPENCSG_DATAVIEWER_SERVER_PORT: 8093
+  OPENCSG_WORKFLOW_SERVER_ENDPOINT: temporal:7233
+  STARHUB_SERVER_LFS_SYNC_HOST: http://mirror-lfs-sync
+  STARHUB_SERVER_LFS_SYNC_PORT: 8092
+  STARHUB_SERVER_CASDOOR_CLIENT_ID: ${STARHUB_SERVER_CASDOOR_CLIENT_ID:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_CASDOOR_CLIENT_SECRET: ${STARHUB_SERVER_CASDOOR_CLIENT_SECRET:?run scripts/setup-compose.sh}
+  STARHUB_SERVER_CASDOOR_ENDPOINT: http://casdoor:8000
+  STARHUB_SERVER_CASDOOR_CERTIFICATE: /starhub-bin/casdoor/token_jwt_key.pem
+  STARHUB_SERVER_CASDOOR_ORGANIZATION_NAME: ModelHub
+  STARHUB_SERVER_CASDOOR_APPLICATION_NAME: ModelHub
+  OPENCSG_USER_SERVER_SIGNIN_SUCCESS_REDIRECT_URL: ${MODELHUB_PORTAL_URL:-http://localhost:8090}/server/callback
 
 services:
   postgres:
-    image: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/postgres:15.18
+    # PostgreSQL with TimescaleDB, which the server's migrations need.
+    image: docker.io/opencsghq/postgres:15.18
     environment:
-      POSTGRES_USER: "postgres"
-      POSTGRES_PASSWORD: "postgres"
-      POSTGRES_MULTIPLE_DATABASES: "starhub_server,gitea,mirror"
-    command:
-      - postgres
-      - -c
-      - shared_preload_libraries=timescaledb
-      - -c
-      - timescaledb.max_background_workers=32
-    ports:
-      - "5433:5432"
-    volumes:
-      - ./pgdata:/var/lib/postgresql/data
-    networks:
-      - my_network
-
-  memmachine_postgres:
-    image: docker.io/pgvector/pgvector:pg16
-    environment:
-      POSTGRES_DB: "memmachine"
-      POSTGRES_USER: "memmachine"
-      POSTGRES_PASSWORD: "memmachine_password"
-    ports:
-      - "5433:5432"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/setup-compose.sh}
+      POSTGRES_MULTIPLE_DATABASES: "modelhub_server,modelhub_casdoor"
+    command: [postgres, -c, shared_preload_libraries=timescaledb, -c, timescaledb.max_background_workers=32]
     healthcheck:
-      test: pg_isready -U memmachine -h 127.0.0.1
+      test: pg_isready -U postgres -h 127.0.0.1
       interval: 5s
+      retries: 20
     volumes:
-      - ./data/memmachine/pgdata:/var/lib/postgresql/data
-    networks:
-      - my_ce_network
-
-  memmachine_neo4j:
-    image: docker.io/neo4j:5.23-community
-    environment:
-      NEO4J_AUTH: "neo4j/neo4j_password"
-    ports:
-      - "7474:7474"
-      - "7687:7687"
-    volumes:
-      - ./data/memmachine/neo4j/data:/data
-      - ./data/memmachine/neo4j/logs:/logs
-      - ./data/memmachine/neo4j/import:/var/lib/neo4j/import
-      - ./data/memmachine/neo4j/plugins:/plugins
-    networks:
-      - my_ce_network
-
-  memmachine:
-    image: memmachine/memmachine:v0.2.3-cpu
-    depends_on:
-      - memmachine_postgres
-      - memmachine_neo4j
-    environment:
-      POSTGRES_HOST: memmachine_postgres
-      POSTGRES_PORT: "5432"
-      POSTGRES_USER: "memmachine"
-      POSTGRES_PASSWORD: "memmachine_password"
-      POSTGRES_DB: "memmachine"
-      NEO4J_HOST: memmachine_neo4j
-      NEO4J_PORT: "7687"
-      NEO4J_USER: "neo4j"
-      NEO4J_PASSWORD: "neo4j_password"
-      MEMORY_CONFIG: /app/configuration.yml
-      HOST: 0.0.0.0
-    ports:
-      - "8081:8080"
-    volumes:
-      - ./data/memmachine/configuration.yml:/app/configuration.yml:ro
-      - ./data/memmachine/logs:/tmp/memory_logs
-    networks:
-      - my_ce_network
+      - ./data/postgres:/var/lib/postgresql/data
 
   minio:
-    image: "bitnami/minio"
+    image: docker.io/bitnamilegacy/minio:2023
     environment:
-      MINIO_ROOT_USER: "minio-root-user-User-123"
-      MINIO_ROOT_PASSWORD: "minio-root-password-User-123"
-      MINIO_SCHEME: "http"
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?run scripts/setup-compose.sh}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?run scripts/setup-compose.sh}
+      MINIO_SCHEME: http
+      # Private buckets: the server hands out signed links.
+      MINIO_DEFAULT_BUCKETS: modelhub-server-lfs,modelhub-portal-storage,loki-data,loki-ruler
     ports:
-      - "9000:9000"
-      - "9001:9001"
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
     volumes:
-      - ./minio_data:/bitnami/minio/data
-    networks:
-      - my_network
+      - ./data/minio:/bitnami/minio/data
 
   redis:
-    image: "redis"
-    ports:
-      - "6379:6379"
-    networks:
-      - my_network
-
-  gitea:
-    image: "opencsg/csghub-git"
-    depends_on:
-      - postgres
-    environment:
-      - GITEA_DAEMON_USER=git
-      - GITEA_ROOT_URL=$GITEA_ROOT_URL
-      - GITEA_SSH_DOMAIN=$GITEA_SSH_DOMAIN
-      - GITEA_HTTP_PORT=3001
-      - GITEA_ADMIN_USER=root
-      - GITEA_ADMIN_PASSWORD=password123
-      - GITEA_ADMIN_EMAIL=root@opencsg.com
-      - GITEA_DATABASE_TYPE=postgres
-      - GITEA_DATABASE_HOST=postgres
-      - GITEA_DATABASE_PORT_NUMBER=5432
-      - GITEA_DATABASE_NAME=gitea
-      - GITEA_DATABASE_USERNAME=postgres
-      - GITEA_DATABASE_PASSWORD=postgres
-      - GITEA_DATABASE_SSL_MODE=disable
-      - GITEA_APP_NAME=gitea
-      - GITEA_SMTP_ENABLED=false
-      - BITNAMI_DEBUG=true
-      - GITEA_LFS_START_SERVER=true
-      - GITEA_LFS_ROOT_PATH=/bitnami/gitea/data/lfs
-      - GITEA_LFS_STORAGE_TYPE=minio
-      - GITEA_LFS_MINIO_ACCESS_KEY_ID=minio-root-user-User-123
-      - GITEA_LFS_MINIO_SECRET_ACCESS_KEY=minio-root-password-User-123
-      - GITEA_LFS_MINIO_ENDPOINT=minio:9000
-      - GITEA_LFS_MINIO_BUCKET=opencsg-server-lfs
-      - GITEA_LFS_MINIO_LOCATION=beijing
-      - GITEA_LFS_MINIO_USE_SSL=false
-      - GITEA_LFS_SERVE_DIRECT=true
-      - GITEA_SERVICE_DEFAULT_ALLOW_CREATE_ORGANIZATION=true
-    ports:
-      - "3001:3001"
-      - "2222:2222"
+    image: docker.io/library/redis:7.2.5
     volumes:
-      - ./gitea:/bitnami/gitea
-    networks:
-      - my_network
+      - ./data/redis:/data
+    healthcheck:
+      test: redis-cli ping
+      interval: 5s
+      timeout: 3s
+      retries: 30
 
-  mirror:
-    image: "opencsg/csghub-git"
-    depends_on:
-      - postgres
+  gitaly:
+    image: registry.gitlab.com/gitlab-org/build/cng/gitaly:v16.4.6
+    command:
+      ["bash", "-c", "mkdir -p /home/git/repositories && rm -rf /srv/gitlab-shell/hooks/* && touch /srv/gitlab-shell/.gitlab_shell_secret && exec /bin/sh /etc/modelhub/direct-egress.sh /scripts/process-wrapper"]
     environment:
-      - GITEA_DAEMON_USER=git
-      - GITEA_ROOT_URL=$GITEA_MIRROR_ROOT_URL
-      - GITEA_SSH_DOMAIN=$GITEA_MIRROR_SSH_DOMAIN
-      - GITEA_HTTP_PORT=3001
-      - GITEA_ADMIN_USER=root
-      - GITEA_ADMIN_PASSWORD=password123
-      - GITEA_ADMIN_EMAIL=root@opencsg.com
-      - GITEA_DATABASE_TYPE=postgres
-      - GITEA_DATABASE_HOST=postgres
-      - GITEA_DATABASE_PORT_NUMBER=5432
-      - GITEA_DATABASE_NAME=mirror
-      - GITEA_DATABASE_USERNAME=postgres
-      - GITEA_DATABASE_PASSWORD=postgres
-      - GITEA_DATABASE_SSL_MODE=disable
-      - GITEA_APP_NAME=gitea
-      - GITEA_SMTP_ENABLED=false
-      - BITNAMI_DEBUG=true
-      - GITEA_LFS_START_SERVER=true
-      - GITEA_LFS_ROOT_PATH=/bitnami/gitea/data/lfs
-      - GITEA_LFS_STORAGE_TYPE=minio
-      - GITEA_LFS_MINIO_ACCESS_KEY_ID=minio-root-user-User-123
-      - GITEA_LFS_MINIO_SECRET_ACCESS_KEY=minio-root-password-User-123
-      - GITEA_LFS_MINIO_ENDPOINT=minio:9000
-      - GITEA_LFS_MINIO_BUCKET=opencsg-server-lfs
-      - GITEA_LFS_MINIO_LOCATION=beijing
-      - GITEA_LFS_MINIO_USE_SSL=false
-      - GITEA_LFS_SERVE_DIRECT=true
-      - GITEA_SERVICE_DEFAULT_ALLOW_CREATE_ORGANIZATION=true
-    ports:
-      - "3002:3002"
+      GITALY_CONFIG_FILE: /home/gitaly.config.toml
+      # Git must connect directly so resolved-address pinning cannot be bypassed
+      # by an HTTP proxy resolving the mirror hostname again.
+      NO_PROXY: "*"
+      no_proxy: "*"
+    user: root
     volumes:
-      - ./mirror:/bitnami/gitea
-    networks:
-      - my_network
+      - ./docker/gitaly/direct-egress.sh:/etc/modelhub/direct-egress.sh:ro
+      - ./data/gitaly/git/repositories:/home/git/repositories
+      - ./data/gitaly/git/hooks:/home/git/hooks
+      - ./data/gitaly/gitaly.config.toml:/home/gitaly.config.toml:ro
+      - ./data/gitaly/log:/var/log/gitaly
+
+  gitlab-shell:
+    image: registry.gitlab.com/gitlab-org/build/cng/gitlab-shell:v16.4.6
+    command: ["bash", "-c", "exec /usr/bin/env SSH_DAEMON=gitlab-sshd /scripts/process-wrapper"]
+    environment:
+      SSH_DAEMON: gitlab-sshd
+    user: root
+    ports:
+      - "2223:2222"
+    volumes:
+      - ./data/gitlab-shell/config/config.yml:/srv/gitlab-shell/config.yml:ro
+      - ./data/gitlab-shell/config/.gitlab_shell_secret:/srv/gitlab-shell/.gitlab_shell_secret:ro
+      - ./data/gitlab-shell/config/keys:/srv/gitlab-shell/keys:ro
+      - ./data/gitlab-shell/logs:/srv/gitlab-shell/logs
 
   natsmaster:
-    image: "nats:2.10.16"
-    deploy:
-      resources:
-        limits:
-          cpus: '1'
-          memory: 1G
-        reservations:
-          cpus: '1'
-          memory: 1G
-    ports:
-      - "4222:4222"
-      - "6222:6222"
-      - "8222:8222"
+    image: docker.io/library/nats:2.10.16
+    command: ["-c", "/nats-server.conf"]
+    environment:
+      NATS_PASSWORD: ${NATS_PASSWORD:?run scripts/setup-compose.sh}
     volumes:
-      - ./nats-server.conf:/nats-server.conf
-      - ./jetstream:/data/jetstream
+      - ./data/nats-server.conf:/nats-server.conf:ro
+      - ./data/jetstream:/data/jetstream
     restart: always
-    networks:
-      - my_ce_network
 
   temporal:
-    depends_on:
-      - postgres
-    environment:
-      - DB=postgres12
-      - DB_PORT=5432
-      - POSTGRES_USER=postgres
-      - POSTGRES_PWD=postgres
-      - DEFAULT_NAMESPACE_RETENTION=7d
-      - POSTGRES_SEEDS=postgres
-    # uncomment to use docker hub
-    # image: temporalio/auto-setup:1.25.1
-    image: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/temporalio/auto-setup:1.25.1
-    ports:
-      - 7233:7233
-    networks:
-      - my_ce_network
-
-  temporal-ui:
-    depends_on:
-      - temporal
-    environment:
-      - TEMPORAL_ADDRESS=temporal:7233
-      - TEMPORAL_CORS_ORIGINS=http://localhost:3000
-    # uncomment to use docker hub
-    # image: temporalio/ui:2.30.3
-    image: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/temporalio/ui:2.30.3
-    ports:
-      - 8180:8080
-    networks:
-      - my_ce_network
-
-  loki:
-    image: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/grafana/loki:3.1.0
-    container_name: loki
-    restart: unless-stopped
-    command:
-      - "-config.file=/etc/loki/loki-config.yaml"
-    ports:
-      - "3100:3100"
-    volumes:
-      - ./data/loki-data:/data
-      - ./data/loki-config.yaml:/etc/loki/loki-config.yaml
-    networks:
-      - my_ce_network
-
-  # default user: root/Root@1234
-  casdoor:
-    image: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/casbin/casdoor:v1.733.0
+    image: docker.io/temporalio/auto-setup:1.25.1
     depends_on:
       postgres:
         condition: service_healthy
-        restart: true
     environment:
-      RUNNING_IN_DOCKER: true
-    volumes:
-      - ./data/casdoor/conf:/conf
-    restart: always
-    healthcheck:
-      test: [ "CMD", "nc", "-z", "localhost", "8000" ]
-      interval: 10s
-      timeout: 10s
-      retries: 30
-    networks:
-      - my_ce_network
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: postgres
+      POSTGRES_PWD: ${POSTGRES_PASSWORD:?run scripts/setup-compose.sh}
+      DEFAULT_NAMESPACE_RETENTION: 7d
+      POSTGRES_SEEDS: postgres
 
-  starhub_server:
-    image: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/csghub-server:latest
+  temporal-ui:
+    image: docker.io/temporalio/ui:2.30.3
+    depends_on: [temporal]
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+    ports:
+      # No sign-in of its own, so it listens on this machine only.
+      - "127.0.0.1:8180:8080"
+
+  loki:
+    image: docker.io/grafana/loki:3.1.0
+    restart: unless-stopped
+    command: ["-config.file=/etc/loki/loki-config.yaml", "-config.expand-env=true"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?run scripts/setup-compose.sh}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?run scripts/setup-compose.sh}
+    volumes:
+      - ./data/loki-data:/data
+      - ./data/loki-config.yaml:/etc/loki/loki-config.yaml:ro
+
+  casdoor:
+    # Sign-in service. The first administrator is "root"; setup-compose.sh prints
+    # the generated password once.
+    image: docker.io/casbin/casdoor:v1.733.0
     depends_on:
-      - postgres
-      - memmachine
-      - gitaly
-      - minio
-      - redis
-      - natsmaster
-      - temporal
-      - loki
-    entrypoint:
-      - /starhub-bin/starhub
-      - start
-      - server
-      - "--config=/starhub-bin/config/config.toml"
+      postgres:
+        condition: service_healthy
+    environment:
+      RUNNING_IN_DOCKER: "true"
+      dataSourceName: "user=postgres password=${POSTGRES_PASSWORD:?run scripts/setup-compose.sh} host=postgres port=5432 sslmode=disable dbname=modelhub_casdoor"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/casdoor/conf:/conf:ro
+    restart: always
+
+  api:
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, start, server]
+    depends_on: [postgres, redis, gitaly, gitlab-shell, minio, natsmaster, temporal, loki]
+    environment: *server-env
     ports:
       - "8080:8080"
-    volumes:
-      - ./data/config.toml:/starhub-bin/config/config.toml:r
-    networks:
-      - my_ce_network
+    restart: always
+
+  repository_deletion_worker:
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, repository, deletion-worker]
+    depends_on: [postgres, gitaly, minio, mirror-lfs-sync]
+    environment: *server-env
+    restart: always
 
   user_server:
-    image: opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsghq/csghub-server:latest
-    entrypoint:
-      - /starhub-bin/starhub
-      - user
-      - launch
-      - "--config=/starhub-bin/config/config.toml"
-    depends_on:
-      - postgres
-      - starhub_server
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, user, launch]
+    depends_on: [api, casdoor]
+    environment: *server-env
     ports:
       - "8088:8088"
     volumes:
-      - ./data/casdoor/:/starhub-bin/casdoor/:r
-      - ./data/config.toml:/starhub-bin/config/config.toml:r
-    networks:
-      - my_ce_network
+      - ./data/casdoor/token_jwt_key.pem:/starhub-bin/casdoor/token_jwt_key.pem:ro
+    restart: always
 
   account_server:
-    image: "opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/csghub_server:latest"
-    entrypoint:
-      - /starhub-bin/starhub
-      - accounting
-      - launch
-    depends_on:
-      - postgres
-      - natsmaster
-    environment:
-      STARHUB_SERVER_API_TOKEN: $STARHUB_SERVER_API_TOKEN
-      STARHUB_DATABASE_DSN: postgresql://postgres:postgres@postgres:5432/starhub_server?sslmode=disable
-      OPENCSG_ACCOUNTING_SERVER_PORT: 8086
-      OPENCSG_ACCOUNTING_NATS_URL: nats://natsadmin:vf3jv9SsJBdv3n02n8Kxbvjf@natsmaster:4222
-      OPENCSG_ACCOUNTING_FEE_EVENT_SUBJECT: "accounting.fee.>"
-      OPENCSG_ACCOUNTING_NOTIFY_NOBALANCE_SUBJECT: "accounting.notify.nobalance"
-      OPENCSG_ACCOUNTING_MSG_FETCH_TIMEOUTINSEC: 5
-      GIN_MODE: release
-    ports:
-      - "8086:8086"
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, accounting, launch]
+    depends_on: [api, natsmaster]
+    environment: *server-env
+    restart: always
+
+  moderation_server:
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, moderation, launch]
+    depends_on: [api, gitaly]
+    environment: *server-env
+    restart: always
+
+  dataviewer:
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, dataviewer, launch]
+    depends_on: [api, gitaly]
+    environment: *server-env
+    restart: always
+
+  mirror-repo-sync:
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, mirror, repo-sync]
+    depends_on: [api, redis, gitaly]
+    environment: *server-env
+    restart: always
+
+  mirror-lfs-sync:
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, mirror, lfs-sync]
+    depends_on: [postgres, redis, minio]
+    environment: *server-env
     restart: always
 
   temporal_worker:
-    build:
-      context: ./
-      dockerfile: docker/Dockerfile-saas
-      args:
-        CSGHUB_TAGS: ${CSGHUB_TAGS}
-    entrypoint:
-      - /starhub-bin/starhub
-      - temporal-worker
-      - launch
-      - --config=/starhub-bin/config/config.toml
+    image: *server-image
+    entrypoint: [/starhub-bin/starhub, temporal-worker, launch]
+    depends_on: [api, temporal]
+    environment: *server-env
     restart: always
+
+  # Optional long-term memory for agents: docker compose --profile memory up
+  memmachine_postgres:
+    profiles: [memory]
+    image: docker.io/pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: memmachine
+      POSTGRES_USER: memmachine
+      POSTGRES_PASSWORD: ${MEMMACHINE_DB_PASSWORD:?run scripts/setup-compose.sh}
     volumes:
-      - ./common/config/local.toml:/starhub-bin/config/config.toml:r
+      - ./data/memmachine/pgdata:/var/lib/postgresql/data
 
-networks:
-  my_network:
-    driver: bridge
+  memmachine_neo4j:
+    profiles: [memory]
+    image: docker.io/library/neo4j:5.23-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?run scripts/setup-compose.sh}
+    volumes:
+      - ./data/memmachine/neo4j:/data
 
+  memmachine:
+    profiles: [memory]
+    image: docker.io/memmachine/memmachine:v0.2.3-cpu
+    depends_on: [memmachine_postgres, memmachine_neo4j]
+    environment:
+      MEMORY_CONFIG: /app/configuration.yml
+      HOST: 0.0.0.0
+      POSTGRES_HOST: memmachine_postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: memmachine
+      POSTGRES_PASSWORD: ${MEMMACHINE_DB_PASSWORD:?run scripts/setup-compose.sh}
+      POSTGRES_DB: memmachine
+      NEO4J_HOST: memmachine_neo4j
+      NEO4J_PORT: 7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?run scripts/setup-compose.sh}
+    volumes:
+      - ./data/memmachine/configuration.yml:/app/configuration.yml:ro
+      - ./data/memmachine/logs:/tmp/memory_logs

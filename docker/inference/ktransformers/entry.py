@@ -59,4 +59,4 @@ if __name__ == "__main__":
         ]
         download_model(args.repo_id, allow_patterns)
     else:
-        download_model(args.repo_id, "*.json")
+        download_model(args.repo_id, ["*.json", "*.model", "*.txt", "*.py"])
