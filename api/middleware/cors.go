@@ -85,8 +85,8 @@ func collectAllowedOrigins(config *config.Config) []string {
 // matchCORSOrigin reports whether origin is covered by one of the whitelist
 // entries. An entry that is not a valid origin never matches. The wildcard
 // label "*" matches exactly one host label, following DNS wildcard semantics:
-// "https://*.opencsg.com" matches "https://a.opencsg.com" but neither
-// "https://a.b.opencsg.com" nor "https://evil-opencsg.com".
+// "https://*.example.com" matches "https://a.example.com" but neither
+// "https://a.b.example.com" nor "https://evil-example.com".
 func matchCORSOrigin(patterns []string, origin string) bool {
 	scheme, host, ok := splitOrigin(origin)
 	if !ok {

@@ -3,8 +3,9 @@ package common
 import (
 	"encoding/json"
 	"fmt"
-	"opencsg.com/csghub-server/common/types"
 	"testing"
+
+	"opencsg.com/csghub-server/common/types"
 )
 
 func TestGetModelInfo_MLXQuantization(t *testing.T) {

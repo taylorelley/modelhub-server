@@ -335,22 +335,6 @@ func initializeTestSpaceSdkComponent(ctx context.Context, t interface {
 	return &testSpaceSdkWithMocks{}
 }
 
-type testTelemetryWithMocks struct {
-	*telemetryComponentImpl
-	mocks *Mocks
-}
-
-func initializeTestTelemetryComponent(ctx context.Context, t interface {
-	Cleanup(func())
-	mock.TestingT
-}) *testTelemetryWithMocks {
-	wire.Build(
-		MockSuperSet, TelemetryComponentSet,
-		wire.Struct(new(testTelemetryWithMocks), "*"),
-	)
-	return &testTelemetryWithMocks{}
-}
-
 type testClusterWithMocks struct {
 	*clusterComponentImpl
 	mocks *Mocks
@@ -461,22 +445,6 @@ func initializeTestListComponent(ctx context.Context, t interface {
 		wire.Struct(new(testListWithMocks), "*"),
 	)
 	return &testListWithMocks{}
-}
-
-type testSyncClientSettingWithMocks struct {
-	*syncClientSettingComponentImpl
-	mocks *Mocks
-}
-
-func initializeTestSyncClientSettingComponent(ctx context.Context, t interface {
-	Cleanup(func())
-	mock.TestingT
-}) *testSyncClientSettingWithMocks {
-	wire.Build(
-		MockSuperSet, SyncClientSettingComponentSet,
-		wire.Struct(new(testSyncClientSettingWithMocks), "*"),
-	)
-	return &testSyncClientSettingWithMocks{}
 }
 
 type testEventWithMocks struct {

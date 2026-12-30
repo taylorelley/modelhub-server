@@ -63,7 +63,7 @@ func (h *adminNotificationHandler) CommonNotificationTypes(ctx *gin.Context) { h
 // @Description Requires administrator membership independently checked by the notification service; the original current-user scope and response are preserved.
 // @Tags Admin Common
 // @Produce json
-// @Param timezone query string false "Timezone" default(Asia/Shanghai)
+// @Param timezone query string false "Timezone" default(UTC)
 // @Success 200 {object} types.Response{data=types.NotificationSetting}
 // @Failure 400 {object} types.APIBadRequest
 // @Failure 401 {object} types.APIUnauthorized
@@ -109,7 +109,7 @@ func (h *adminNotificationHandler) CommonNotificationCount(ctx *gin.Context) { h
 // @Tags Admin Common
 // @Produce json
 // @Param limit path int true "Maximum number of notifications"
-// @Param timezone query string false "Timezone" default(Asia/Shanghai)
+// @Param timezone query string false "Timezone" default(UTC)
 // @Success 200 {object} types.Response{data=types.NewNotifications}
 // @Failure 400 {object} types.APIBadRequest
 // @Failure 401 {object} types.APIUnauthorized

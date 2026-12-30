@@ -1,13 +1,14 @@
+# Settings left empty that end in token, secret, secret_key, signing_key or dsn have no
+# default: the service that uses them refuses to start until they are set. Generate
+# random values with, for example, `openssl rand -hex 32`.
 saas = false
 oversea = false
 instance_id = ""
 enable_swagger = false
 enable_https = false
-api_token = "f3a7b9c1d6e5f8e2a1b5d4f9e6a2b8d7c3a4e2b1d9f6e7a8d2c5a7b4c1e3f5b8a1d4f9b7d6e2f8a5d3b1e7f9c6a8b2d1e4f7d5b6e9f2a4b3c8e1d7f995hd82hf"
-lbs_service_key = "123456"
-city_to_cdn_domain = {}
+api_token = ""
 docs_host = "http://localhost:6636"
-timezone = "Asia/Shanghai"
+timezone = "UTC"
 
 [posthog]
 enabled = false
@@ -27,7 +28,7 @@ public_domain = "http://localhost:8080"
 ssh_domain = "git@localhost:2222"
 
 [aigateway]
-responses_id_secret = "responses-id-secret"
+responses_id_secret = ""
 public_aigateway_url = "http://aigateway:8094/v1"
 internal_url = "http://aigateway:8094"
 metrics_collector_lookback_minutes = 60
@@ -64,7 +65,7 @@ port = 8100
 url = "http://localhost:8085"
 token = ""
 port = 8085
-session_secret_key = "mirror"
+session_secret_key = ""
 proxy_url = ""
 worker_number = 5
 part_size = 100
@@ -72,7 +73,8 @@ lfs_concurrency = 5
 
 [database]
 driver = "pg"
-dsn = "postgresql://postgres:postgres@localhost:5433/starhub_server?sslmode=disable"
+# "postgresql://<user>:<password>@localhost:5432/<database>?sslmode=disable"
+dsn = ""
 
 [redis]
 endpoint = "localhost:6379"
@@ -88,28 +90,28 @@ sentinel_endpoint = ""
 url = "http://localhost:3000"
 type = "gitaly"
 host = "http://localhost:3000"
-secret_key = "619c849c49e03754454ccd4cda79a209ce0b30b3"
+secret_key = ""
 username = "root"
-password = "password123"
+password = ""
 timeout_sec = 5
 
 [gitaly_server]
 address = "tcp://gitaly:8075"
 storage = "default"
-token = "abc123secret"
-jwt_secret = "signing-key"
+token = ""
+jwt_secret = ""
 
 [mirror_server]
 enable = true
 url = "http://localhost:3000"
 type = "gitea"
 host = "http://localhost:3000"
-secret_key = "619c849c49e03754454ccd4cda79a209ce0b30b3"
+secret_key = ""
 username = "root"
-password = "password123"
+password = ""
 
 [frontend]
-url = "https://opencsg.com"
+url = "http://localhost:8090"
 
 # Explicit browser origins allowed to read responses cross-origin. Setting at
 # least one valid entry makes this list the whole whitelist and disables
@@ -121,45 +123,39 @@ url = "https://opencsg.com"
 allowed_origins = []
 
 [s3]
-access_key_id = "H0xkbJj7e86gv2tJYucv"
-access_key_secret = "KNmbQNkgxUYwKarIPHeKXAWWgrjTp4fPt0PykXsG"
+access_key_id = ""
+access_key_secret = ""
 region = ""
 endpoint = "localhost:9000"
 # AWS S3 only: use dual-stack (IPv4+IPv6) endpoints. When true, an amazonaws.com
 # endpoint is normalized to its s3.dualstack form so presigned URLs stay valid
 # when proxied through the storage gateway.
 enable_dualstack = true
-bucket = "opencsg-test"
+bucket = "modelhub-lfs"
 enable_ssl = false
-public_bucket = "opencsg-public-resource"
+public_bucket = "modelhub-public-resource"
 
 [sensitive_check]
 enable = false
 image_check_enable = false
-access_key_id = ""
-access_key_secret = ""
-region = ""
-endpoint = "oss-cn-beijing.aliyuncs.com"
-enable_ssl = true
-oss_bucket = "sensitive-check"
 image_check_scenario = "baselineCheck"
 # Asynchronous audio/video moderation for discussion comments. Requires the
 # top-level sensitive_check.enable setting. When enabled,
 # a comment referencing pending audio/video is created in a pending state
-# (visible only to its author) and a temporal workflow polls the Aliyun result.
+# (visible only to its author) and a temporal workflow polls the provider for the result.
 media_moderation_enable = false
 # Max audio/video items a single comment may reference.
 media_moderation_max_refs = 3
-# How often the poll workflow queries the Aliyun result for each pending task.
+# How often the poll workflow queries the provider for each pending task.
 media_moderation_poll_interval = "30s"
 # How long the poll workflow runs before it finalizes (and deletes the comment
 # if media is still non-terminal).
 media_moderation_workflow_timeout = "30m"
-# "ac_automaton", "mutable_ac_automaton", "aliyun_green"]
-check_chain = ["ac_automaton", "mutable_ac_automaton", "aliyun_green"]
+# "ac_automaton", "mutable_ac_automaton"
+check_chain = ["ac_automaton", "mutable_ac_automaton"]
 stream_check_mode = "async"
 async_buffer_max_chars = 50
-# aliyun green max content length: 2000 | qwen guard max content length: 7000
+# Qwen3Guard accepts up to 7000
 max_content_length = 7000
 # prompt moderation tiers: prompts worth at most one moderation call are
 # checked synchronously; within prompt_max_chunks calls asynchronously
@@ -169,25 +165,24 @@ prompt_max_chunks = 3
 
 [sensitive_check.llm]
 unsafe_rules = [
-    { level = "Unsafe" },
-    { level = "Controversial", category = "Politically Sensitive Topics" }
+    { level = "Unsafe" }
 ]
 
 [jwt]
-signing_key = "signing-key"
+signing_key = ""
 valid_hour = 24
 
 [space]
-public_docker_reg_base="opencsg-registry.cn-beijing.cr.aliyuncs.com"
+public_docker_reg_base="docker.io"
 builder_endpoint = "http://localhost:8081"
 runner_endpoint = "http://localhost:8082"
 runner_server_port = 8082
 internal_root_domain = "internal.example.com"
 public_root_domain = "public.example.com"
-docker_reg_base = "registry.cn-beijing.aliyuncs.com/opencsg_public/"
-image_pull_secret = "opencsg-pull-secret"
+docker_reg_base = "docker.io/opencsghq/"
+image_pull_secret = "modelhub-pull-secret"
 rproxy_server_port = 8083
-session_secret_key = "secret"
+session_secret_key = ""
 deploy_timeout_in_min = 30
 readiness_delay_seconds = 120
 readiness_period_seconds = 10
@@ -196,8 +191,8 @@ pypi_index_url = ""
 
 [model]
 deploy_timeout_in_min = 60
-download_endpoint = "https://hub.opencsg.com"
-docker_reg_base = "opencsg-registry.cn-beijing.cr.aliyuncs.com/public/"
+download_endpoint = "http://localhost:8080"
+docker_reg_base = "docker.io"
 nim_docker_secret_name = "ngc-secret"
 nim_ngc_secret_name = "nvidia-nim-secrets"
 
@@ -210,15 +205,16 @@ repo_search_limit = 2000
 sync_interval = 1
 
 [casdoor]
-client_id = "client_id"
-client_secret = "client_secret"
+client_id = ""
+client_secret = ""
 endpoint = "http://localhost:80"
 certificate = "/etc/casdoor/certificate.pem"
-organization_name = "opencsg"
-application_name = "opencsg"
+organization_name = "modelhub"
+application_name = "modelhub"
 
 [nats]
-url = "nats://natsadmin:AkxjzcHaK4uRqInuPRLeoUYYV5xYKIWv3jlzCehgoe@127.0.0.1:4222"
+# Add credentials as nats://<user>:<password>@<host>:4222
+url = "nats://127.0.0.1:4222"
 msg_fetch_timeout_in_sec = 5
 
 [accounting]
@@ -236,18 +232,10 @@ lite_redirect_url = "http://127.0.0.1:11437/api/cloud/auth/callback"
 namespace_lookup_max_uuids = 100
 
 [multi_sync]
-saasApiDomain = "https://hub.opencsg.com"
-saasSyncDomain = "https://sync.opencsg.com"
 defaultRepoCountLimit = 10
 defaultSpeedLimit = 1024
 defaultTrafficLimit = 1024
-# Uncomment and set if the multi-sync feature is enabled
-# enabled = false
 refresh_account_sync_quota_cron_expression = "0 0 * * *"
-
-[telemetry]
-enable = true
-reportUrl = "http://hub.opencsg.com/api/v1/telemetry"
 
 [dataset]
 promptMaxJsonlFileSize = 1048576  # 1MB
@@ -269,7 +257,6 @@ port = 8000
 [moderation]
 host = "http://localhost"
 port = 8089
-encodedSensitiveWords = "5Lmg6L+R5bmzLHhpamlucGluZw=="
 
 [memory]
 enabled = false
@@ -285,7 +272,6 @@ retry_delay_millis = 100
 endpoint = "localhost:7233"
 
 [cron_job]
-sync_as_client_cron_expression = "0 * * * *"
 calc_recom_score_cron_expression = "0 1 * * *"
 mirror_cron_expression = "* * * * *"
 public_model_repo_cron_expression = "* * * * *"
@@ -297,7 +283,7 @@ host = "http://localhost"
 port = 8093
 
 [proxy]
-hosts = ["opencsg.com", "sync.opencsg.com"]
+hosts = []
 
 [instrumentation]
 otlp_endpoint = "http://localhost:4317"
@@ -305,14 +291,14 @@ otlp_logging = false
 
 [runner]
 image_builder_cluster_id = ""
-image_builder_git_image = "opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/alpine/git:2.36.2"
-image_builder_kaniko_image = "opencsg-registry.cn-beijing.cr.aliyuncs.com/public/kaniko-project-executor:v1.23.2"
+image_builder_git_image = "docker.io/alpine/git:2.36.2"
+image_builder_kaniko_image = "gcr.io/kaniko-project/executor:v1.23.2"
 image_builder_job_ttl = 120
 image_builder_status_ttl = 300
 # Container image used by the one-shot reclaim Job that deletes a sandbox's
 # PVC subPath directory when the sandbox is deleted. Only requirement: a POSIX
-# shell + rm. Default points to the internal registry.
-reclaim_image = "opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/busybox:1.36"
+# shell + rm. Offline clusters must point this at their own registry.
+reclaim_image = "docker.io/library/busybox:1.36"
 # Kaniko arguments to configure logging and registry access.
 # See official flags: https://github.com/GoogleContainerTools/kaniko?tab=readme-ov-file#additional-flags
 # --log-format=json : Output logs in JSON format for structured parsing.
@@ -326,9 +312,9 @@ webhook_endpoint = "http://localhost:8080"
 watch_configmap_name = "spaces-runner-config"
 watch_configmap_interval_in_sec = 60
 runner_namespace = "csghub"
-public_docker_reg_base = "opencsg-registry.cn-beijing.cr.aliyuncs.com"
+public_docker_reg_base = "docker.io"
 vgpu_memory_scaling_factor = 10
-gpu_model_label = '[{"type_label":"aliyun.accelerator/nvidia_name","capacity_label":"nvidia.com/gpu","mem_label":"aliyun.accelerator/nvidia_mem"}]'
+gpu_model_label = '[{"type_label":"nvidia.com/gpu.product","capacity_label":"nvidia.com/gpu","mem_label":"nvidia.com/gpu.memory"}]'
 
 [cluster]
 cluster_id = ""
@@ -370,13 +356,10 @@ mailer_host = ""
 mailer_port = 465
 mailer_username = ""
 mailer_password = ""
-direct_mail_enabled = false
-direct_mail_access_key_id = ""
-direct_mail_access_key_secret = ""
 
 [prometheus]
-api_address = "http://prometheus.opencsg.com/api/v1/query"
-basic_auth = "myauth"
+api_address = "http://localhost:9090/api/v1/query"
+basic_auth = ""
 cpu_usage_metric = "container_cpu_usage_seconds_total"
 cpu_limit_metric = "kube_pod_container_resource_limits"
 memory_usage_metric = "container_memory_usage_bytes"

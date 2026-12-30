@@ -76,10 +76,8 @@ type MirrorComponent interface {
 	CreateMirror(ctx context.Context, req types.CreateMirrorReq) (*database.Mirror, error)
 	// CreateMirrorRepo often called by the crawler server to create new repo which will then be mirrored from other sources
 	CreateMirrorRepo(ctx context.Context, req types.CreateMirrorRepoReq) (*database.Mirror, error)
-	// MirrorFromSaas enqueues a mirror sync from the configured OpenCSG SaaS Git source.
-	MirrorFromSaas(ctx context.Context, req types.MirrorFromSaasReq) (*types.MirrorFromSaasResponse, error)
-	// MirrorFromSaasStatus returns public progress for the current SaaS mirror task.
-	MirrorFromSaasStatus(ctx context.Context, req types.MirrorFromSaasStatusReq) (*types.MirrorSyncStatusResponse, error)
+	// MirrorSyncStatus returns public progress for the current mirror task.
+	MirrorSyncStatus(ctx context.Context, req types.MirrorSyncStatusReq) (*types.MirrorSyncStatusResponse, error)
 	// GetMirror returns mirror configuration and current task status for an existing repository.
 	GetMirror(ctx context.Context, req types.GetMirrorReq) (*types.Mirror, error)
 	// UpdateMirror updates mirror configuration for an existing repository.
@@ -377,7 +375,7 @@ func NewMirrorComponent(config *config.Config) (MirrorComponent, error) {
 	c.config = config
 	c.sourcePolicy.TrustedDomains = config.Mirror.TrustedDomains
 	c.mirrorNamespaceMappingStore = database.NewMirrorNamespaceMappingStore()
-	c.mirrorMetadataClientFactory = multisync.FromOpenCSG
+	c.mirrorMetadataClientFactory = multisync.NewClient
 	return c, nil
 }
 
@@ -513,69 +511,8 @@ func (m *mirrorComponentImpl) CreateMirror(ctx context.Context, req types.Create
 	return reqMirror, nil
 }
 
-// MirrorFromSaas enqueues one workhub sync for an existing on-prem repository backed by a SaaS Git source.
-func (m *mirrorComponentImpl) MirrorFromSaas(ctx context.Context, req types.MirrorFromSaasReq) (*types.MirrorFromSaasResponse, error) {
-	repo, err := m.repoStore.FindByPath(ctx, req.RepoType, req.Namespace, req.Name)
-	if err != nil {
-		return nil, fmt.Errorf("failed to find repo, error: %w", err)
-	}
-	permission, err := m.repoComp.CheckUserRepoPermission(ctx, req.CurrentUser, repo, rebac.RepositoryCanWrite)
-	if err != nil {
-		return nil, fmt.Errorf("failed to check mirror sync permission: %w", err)
-	}
-	if !permission {
-		return nil, errorx.ErrForbiddenMsg("users do not have permission to sync this repository")
-	}
-
-	mirror, err := m.mirrorStore.FindByRepoID(ctx, repo.ID)
-	if err != nil && !errors.Is(err, sql.ErrNoRows) {
-		return nil, fmt.Errorf("failed to find mirror, error: %w", err)
-	}
-	if mirror != nil {
-		task, err := m.requeueMirrorFromSaas(ctx, repo, mirror)
-		if err != nil {
-			return nil, err
-		}
-		return &types.MirrorFromSaasResponse{
-			RepositoryID: repo.ID,
-			MirrorID:     mirror.ID,
-			TaskID:       task.ID,
-			Status:       types.MirrorQueued,
-		}, nil
-	}
-
-	syncVersion, err := m.syncVersionStore.FindByRepoTypeAndPath(ctx, repo.PathWithOutPrefix(), req.RepoType)
-	if err != nil {
-		return nil, fmt.Errorf("failed to find sync version, error: %w", err)
-	}
-	sourceURL := common.TrimPrefixCloneURLBySourceID(m.config.MultiSync.SaasSyncDomain, string(req.RepoType), req.Namespace, req.Name, syncVersion.SourceID)
-	sourceType, sourcePath, _ := common.GetSourceTypeAndPathFromURL(sourceURL)
-	applyMirrorRepositorySourcePath(repo, sourceType, sourcePath)
-	reqMirror := database.Mirror{
-		SourceUrl:      sourceURL,
-		RepositoryID:   repo.ID,
-		Repository:     repo,
-		SourceRepoPath: fmt.Sprintf("%s/%s", req.Namespace, req.Name),
-		Priority:       types.MediumMirrorPriority,
-	}
-	createdMirror, err := m.mirrorRepoStore.CreateMirrorRepoRecords(ctx, database.CreateMirrorRepoRecordsInput{
-		Repository:       repo,
-		CreateRepository: false,
-		Mirror:           reqMirror,
-	})
-	if err != nil {
-		return nil, fmt.Errorf("failed to create mirror repo records: %w", err)
-	}
-	return &types.MirrorFromSaasResponse{
-		RepositoryID: repo.ID,
-		MirrorID:     createdMirror.ID,
-		TaskID:       createdMirror.CurrentTaskID,
-		Status:       types.MirrorQueued,
-	}, nil
-}
-
-// MirrorFromSaasStatus returns public progress for the current SaaS mirror task.
-func (m *mirrorComponentImpl) MirrorFromSaasStatus(ctx context.Context, req types.MirrorFromSaasStatusReq) (*types.MirrorSyncStatusResponse, error) {
+// MirrorSyncStatus returns public progress for the current mirror task.
+func (m *mirrorComponentImpl) MirrorSyncStatus(ctx context.Context, req types.MirrorSyncStatusReq) (*types.MirrorSyncStatusResponse, error) {
 	repo, err := m.repoStore.FindByPath(ctx, req.RepoType, req.Namespace, req.Name)
 	if err != nil {
 		return nil, fmt.Errorf("failed to find repo, error: %w", err)

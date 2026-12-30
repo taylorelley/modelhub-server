@@ -22,9 +22,9 @@ var (
 	ErrEdgeSettlementNotActive = errors.New("settlement is not active")
 )
 
-// edgeMonthExpr is the business month (UTC+8) of a usage row; it matches the
+// edgeMonthExpr is the business month (UTC) of a usage row; it matches the
 // month bounds MonthlyEarnings is queried with.
-const edgeMonthExpr = `to_char(u.created_at AT TIME ZONE 'Asia/Shanghai', 'YYYY-MM')`
+const edgeMonthExpr = `to_char(u.created_at AT TIME ZONE 'UTC', 'YYYY-MM')`
 
 // EdgeMonthTotals is one owner's usage in one business month. Amount and
 // OwnerAmount are rounded once, from the month's sums, to whole cents.

@@ -49,7 +49,7 @@ mock_gen:
 # Meaningful once the repo-wide v2.53.8 header normalization has landed;
 # until then the header rewrite alone makes it fail.
 mock_check: mock_gen
-	git diff --exit-code _mocks/ plugins/ || \
+	git diff --exit-code _mocks/ || \
 		(echo "mocks are stale: run 'make mock_gen' and commit the result"; exit 1)
 
 swag:

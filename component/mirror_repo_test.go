@@ -209,144 +209,8 @@ func TestMirrorComponent_SyncMirrorRequiresWritePermission(t *testing.T) {
 	}
 }
 
-// TestMirrorComponent_MirrorFromSaas verifies SaaS sync creation, requeue, and permission behavior.
-func TestMirrorComponent_MirrorFromSaas(t *testing.T) {
-	t.Run("creates mirror records and repo job for existing repo without mirror", func(t *testing.T) {
-		ctx := context.TODO()
-		mc := newPublicMirrorTestComponent(ctx, t)
-		mc.config.MultiSync.SaasSyncDomain = "https://saas.test"
-		fakeStore := &fakeMirrorRepoStore{result: &database.Mirror{
-			ID:            456,
-			RepositoryID:  123,
-			CurrentTaskID: 789,
-			CurrentTask:   &database.MirrorTask{ID: 789, Status: types.MirrorQueued},
-		}}
-		mc.mirrorRepoStore = fakeStore
-
-		repo := &database.Repository{ID: 123, Path: "CSG_ns/n", RepositoryType: types.ModelRepo, Source: types.OpenCSGSource}
-		mc.mocks.stores.RepoMock().EXPECT().FindByPath(ctx, types.ModelRepo, "CSG_ns", "n").Return(repo, nil)
-		mc.mocks.components.repo.EXPECT().CheckUserRepoPermission(ctx, "writer", repo, rebac.RepositoryCanWrite).Return(true, nil)
-		mc.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, int64(123)).Return(nil, sql.ErrNoRows)
-		mc.mocks.stores.SyncVersionMock().EXPECT().FindByRepoTypeAndPath(ctx, "ns/n", types.ModelRepo).Return(&database.SyncVersion{SourceID: types.SyncVersionSourceOpenCSG}, nil)
-
-		result, err := mc.MirrorFromSaas(ctx, types.MirrorFromSaasReq{
-			Namespace:   "CSG_ns",
-			Name:        "n",
-			RepoType:    types.ModelRepo,
-			CurrentUser: "writer",
-		})
-		require.NoError(t, err)
-		require.Equal(t, &types.MirrorFromSaasResponse{
-			RepositoryID: 123,
-			MirrorID:     456,
-			TaskID:       789,
-			Status:       types.MirrorQueued,
-		}, result)
-		require.Len(t, fakeStore.inputs, 1)
-		input := fakeStore.inputs[0]
-		require.False(t, input.CreateRepository)
-		require.Equal(t, repo, input.Repository)
-		require.Equal(t, types.ModelRepo, input.Repository.RepositoryType)
-		require.Equal(t, "https://saas.test/models/ns/n.git", input.Mirror.SourceUrl)
-		require.Equal(t, int64(123), input.Mirror.RepositoryID)
-		require.Equal(t, repo, input.Mirror.Repository)
-		require.Equal(t, "CSG_ns/n", input.Mirror.SourceRepoPath)
-		require.Equal(t, types.MediumMirrorPriority, input.Mirror.Priority)
-		require.False(t, input.Urgent)
-	})
-
-	t.Run("requeues existing mirror through workhub", func(t *testing.T) {
-		ctx := context.TODO()
-		mc := newPublicMirrorTestComponent(ctx, t)
-		taskJobStore := mockdb.NewMockMirrorTaskJobStore(t)
-		mc.mirrorTaskJobStore = taskJobStore
-		useFakeMirrorJobClient(mc)
-
-		repo := &database.Repository{ID: 123, Path: "CSG_ns/n", RepositoryType: types.ModelRepo, Source: types.OpenCSGSource}
-		mirror := &database.Mirror{ID: 1, SourceUrl: "https://saas.test/models/ns/n.git", RepositoryID: 123, Repository: repo}
-		mc.mocks.stores.RepoMock().EXPECT().FindByPath(ctx, types.ModelRepo, "CSG_ns", "n").Return(repo, nil)
-		mc.mocks.components.repo.EXPECT().CheckUserRepoPermission(ctx, "writer", repo, rebac.RepositoryCanWrite).Return(true, nil)
-		mc.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, int64(123)).Return(mirror, nil)
-		taskJobStore.EXPECT().RequeueMirrorRepoTask(ctx, mock.MatchedBy(func(input database.RequeueMirrorRepoTaskInput) bool {
-			return input.MirrorID == mirror.ID &&
-				input.RepositoryID == repo.ID &&
-				input.Priority == types.LowMirrorPriority &&
-				!input.Urgent &&
-				input.JobClient != nil &&
-				input.JobCancelClient != nil
-		})).Return(database.MirrorTask{ID: 99, Status: types.MirrorQueued}, nil)
-
-		result, err := mc.MirrorFromSaas(ctx, types.MirrorFromSaasReq{
-			Namespace:   "CSG_ns",
-			Name:        "n",
-			RepoType:    types.ModelRepo,
-			CurrentUser: "writer",
-		})
-		require.NoError(t, err)
-		require.Equal(t, &types.MirrorFromSaasResponse{
-			RepositoryID: 123,
-			MirrorID:     1,
-			TaskID:       99,
-			Status:       types.MirrorQueued,
-		}, result)
-	})
-
-	for _, repoType := range []types.RepositoryType{types.MCPServerRepo, types.SkillRepo} {
-		t.Run(fmt.Sprintf("requeues existing %s mirror without metadata refresh", repoType), func(t *testing.T) {
-			ctx := context.TODO()
-			mc := newPublicMirrorTestComponent(ctx, t)
-			taskJobStore := mockdb.NewMockMirrorTaskJobStore(t)
-			mc.mirrorTaskJobStore = taskJobStore
-			useFakeMirrorJobClient(mc)
-
-			repo := &database.Repository{ID: 123, Path: "CSG_ns/n", RepositoryType: repoType, Source: types.OpenCSGSource}
-			mirror := &database.Mirror{
-				ID: 1, SourceUrl: fmt.Sprintf("https://sync.opencsg.com/%ss/ns/n.git", repoType), RepositoryID: repo.ID, Repository: repo,
-			}
-			mc.mocks.stores.RepoMock().EXPECT().FindByPath(ctx, repoType, "CSG_ns", "n").Return(repo, nil)
-			mc.mocks.components.repo.EXPECT().CheckUserRepoPermission(ctx, "writer", repo, rebac.RepositoryCanWrite).Return(true, nil)
-			mc.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, repo.ID).Return(mirror, nil)
-			taskJobStore.EXPECT().RequeueMirrorRepoTask(ctx, mock.MatchedBy(func(input database.RequeueMirrorRepoTaskInput) bool {
-				return input.MirrorID == mirror.ID &&
-					input.RepositoryID == repo.ID &&
-					input.Priority == types.LowMirrorPriority &&
-					!input.Urgent &&
-					input.JobClient != nil &&
-					input.JobCancelClient != nil &&
-					input.Metadata == nil
-			})).Return(database.MirrorTask{ID: 99, Status: types.MirrorQueued}, nil)
-
-			result, err := mc.MirrorFromSaas(ctx, types.MirrorFromSaasReq{
-				Namespace: "CSG_ns", Name: "n", RepoType: repoType, CurrentUser: "writer",
-			})
-
-			require.NoError(t, err)
-			require.Equal(t, &types.MirrorFromSaasResponse{
-				RepositoryID: repo.ID, MirrorID: mirror.ID, TaskID: 99, Status: types.MirrorQueued,
-			}, result)
-		})
-	}
-
-	t.Run("rejects users without write permission", func(t *testing.T) {
-		ctx := context.TODO()
-		mc := newPublicMirrorTestComponent(ctx, t)
-		repo := &database.Repository{ID: 123, Path: "CSG_ns/n", RepositoryType: types.ModelRepo}
-		mc.mocks.stores.RepoMock().EXPECT().FindByPath(ctx, types.ModelRepo, "CSG_ns", "n").Return(repo, nil)
-		mc.mocks.components.repo.EXPECT().CheckUserRepoPermission(ctx, "reader", repo, rebac.RepositoryCanWrite).Return(false, nil)
-
-		result, err := mc.MirrorFromSaas(ctx, types.MirrorFromSaasReq{
-			Namespace:   "CSG_ns",
-			Name:        "n",
-			RepoType:    types.ModelRepo,
-			CurrentUser: "reader",
-		})
-		require.ErrorIs(t, err, errorx.ErrForbidden)
-		require.Nil(t, result)
-	})
-}
-
-// TestMirrorComponent_MirrorFromSaasStatus verifies public sync status is composed from persisted task state.
-func TestMirrorComponent_MirrorFromSaasStatus(t *testing.T) {
+// TestMirrorComponent_MirrorSyncStatus verifies public sync status is composed from persisted task state.
+func TestMirrorComponent_MirrorSyncStatus(t *testing.T) {
 	ctx := context.TODO()
 	updatedAt := time.Now()
 	repo := &database.Repository{ID: 123, Path: "CSG_ns/n", RepositoryType: types.ModelRepo}
@@ -434,7 +298,7 @@ func TestMirrorComponent_MirrorFromSaasStatus(t *testing.T) {
 			mc.mocks.components.repo.EXPECT().CheckUserRepoPermission(ctx, "reader", repo, rebac.RepositoryCanRead).Return(true, nil)
 			mc.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, repo.ID).Return(mirror, nil)
 
-			got, err := mc.MirrorFromSaasStatus(ctx, types.MirrorFromSaasStatusReq{
+			got, err := mc.MirrorSyncStatus(ctx, types.MirrorSyncStatusReq{
 				Namespace: "CSG_ns", Name: "n", RepoType: types.ModelRepo,
 				CurrentUser: "reader", RequestedTaskID: tt.requested,
 			})
@@ -448,7 +312,7 @@ func TestMirrorComponent_MirrorFromSaasStatus(t *testing.T) {
 		mc.mocks.stores.RepoMock().EXPECT().FindByPath(ctx, types.ModelRepo, "CSG_ns", "n").Return(repo, nil)
 		mc.mocks.components.repo.EXPECT().CheckUserRepoPermission(ctx, "guest", repo, rebac.RepositoryCanRead).Return(false, nil)
 
-		got, err := mc.MirrorFromSaasStatus(ctx, types.MirrorFromSaasStatusReq{
+		got, err := mc.MirrorSyncStatus(ctx, types.MirrorSyncStatusReq{
 			Namespace: "CSG_ns", Name: "n", RepoType: types.ModelRepo, CurrentUser: "guest",
 		})
 		require.ErrorIs(t, err, errorx.ErrForbidden)
@@ -463,7 +327,7 @@ func TestMirrorComponent_MirrorFromSaasStatus(t *testing.T) {
 		mc.mocks.components.repo.EXPECT().CheckUserRepoPermission(ctx, "reader", repo, rebac.RepositoryCanRead).Return(true, nil)
 		mc.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, repo.ID).Return(mirror, nil)
 
-		got, err := mc.MirrorFromSaasStatus(ctx, types.MirrorFromSaasStatusReq{
+		got, err := mc.MirrorSyncStatus(ctx, types.MirrorSyncStatusReq{
 			Namespace: "CSG_ns", Name: "n", RepoType: types.ModelRepo, CurrentUser: "reader",
 		})
 		require.ErrorIs(t, err, errorx.ErrMirrorTaskStateInvalid)
@@ -800,9 +664,10 @@ func TestMirrorComponent_CreateMirrorRefreshesSkillMetadata(t *testing.T) {
 		HTTPCloneURL:   "https://opencsg.com/repos/ns/n.git",
 		RepositoryType: types.SkillRepo,
 	}
-	sourceURL := "https://opencsg.com/upstream/repo"
+	sourceURL := "https://hub.example.com/upstream/repo"
+	mc.mocks.stores.MirrorSourceMock().EXPECT().Get(ctx, int64(54)).Return(&database.MirrorSource{ID: 54, InfoAPIUrl: "https://api.example.com"}, nil)
 	mc.mirrorMetadataClientFactory = func(endpoint, accessToken string) multisync.Client {
-		require.Equal(t, "https://hub.opencsg.com", endpoint)
+		require.Equal(t, "https://api.example.com", endpoint)
 		require.Empty(t, accessToken)
 		return mc.mocks.multiSyncClient
 	}
@@ -815,18 +680,17 @@ func TestMirrorComponent_CreateMirrorRefreshesSkillMetadata(t *testing.T) {
 	mc.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, repo.ID).Return(nil, sql.ErrNoRows)
 
 	got, err := mc.CreateMirror(ctx, types.CreateMirrorReq{
-		SourceUrl:   sourceURL,
-		CurrentUser: "user",
-		Namespace:   "ns",
-		Name:        "n",
-		RepoType:    types.SkillRepo,
+		SourceUrl:      sourceURL,
+		MirrorSourceID: 54,
+		CurrentUser:    "user",
+		Namespace:      "ns",
+		Name:           "n",
+		RepoType:       types.SkillRepo,
 	})
 	require.NoError(t, err)
 	require.Equal(t, repo.ID, got.RepositoryID)
 	require.Len(t, fakeStore.inputs, 1)
 	input := fakeStore.inputs[0]
-	// OpenCSG source path is recorded since SkipSourcePath is not set.
-	require.Equal(t, "upstream/repo", input.Repository.CSGPath)
 	require.NotNil(t, input.Metadata)
 	require.Equal(t, "fresh skill description", input.Metadata.Repository.Description)
 	require.Equal(t, "develop", input.Metadata.Repository.DefaultBranch)
@@ -1672,7 +1536,7 @@ func TestMirrorComponent_CreateMirrorRepoFetchesMCPMetadata(t *testing.T) {
 		RepoType:          types.MCPServerRepo,
 		Private:           &private,
 		CreateTargetRepo:  &createTargetRepo,
-		SourceGitCloneUrl: "https://git.example.opencsg.com/CSG_AIWizards/zaturn.git",
+		SourceGitCloneUrl: "https://git.source.example.com/CSG_AIWizards/zaturn.git",
 		AccessToken:       "source-token",
 		Username:          "source-user",
 		Description:       "web description",
@@ -1702,10 +1566,10 @@ func TestMirrorComponent_CreateMirrorRepoFetchesMCPMetadata(t *testing.T) {
 
 	mc.mocks.stores.MirrorSourceMock().EXPECT().Get(ctx, int64(42)).Return(&database.MirrorSource{
 		ID:         42,
-		InfoAPIUrl: "https://api.example.opencsg.com/",
+		InfoAPIUrl: "https://api.source.example.com/",
 	}, nil)
 	mc.mirrorMetadataClientFactory = func(endpoint, accessToken string) multisync.Client {
-		require.Equal(t, "https://api.example.opencsg.com", endpoint)
+		require.Equal(t, "https://api.source.example.com", endpoint)
 		require.Equal(t, "source-token", accessToken)
 		return mc.mocks.multiSyncClient
 	}
@@ -1966,16 +1830,16 @@ func TestMirrorComponent_CreateMirrorRepoReturnsMetadataError(t *testing.T) {
 		SourceName:        "broken",
 		MirrorSourceID:    54,
 		RepoType:          types.SkillRepo,
-		SourceGitCloneUrl: "https://opencsg.com/skills/broken.git",
+		SourceGitCloneUrl: "https://hub.example.com/skills/broken.git",
 		CurrentUser:       "admin",
 		ForkNamespace:     "local",
 		ForkName:          "broken",
 	}
 	version := types.SyncVersion{RepoPath: "skills/broken", RepoType: types.SkillRepo}
 
-	mc.mocks.stores.MirrorSourceMock().EXPECT().Get(ctx, int64(54)).Return(&database.MirrorSource{ID: 54}, nil)
+	mc.mocks.stores.MirrorSourceMock().EXPECT().Get(ctx, int64(54)).Return(&database.MirrorSource{ID: 54, InfoAPIUrl: "https://api.example.com"}, nil)
 	mc.mirrorMetadataClientFactory = func(endpoint, accessToken string) multisync.Client {
-		require.Equal(t, "https://hub.opencsg.com", endpoint)
+		require.Equal(t, "https://api.example.com", endpoint)
 		return mc.mocks.multiSyncClient
 	}
 	mc.mocks.multiSyncClient.EXPECT().SkillInfo(ctx, version).Return(nil, fmt.Errorf("upstream unavailable"))
@@ -2039,7 +1903,8 @@ func TestMirrorComponent_CreateMirrorRepoRefreshesMCPMetadataOnRequeue(t *testin
 		SourceName:        "server",
 		RepoType:          types.MCPServerRepo,
 		CurrentUser:       "admin",
-		SourceGitCloneUrl: "https://opencsg.com/upstream/server.git",
+		MirrorSourceID:    54,
+		SourceGitCloneUrl: "https://hub.example.com/upstream/server.git",
 		ForkNamespace:     "local",
 		ForkName:          "server",
 	}
@@ -2056,8 +1921,9 @@ func TestMirrorComponent_CreateMirrorRepoRefreshesMCPMetadataOnRequeue(t *testin
 		ProgramLanguage: "go", RunMode: "stdio", LaunchCmds: "go run .",
 	}
 
+	mc.mocks.stores.MirrorSourceMock().EXPECT().Get(ctx, int64(54)).Return(&database.MirrorSource{ID: 54, InfoAPIUrl: "https://api.example.com"}, nil)
 	mc.mirrorMetadataClientFactory = func(endpoint, accessToken string) multisync.Client {
-		require.Equal(t, "https://hub.opencsg.com", endpoint)
+		require.Equal(t, "https://api.example.com", endpoint)
 		require.Empty(t, accessToken)
 		return mc.mocks.multiSyncClient
 	}
@@ -2102,7 +1968,8 @@ func TestMirrorComponent_CreateMirrorRepoRefreshesSkillMetadataOnRequeue(t *test
 		SourceName:        "reviewer",
 		RepoType:          types.SkillRepo,
 		CurrentUser:       "admin",
-		SourceGitCloneUrl: "https://opencsg.com/upstream/reviewer.git",
+		MirrorSourceID:    54,
+		SourceGitCloneUrl: "https://hub.example.com/upstream/reviewer.git",
 		Description:       "stale request description",
 		License:           "stale-request-license",
 		DefaultBranch:     "stale-request-branch",
@@ -2121,8 +1988,9 @@ func TestMirrorComponent_CreateMirrorRepoRefreshesSkillMetadataOnRequeue(t *test
 		DefaultBranch: "develop", UpdatedAt: updatedAt,
 	}
 
+	mc.mocks.stores.MirrorSourceMock().EXPECT().Get(ctx, int64(54)).Return(&database.MirrorSource{ID: 54, InfoAPIUrl: "https://api.example.com"}, nil)
 	mc.mirrorMetadataClientFactory = func(endpoint, accessToken string) multisync.Client {
-		require.Equal(t, "https://hub.opencsg.com", endpoint)
+		require.Equal(t, "https://api.example.com", endpoint)
 		require.Empty(t, accessToken)
 		return mc.mocks.multiSyncClient
 	}
@@ -2163,7 +2031,7 @@ func TestMirrorComponent_CreateMirrorRepoRefreshesSkillMetadataWhenBindingExisti
 	createTargetRepo := false
 	req := types.CreateMirrorRepoReq{
 		SourceNamespace: "upstream", SourceName: "writer", RepoType: types.SkillRepo,
-		CurrentUser: "admin", SourceGitCloneUrl: "https://opencsg.com/upstream/writer.git",
+		CurrentUser: "admin", MirrorSourceID: 54, SourceGitCloneUrl: "https://hub.example.com/upstream/writer.git",
 		ForkNamespace: "local", ForkName: "writer", CreateTargetRepo: &createTargetRepo,
 	}
 	repo := &database.Repository{
@@ -2173,8 +2041,9 @@ func TestMirrorComponent_CreateMirrorRepoRefreshesSkillMetadataWhenBindingExisti
 	version := types.SyncVersion{RepoPath: "upstream/writer", RepoType: types.SkillRepo}
 	updatedAt := time.Date(2026, time.August, 18, 9, 0, 0, 0, time.UTC)
 
+	mc.mocks.stores.MirrorSourceMock().EXPECT().Get(ctx, int64(54)).Return(&database.MirrorSource{ID: 54, InfoAPIUrl: "https://api.example.com"}, nil)
 	mc.mirrorMetadataClientFactory = func(endpoint, accessToken string) multisync.Client {
-		require.Equal(t, "https://hub.opencsg.com", endpoint)
+		require.Equal(t, "https://api.example.com", endpoint)
 		return mc.mocks.multiSyncClient
 	}
 	mc.mocks.multiSyncClient.EXPECT().SkillInfo(ctx, version).Return(&types.Skill{
@@ -2209,14 +2078,15 @@ func TestMirrorComponent_SyncMirrorRefreshesSkillMetadata(t *testing.T) {
 		License: "old-license", Readme: "old readme", DefaultBranch: "main", RepositoryType: types.SkillRepo,
 	}
 	mirror := &database.Mirror{
-		ID: 31, RepositoryID: repo.ID, Repository: repo, SourceUrl: "https://opencsg.com/upstream/reviewer.git",
-		SourceRepoPath: "upstream/reviewer", Priority: types.HighMirrorPriority,
+		ID: 31, RepositoryID: repo.ID, Repository: repo, SourceUrl: "https://hub.example.com/upstream/reviewer.git",
+		SourceRepoPath: "upstream/reviewer", MirrorSourceID: 54, Priority: types.HighMirrorPriority,
 	}
 	version := types.SyncVersion{RepoPath: "upstream/reviewer", RepoType: types.SkillRepo}
 	updatedAt := time.Date(2026, time.August, 18, 10, 0, 0, 0, time.UTC)
 
+	mc.mocks.stores.MirrorSourceMock().EXPECT().Get(ctx, int64(54)).Return(&database.MirrorSource{ID: 54, InfoAPIUrl: "https://api.example.com"}, nil)
 	mc.mirrorMetadataClientFactory = func(endpoint, accessToken string) multisync.Client {
-		require.Equal(t, "https://hub.opencsg.com", endpoint)
+		require.Equal(t, "https://api.example.com", endpoint)
 		return mc.mocks.multiSyncClient
 	}
 	mc.mocks.multiSyncClient.EXPECT().SkillInfo(ctx, version).Return(&types.Skill{

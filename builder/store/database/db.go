@@ -32,8 +32,8 @@ const (
 type DBConfig struct {
 	// database vendor to use, valid value: pg, sqlite
 	Dialect DatabaseDialect `json:"dialect" comment:"database vendor to use, valid value: pg, sqlite"`
-	// e.g.: postgresql://starhub:starhub@localhost:5433/starhub?sslmode=disable
-	DSN string `json:"dsn" comment:"e.g.: postgresql://starhub:starhub@localhost:5433/starhub?sslmode=disable"`
+	// e.g.: postgresql://USER:PASSWORD@localhost:5432/modelhub?sslmode=disable
+	DSN string `json:"dsn" comment:"e.g.: postgresql://USER:PASSWORD@localhost:5432/modelhub?sslmode=disable"`
 	// QueryTimeout bounds each Bun Scan or Exec, including connection acquisition.
 	// Leave it zero for callers that manage their own operation deadlines.
 	QueryTimeout time.Duration `json:"-"`

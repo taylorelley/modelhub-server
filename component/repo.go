@@ -36,7 +36,6 @@ import (
 	"opencsg.com/csghub-server/builder/git/gitserver"
 	"opencsg.com/csghub-server/builder/git/gitserver/gitaly"
 	"opencsg.com/csghub-server/builder/loki"
-	"opencsg.com/csghub-server/builder/multisync"
 	"opencsg.com/csghub-server/builder/rebac"
 	"opencsg.com/csghub-server/builder/rpc"
 	storecache "opencsg.com/csghub-server/builder/store/cache"
@@ -92,7 +91,6 @@ type repoComponentImpl struct {
 	mirrorSourceStore              database.MirrorSourceStore
 	tokenStore                     database.AccessTokenStore
 	syncVersionStore               database.SyncVersionStore
-	syncClientSettingStore         database.SyncClientSettingStore
 	fileStore                      database.FileStore
 	config                         *config.Config
 	accountingComponent            AccountingComponent
@@ -100,7 +98,6 @@ type repoComponentImpl struct {
 	lfsMetaObjectStore             database.LfsMetaObjectStore
 	userResourcesStore             database.UserResourcesStore
 	recomStore                     database.RecomStore
-	multiSyncClient                multisync.Client
 	sysMQ                          mq.MessageQueue
 	mirrorTaskStore                database.MirrorTaskStore
 	argoWorkFlowStore              database.ArgoWorkFlowStore
@@ -214,7 +211,6 @@ type RepoComponent interface {
 	FixRepoSource(ctx context.Context) error
 	CheckAccountAndResource(ctx context.Context, chkReq types.CheckResourceAndAccountReq, resource *database.SpaceResource) (*types.CheckExclusiveResp, error)
 	DiffBetweenTwoCommits(ctx context.Context, req types.GetDiffBetweenCommitsReq) ([]types.GiteaCallbackPushReq_Commit, error)
-	RemoteDiff(ctx context.Context, req types.GetDiffBetweenCommitsReq) ([]types.RemoteDiffs, error)
 	SendAssetManagementMsg(ctx context.Context, req types.RepoNotificationReq) error
 	Preupload(ctx context.Context, req types.PreuploadReq) (*types.PreuploadResp, error)
 	CommitFiles(ctx context.Context, req types.CommitFilesReq) error
@@ -2344,7 +2340,7 @@ func (c *repoComponentImpl) getFilePreviewCode(fileContent []byte) types.FilePre
 }
 
 func (c *repoComponentImpl) adjustMaxFileSize(maxFileSize int64) int64 {
-	// same with aliyun green check large content size
+	// Larger files are truncated so one check stays within a provider's limit.
 	const maxModerationContentSize = 100 * 9000
 	if maxFileSize == 0 || maxFileSize > maxModerationContentSize {
 		maxFileSize = maxModerationContentSize

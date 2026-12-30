@@ -16,8 +16,8 @@ type SensitiveChecker interface {
 }
 
 // MediaSensitiveChecker is implemented by checkers that support asynchronous
-// audio/video moderation (submit + poll). AliyunGreenChecker implements it;
-// the AC-automaton checkers do not. The chain type-asserts each checker to
+// audio/video moderation (submit + poll). No built-in
+// checker implements it. The chain type-asserts each checker to
 // this interface so non-media checkers are unaffected.
 type MediaSensitiveChecker interface {
 	SubmitMediaModeration(ctx context.Context, req types.MediaModerationRequest) (*types.MediaModerationSubmission, error)

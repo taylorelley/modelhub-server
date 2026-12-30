@@ -19,7 +19,7 @@ func (cfg *Config) PublicAIGatewayURL() string {
 
 // AIGatewayOrigin returns the public AI Gateway origin, without the /v1
 // suffix, for non-inference gateway APIs. It defaults to PublicAIGatewayURL.
-// Example: https://opencsg.com/aigateway
+// Example: https://modelhub.example.com/aigateway
 func (cfg *Config) AIGatewayOrigin() string {
 	if cfg != nil {
 		if origin := strings.TrimSpace(cfg.AIGateway.Origin); origin != "" {

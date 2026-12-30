@@ -23,9 +23,6 @@ import (
 // mirrorMetadataClientFactory creates an OpenCSG API client for one mirror source.
 type mirrorMetadataClientFactory func(endpoint, accessToken string) multisync.Client
 
-// openCSGSaaSMetadataEndpoint is the trusted metadata API endpoint for OpenCSG SaaS Git repositories.
-const openCSGSaaSMetadataEndpoint = "https://hub.opencsg.com"
-
 // mirrorRepoMetadata contains type-specific metadata fetched before transactional mirror creation.
 type mirrorRepoMetadata struct {
 	mcpServer *types.MCPServer
@@ -112,11 +109,6 @@ func (m *mirrorComponentImpl) requeueMirrorRepoTaskWithMetadata(ctx context.Cont
 		return database.MirrorTask{}, fmt.Errorf("failed to create mirror task: %w", err)
 	}
 	return task, nil
-}
-
-// requeueMirrorFromSaas atomically replaces existing SaaS mirror work without fetching source API metadata.
-func (m *mirrorComponentImpl) requeueMirrorFromSaas(ctx context.Context, repo *database.Repository, mirror *database.Mirror) (database.MirrorTask, error) {
-	return m.requeueMirrorRepoTaskWithMetadata(ctx, repo, mirror, nil, nil, types.LowMirrorPriority, false, nil)
 }
 
 // CreateMirrorRepo creates or binds one mirror source to one target repository.
@@ -381,12 +373,11 @@ func (m *mirrorComponentImpl) fetchMirrorRepoMetadata(ctx context.Context, req t
 
 	endpoint, err := m.resolveMirrorMetadataEndpoint(ctx, req)
 	if err != nil {
-		// A source host that is neither OpenCSG SaaS nor backed by a configured
-		// mirror source has no metadata API to call. Skip the fetch instead of
+		// A source host without a configured mirror source has no metadata API to call. Skip the fetch instead of
 		// aborting creation; repository fields stay empty and README content is
 		// supplied by the mirrored Git repository itself.
 		if errors.Is(err, errorx.ErrMirrorSourceURLInvalid) {
-			slog.InfoContext(ctx, "skip mirror metadata fetch: source host is not OpenCSG SaaS and has no configured mirror source",
+			slog.InfoContext(ctx, "skip mirror metadata fetch: source host has no configured mirror source",
 				slog.String("repo type", string(req.RepoType)),
 				slog.String("source url", req.SourceGitCloneUrl))
 			return nil, nil
@@ -396,7 +387,7 @@ func (m *mirrorComponentImpl) fetchMirrorRepoMetadata(ctx context.Context, req t
 
 	clientFactory := m.mirrorMetadataClientFactory
 	if clientFactory == nil {
-		clientFactory = multisync.FromOpenCSG
+		clientFactory = multisync.NewClient
 	}
 	client := clientFactory(endpoint, req.AccessToken)
 	version := types.SyncVersion{
@@ -422,7 +413,7 @@ func (m *mirrorComponentImpl) fetchMirrorRepoMetadata(ctx context.Context, req t
 	return metadata, nil
 }
 
-// resolveMirrorMetadataEndpoint returns a trusted OpenCSG-compatible API endpoint for MCP and skill metadata.
+// resolveMirrorMetadataEndpoint returns the configured hub API endpoint for MCP and skill metadata.
 func (m *mirrorComponentImpl) resolveMirrorMetadataEndpoint(ctx context.Context, req types.CreateMirrorRepoReq) (string, error) {
 	parsedURL, err := url.Parse(req.SourceGitCloneUrl)
 	if err != nil {
@@ -431,7 +422,6 @@ func (m *mirrorComponentImpl) resolveMirrorMetadataEndpoint(ctx context.Context,
 			errorx.Ctx().Set("source url", req.SourceGitCloneUrl),
 		)
 	}
-	isOpenCSGSaaS := isOpenCSGSaaSHost(parsedURL.Hostname())
 
 	if req.MirrorSourceID != 0 {
 		source, err := m.mirrorSourceStore.Get(ctx, req.MirrorSourceID)
@@ -451,11 +441,8 @@ func (m *mirrorComponentImpl) resolveMirrorMetadataEndpoint(ctx context.Context,
 			)
 		}
 		if strings.TrimSpace(source.InfoAPIUrl) == "" {
-			if isOpenCSGSaaS {
-				return openCSGSaaSMetadataEndpoint, nil
-			}
 			return "", errorx.MirrorSourceURLInvalid(
-				fmt.Errorf("source host %q is neither configured by mirror source %d nor OpenCSG SaaS", parsedURL.Hostname(), req.MirrorSourceID),
+				fmt.Errorf("source host %q has no metadata API configured by mirror source %d", parsedURL.Hostname(), req.MirrorSourceID),
 				errorx.Ctx().
 					Set("mirror source id", req.MirrorSourceID).
 					Set("repo type", req.RepoType).
@@ -473,12 +460,8 @@ func (m *mirrorComponentImpl) resolveMirrorMetadataEndpoint(ctx context.Context,
 		return endpoint, nil
 	}
 
-	if isOpenCSGSaaS {
-		return openCSGSaaSMetadataEndpoint, nil
-	}
-
 	return "", errorx.MirrorSourceURLInvalid(
-		fmt.Errorf("source host %q is neither a configured mirror source nor OpenCSG SaaS", parsedURL.Hostname()),
+		fmt.Errorf("source host %q is not a configured mirror source", parsedURL.Hostname()),
 		errorx.Ctx().
 			Set("repo type", req.RepoType).
 			Set("source host", parsedURL.Hostname()).
@@ -486,17 +469,7 @@ func (m *mirrorComponentImpl) resolveMirrorMetadataEndpoint(ctx context.Context,
 	)
 }
 
-// isOpenCSGSaaSHost reports whether a Git host uses the trusted OpenCSG SaaS metadata API.
-func isOpenCSGSaaSHost(host string) bool {
-	switch strings.ToLower(strings.TrimSpace(host)) {
-	case "opencsg.com", "hub.opencsg.com":
-		return true
-	default:
-		return false
-	}
-}
-
-// normalizeMirrorMetadataEndpoint validates a configured OpenCSG API base URL.
+// normalizeMirrorMetadataEndpoint validates a configured hub API base URL.
 func normalizeMirrorMetadataEndpoint(endpoint string) (string, error) {
 	endpoint = strings.TrimRight(strings.TrimSpace(endpoint), "/")
 	parsedURL, err := url.Parse(endpoint)

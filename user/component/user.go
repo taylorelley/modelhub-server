@@ -263,20 +263,8 @@ func (c *userComponentImpl) createFromSSOUser(ctx context.Context, cu *rpc.SSOUs
 		email             string
 		canChangeUserName bool
 	)
-	//wechat user need to change username later
-	if cu.WeChat != "" {
-		userName, err = c.genUniqueName()
-		if err != nil {
-			return nil, fmt.Errorf("failed to generate unique user name,error:%w", err)
-		}
-		canChangeUserName = true
-		//set email to "", make sure not to create git user
-		email = ""
-	} else {
-		userName = cu.Name
-		canChangeUserName = false
-		email = cu.Email
-	}
+	userName = cu.Name
+	email = cu.Email
 
 	// Check for conflicts before proceeding
 	if err := c.checkUserConflictsInDB(ctx, userName, email); err != nil {
@@ -558,8 +546,8 @@ func (c *userComponentImpl) canChangeEmail(ctx context.Context, user, opuser dat
 }
 
 // Deprecated: will be removed in the future
-// user registry with wechat does not have email, so git user is not created after signin
-// when user set email, a git user needs to be created
+// Users who registered without an email have no git user after sign-in.
+// One is created when they set an email.
 // func (c *userComponentImpl) upsertGitUser(username string, nickname *string, oldEmail, newEmail string) error {
 // 	var err error
 // 	if nickname == nil {

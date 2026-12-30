@@ -701,7 +701,7 @@ func (uc UpstreamConfig) deployTask() string {
 // ApiFormatResponses, .../messages → ApiFormatMessages, .../systemone →
 // ApiFormatSystemOne. A URL ending in .../anthropic also infers Messages —
 // but that terminal segment is usually an /anthropic NAMESPACE prefix
-// (DeepSeek, DashScope apps) whose real endpoint is .../anthropic/v1/messages,
+// (DeepSeek, for example) whose real endpoint is .../anthropic/v1/messages,
 // so probe/append callers (probeURLFor, nativeBackendURL) must keep the
 // namespace in the base URL instead of treating the URL as a complete
 // endpoint.

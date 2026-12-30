@@ -2559,7 +2559,7 @@ func TestRepoHandler_TreeV2(t *testing.T) {
 			return rp.TreeV2
 		})
 		tester.mocks.repo.EXPECT().TreeV2(mock.Anything, mock.Anything).Return(nil, errorx.ErrGitFileNotFound)
-		tester.mocks.mirror.EXPECT().MirrorFromSaasStatus(tester.Ctx(), types.MirrorFromSaasStatusReq{
+		tester.mocks.mirror.EXPECT().MirrorSyncStatus(tester.Ctx(), types.MirrorSyncStatusReq{
 			Namespace: "u", Name: "r", RepoType: types.ModelRepo, CurrentUser: "u",
 		}).Return(&types.MirrorSyncStatusResponse{
 			TaskID: 30, Status: types.MirrorRepoSyncStart, Phase: types.MirrorSyncPhaseRepo,
@@ -2587,7 +2587,7 @@ func TestRepoHandler_TreeV2(t *testing.T) {
 			return rp.TreeV2
 		})
 		tester.mocks.repo.EXPECT().TreeV2(mock.Anything, mock.Anything).Return(nil, errorx.ErrGitCommitNotFound)
-		tester.mocks.mirror.EXPECT().MirrorFromSaasStatus(tester.Ctx(), types.MirrorFromSaasStatusReq{
+		tester.mocks.mirror.EXPECT().MirrorSyncStatus(tester.Ctx(), types.MirrorSyncStatusReq{
 			Namespace: "u", Name: "r", RepoType: types.ModelRepo, CurrentUser: "u",
 		}).Return(&types.MirrorSyncStatusResponse{
 			TaskID: 30, Status: types.MirrorRepoSyncFailed, Phase: types.MirrorSyncPhaseRepo,
@@ -2610,7 +2610,7 @@ func TestRepoHandler_TreeV2(t *testing.T) {
 			return rp.TreeV2
 		})
 		tester.mocks.repo.EXPECT().TreeV2(mock.Anything, mock.Anything).Return(nil, errorx.ErrGitCommitNotFound)
-		tester.mocks.mirror.EXPECT().MirrorFromSaasStatus(tester.Ctx(), types.MirrorFromSaasStatusReq{
+		tester.mocks.mirror.EXPECT().MirrorSyncStatus(tester.Ctx(), types.MirrorSyncStatusReq{
 			Namespace: "u", Name: "r", RepoType: types.ModelRepo, CurrentUser: "u",
 		}).Return(&types.MirrorSyncStatusResponse{
 			TaskID: 31, Status: types.MirrorCanceled, Phase: types.MirrorSyncPhaseDone,
@@ -2688,39 +2688,6 @@ func TestRepoHandler_RemoteTree(t *testing.T) {
 
 	tester.ResponseEq(
 		t, 200, tester.OKText, &types.GetRepoFileTreeResp{Files: []*types.File{{Name: "f1"}}},
-	)
-}
-
-func TestRepoHandler_RemoteDiff(t *testing.T) {
-	tester := NewRepoTester(t).WithHandleFunc(func(rp *RepoHandler) gin.HandlerFunc {
-		return rp.RemoteDiff
-	})
-	tester.mocks.repo.EXPECT().RemoteDiff(mock.Anything, types.GetDiffBetweenCommitsReq{
-		Namespace:     "u",
-		Name:          "r",
-		RepoType:      types.ModelRepo,
-		LeftCommitID:  "left",
-		RightCommitID: "",
-		CurrentUser:   "u",
-	}).Return(
-		[]types.RemoteDiffs{
-			{
-				Added:    []string{"file1"},
-				Removed:  []string{"file2"},
-				Modified: []string{"file3"},
-			},
-		}, nil,
-	).Once()
-	tester.WithParam("path", "CSG_u/r").WithKV("repo_type", types.ModelRepo).WithQuery("left_commit_id", "left").WithUser().Execute()
-
-	tester.ResponseEq(
-		t, 200, tester.OKText, []types.RemoteDiffs{
-			{
-				Added:    []string{"file1"},
-				Removed:  []string{"file2"},
-				Modified: []string{"file3"},
-			},
-		},
 	)
 }
 

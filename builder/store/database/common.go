@@ -7,6 +7,7 @@ import (
 	"database/sql"
 	"encoding/base64"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"strconv"
 	"sync"
@@ -86,6 +87,9 @@ var storageKeys = sync.OnceValues(func() (*credentialKeySet, error) {
 	cfg, err := config.LoadConfig()
 	if err != nil {
 		return nil, err
+	}
+	if cfg.Credential.MasterKeyBase64 == "" {
+		return nil, errors.New("credential master key is not set, set OPENCSG_CREDENTIAL_MASTER_KEY_BASE64")
 	}
 	master, err := base64.StdEncoding.DecodeString(cfg.Credential.MasterKeyBase64)
 	if err != nil {

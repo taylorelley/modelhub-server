@@ -2,9 +2,10 @@ package database_test
 
 import (
 	"context"
+	"testing"
+
 	"opencsg.com/csghub-server/common/testutil"
 	"opencsg.com/csghub-server/common/types"
-	"testing"
 
 	"github.com/stretchr/testify/require"
 	"opencsg.com/csghub-server/builder/store/database"

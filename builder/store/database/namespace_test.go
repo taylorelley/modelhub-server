@@ -2,10 +2,11 @@ package database_test
 
 import (
 	"context"
-	"github.com/DATA-DOG/go-sqlmock"
 	"testing"
 	"testing/synctest"
 	"time"
+
+	"github.com/DATA-DOG/go-sqlmock"
 
 	"github.com/stretchr/testify/require"
 	"opencsg.com/csghub-server/builder/store/database"

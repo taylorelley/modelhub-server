@@ -28,7 +28,6 @@ type MockStores struct {
 	MirrorSource              database.MirrorSourceStore
 	AccessToken               database.AccessTokenStore
 	SyncVersion               database.SyncVersionStore
-	SyncClientSetting         database.SyncClientSettingStore
 	RuntimeFramework          database.RuntimeFrameworksStore
 	DeployTask                database.DeployTaskStore
 	UserResources             database.UserResourcesStore
@@ -48,7 +47,6 @@ type MockStores struct {
 	MultiSync                 database.MultiSyncStore
 	File                      database.FileStore
 	SSH                       database.SSHKeyStore
-	Telemetry                 database.TelemetryStore
 	RepoFile                  database.RepoFileStore
 	Event                     database.EventStore
 	License                   database.LicenseStore
@@ -99,7 +97,6 @@ func NewMockStores(t interface {
 		MirrorSource:              mockdb.NewMockMirrorSourceStore(t),
 		AccessToken:               mockdb.NewMockAccessTokenStore(t),
 		SyncVersion:               mockdb.NewMockSyncVersionStore(t),
-		SyncClientSetting:         mockdb.NewMockSyncClientSettingStore(t),
 		RuntimeFramework:          mockdb.NewMockRuntimeFrameworksStore(t),
 		DeployTask:                mockdb.NewMockDeployTaskStore(t),
 		UserResources:             mockdb.NewMockUserResourcesStore(t),
@@ -119,7 +116,6 @@ func NewMockStores(t interface {
 		MultiSync:                 mockdb.NewMockMultiSyncStore(t),
 		File:                      mockdb.NewMockFileStore(t),
 		SSH:                       mockdb.NewMockSSHKeyStore(t),
-		Telemetry:                 mockdb.NewMockTelemetryStore(t),
 		RepoFile:                  mockdb.NewMockRepoFileStore(t),
 		Event:                     mockdb.NewMockEventStore(t),
 		License:                   mockdb.NewMockLicenseStore(t),
@@ -239,10 +235,6 @@ func (s *MockStores) SyncVersionMock() *mockdb.MockSyncVersionStore {
 	return s.SyncVersion.(*mockdb.MockSyncVersionStore)
 }
 
-func (s *MockStores) SyncClientSettingMock() *mockdb.MockSyncClientSettingStore {
-	return s.SyncClientSetting.(*mockdb.MockSyncClientSettingStore)
-}
-
 func (s *MockStores) RuntimeFrameworkMock() *mockdb.MockRuntimeFrameworksStore {
 	return s.RuntimeFramework.(*mockdb.MockRuntimeFrameworksStore)
 }
@@ -317,10 +309,6 @@ func (s *MockStores) FileMock() *mockdb.MockFileStore {
 
 func (s *MockStores) SSHMock() *mockdb.MockSSHKeyStore {
 	return s.SSH.(*mockdb.MockSSHKeyStore)
-}
-
-func (s *MockStores) TelemetryMock() *mockdb.MockTelemetryStore {
-	return s.Telemetry.(*mockdb.MockTelemetryStore)
 }
 
 func (s *MockStores) RepoFileMock() *mockdb.MockRepoFileStore {

@@ -85,9 +85,6 @@ func (a *MiniMaxAdapter) TransformRequest(ctx context.Context, req types.VideoGe
 }
 
 func (a *MiniMaxAdapter) BuildCreateRequest(ctx context.Context, model *types.Model, input CreateRequestInput) (*ProviderRequest, error) {
-	if isCTyunH3(model) {
-		return buildCTyunH3Request(model, input.Request)
-	}
 	body, err := a.TransformRequest(ctx, input.Request)
 	if err != nil {
 		return nil, err
@@ -125,9 +122,6 @@ func (a *MiniMaxAdapter) BuildRetrieveRequest(ctx context.Context, model *types.
 	if err != nil {
 		return nil, err
 	}
-	if isCTyunH3(model) {
-		return &ProviderRequest{Method: http.MethodGet, Path: path + "/" + url.PathEscape(providerResourceID)}, nil
-	}
 	return &ProviderRequest{
 		Method: http.MethodGet,
 		Path:   path,
@@ -136,9 +130,6 @@ func (a *MiniMaxAdapter) BuildRetrieveRequest(ctx context.Context, model *types.
 }
 
 func (a *MiniMaxAdapter) ParseRetrieveResponse(ctx context.Context, body []byte) (*ProviderResponse, error) {
-	if resp, err := parseCTyunH3Task(body); resp != nil || err != nil {
-		return resp, err
-	}
 	video, metadata, err := a.parseStatusResponse(body)
 	if err != nil {
 		return nil, err

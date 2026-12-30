@@ -3,9 +3,10 @@ package workflow
 import (
 	"context"
 	"errors"
-	"opencsg.com/csghub-server/common/types"
 	"testing"
 	"time"
+
+	"opencsg.com/csghub-server/common/types"
 
 	"github.com/stretchr/testify/require"
 	"go.temporal.io/sdk/client"

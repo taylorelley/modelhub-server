@@ -154,22 +154,9 @@ var MockedCheckerSet = wire.NewSet(
 )
 
 func ProvideTestConfig() *config.Config {
-	return &config.Config{
-		S3: struct {
-			AccessKeyID      string `env:"STARHUB_SERVER_S3_ACCESS_KEY_ID"`
-			AccessKeySecret  string `env:"STARHUB_SERVER_S3_ACCESS_KEY_SECRET"`
-			Region           string `env:"STARHUB_SERVER_S3_REGION"`
-			Endpoint         string `env:"STARHUB_SERVER_S3_ENDPOINT" default:"localhost:9000"`
-			EnableDualstack  bool   `env:"STARHUB_SERVER_S3_ENABLE_DUALSTACK" default:"true"`
-			InternalEndpoint string `env:"STARHUB_SERVER_S3_INTERNAL_ENDPOINT"`
-			Bucket           string `env:"STARHUB_SERVER_S3_BUCKET" default:"opencsg-test"`
-			EnableSSL        bool   `env:"STARHUB_SERVER_S3_ENABLE_SSL" default:"false"`
-			BucketLookup     string `env:"STARHUB_SERVER_S3_BUCKET_LOOKUP" default:"auto"`
-			PublicBucket     string `env:"STARHUB_SERVER_S3_PUBLIC_BUCKET" default:"opencsg-public-resource"`
-		}{
-			Bucket: "test-bucket",
-		},
-	}
+	cfg := &config.Config{}
+	cfg.S3.Bucket = "test-bucket"
+	return cfg
 }
 
 var RepoComponentSet = wire.NewSet(NewTestRepoComponent)
@@ -370,7 +357,7 @@ func NewTestMirrorComponent(config *config.Config, stores *tests.MockStores, rep
 		rebac:                       authorizer,
 		config:                      config,
 		mirrorNamespaceMappingStore: stores.MirrorNamespaceMapping,
-		mirrorMetadataClientFactory: multisync.FromOpenCSG,
+		mirrorMetadataClientFactory: multisync.NewClient,
 	}
 	component.createRepoForAuthorizedUser = func(context.Context, authorizedRepoCreateRequest) (*gitserver.CreateRepoResp, *database.Repository, *gitserver.CommitFilesReq, error) {
 		return nil, nil, nil, errors.New("authorized repository creator must be injected by the test")
@@ -455,25 +442,9 @@ func NewTestSkillComponent(config *config.Config, stores *tests.MockStores, repo
 var CodeComponentSet = wire.NewSet(NewTestCodeComponent)
 var SkillComponentSet = wire.NewSet(NewTestSkillComponent)
 
-func NewTestMultiSyncComponent(config *config.Config, stores *tests.MockStores, gitServer gitserver.GitServer, authorizer rebac.Authorizer) *multiSyncComponentImpl {
+func NewTestMultiSyncComponent(stores *tests.MockStores) *multiSyncComponentImpl {
 	return &multiSyncComponentImpl{
-		multiSyncStore:   stores.MultiSync,
-		repoStore:        stores.Repo,
-		modelStore:       stores.Model,
-		datasetStore:     stores.Dataset,
-		namespaceStore:   stores.Namespace,
-		userStore:        stores.User,
-		recomStore:       stores.Recom,
-		syncVersionStore: stores.SyncVersion,
-		tagStore:         stores.Tag,
-		fileStore:        stores.File,
-		codeStore:        stores.Code,
-		promptStore:      stores.Prompt,
-		mcpStore:         stores.MCPServerStore,
-		skillStore:       stores.Skill,
-		metadataStore:    stores.Metadata,
-		gitServer:        gitServer,
-		rebac:            authorizer,
+		multiSyncStore: stores.MultiSync,
 	}
 }
 
@@ -536,16 +507,6 @@ func NewTestSpaceSdkComponent(config *config.Config, stores *tests.MockStores) *
 }
 
 var SpaceSdkComponentSet = wire.NewSet(NewTestSpaceSdkComponent)
-
-func NewTestTelemetryComponent(config *config.Config, stores *tests.MockStores) *telemetryComponentImpl {
-	return &telemetryComponentImpl{
-		telemetryStore: stores.Telemetry,
-		userStore:      stores.User,
-		repoStore:      stores.Repo,
-	}
-}
-
-var TelemetryComponentSet = wire.NewSet(NewTestTelemetryComponent)
 
 func NewTestClusterComponent(config *config.Config, deployer deploy.Deployer, stores *tests.MockStores) *clusterComponentImpl {
 	return &clusterComponentImpl{
@@ -641,15 +602,6 @@ func NewTestListComponent(config *config.Config, stores *tests.MockStores) *list
 }
 
 var ListComponentSet = wire.NewSet(NewTestListComponent)
-
-func NewTestSyncClientSettingComponent(config *config.Config, stores *tests.MockStores) *syncClientSettingComponentImpl {
-	return &syncClientSettingComponentImpl{
-		settingStore: stores.SyncClientSetting,
-		userStore:    stores.User,
-	}
-}
-
-var SyncClientSettingComponentSet = wire.NewSet(NewTestSyncClientSettingComponent)
 
 func NewTestEventComponent(config *config.Config, stores *tests.MockStores) *eventComponentImpl {
 	return &eventComponentImpl{

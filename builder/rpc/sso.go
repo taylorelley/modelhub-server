@@ -11,9 +11,8 @@ import (
 )
 
 const (
-	SSOTypeCasdoor  = "casdoor"
-	SSOTypeParaview = "paraview"
-	SSOTypePortico  = "portico"
+	SSOTypeCasdoor = "casdoor"
+	SSOTypePortico = "portico"
 )
 
 type SSOInterface interface {
@@ -51,8 +50,6 @@ func NewSSOClient(config *config.Config) (SSOInterface, error) {
 			OrganizationName: config.Casdoor.OrganizationName,
 			ApplicationName:  config.Casdoor.ApplicationName,
 		}, config.Casdoor.InvitationQuota), nil
-	case SSOTypeParaview:
-		return NewParaviewClient(config), nil
 	case SSOTypePortico:
 		return NewPorticoClient(config)
 	default:
@@ -61,7 +58,6 @@ func NewSSOClient(config *config.Config) (SSOInterface, error) {
 }
 
 type SSOUserInfo struct {
-	WeChat         string
 	Name           string
 	Email          string
 	UUID           string

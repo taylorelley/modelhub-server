@@ -125,7 +125,6 @@ func (c *casdoorClientImpl) GetUserInfo(ctx context.Context, accessToken string)
 	}
 
 	return &SSOUserInfo{
-		WeChat:         claims.WeChat,
 		Name:           claims.User.Name,
 		Email:          claims.User.Email,
 		UUID:           claims.User.Id,

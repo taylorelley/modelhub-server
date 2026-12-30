@@ -13,7 +13,7 @@ import (
 // is absent is forwarded unchanged, which is the behaviour every model had
 // before this table existed. Keys are the upstream model name, lowercased.
 //
-// qwen3.6-plus is served through Alibaba's DashScope compatible-mode
+// qwen3.6-plus is served through a compatible-mode
 // endpoint, which validates the field strictly and answers
 // `Range of max_tokens should be [1, 65536]` with HTTP 400. Agent clients
 // routinely send their context window as max_tokens, so without the cap a

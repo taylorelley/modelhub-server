@@ -39,7 +39,6 @@ func CreateMCPServerRoutes(
 		mcpGroup.GET("/:namespace/:name/commit/:commit_id", repoCommonHandler.CommitWithDiff)
 		mcpGroup.POST("/:namespace/:name/commit/:revision", repoCommonHandler.CommitFiles)
 		mcpGroup.GET("/:namespace/:name/diff", repoCommonHandler.DiffBetweenTwoCommits)
-		mcpGroup.GET("/:namespace/:name/remote_diff", repoCommonHandler.RemoteDiff)
 		mcpGroup.GET("/:namespace/:name/tree", repoCommonHandler.Tree)
 		mcpGroup.GET("/:namespace/:name/refs/:ref/tree/*path", repoCommonHandler.TreeV2)
 		mcpGroup.GET("/:namespace/:name/refs/:ref/remote_tree/*path", repoCommonHandler.RemoteTree)

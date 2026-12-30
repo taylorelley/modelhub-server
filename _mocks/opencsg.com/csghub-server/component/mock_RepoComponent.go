@@ -4551,65 +4551,6 @@ func (_c *MockRepoComponent_RelatedRepos_Call) RunAndReturn(run func(context.Con
 	return _c
 }
 
-// RemoteDiff provides a mock function with given fields: ctx, req
-func (_m *MockRepoComponent) RemoteDiff(ctx context.Context, req types.GetDiffBetweenCommitsReq) ([]types.RemoteDiffs, error) {
-	ret := _m.Called(ctx, req)
-
-	if len(ret) == 0 {
-		panic("no return value specified for RemoteDiff")
-	}
-
-	var r0 []types.RemoteDiffs
-	var r1 error
-	if rf, ok := ret.Get(0).(func(context.Context, types.GetDiffBetweenCommitsReq) ([]types.RemoteDiffs, error)); ok {
-		return rf(ctx, req)
-	}
-	if rf, ok := ret.Get(0).(func(context.Context, types.GetDiffBetweenCommitsReq) []types.RemoteDiffs); ok {
-		r0 = rf(ctx, req)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]types.RemoteDiffs)
-		}
-	}
-
-	if rf, ok := ret.Get(1).(func(context.Context, types.GetDiffBetweenCommitsReq) error); ok {
-		r1 = rf(ctx, req)
-	} else {
-		r1 = ret.Error(1)
-	}
-
-	return r0, r1
-}
-
-// MockRepoComponent_RemoteDiff_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'RemoteDiff'
-type MockRepoComponent_RemoteDiff_Call struct {
-	*mock.Call
-}
-
-// RemoteDiff is a helper method to define mock.On call
-//   - ctx context.Context
-//   - req types.GetDiffBetweenCommitsReq
-func (_e *MockRepoComponent_Expecter) RemoteDiff(ctx interface{}, req interface{}) *MockRepoComponent_RemoteDiff_Call {
-	return &MockRepoComponent_RemoteDiff_Call{Call: _e.mock.On("RemoteDiff", ctx, req)}
-}
-
-func (_c *MockRepoComponent_RemoteDiff_Call) Run(run func(ctx context.Context, req types.GetDiffBetweenCommitsReq)) *MockRepoComponent_RemoteDiff_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(types.GetDiffBetweenCommitsReq))
-	})
-	return _c
-}
-
-func (_c *MockRepoComponent_RemoteDiff_Call) Return(_a0 []types.RemoteDiffs, _a1 error) *MockRepoComponent_RemoteDiff_Call {
-	_c.Call.Return(_a0, _a1)
-	return _c
-}
-
-func (_c *MockRepoComponent_RemoteDiff_Call) RunAndReturn(run func(context.Context, types.GetDiffBetweenCommitsReq) ([]types.RemoteDiffs, error)) *MockRepoComponent_RemoteDiff_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
 // RemoteTree provides a mock function with given fields: ctx, req
 func (_m *MockRepoComponent) RemoteTree(ctx context.Context, req *types.GetTreeRequest) (*types.GetRepoFileTreeResp, error) {
 	ret := _m.Called(ctx, req)

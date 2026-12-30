@@ -90,8 +90,8 @@ func (c *chainImpl) PassLLMCheck(ctx context.Context, req *types.LLMCheckRequest
 }
 
 // SubmitMediaModeration delegates to the first checker in the chain that
-// implements MediaSensitiveChecker (the Aliyun Green checker). AC-automaton
-// checkers do not implement it and are skipped.
+// implements MediaSensitiveChecker. No built-in checker does; a provider
+// registered through RegisterAdvanceOptions can.
 func (c *chainImpl) SubmitMediaModeration(ctx context.Context, req types.MediaModerationRequest) (*types.MediaModerationSubmission, error) {
 	for _, checker := range c.checkers {
 		if mc, ok := checker.(ss_type.MediaSensitiveChecker); ok {

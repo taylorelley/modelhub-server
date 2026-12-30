@@ -4,7 +4,6 @@ import (
 	"log/slog"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/providers/aliyun"
 	"opencsg.com/csghub-server/builder/sensitive/internal"
 	"opencsg.com/csghub-server/common/config"
 	ss_type "opencsg.com/csghub-server/common/types/sensitive"
@@ -14,7 +13,6 @@ import (
 const (
 	ProviderACAutomaton        = "ac_automaton"
 	ProviderMutableACAutomaton = "mutable_ac_automaton"
-	ProviderAliyunGreen        = "aliyun_green"
 	ProviderLLM                = "guard_llm"
 	ProviderPromptInjection    = "prompt_injection"
 )
@@ -24,15 +22,6 @@ type chainImpl struct {
 }
 
 type ChainOption func(*config.Config, *chainImpl)
-
-// WithAliYunPluginChecker adds a checker backed by the Aliyun checker plugin.
-// The plugin process is started lazily because NewChainCheckerFromConfig is
-// also used for short-lived activities.
-func WithAliYunPluginChecker() ChainOption {
-	return func(config *config.Config, c *chainImpl) {
-		c.checkers = append(c.checkers, aliyun.NewPluginAliyunChecker(config))
-	}
-}
 
 // WithACAutomaton adds an Aho-Corasick automaton sensitive checker to the chain
 func WithACAutomaton(loader internal.Loader) ChainOption {
@@ -125,8 +114,6 @@ func defaultCheckOpts(config *config.Config, provider string) []ChainOption {
 		return []ChainOption{WithACAutomaton(LoadFromConfig(config))}
 	case ProviderMutableACAutomaton:
 		return []ChainOption{WithMutableACAutomaton(LoadFromDB())}
-	case ProviderAliyunGreen:
-		return []ChainOption{WithAliYunPluginChecker()}
 	default:
 		if provider != "" {
 			slog.Warn("unknown sensitive check provider ignored", slog.String("provider", provider))

@@ -297,7 +297,7 @@ func (d *dataflowComponentImpl) buildRuntimeTemplate(
 			},
 		},
 		Container: &corev1.Container{
-			// example: "opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/alpine:latest",
+			// example: "registry.example.com/public/alpine:latest",
 			Image:   containerImg,
 			Command: req.Template.Command, // []string{"sh", "-c"},
 			Args:    req.Template.Args,    // []string{"{{inputs.parameters.cmd}}"},

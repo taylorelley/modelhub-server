@@ -28,7 +28,7 @@ var configFile = ""
 // signal an inherited, unconfigured model at startup.
 const (
 	DefaultGuardModel    = "Qwen/Qwen3Guard-Gen-0.6B"
-	DefaultGuardEndpoint = "https://ai.space.opencsg.com"
+	DefaultGuardEndpoint = ""
 )
 
 // ModelConfig is the generic per-model configuration shared by every
@@ -39,8 +39,8 @@ const (
 type ModelConfig struct {
 	// Model is the model identifier sent in the LLM request body (e.g., "Qwen/Qwen3Guard-Gen-0.6B").
 	Model string `env:"MODEL" default:"Qwen/Qwen3Guard-Gen-0.6B"`
-	// Endpoint is the full URL of the LLM inference service (e.g., "https://ai.space.opencsg.com/v1/chat/completions").
-	Endpoint string `env:"ENDPOINT" default:"https://ai.space.opencsg.com"`
+	// Endpoint is the full URL of the LLM inference service (e.g., "https://guard.example.com/v1/chat/completions"). It has no default.
+	Endpoint string `env:"ENDPOINT" default:""`
 	// Headers are custom HTTP headers sent with each request to this model.
 	// Common headers:
 	//   - "Authorization": API authentication, e.g., "Bearer <token>"
@@ -189,20 +189,15 @@ type Config struct {
 	InstanceID    string `env:"STARHUB_SERVER_INSTANCE_ID"`
 	EnableSwagger bool   `env:"STARHUB_SERVER_ENABLE_SWAGGER" default:"false"`
 	// enable if you want to acess csghub through https, especially for space rproxy
-	EnableHTTPS bool   `env:"STARHUB_SERVER_ENABLE_HTTPS" default:"false"`
-	APIToken    string `env:"STARHUB_SERVER_API_TOKEN" default:"f3a7b9c1d6e5f8e2a1b5d4f9e6a2b8d7c3a4e2b1d9f6e7a8d2c5a7b4c1e3f5b8a1d4f9b7d6e2f8a5d3b1e7f9c6a8b2d1e4f7d5b6e9f2a4b3c8e1d7f995hd82hf"`
-	//the api key to call lbs service, like tencent map or gaode map
-	LBSServiceKey string `env:"STARHUB_SERVER_LBS_SERVICE_KEY" default:"123456"`
-	//the cdn domain for different city
-	CityToCdnDomain          map[string]string `env:"STARHUB_SERVER_CITY_TO_CDN_DOMAIN" default:""`
-	UniqueServiceName        string            `env:"STARHUB_SERVER_UNIQUE_SERVICE_NAME" default:""`
-	ServerFailureRedirectURL string            `env:"STARHUB_SERVER_FAIL_REDIRECT_URL" default:"http://localhost:3000/errors/server-error"`
-	NeedPhoneVerify          bool              `env:"STARHUB_SERVER_NEED_PHONE_VERIFY" default:"false"`
-	NeedEmailVerify          bool              `env:"STARHUB_SERVER_NEED_EMAIL_VERIFY" default:"true"`
+	EnableHTTPS              bool   `env:"STARHUB_SERVER_ENABLE_HTTPS" default:"false"`
+	APIToken                 string `env:"STARHUB_SERVER_API_TOKEN"`
+	UniqueServiceName        string `env:"STARHUB_SERVER_UNIQUE_SERVICE_NAME" default:""`
+	ServerFailureRedirectURL string `env:"STARHUB_SERVER_FAIL_REDIRECT_URL" default:"http://localhost:3000/errors/server-error"`
+	NeedPhoneVerify          bool   `env:"STARHUB_SERVER_NEED_PHONE_VERIFY" default:"false"`
+	NeedEmailVerify          bool   `env:"STARHUB_SERVER_NEED_EMAIL_VERIFY" default:"true"`
 	// TimeZone is the application-wide timezone used for formatting
 	// timestamps (e.g. Loki log timestamps).
-	TimeZone            string `env:"STARHUB_SERVER_TIMEZONE" default:"Asia/Shanghai"`
-	PluginPath          string `env:"STARHUB_SERVER_PLUGIN_PATH" default:"/starhub-bin/plugins"`
+	TimeZone            string `env:"STARHUB_SERVER_TIMEZONE" default:"UTC"`
 	StreamMaxAgeSeconds int    `env:"OPENCSG_DEFAULT_STREAM_MAX_AGE_SECONDS" default:"1209600"` // 14 days
 
 	PostHog struct {
@@ -231,8 +226,8 @@ type Config struct {
 	CORS struct {
 		// AllowedOrigins is the explicit whitelist of browser origins allowed
 		// to read responses cross-origin. Entries are exact origins such as
-		// "https://hub.opencsg.com" or per-label subdomain wildcards such as
-		// "https://*.opencsg.com". Setting at least one valid entry makes this
+		// "https://hub.example.com" or per-label subdomain wildcards such as
+		// "https://*.example.com". Setting at least one valid entry makes this
 		// list the whole whitelist and disables derivation. When it is empty
 		// the middleware falls back to the deployment's own addresses: the
 		// origins of Frontend.URL and APIServer.PublicDomain (exact), and a
@@ -254,7 +249,7 @@ type Config struct {
 		URL              string   `env:"STARHUB_SERVER_MIRROR_URL" default:"http://localhost:8085"`
 		Token            string   `env:"STARHUB_SERVER_MIRROR_Token" default:""`
 		Port             int      `env:"STARHUB_SERVER_MIRROR_PORT" default:"8085"`
-		SessionSecretKey string   `env:"STARHUB_SERVER_MIRROR_SESSION_SECRET_KEY" default:"mirror"`
+		SessionSecretKey string   `env:"STARHUB_SERVER_MIRROR_SESSION_SECRET_KEY"`
 		ProxyURL         string   `env:"STARHUB_SERVER_MIRROR_PROXY_URL" default:""`
 		WorkerNumber     int      `env:"STARHUB_SERVER_MIRROR_WORKER_NUMBER" default:"5"`
 		PartSize         int      `env:"STARHUB_SERVER_MIRROR_PART_SIZE" default:"100"`
@@ -275,8 +270,8 @@ type Config struct {
 
 	Database struct {
 		Driver              string `env:"STARHUB_DATABASE_DRIVER" default:"pg"`
-		DSN                 string `env:"STARHUB_DATABASE_DSN" default:"postgresql://postgres:postgres@localhost:5432/starhub_server?sslmode=disable"`
-		SearchConfiguration string `env:"STARHUB_DATABASE_SEARCH_CONFIGURATION" default:"opencsgchinese"`
+		DSN                 string `env:"STARHUB_DATABASE_DSN"`
+		SearchConfiguration string `env:"STARHUB_DATABASE_SEARCH_CONFIGURATION" default:"modelhub"`
 	}
 
 	Redis struct {
@@ -293,17 +288,17 @@ type Config struct {
 	GitServer struct {
 		URL        string `env:"STARHUB_SERVER_GITSERVER_URL" default:"http://localhost:3000"`
 		Host       string `env:"STARHUB_SERVER_GITSERVER_HOST" default:"http://localhost:3000"`
-		SecretKey  string `env:"STARHUB_SERVER_GITSERVER_SECRET_KEY" default:"619c849c49e03754454ccd4cda79a209ce0b30b3"`
+		SecretKey  string `env:"STARHUB_SERVER_GITSERVER_SECRET_KEY"`
 		Username   string `env:"STARHUB_SERVER_GITSERVER_USERNAME" default:"root"`
-		Password   string `env:"STARHUB_SERVER_GITSERVER_PASSWORD" default:"password123"`
+		Password   string `env:"STARHUB_SERVER_GITSERVER_PASSWORD"`
 		TimeoutSEC int    `env:"STARHUB_SERVER_GITSERVER_TIMEOUT_SEC" default:"5"`
 	}
 
 	GitalyServer struct {
 		Address   string `env:"STARHUB_SERVER_GITALY_SERVER_SOCKET" default:"tcp://localhost:9999"`
 		Storage   string `env:"STARHUB_SERVER_GITALY_STORAGE" default:"default"`
-		Token     string `env:"STARHUB_SERVER_GITALY_TOKEN" default:"abc123secret"`
-		JWTSecret string `env:"STARHUB_SERVER_GITALY_JWT_SECRET" default:"signing-key"`
+		Token     string `env:"STARHUB_SERVER_GITALY_TOKEN"`
+		JWTSecret string `env:"STARHUB_SERVER_GITALY_JWT_SECRET"`
 	}
 
 	MirrorServer struct {
@@ -311,9 +306,9 @@ type Config struct {
 		URL       string `env:"STARHUB_SERVER_MIRRORSERVER_URL" default:"http://localhost:3000"`
 		Type      string `env:"STARHUB_SERVER_MIRRORSERVER_TYPE" default:"gitea"`
 		Host      string `env:"STARHUB_SERVER_MIRRORSERVER_HOST" default:"http://localhost:3000"`
-		SecretKey string `env:"STARHUB_SERVER_MIRRORSERVER_SECRET_KEY" default:"619c849c49e03754454ccd4cda79a209ce0b30b3"`
+		SecretKey string `env:"STARHUB_SERVER_MIRRORSERVER_SECRET_KEY"`
 		Username  string `env:"STARHUB_SERVER_MIRRORSERVER_USERNAME" default:"root"`
-		Password  string `env:"STARHUB_SERVER_MIRRORSERVER_PASSWORD" default:"password123"`
+		Password  string `env:"STARHUB_SERVER_MIRRORSERVER_PASSWORD"`
 	}
 
 	Frontend struct {
@@ -332,18 +327,18 @@ type Config struct {
 		EnableDualstack bool `env:"STARHUB_SERVER_S3_ENABLE_DUALSTACK" default:"true"`
 		//for better performance of LFS downloading from s3. (can ignore if S3.Endpoint is alreay an internal domain or ip address)
 		InternalEndpoint string `env:"STARHUB_SERVER_S3_INTERNAL_ENDPOINT"`
-		Bucket           string `env:"STARHUB_SERVER_S3_BUCKET" default:"opencsg-test"`
+		Bucket           string `env:"STARHUB_SERVER_S3_BUCKET" default:"modelhub-lfs"`
 		EnableSSL        bool   `env:"STARHUB_SERVER_S3_ENABLE_SSL" default:"false"`
 		// BucketLookup type, can be "auto" "dns" or "path"
 		BucketLookup string `env:"STARHUB_SERVER_S3_BUCKET_LOOKUP" default:"auto"`
-		PublicBucket string `env:"STARHUB_SERVER_S3_PUBLIC_BUCKET" default:"opencsg-public-resource"`
+		PublicBucket string `env:"STARHUB_SERVER_S3_PUBLIC_BUCKET" default:"modelhub-public-resource"`
 	}
 
 	SensitiveCheck               SensitiveCheckConfig
 	SensitiveCheckReloadInterval time.Duration `env:"STARHUB_SERVER_SENSITIVE_CHECK_RELOAD_INTERVAL" default:"1m"`
 
 	JWT struct {
-		SigningKey string `env:"STARHUB_JWT_SIGNING_KEY" default:"signing-key"`
+		SigningKey string `env:"STARHUB_JWT_SIGNING_KEY"`
 		ValidHour  int    `env:"STARHUB_JWT_VALIDATE_HOUR" default:"24"`
 	}
 
@@ -359,12 +354,12 @@ type Config struct {
 		InternalRootDomain string `env:"STARHUB_SERVER_INTERNAL_ROOT_DOMAIN" default:"internal.example.com"`
 		// the public root domain will be proxied from
 		PublicRootDomain string `env:"STARHUB_SERVER_PUBLIC_ROOT_DOMAIN" default:""`
-		DockerRegBase    string `env:"STARHUB_SERVER_DOCKER_REG_BASE" default:"registry.cn-beijing.aliyuncs.com/opencsg_public/"`
-		ImagePullSecret  string `env:"STARHUB_SERVER_DOCKER_IMAGE_PULL_SECRET" default:"opencsg-pull-secret"`
+		DockerRegBase    string `env:"STARHUB_SERVER_DOCKER_REG_BASE" default:"docker.io/opencsghq/"`
+		ImagePullSecret  string `env:"STARHUB_SERVER_DOCKER_IMAGE_PULL_SECRET" default:"modelhub-pull-secret"`
 		// reverse proxy listening port
 		RProxyServerPort int `env:"STARHUB_SERVER_SPACE_RPROXY_SERVER_PORT" default:"8083"`
 		// secret key for session encryption
-		SessionSecretKey          string `env:"STARHUB_SERVER_SPACE_SESSION_SECRET_KEY" default:"secret"`
+		SessionSecretKey          string `env:"STARHUB_SERVER_SPACE_SESSION_SECRET_KEY"`
 		DeployTimeoutInMin        int    `env:"STARHUB_SERVER_SPACE_DEPLOY_TIMEOUT_IN_MINUTES" default:"30"`
 		BuildTimeoutInMin         int    `env:"STARHUB_SERVER_SPACE_BUILD_TIMEOUT_IN_MINUTES" default:"30"`
 		ReadinessDelaySeconds     int    `env:"STARHUB_SERVER_READINESS_DELAY_SECONDS" default:"120"`
@@ -393,8 +388,8 @@ type Config struct {
 		// RequestTimeoutSeconds is the Knative total request limit, not the deployment readiness timeout.
 		RequestTimeoutSeconds     int64  `env:"STARHUB_SERVER_MODEL_REQUEST_TIMEOUT_SECONDS" default:"3600"`
 		DeployTimeoutInMin        int    `env:"STARHUB_SERVER_MODEL_DEPLOY_TIMEOUT_IN_MINUTES" default:"60"`
-		DownloadEndpoint          string `env:"STARHUB_SERVER_MODEL_DOWNLOAD_ENDPOINT" default:"https://hub.opencsg.com"`
-		DockerRegBase             string `env:"STARHUB_SERVER_MODEL_DOCKER_REG_BASE" default:"opencsg-registry.cn-beijing.cr.aliyuncs.com"`
+		DownloadEndpoint          string `env:"STARHUB_SERVER_MODEL_DOWNLOAD_ENDPOINT" default:"http://localhost:8080"`
+		DockerRegBase             string `env:"STARHUB_SERVER_MODEL_DOCKER_REG_BASE" default:"docker.io"`
 		NimDockerSecretName       string `env:"STARHUB_SERVER_MODEL_NIM_DOCKER_SECRET_NAME" default:"ngc-secret"`
 		NimNGCSecretName          string `env:"STARHUB_SERVER_MODEL_NIM_NGC_SECRET_NAME" default:"nvidia-nim-secrets"`
 		MinContextForEstimation   int    `env:"STARHUB_SERVER_MODEL_MIN_CONTEXT_FOR_ESTIMATION" default:"2048"`
@@ -431,22 +426,13 @@ type Config struct {
 
 	SSOType string `env:"STARHUB_SERVER_SSO_TYPE" default:"casdoor"`
 	Casdoor struct {
-		ClientID         string `env:"STARHUB_SERVER_CASDOOR_CLIENT_ID" default:"client_id"`
-		ClientSecret     string `env:"STARHUB_SERVER_CASDOOR_CLIENT_SECRET" default:"client_secret"`
+		ClientID         string `env:"STARHUB_SERVER_CASDOOR_CLIENT_ID"`
+		ClientSecret     string `env:"STARHUB_SERVER_CASDOOR_CLIENT_SECRET"`
 		Endpoint         string `env:"STARHUB_SERVER_CASDOOR_ENDPOINT" default:"http://localhost:80"`
 		Certificate      string `env:"STARHUB_SERVER_CASDOOR_CERTIFICATE" default:"/etc/casdoor/certificate.pem"`
-		OrganizationName string `env:"STARHUB_SERVER_CASDOOR_ORGANIZATION_NAME" default:"opencsg"`
-		ApplicationName  string `env:"STARHUB_SERVER_CASDOOR_APPLICATION_NAME" default:"opencsg"`
+		OrganizationName string `env:"STARHUB_SERVER_CASDOOR_ORGANIZATION_NAME" default:"modelhub"`
+		ApplicationName  string `env:"STARHUB_SERVER_CASDOOR_APPLICATION_NAME" default:"modelhub"`
 		InvitationQuota  int    `env:"STARHUB_SERVER_CASDOOR_INVITATION_QUOTA" default:"50"`
-	}
-
-	Paraview struct {
-		Endpoint     string `env:"STARHUB_SERVER_PARAVIEW_ENDPOINT" default:"https://iam-c.paraview.cn"`
-		ClientID     string `env:"STARHUB_SERVER_PARAVIEW_CLIENT_ID" default:""`
-		ClientSecret string `env:"STARHUB_SERVER_PARAVIEW_CLIENT_SECRET" default:""`
-		RedirectURI  string `env:"STARHUB_SERVER_PARAVIEW_REDIRECT_URI" default:"http://127.0.0.1:8080/api/v1/callback/paraview"`
-		ApiKey       string `env:"STARHUB_SERVER_PARAVIEW_API_KEY" default:""`
-		ApiSecret    string `env:"STARHUB_SERVER_PARAVIEW_API_SECRET" default:""`
 	}
 
 	Portico struct {
@@ -458,7 +444,7 @@ type Config struct {
 	}
 
 	Nats struct {
-		URL                  string `env:"OPENCSG_ACCOUNTING_NATS_URL" default:"nats://account:g98dc5FA8v4J7ck90w@natsmaster:4222"`
+		URL                  string `env:"OPENCSG_ACCOUNTING_NATS_URL" default:"nats://natsmaster:4222"`
 		MsgFetchTimeoutInSEC int    `env:"OPENCSG_ACCOUNTING_MSG_FETCH_TIMEOUTINSEC" default:"5"`
 	}
 
@@ -539,10 +525,11 @@ type Config struct {
 	}
 
 	Credential struct {
-		// Default decodes to "opencsg-credential-dev-key-00001" for local/dev use; override in production.
-		MasterKeyBase64                  string `env:"OPENCSG_CREDENTIAL_MASTER_KEY_BASE64" default:"b3BlbmNzZy1jcmVkZW50aWFsLWRldi1rZXktMDAwMDE="`
+		// MasterKeyBase64 encrypts stored credentials: 32 random bytes, base64 encoded.
+		// It has no default. Changing it makes stored credentials unreadable.
+		MasterKeyBase64                  string `env:"OPENCSG_CREDENTIAL_MASTER_KEY_BASE64"`
 		SecretBackend                    string `env:"OPENCSG_CREDENTIAL_SECRET_BACKEND" default:"postgres_encrypted"`
-		RuntimeSessionSigningKey         string `env:"OPENCSG_CREDENTIAL_RUNTIME_SESSION_SIGNING_KEY" default:"credential-runtime-signing-key"`
+		RuntimeSessionSigningKey         string `env:"OPENCSG_CREDENTIAL_RUNTIME_SESSION_SIGNING_KEY"`
 		RuntimeSessionMaxDurationSeconds int    `env:"OPENCSG_CREDENTIAL_RUNTIME_SESSION_MAX_DURATION_SECONDS" default:"3600"`
 		VaultAddress                     string `env:"OPENCSG_CREDENTIAL_VAULT_ADDRESS" default:""`
 		VaultToken                       string `env:"OPENCSG_CREDENTIAL_VAULT_TOKEN" default:""`
@@ -552,20 +539,12 @@ type Config struct {
 	}
 
 	MultiSync struct {
-		SaasAPIDomain         string `env:"OPENCSG_SAAS_API_DOMAIN" default:"https://hub.opencsg.com"`
-		SaasSyncDomain        string `env:"OPENCSG_SAAS_SYNC_DOMAIN" default:"https://sync.opencsg.com"`
-		DefaultRepoCountLimit int64  `env:"OPENCSG_SAAS_DEFAULT_REPO_COUNT_LIMIT" default:"10"`
+		DefaultRepoCountLimit int64 `env:"OPENCSG_SAAS_DEFAULT_REPO_COUNT_LIMIT" default:"10"`
 		// DefaultRepoSizeLimit and DefaultTrafficLimit is in Bytes
 		DefaultSpeedLimit                     int64  `env:"OPENCSG_SAAS_DEFAULT_SPEED_LIMIT" default:"1024"`
 		DefaultTrafficLimit                   int64  `env:"OPENCSG_SAAS_DEFAULT_TRAFFIC_LIMIT" default:"1024"`
-		Enabled                               bool   `env:"STARHUB_SERVER_MULTI_SYNC_ENABLED" default:"false"`
 		RefreshAccountSyncQuotaCronExpression string `env:"STARHUB_SERVER_MULTI_SYNC_REFRESH_ACCOUNT_SYNC_QUOTA_CRON_EXPRESSION" default:"0 0 * * *"`
 		HTTPInsecureSkipVerify                bool   `env:"STARHUB_SERVER_MULTI_SYNC_HTTP_INSECURE_SKIP_VERIFY" default:"false"`
-	}
-
-	Telemetry struct {
-		Enable    bool   `env:"STARHUB_SERVER_TELEMETRY_ENABLE" default:"true"`
-		ReportURL string `env:"STARHUB_SERVER_TELEMETRY_URL" default:"http://hub.opencsg.com/api/v1/telemetry"`
 	}
 
 	Dataset struct {
@@ -635,23 +614,11 @@ type Config struct {
 	}
 
 	Payment struct {
-		WXAppId                            string `env:"STARHUB_SERVER_WXAPPID"`
-		WXMchId                            string `env:"STARHUB_SERVER_WXMCHID"`
-		WXMchAPIv3Key                      string `env:"STARHUB_SERVER_WXMCHAPIV3KEY"`
-		WXMchCertificateSerialNumber       string `env:"STARHUB_SERVER_WXMCH_CERTIFICATE_SERIAL_NUMBER"`
-		WXMchCertificatePrivateKeyFilePath string `env:"STARHUB_SERVER_WXMCH_CERTIFICATE_PRIVATE_KEY_FILE_PATH"`
-
-		AlipayAppId      string `env:"STARHUB_SERVER_ALIPAY_APPID"`
-		AlipayPrivateKey string `env:"STARHUB_SERVER_ALIPAY_PRIVATE_KEY"`
-		AlipayPublicKey  string `env:"STARHUB_SERVER_ALIPAY_PUBLIC_KEY"`
-
-		IsProd           bool   `env:"OPENCSG_PAYMENT_SERVER_IS_PROD" default:"false"`
-		PaymentExpireIn  int    `env:"OPENCSG_PAYMENT_EXPIRE_IN" default:"300"`
-		WXPayNotifyPath  string `env:"STARHUB_SERVER_WXPAYNOTIFY_PATH" default:"/api/v1/payment/wechat/notify"`
-		AlipayNotifyPath string `env:"STARHUB_SERVER_ALIPAYNOTIFY_PATH" default:"/api/v1/payment/alipay/notify"`
-		Host             string `env:"OPENCSG_PAYMENT_SERVER_HOST" default:"http://localhost"`
-		Port             int    `env:"OPENCSG_PAYMENT_SERVER_PORT" default:"8090"`
-		Bucket           string `env:"OPENCSG_PAYMENT_BILL_BUCKET" default:"opencsg-billing-stg"`
+		IsProd          bool   `env:"OPENCSG_PAYMENT_SERVER_IS_PROD" default:"false"`
+		PaymentExpireIn int    `env:"OPENCSG_PAYMENT_EXPIRE_IN" default:"300"`
+		Host            string `env:"OPENCSG_PAYMENT_SERVER_HOST" default:"http://localhost"`
+		Port            int    `env:"OPENCSG_PAYMENT_SERVER_PORT" default:"8090"`
+		Bucket          string `env:"OPENCSG_PAYMENT_BILL_BUCKET" default:"modelhub-billing"`
 
 		DownLoadBillCronExpression string `env:"STARHUB_SERVER_CRON_JOB_DOWNLOAD_BILL_CRON_EXPRESSION" default:"10 10 * * *"`
 
@@ -670,7 +637,6 @@ type Config struct {
 	}
 
 	CronJob struct {
-		SyncAsClientCronExpression               string `env:"STARHUB_SERVER_CRON_JOB_SYNC_AS_CLIENT_CRON_EXPRESSION" default:"0 * * * *"`
 		CalcRecomScoreCronExpression             string `env:"STARHUB_SERVER_CRON_JOB_CLAC_RECOM_SCORE_CRON_EXPRESSION" default:"0 1 * * *"`
 		MirrorCronExpression                     string `env:"STARHUB_SERVER_CRON_JOB_MIRROR_CRON_EXPRESSION" default:"* * * * *"`
 		PublicModelRepoCronExpression            string `env:"STARHUB_SERVER_CRON_JOB_PUBLIC_MODEL_REPO_CRON_EXPRESSION" default:"* * * * *"`
@@ -687,9 +653,9 @@ type Config struct {
 		SyncLLMLogsToDatasetCronExpression       string `env:"STARHUB_SERVER_SYNC_LLMLOGS_TO_DATASET_CRON_EXPRESSION" default:"0 1 * * *"`
 		StatementDailySummaryCronExpression      string `env:"STARHUB_SERVER_CRON_JOB_STATEMENT_DAILY_SUMMARY_CRON_EXPRESSION" default:"17 2 * * *"`    // 02:17 daily
 		TokenReportDailySummaryCronExpression    string `env:"STARHUB_SERVER_CRON_JOB_TOKEN_REPORT_DAILY_SUMMARY_CRON_EXPRESSION" default:"23 3 * * *"` // 03:23 daily, after statement daily summary
-		HistoryArchiveCronExpression             string `env:"STARHUB_SERVER_CRON_JOB_HISTORY_ARCHIVE_CRON_EXPRESSION" default:"30 2 * * *"`            // 02:30 daily (Asia/Shanghai, applied via ScheduleSpec.TimeZoneName)
+		HistoryArchiveCronExpression             string `env:"STARHUB_SERVER_CRON_JOB_HISTORY_ARCHIVE_CRON_EXPRESSION" default:"30 2 * * *"`            // 02:30 daily (server timezone, applied via ScheduleSpec.TimeZoneName)
 		UpstreamSyncReconcileCronExpression      string `env:"STARHUB_SERVER_CRON_JOB_UPSTREAM_SYNC_RECONCILE_CRON_EXPRESSION" default:"*/10 * * * *"`  // every 10 minutes
-		RepoDescriptionReconcileCronExpression   string `env:"STARHUB_SERVER_CRON_JOB_REPO_DESCRIPTION_RECONCILE_CRON_EXPRESSION" default:"0 18 * * *"` // 02:00 daily (UTC+8)
+		RepoDescriptionReconcileCronExpression   string `env:"STARHUB_SERVER_CRON_JOB_REPO_DESCRIPTION_RECONCILE_CRON_EXPRESSION" default:"0 2 * * *"`  // 02:00 daily
 
 		// RetryInviteeAwardCronExpression schedules the retry of invitee awards
 		// whose first attempt failed; each task also backs off on its own.
@@ -711,7 +677,7 @@ type Config struct {
 	}
 
 	Agent struct {
-		AutoHubServiceHost                    string `env:"OPENCSG_AGENT_AUTOHUB_SERVICE_HOST" default:"http://internal.opencsg-stg.com:8190"`
+		AutoHubServiceHost                    string `env:"OPENCSG_AGENT_AUTOHUB_SERVICE_HOST"`
 		AgentHubServiceHost                   string `env:"OPENCSG_AGENT_AGENTHUB_SERVICE_HOST" default:""`
 		AgentHubServiceToken                  string `env:"OPENCSG_AGENT_AGENTHUB_SERVICE_TOKEN" default:""`
 		MCPInspectMaxConcurrency              int    `env:"OPENCSG_AGENT_MCP_INSPECT_MAX_CONCURRENCY" default:"50"`
@@ -744,7 +710,7 @@ type Config struct {
 		MaxConcurrentWorkflowTaskExecutionSize  int    `env:"OPENCSG_DATAVIEWER_MAX_CONCURRENT_WORKFLOW_TASK_EXECUTION_SIZE" default:"2"`
 		ActivityStartToCloseTimeout             int    `env:"OPENCSG_DATAVIEWER_ACTIVITY_START_TO_CLOSE_TIMEOUT" default:"7200"`
 		ActivityMaximumAttempts                 int32  `env:"OPENCSG_DATAVIEWER_ACTIVITY_MAXIMUM_ATTEMPTS" default:"2"`
-		CacheDir                                string `env:"OPENCSG_DATAVIEWER_CACHE_DIR" default:"/tmp/opencsg"`
+		CacheDir                                string `env:"OPENCSG_DATAVIEWER_CACHE_DIR" default:"/tmp/modelhub"`
 		DownloadLfsFile                         bool   `env:"OPENCSG_DATAVIEWER_DOWNLOAD_LFS_FILE" default:"true"`
 		MaxThreadNumOfExport                    int    `env:"OPENCSG_DATAVIEWER_MAX_THREAD_NUM_OF_EXPORT" default:"8"`
 		MaxConcurrentSessionExecutionSize       int    `env:"OPENCSG_DATAVIEWER_MAX_CONCURRENT_SESSION_EXECUTION_SIZE" default:"1"`
@@ -774,7 +740,7 @@ type Config struct {
 		CheckFileSizeEnabled    bool   `env:"STARHUB_SERVER_CHECK_FILE_SIZE_ENABLED" default:"true"`
 		MaxUnLfsFileSize        int64  `env:"STARHUB_SERVER_GIT_MAX_UN_LFS_FILE_SIZE" default:"20971520"`
 		SkipLfsFileValidation   bool   `env:"STARHUB_SERVER_SKIP_LFS_FILE_VALIDATION" default:"false"`
-		SignatureSecertKey      string `env:"STARHUB_SERVER_GIT_SIGNATURE_SECRET_KEY" default:"git-secret"`
+		SignatureSecertKey      string `env:"STARHUB_SERVER_GIT_SIGNATURE_SECRET_KEY"`
 		MinMultipartSize        int64  `env:"STARHUB_SERVER_GIT_MIN_MULTIPART_SIZE" default:"52428800"`
 		LfsExistsCheck          bool   `env:"STARHUB_SERVER_GIT_LFS_EXISTS_CHECK" default:"true"`
 		RepoDataMigrateEnable   bool   `env:"STARHUB_SERVER_GIT_REPO_DATA_MIGRATE_ENABLE" default:"false"`
@@ -785,7 +751,7 @@ type Config struct {
 		FetchTimeout           int   `env:"STARHUB_SERVER_GIT_FETCH_TIMEOUT" default:"240"`
 		MaxArchiveSizeMB       int64 `env:"STARHUB_SERVER_GIT_MAX_ARCHIVE_SIZE_MB" default:"50"`
 		// Welcome message displayed after git push
-		WelcomeMessage string `env:"STARHUB_SERVER_GIT_WELCOME_MESSAGE" default:"Welcome to OpenCSG!"`
+		WelcomeMessage string `env:"STARHUB_SERVER_GIT_WELCOME_MESSAGE" default:"Welcome to ModelHub!"`
 	}
 
 	AIGateway struct {
@@ -814,7 +780,7 @@ type Config struct {
 		PlaygroundExtraInferenceEndpoints      []string `env:"OPENCSG_AIGATEWAY_PLAYGROUND_EXTRA_INFERENCE_ENDPOINTS" default:"[]"`
 		SensitiveDefaultImg                    string   `env:"STARHUB_SERVER_AIGATEWAY_SENSITIVE_DEFAULT_IMG" default:""`
 		PresignExpirySeconds                   int      `env:"OPENCSG_AIGATEWAY_PRESIGN_EXPIRY" default:"86400"`
-		ResponsesIDSecret                      string   `env:"OPENCSG_AIGATEWAY_RESPONSES_ID_SECRET" default:"responses-id-secret"`
+		ResponsesIDSecret                      string   `env:"OPENCSG_AIGATEWAY_RESPONSES_ID_SECRET"`
 		EnableLLMLog                           bool     `env:"OPENCSG_AIGATEWAY_LLMLOG_ENABLE" default:"true"`
 		EnableLLMLogCompress                   bool     `env:"OPENCSG_AIGATEWAY_LLMLOG_COMPRESS_ENABLE" default:"false"`
 		EnableLLMTrace                         bool     `env:"OPENCSG_AIGATEWAY_LLM_TRACE_ENABLE" default:"true"`
@@ -1071,7 +1037,7 @@ type Config struct {
 	}
 
 	LLMLog struct {
-		Bucket               string `env:"OPENCSG_LLMLOG_BUCKET" default:"opencsg-inference-logs"`
+		Bucket               string `env:"OPENCSG_LLMLOG_BUCKET" default:"modelhub-inference-logs"`
 		Prefix               string `env:"OPENCSG_LLMLOG_PREFIX" default:"llmlog"`
 		WorkerNum            int    `env:"OPENCSG_LLMLOG_WORKER_NUM" default:"10"`
 		TaskQueueSize        int    `env:"OPENCSG_LLMLOG_TASK_QUEUE_SIZE" default:"1000"`
@@ -1127,20 +1093,15 @@ type Config struct {
 	Notification struct {
 		Port                           int    `env:"STARHUB_SERVER_NOTIFIER_PORT" default:"8095"`
 		Host                           string `env:"STARHUB_SERVER_NOTIFIER_HOST" default:"http://localhost"`
-		MailerHost                     string `env:"STARHUB_SERVER_MAILER_HOST" default:"smtp.qiye.aliyun.com"`
+		MailerHost                     string `env:"STARHUB_SERVER_MAILER_HOST" default:""`
 		MailerPort                     int    `env:"STARHUB_SERVER_MAILER_PORT" default:"465"`
 		MailerUsername                 string `env:"STARHUB_SERVER_MAILER_USERNAME" default:""`
 		MailerPassword                 string `env:"STARHUB_SERVER_MAILER_PASSWORD" default:""`
-		DirectMailEnabled              bool   `env:"STARHUB_SERVER_DIRECT_MAIL_ENABLED" default:"false"`
-		DirectMailAccessKeyID          string `env:"STARHUB_SERVER_DIRECT_MAIL_ACCESS_KEY_ID" default:""`
-		DirectMailAccessKeySecret      string `env:"STARHUB_SERVER_DIRECT_MAIL_ACCESS_KEY_SECRET" default:""`
-		DirectMailEndpoint             string `env:"STARHUB_SERVER_DIRECT_MAIL_ENDPOINT" default:"dm.aliyuncs.com"`
-		DirectMailRegionId             string `env:"STARHUB_SERVER_DIRECT_MAIL_REGION_ID" default:"cn-hangzhou"`
-		MailerRechargeAdmin            string `env:"STARHUB_SERVER_MAILER_RECHARGE_ADMIN" default:"contact@opencsg.com"`
-		MailerWeeklyRechargesMail      string `env:"STARHUB_SERVER_MAILER_WEEKLY_RECHARGES_MAIL" default:"reconcile@opencsg.com"`
-		EmailInvoiceCreatedReceiver    string `env:"STARHUB_SERVER_EMAIL_INVOICE_CREATED_RECEIVER" default:"contact@opencsg.com"`
-		EmailCSGLiteSubscribedReceiver string `env:"STARHUB_SERVER_EMAIL_CSGLITE_SUBSCRIBED_RECEIVER" default:"contact@opencsg.com"`
-		RepoSyncTimezone               string `env:"STARHUB_SERVER_REPO_SYNC_TIMEZONE" default:"Asia/Shanghai"`
+		MailerRechargeAdmin            string `env:"STARHUB_SERVER_MAILER_RECHARGE_ADMIN" default:""`
+		MailerWeeklyRechargesMail      string `env:"STARHUB_SERVER_MAILER_WEEKLY_RECHARGES_MAIL" default:""`
+		EmailInvoiceCreatedReceiver    string `env:"STARHUB_SERVER_EMAIL_INVOICE_CREATED_RECEIVER" default:""`
+		EmailCSGLiteSubscribedReceiver string `env:"STARHUB_SERVER_EMAIL_CSGLITE_SUBSCRIBED_RECEIVER" default:""`
+		RepoSyncTimezone               string `env:"STARHUB_SERVER_REPO_SYNC_TIMEZONE" default:"UTC"`
 		RepoSyncChatID                 string `env:"STARHUB_SERVER_REPO_SYNC_CHAT_ID" default:""`
 		NotificationRetryCount         int    `env:"STARHUB_SERVER_NOTIFIER_NOTIFICATION_RETRY_COUNT" default:"3"`
 		BroadcastUserPageSize          int    `env:"STARHUB_SERVER_NOTIFIER_BROADCAST_USER_PAGE_SIZE" default:"100"`
@@ -1154,20 +1115,6 @@ type Config struct {
 		HighPriorityMsgMaxDeliver      int    `env:"STARHUB_SERVER_NOTIFIER_HIGH_PRIORITY_MSG_MAX_DELIVER" default:"6"`
 		NormalPriorityMsgMaxDeliver    int    `env:"STARHUB_SERVER_NOTIFIER_NORMAL_PRIORITY_MSG_MAX_DELIVER" default:"6"`
 		DeduplicateWindow              int    `env:"STARHUB_SERVER_NOTIFIER_DEDUPLICATE_WINDOW" default:"5"` // 5 seconds
-
-		// SMS Provider Configuration
-		SMSProvider string `env:"STARHUB_SERVER_NOTIFIER_SMS_PROVIDER" default:"aliyun"` // aliyun, tencent, huawei
-
-		SMSSign                             string `env:"STARHUB_SERVER_NOTIFIER_SMS_SIGN" default:""`
-		SMSTemplateCodeForVerifyCodeCN      string `env:"STARHUB_SERVER_NOTIFIER_SMS_TEMPLATE_CODE_FOR_VERIFY_CODE_CN" default:""`
-		SMSTemplateCodeForVerifyCodeOversea string `env:"STARHUB_SERVER_NOTIFIER_SMS_TEMPLATE_CODE_FOR_VERIFY_CODE_OVERSEA" default:""`
-
-		// Alibaba Cloud SMS Configuration (Backward Compatibility)
-		SMSAccessKeyID     string `env:"STARHUB_SERVER_NOTIFIER_SMS_ACCESS_KEY_ID"`
-		SMSAccessKeySecret string `env:"STARHUB_SERVER_NOTIFIER_SMS_ACCESS_KEY_SECRET"`
-		SMSRegion          string `env:"STARHUB_SERVER_NOTIFIER_SMS_REGION" default:"ap-guangzhou"`
-		SMSEndpoint        string `env:"STARHUB_SERVER_NOTIFIER_SMS_ENDPOINT"`
-		SMSAppID           string `env:"STARHUB_SERVER_NOTIFIER_SMS_APP_ID"` // Tencent SdkAppId / Huawei ProjectId
 	}
 
 	Prometheus struct {
@@ -1182,16 +1129,6 @@ type Config struct {
 		MetricKeys           []string `env:"STARHUB_SERVER_PROMETHEUS_METRIC_KEYS" default:"[pod,service_name,namespace,http_response_status_code,response_code_class,le]"`
 	}
 
-	Feishu struct {
-		AppID                          string `env:"STARHUB_SERVER_FEISHU_APP_ID" default:""`
-		AppSecret                      string `env:"STARHUB_SERVER_FEISHU_APP_SECRET" default:""`
-		BatchSendMessageCronExpression string `env:"STARHUB_SERVER_FEISHU_BATCH_SEND_MESSAGE_CRON_EXPRESSION" default:"*/10 * * * *"` // every 10 minutes
-		MaxRequestContentSize          int    `env:"STARHUB_SERVER_FEISHU_MAX_REQUEST_CONTENT_SIZE" default:"20480"`                  // 20KB
-		MaxDelayDuration               int    `env:"STARHUB_SERVER_FEISHU_MAX_DELAY_DURATION" default:"3600"`                         // 1 hour
-		ChatIDsCacheTTL                int    `env:"STARHUB_SERVER_FEISHU_CHAT_IDS_CACHE_TTL" default:"21600"`                        // 6 hours
-		MessageExpiredTTL              int    `env:"STARHUB_SERVER_FEISHU_MESSAGE_EXPIRED_TTL" default:"86400"`                       // 1 days
-	}
-
 	// K8S Cluster Configuration for Runner and Logcollectior
 	Cluster struct {
 		ClusterID      string `env:"STARHUB_SERVER_CLUSTER_ID" default:""`
@@ -1204,17 +1141,17 @@ type Config struct {
 	}
 
 	Runner struct {
-		ImageBuilderGitImage    string   `env:"STARHUB_SERVER_RUNNER_IMAGE_BUILDER_GIT_IMAGE" default:"opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/alpine/git:2.36.2"`
-		ImageBuilderKanikoImage string   `env:"STARHUB_SERVER_RUNNER_IMAGE_BUILDER_KANIKO_IMAGE" default:"opencsg-registry.cn-beijing.cr.aliyuncs.com/public/kaniko-project-executor:v1.23.2"`
+		ImageBuilderGitImage    string   `env:"STARHUB_SERVER_RUNNER_IMAGE_BUILDER_GIT_IMAGE" default:"docker.io/alpine/git:2.36.2"`
+		ImageBuilderKanikoImage string   `env:"STARHUB_SERVER_RUNNER_IMAGE_BUILDER_KANIKO_IMAGE" default:"gcr.io/kaniko-project/executor:v1.23.2"`
 		ImageBuilderJobTTL      int      `env:"STARHUB_SERVER_RUNNER_IMAGE_BUILDER_JOB_TTL" default:"120"`
 		ImageBuilderStatusTTL   int      `env:"STARHUB_SERVER_RUNNER_IMAGE_BUILDER_STATUS_TTL" default:"300"`
 		ImageBuilderKanikoArgs  []string `env:"STARHUB_SERVER_RUNNER_IMAGE_BUILDER_KANIKO_ARGS"`
 		SystemCUDAVersion       string   `env:"STARHUB_SERVER_RUNNER_SYSTEM_CUDA_VERSION" default:""`
 		// ReclaimImage is the container image used by the one-shot reclaim Job that
 		// deletes a sandbox's PVC subPath directory when the sandbox is deleted.
-		// Only requirement: a POSIX shell + rm. Default points to the internal
-		// registry so offline clusters don't depend on Docker Hub.
-		ReclaimImage string `env:"STARHUB_SERVER_RUNNER_RECLAIM_IMAGE" default:"opencsg-registry.cn-beijing.cr.aliyuncs.com/opencsg_public/busybox:1.36"`
+		// Only requirement: a POSIX shell + rm. Offline clusters
+		// must point this at their own registry.
+		ReclaimImage string `env:"STARHUB_SERVER_RUNNER_RECLAIM_IMAGE" default:"docker.io/library/busybox:1.36"`
 		// csghub server webhook endpoint
 		WebHookEndpoint    string `env:"STARHUB_SERVER_RUNNER_WEBHOOK_ENDPOINT" default:"http://localhost:8080"`
 		WatchConfigmapName string `env:"STARHUB_SERVER_RUNNER_WATCH_CONFIGMAP_NAME" default:"spaces-runner-config"`
@@ -1226,7 +1163,7 @@ type Config struct {
 		Volcano                     struct {
 			Queue string `env:"STARHUB_SERVER_RUNNER_VOLCANO_QUEUE" default:"default"`
 		}
-		PublicDockerRegBase     string `env:"STARHUB_SERVER_RUNNER_PUBLIC_DOCKER_REG_BASE" default:"opencsg-registry.cn-beijing.cr.aliyuncs.com"`
+		PublicDockerRegBase     string `env:"STARHUB_SERVER_RUNNER_PUBLIC_DOCKER_REG_BASE" default:"docker.io"`
 		VGPUNodeResourceName    string `env:"STARHUB_SERVER_RUNNER_VGPU_NODE_RESOURCE_NAME" default:"hami.io/node-nvidia-register"`
 		VGPUPodResourceName     string `env:"STARHUB_SERVER_RUNNER_VGPU_POD_RESOURCE_NAME" default:"hami.io/vgpu-devices-allocated"`
 		VGPUResourceReqKey      string `env:"STARHUB_SERVER_RUNNER_VGPU_RESOURCE_REQ_KEY" default:"nvidia.com/vgpu"`
@@ -1348,22 +1285,13 @@ type Config struct {
 		Window int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
 	}
 
-	APILocationCheck struct {
-		Enable    bool     `env:"STARHUB_SERVER_API_LOCATION_CHECK_ENABLE" default:"false"`
-		WhiteList []string `env:"STARHUB_SERVER_API_LOCATION_CHECK_WHITE_LIST" default:"[China,Hong Kong,Singapore]"`
-	}
-
 	Captcha struct {
 		ExceptionPaths []string `env:"STARHUB_SERVER_CAPTCHA_EXCEPTION_PATHS" default:"[/api/v1/broadcasts,/api/v1/notifications]"`
 	}
 
-	GeoIP struct {
-		DBFile string `env:"STARHUB_SERVER_GEOIP_DB_FILE" default:"/starhub-bin/GeoLite2-Country.mmdb"`
-	}
-
 	Xnet struct {
 		Endpoint                string `env:"STARHUB_SERVER_XNET_ENDPOINT" default:"http://localhost:8097"`
-		ApiKey                  string `env:"STARHUB_SERVER_XNET_API_KEY" default:"f3a7b9c1d6e5f8e2a1b5d4f9e6a2b8d7c3a4e2b1d9f6e7a8d2c5a7b4c1e3f5b8a1d4f9b7d6e2f8a5d3b1e7f9c6a8b2d1e4f7d5b6e9f2a4b3c8e1d7f995hd82hf"`
+		ApiKey                  string `env:"STARHUB_SERVER_XNET_API_KEY"`
 		MigrationBatchSize      int    `env:"STARHUB_SERVER_XNET_MIGRATION_BATCH_SIZE" default:"100"`
 		MigrationMaxInFlight    int    `env:"STARHUB_SERVER_XNET_MIGRATION_MAX_IN_FLIGHT" default:"1000"`
 		MigrationPublishRate    int    `env:"STARHUB_SERVER_XNET_MIGRATION_PUBLISH_RATE" default:"50"`
@@ -1516,23 +1444,10 @@ func SetGlobalTimeZone(loc *time.Location) {
 
 // SensitiveCheckConfig contains the deployment and persisted moderation settings.
 type SensitiveCheckConfig struct {
-	Enable          bool   `env:"STARHUB_SERVER_SENSITIVE_CHECK_ENABLE" default:"false"`
-	AccessKeyID     string `env:"STARHUB_SERVER_SENSITIVE_CHECK_ACCESS_KEY_ID"`
-	AccessKeySecret string `env:"STARHUB_SERVER_SENSITIVE_CHECK_ACCESS_KEY_SECRET"`
-	Region          string `env:"STARHUB_SERVER_SENSITIVE_CHECK_REGION"`
-	Endpoint        string `env:"STARHUB_SERVER_SENSITIVE_CHECK_ENDPOINT" default:"oss-cn-beijing.aliyuncs.com"`
-	EnableSSL       bool   `env:"STARHUB_SERVER_SENSITIVE_CHECK_ENABLE_SSL" default:"true"`
-	// OSSBucket is the Aliyun OSS bucket used for temporary image uploads
-	// when checking images from private repos (where no public URL is
-	// available). The bucket must be in the same Aliyun account as
-	// AccessKeyID/AccessKeySecret so that Aliyun Green can read it directly.
-	// Required only when ImageCheckEnable is true and private repos need
-	// image moderation.
-	OSSBucket string `env:"STARHUB_SERVER_SENSITIVE_CHECK_OSS_BUCKET" default:"sensitive-check"`
-
+	Enable  bool   `env:"STARHUB_SERVER_SENSITIVE_CHECK_ENABLE" default:"false"`
 	DictDir string `env:"STARHUB_SERVER_SENSITIVE_CHECK_DICT_DIR" default:"/starhub-bin/vocabulary"`
 	// CheckChain selects and orders the sensitive-check providers. Built-in
-	// providers: ac_automaton, mutable_ac_automaton, aliyun_green. EE/SaaS
+	// providers: ac_automaton, mutable_ac_automaton. EE/SaaS
 	// additionally registers the LLM providers guard_llm (sensitive-word
 	// guard) and prompt_injection (issue #1581); both need their Enable
 	// flag and model config set. The chain short-circuits on the first
@@ -1545,10 +1460,10 @@ type SensitiveCheckConfig struct {
 	// together exceed the budget and the gateway fails that prompt check
 	// open (one warn log, no block). Enable both LLM providers on the
 	// prompt path only together with a raised caller budget.
-	CheckChain          []string `env:"STARHUB_SERVER_SENSITIVE_CHECK_CHECK_CHAIN" default:"[ac_automaton,mutable_ac_automaton,aliyun_green]"`
+	CheckChain          []string `env:"STARHUB_SERVER_SENSITIVE_CHECK_CHECK_CHAIN" default:"[ac_automaton,mutable_ac_automaton]"`
 	StreamCheckMode     string   `env:"STARHUB_SERVER_SENSITIVE_CHECK_STREAM_CHECK_MODE" default:"async"` // sync | async
 	AsyncBufferMaxChars int      `env:"STARHUB_SERVER_SENSITIVE_CHECK_ASYNC_BUFFER_MAX_CHARS" default:"50"`
-	// aliyun green max content length: 2000 | qwen guard max content length: 7000
+	// MaxContentLength is the longest text sent in one check. Qwen3Guard accepts up to 7000.
 	MaxContentLength int `env:"STARHUB_SERVER_SENSITIVE_CHECK_MAX_CONTENT_LENGTH" default:"2000"`
 	// PromptMaxChunks caps how many moderation calls a single LLM prompt is
 	// worth, estimated as ceil(prompt length / MaxContentLength). A prompt
@@ -1563,7 +1478,7 @@ type SensitiveCheckConfig struct {
 	// moderation service for content safety checking. Disabled by default
 	// because image moderation incurs extra API costs.
 	ImageCheckEnable bool `env:"STARHUB_SERVER_SENSITIVE_CHECK_IMAGE_ENABLE" default:"false"`
-	// ImageCheckScenario is the Aliyun Green scenario used for image moderation.
+	// ImageCheckScenario is the scenario name passed to the checker for image moderation.
 	// Defaults to "baselineCheck" (ScenarioImageBaseLineCheck).
 	ImageCheckScenario string `env:"STARHUB_SERVER_SENSITIVE_CHECK_IMAGE_SCENARIO" default:"baselineCheck"`
 	// ImageCheckMaxRefsPerComment caps synchronous image checks per comment.
@@ -1575,14 +1490,14 @@ type SensitiveCheckConfig struct {
 	// MediaModerationEnable controls asynchronous audio/video moderation for
 	// discussion comments. When enabled, a comment referencing pending
 	// audio/video is created in a pending state (visible only to its author)
-	// and a temporal workflow polls the Aliyun result. It is effective only
+	// and a temporal workflow polls the provider for the result. It is effective only
 	// when SensitiveCheck.Enable is also true. Disabled by default.
 	MediaModerationEnable bool `env:"STARHUB_SERVER_SENSITIVE_CHECK_MEDIA_MODERATION_ENABLE" default:"false"`
 	// MediaModerationMaxRefsPerComment caps how many audio/video items a
 	// single comment may reference.
 	MediaModerationMaxRefsPerComment int `env:"STARHUB_SERVER_SENSITIVE_CHECK_MEDIA_MODERATION_MAX_REFS" default:"3"`
 	// MediaModerationPollInterval is how often the poll workflow queries the
-	// Aliyun result for each pending media task.
+	// provider for each pending media task.
 	MediaModerationPollInterval time.Duration `env:"STARHUB_SERVER_SENSITIVE_CHECK_MEDIA_MODERATION_POLL_INTERVAL" default:"30s"`
 	// MediaModerationWorkflowTimeout bounds how long the poll workflow runs
 	// before it finalizes (and deletes the comment if media is still
@@ -1603,8 +1518,8 @@ type SensitiveCheckConfig struct {
 		// matches) or the response categories include the rule category.
 		// Rules are OR-combined. An empty list disables sensitive blocking
 		// for guard LLM responses. Configured as a JSON array, e.g.
-		// [{"level":"Unsafe"},{"level":"Controversial","category":"Politically Sensitive Topics"}]
-		UnsafeRules LLMUnsafeRules `env:"STARHUB_SERVER_SENSITIVE_CHECK_LLM_UNSAFE_RULES,default=[{\"level\":\"Unsafe\"},{\"level\":\"Controversial\",\"category\":\"Politically Sensitive Topics\"}]"`
+		// [{"level":"Unsafe"},{"level":"Controversial","category":"Violent"}]
+		UnsafeRules LLMUnsafeRules `env:"STARHUB_SERVER_SENSITIVE_CHECK_LLM_UNSAFE_RULES,default=[{\"level\":\"Unsafe\"}]"`
 		// Guard is the model config for non-stream sensitive checks.
 		// Each must have a Model and Endpoint. Headers (including Authorization) are per-model.
 		Guard ModelConfig `env:",prefix=STARHUB_SERVER_SENSITIVE_CHECK_LLM_GUARD_"`

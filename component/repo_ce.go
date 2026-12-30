@@ -10,7 +10,6 @@ import (
 
 	"opencsg.com/csghub-server/builder/deploy"
 	"opencsg.com/csghub-server/builder/git"
-	"opencsg.com/csghub-server/builder/multisync"
 	rebacfactory "opencsg.com/csghub-server/builder/rebac/factory"
 	"opencsg.com/csghub-server/builder/rpc"
 	storecache "opencsg.com/csghub-server/builder/store/cache"
@@ -60,7 +59,6 @@ func NewRepoComponent(config *config.Config) (RepoComponent, error) {
 	c.mirrorSourceStore = database.NewMirrorSourceStore()
 	c.tokenStore = database.NewAccessTokenStore()
 	c.syncVersionStore = database.NewSyncVersionStore()
-	c.syncClientSettingStore = database.NewSyncClientSettingStore()
 	c.fileStore = database.NewFileStore()
 	c.mirrorTaskStore = database.NewMirrorTaskStore()
 	c.git, err = git.NewGitServer(config)
@@ -104,13 +102,6 @@ func NewRepoComponent(config *config.Config) (RepoComponent, error) {
 	c.userResourcesStore = database.NewUserResourcesStore()
 	c.recomStore = database.NewRecomStore()
 	c.config = config
-	syncClientSettingStore := database.NewSyncClientSettingStore()
-	setting, err := syncClientSettingStore.First(context.Background())
-	if err != nil {
-		return nil, fmt.Errorf("get sync client setting: %w", err)
-	}
-	apiDomain := config.MultiSync.SaasAPIDomain
-	c.multiSyncClient = multisync.FromOpenCSG(apiDomain, setting.Token)
 	c.sysMQ = msgMq.SystemMQ
 	c.notificationSvcClient = rpc.NewNotificationSvcHttpClient(fmt.Sprintf("%s:%d", config.Notification.Host, config.Notification.Port),
 		rpc.AuthWithApiKey(config.APIToken))
@@ -154,13 +145,4 @@ func (c *repoComponentImpl) authorizeVisibilityChange(_ types.RepositoryType) er
 // allowPublic permits CE public settings without a sensitive-check persistence guard.
 func (c *repoComponentImpl) allowPublic(_ *database.Repository) (requireSensitiveCheck bool, err error) {
 	return false, nil
-}
-
-func (c *repoComponentImpl) RemoteDiff(ctx context.Context, req types.GetDiffBetweenCommitsReq) ([]types.RemoteDiffs, error) {
-	return c.multiSyncClient.Diff(ctx, types.RemoteDiffReq{
-		RepoType:     req.RepoType,
-		Namespace:    req.Namespace,
-		Name:         req.Name,
-		LeftCommitID: req.LeftCommitID,
-	})
 }

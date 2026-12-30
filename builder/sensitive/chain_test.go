@@ -9,15 +9,15 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/mock"
-	mockgreen "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types/sensitive"
+	mockchecker "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types/sensitive"
 	"opencsg.com/csghub-server/builder/sensitive"
 	"opencsg.com/csghub-server/common/config"
 	"opencsg.com/csghub-server/common/types"
 	ss_type "opencsg.com/csghub-server/common/types/sensitive"
 )
 
-func TestChainImpl_AliYun_PassTextCheck(t *testing.T) {
-	checker := mockgreen.NewMockSensitiveChecker(t)
+func TestChainImpl_PassTextCheck(t *testing.T) {
+	checker := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker)
 
 	ctx := context.Background()
@@ -38,15 +38,15 @@ func TestChainImpl_AliYun_PassTextCheck(t *testing.T) {
 	}
 }
 
-func TestChainImpl_AliYun_PassTextCheck_Sensitive(t *testing.T) {
-	checker := mockgreen.NewMockSensitiveChecker(t)
+func TestChainImpl_PassTextCheck_Sensitive(t *testing.T) {
+	checker := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker)
 
 	ctx := context.Background()
 	scenario := types.ScenarioCommentDetection
 	text := "sensitive text"
 	reason := "sensitive content"
-	labels := "politics"
+	labels := "violence"
 	requestId := "test-request-id"
 	expectedReason := fmt.Sprintf("label:%s,reason:%s,requestId:%s", labels, reason, requestId)
 	checker.EXPECT().PassTextCheck(ctx, scenario, text).Return(&ss_type.CheckResult{
@@ -70,8 +70,8 @@ func TestChainImpl_AliYun_PassTextCheck_Sensitive(t *testing.T) {
 	}
 }
 
-func TestChainImpl_AliYun_PassImageCheck(t *testing.T) {
-	checker := mockgreen.NewMockSensitiveChecker(t)
+func TestChainImpl_PassImageCheck(t *testing.T) {
+	checker := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker)
 
 	ctx := context.Background()
@@ -94,8 +94,8 @@ func TestChainImpl_AliYun_PassImageCheck(t *testing.T) {
 	}
 }
 
-func TestChainImpl_AliYun_PassImageCheck_Sensitive(t *testing.T) {
-	checker := mockgreen.NewMockSensitiveChecker(t)
+func TestChainImpl_PassImageCheck_Sensitive(t *testing.T) {
+	checker := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker)
 
 	ctx := context.Background()
@@ -121,8 +121,8 @@ func TestChainImpl_AliYun_PassImageCheck_Sensitive(t *testing.T) {
 	}
 }
 
-func TestChainImpl_AliYun_PassImageURLCheck(t *testing.T) {
-	checker := mockgreen.NewMockSensitiveChecker(t)
+func TestChainImpl_PassImageURLCheck(t *testing.T) {
+	checker := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker)
 
 	ctx := context.Background()
@@ -146,14 +146,14 @@ func TestChainImpl_AliYun_PassImageURLCheck(t *testing.T) {
 	}
 }
 
-func TestChainImpl_AliYun_PassImageURLCheck_Sensitive(t *testing.T) {
-	checker := mockgreen.NewMockSensitiveChecker(t)
+func TestChainImpl_PassImageURLCheck_Sensitive(t *testing.T) {
+	checker := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker)
 
 	ctx := context.Background()
 	scenario := types.ScenarioImageBaseLineCheck
 	imageURL := "https://example.com/sensitive-image.jpg"
-	labels := "politics"
+	labels := "violence"
 	confidence := 95.0
 	requestId := "test-request-id"
 
@@ -178,8 +178,8 @@ func TestChainImpl_AliYun_PassImageURLCheck_Sensitive(t *testing.T) {
 	}
 }
 
-func TestChainImpl_AliYun_PassLLMCheck(t *testing.T) {
-	checker := mockgreen.NewMockSensitiveChecker(t)
+func TestChainImpl_PassLLMCheck(t *testing.T) {
+	checker := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker)
 
 	ctx := context.Background()
@@ -202,8 +202,8 @@ func TestChainImpl_AliYun_PassLLMCheck(t *testing.T) {
 	}
 }
 
-func TestChainImpl_AliYun_PassLLMCheck_Sensitive(t *testing.T) {
-	checker := mockgreen.NewMockSensitiveChecker(t)
+func TestChainImpl_PassLLMCheck_Sensitive(t *testing.T) {
+	checker := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker)
 
 	ctx := context.Background()
@@ -241,7 +241,7 @@ func TestNewChainCheckerFromConfig(t *testing.T) {
 	cfg.SensitiveCheck.Enable = true
 	cfg.SensitiveCheck.CheckChain = []string{
 		sensitive.ProviderACAutomaton,
-		sensitive.ProviderAliyunGreen,
+		sensitive.ProviderLLM,
 	}
 
 	chain := sensitive.NewChainCheckerFromConfig(cfg)
@@ -315,8 +315,8 @@ func TestNewChainCheckerFromConfig_WithAdvanceOptions(t *testing.T) {
 func TestChainImpl_PassImageStreamCheck_SeekableReader(t *testing.T) {
 	imageContent := "fake-image-bytes"
 
-	checker1 := mockgreen.NewMockSensitiveChecker(t)
-	checker2 := mockgreen.NewMockSensitiveChecker(t)
+	checker1 := mockchecker.NewMockSensitiveChecker(t)
+	checker2 := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker1, checker2)
 
 	ctx := context.Background()
@@ -369,8 +369,8 @@ func TestChainImpl_PassImageStreamCheck_SeekableReader(t *testing.T) {
 func TestChainImpl_PassImageStreamCheck_SeekableReader_ShortCircuit(t *testing.T) {
 	imageContent := "sensitive-image-bytes"
 
-	checker1 := mockgreen.NewMockSensitiveChecker(t)
-	checker2 := mockgreen.NewMockSensitiveChecker(t)
+	checker1 := mockchecker.NewMockSensitiveChecker(t)
+	checker2 := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker1, checker2)
 
 	ctx := context.Background()
@@ -403,8 +403,8 @@ func TestChainImpl_PassImageStreamCheck_SeekableReader_ShortCircuit(t *testing.T
 func TestChainImpl_PassImageStreamCheck_NonSeekableReader(t *testing.T) {
 	imageContent := "fake-image-bytes"
 
-	checker1 := mockgreen.NewMockSensitiveChecker(t)
-	checker2 := mockgreen.NewMockSensitiveChecker(t)
+	checker1 := mockchecker.NewMockSensitiveChecker(t)
+	checker2 := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker1, checker2)
 
 	ctx := context.Background()
@@ -462,7 +462,7 @@ func TestChainImpl_PassImageStreamCheck_NonSeekableReader(t *testing.T) {
 func TestChainImpl_PassImageStreamCheck_SingleChecker(t *testing.T) {
 	imageContent := "single-checker-bytes"
 
-	checker1 := mockgreen.NewMockSensitiveChecker(t)
+	checker1 := mockchecker.NewMockSensitiveChecker(t)
 	chain := sensitive.NewChainCheckerWithCheckers(checker1)
 
 	ctx := context.Background()

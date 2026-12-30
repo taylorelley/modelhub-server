@@ -503,16 +503,12 @@ func NewRouter(config *config.Config, enableSwagger bool) (*gin.Engine, error) {
 	if err != nil {
 		return nil, fmt.Errorf("error creating sync handler:%w", err)
 	}
-	syncClientSettingHandler, err := handler.NewSyncClientSettingHandler(config)
-	if err != nil {
-		return nil, fmt.Errorf("error creating sync client setting handler:%w", err)
-	}
 	syncGroup := apiGroup.Group("sync")
 	{
 		syncGroup.GET("/version/latest", middlewareCollection.Auth.NeedLogin, syncHandler.Latest)
 		// syncGroup.GET("/version/oldest", syncHandler.Oldest)
 	}
-	createAdminAssetSyncExclusiveRoutes(apiGroup, middlewareCollection, syncClientSettingHandler, mirrorHandler)
+	createAdminAssetSyncExclusiveRoutes(apiGroup, middlewareCollection, mirrorHandler)
 
 	meteringHandler, err := handler.NewAccountingHandler(config)
 	if err != nil {
@@ -528,14 +524,6 @@ func NewRouter(config *config.Config, enableSwagger bool) (*gin.Engine, error) {
 		return nil, fmt.Errorf("error creating recomHandler,%w", err)
 	}
 	createAdminAssetRecommendationRoutes(apiGroup, middlewareCollection, recomHandler.SetOpWeight)
-
-	// telemetry
-	telemetryHandler, err := handler.NewTelemetryHandler()
-	if err != nil {
-		return nil, fmt.Errorf("error creating telemetry handler:%w", err)
-	}
-	teleGroup := apiGroup.Group("/telemetry")
-	teleGroup.POST("/usage", telemetryHandler.Usage)
 
 	// internal API for gitaly to check request permissions
 	internalHandler, err := handler.NewInternalHandler(config)
@@ -772,7 +760,6 @@ func createModelRoutes(config *config.Config,
 		modelsGroup.POST("/:namespace/:name/commit/:revision", middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler.CommitFiles)
 		registerCommitSessionRoutes(modelsGroup, middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler)
 		modelsGroup.GET("/:namespace/:name/diff", repoCommonHandler.DiffBetweenTwoCommits)
-		modelsGroup.GET("/:namespace/:name/remote_diff", repoCommonHandler.RemoteDiff)
 		modelsGroup.GET("/:namespace/:name/tree", repoCommonHandler.Tree)
 		modelsGroup.GET("/:namespace/:name/refs/:ref/tree/*path", repoCommonHandler.TreeV2)
 		modelsGroup.GET("/:namespace/:name/refs/:ref/remote_tree/*path", repoCommonHandler.RemoteTree)
@@ -923,7 +910,6 @@ func createDatasetRoutes(
 		datasetsGroup.POST("/:namespace/:name/commit/:revision", middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler.CommitFiles)
 		registerCommitSessionRoutes(datasetsGroup, middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler)
 		datasetsGroup.GET("/:namespace/:name/diff", middleware.MustLogin(), repoCommonHandler.DiffBetweenTwoCommits)
-		datasetsGroup.GET("/:namespace/:name/remote_diff", middleware.MustLogin(), repoCommonHandler.RemoteDiff)
 		datasetsGroup.GET("/:namespace/:name/tree", middleware.MustLogin(), repoCommonHandler.Tree)
 		datasetsGroup.GET("/:namespace/:name/refs/:ref/tree/*path", middleware.MustLogin(), repoCommonHandler.TreeV2)
 		datasetsGroup.GET("/:namespace/:name/refs/:ref/remote_tree/*path", middleware.MustLogin(), repoCommonHandler.RemoteTree)
@@ -979,7 +965,6 @@ func createCodeRoutes(
 		codesGroup.POST("/:namespace/:name/commit/:revision", middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler.CommitFiles)
 		registerCommitSessionRoutes(codesGroup, middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler)
 		codesGroup.GET("/:namespace/:name/diff", repoCommonHandler.DiffBetweenTwoCommits)
-		codesGroup.GET("/:namespace/:name/remote_diff", repoCommonHandler.RemoteDiff)
 		codesGroup.GET("/:namespace/:name/tree", repoCommonHandler.Tree)
 		codesGroup.GET("/:namespace/:name/refs/:ref/tree/*path", repoCommonHandler.TreeV2)
 		codesGroup.GET("/:namespace/:name/refs/:ref/remote_tree/*path", repoCommonHandler.RemoteTree)
@@ -1072,7 +1057,6 @@ func createSpaceRoutes(config *config.Config,
 		spaces.POST("/:namespace/:name/commit/:revision", middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler.CommitFiles)
 		registerCommitSessionRoutes(spaces, middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler)
 		spaces.GET("/:namespace/:name/diff", repoCommonHandler.DiffBetweenTwoCommits)
-		spaces.GET("/:namespace/:name/remote_diff", repoCommonHandler.RemoteDiff)
 		spaces.GET("/:namespace/:name/tree", repoCommonHandler.Tree)
 		spaces.GET("/:namespace/:name/refs/:ref/tree/*path", repoCommonHandler.TreeV2)
 		spaces.GET("/:namespace/:name/refs/:ref/remote_tree/*path", repoCommonHandler.RemoteTree)
@@ -1668,7 +1652,6 @@ func createSkillRoutes(
 		skillGroup.POST("/:namespace/:name/commit/:revision", middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler.CommitFiles)
 		registerCommitSessionRoutes(skillGroup, middlewareCollection.Auth.NeedPhoneVerified, repoCommonHandler)
 		skillGroup.GET("/:namespace/:name/diff", repoCommonHandler.DiffBetweenTwoCommits)
-		skillGroup.GET("/:namespace/:name/remote_diff", repoCommonHandler.RemoteDiff)
 		skillGroup.GET("/:namespace/:name/tree", repoCommonHandler.Tree)
 		skillGroup.GET("/:namespace/:name/refs/:ref/tree/*path", repoCommonHandler.TreeV2)
 		skillGroup.GET("/:namespace/:name/refs/:ref/remote_tree/*path", repoCommonHandler.RemoteTree)

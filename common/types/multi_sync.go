@@ -27,26 +27,6 @@ type SyncVersion struct {
 	ChangeLog      string         `json:"change_log"`
 }
 
-type ModelResponse struct {
-	Message string `json:"msg"`
-	Data    Model  `json:"data"`
-}
-
-type DatasetResponse struct {
-	Message string  `json:"msg"`
-	Data    Dataset `json:"data"`
-}
-
-type CodeResponse struct {
-	Message string `json:"msg"`
-	Data    Code   `json:"data"`
-}
-
-type PromptResponse struct {
-	Message string    `json:"msg"`
-	Data    PromptRes `json:"data"`
-}
-
 type MCPServerResponse struct {
 	Message string    `json:"msg"`
 	Data    MCPServer `json:"data"`
@@ -56,31 +36,3 @@ const (
 	SyncVersionSourceOpenCSG = iota
 	SyncVersionSourceHF
 )
-
-type ReadMeResponse struct {
-	Message string `json:"msg"`
-	Data    string `json:"data"`
-}
-
-type AllFilesResponse struct {
-	Message string `json:"msg"`
-	Data    []File `json:"data"`
-}
-
-type RemoteDiffReq struct {
-	RepoType     RepositoryType `json:"repo_type"`
-	Namespace    string         `json:"namespace"`
-	Name         string         `json:"name"`
-	LeftCommitID string         `json:"left_commit_id"`
-}
-
-type RemoteDiffs struct {
-	Added    []string `json:"added"`
-	Removed  []string `json:"removed"`
-	Modified []string `json:"modified"`
-}
-
-type RemoteDiffRespones struct {
-	Message string        `json:"msg"`
-	Data    []RemoteDiffs `json:"data"`
-}

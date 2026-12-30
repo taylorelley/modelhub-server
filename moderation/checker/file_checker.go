@@ -125,9 +125,8 @@ func (c *ImageFileChecker) checkByURL(ctx context.Context, imageURL string) (typ
 		}, retry.Attempts(3), retry.DelayType(retry.BackOffDelay), retry.LastErrorOnly(true),
 		retry.RetryIf(func(error) bool {
 			// stop retrying once the parent context is cancelled.
-			// All other errors (including Aliyun 4xx) are retried because
-			// the Aliyun SDK does not expose a structured error type that
-			// reliably distinguishes transient vs permanent failures.
+			// All other errors are retried because the checker interface does
+			// not expose a structured error type that reliably distinguishes transient vs permanent failures.
 			return ctx.Err() == nil
 		}))
 

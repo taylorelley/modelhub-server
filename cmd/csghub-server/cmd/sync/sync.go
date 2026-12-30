@@ -7,9 +7,7 @@ import (
 func init() {
 	// add subcommands here
 	Cmd.AddCommand(InitCmd)
-	Cmd.AddCommand(cmdSyncAsClient)
 	Cmd.AddCommand(syncServerCmd)
-	Cmd.AddCommand(cmdFixDefaultBranch)
 	Cmd.AddCommand(cmdClearSyncVersion)
 }
 

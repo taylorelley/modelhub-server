@@ -13,7 +13,7 @@ var contentChecker ss_type.SensitiveChecker
 // moderation service. It is set from config during Init.
 var imageCheckEnabled bool
 
-// imageCheckScenario is the Aliyun Green scenario used for image moderation.
+// imageCheckScenario is the scenario name used for image moderation.
 // It is set from config during Init, defaulting to ScenarioImageBaseLineCheck.
 var imageCheckScenario types.SensitiveScenario
 

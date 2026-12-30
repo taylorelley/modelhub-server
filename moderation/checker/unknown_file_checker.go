@@ -52,7 +52,7 @@ func (c *UnkownFileChecker) Run(ctx context.Context, fctx FileCheckContext) (typ
 	case strings.HasPrefix(detectedType, "image"):
 		slog.Debug("use image file checker for unknown file", slog.String("content_type", detectedType))
 		ic := NewImageFileChecker()
-		// When a URL is available, the Aliyun service fetches the image directly,
+		// When a URL is available, the moderation provider fetches the image directly,
 		// so the reader is not needed. Only rewind the reader for stream-based
 		// checks (no URL). If the reader is not seekable, rewindReader returns
 		// nil — short-circuit with an exception instead of passing an

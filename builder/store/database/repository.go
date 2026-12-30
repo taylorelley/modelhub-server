@@ -650,10 +650,6 @@ func (r Repository) PathWithOutPrefix() string {
 
 }
 
-func (r Repository) IsOpenCSGRepo() bool {
-	return r.Source == types.OpenCSGSource
-}
-
 func (r Repository) GitalyPath() string {
 	if r.Hashed {
 		sha256Path := SHA256(strconv.FormatInt(r.ID, 10))

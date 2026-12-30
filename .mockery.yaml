@@ -67,9 +67,6 @@ packages:
       RepoComponent:
       SensitiveComponent:
       SensitiveWordSetComponent:
-  opencsg.com/csghub-server/builder/geo:
-    config:
-      all: True
   opencsg.com/csghub-server/builder/store/database:
     config:
       all: True
@@ -101,13 +98,6 @@ packages:
     config:
     interfaces:
       SensitiveChecker:
-  opencsg.com/csghub-server/plugins/aliyun_checker/internal/aliyun:
-    config:
-      dir: "plugins/aliyun_checker/internal/alymocks"
-      outpkg: "alymocks"
-    interfaces:
-      GreenClient:
-      Green2022Client:
   opencsg.com/csghub-server/builder/proxy:
     config:
     interfaces:

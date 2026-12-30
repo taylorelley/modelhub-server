@@ -45,11 +45,10 @@ func initializeTestRepoComponent(ctx context.Context, t interface {
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingComponent := component.NewMockAccountingComponent(t)
-	multisyncMockClient := multisync.NewMockClient(t)
 	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClusterComponent := component.NewMockClusterComponent(t)
 	mockAuthorizer := rebac.NewMockAuthorizer(t)
-	componentRepoComponentImpl := NewTestRepoComponent(config, mockStores, mockUserSvcClient, mockGitServer, mockTagComponent, mockClient, mockDeployer, mockCache, mockAccountingComponent, multisyncMockClient, mockXnetSvcClient, mockClusterComponent, mockAuthorizer)
+	componentRepoComponentImpl := NewTestRepoComponent(config, mockStores, mockUserSvcClient, mockGitServer, mockTagComponent, mockClient, mockDeployer, mockCache, mockAccountingComponent, mockXnetSvcClient, mockClusterComponent, mockAuthorizer)
 	mockRepoComponent := component.NewMockRepoComponent(t)
 	mockSpaceComponent := component.NewMockSpaceComponent(t)
 	mockRuntimeArchitectureComponent := component.NewMockRuntimeArchitectureComponent(t)
@@ -69,6 +68,7 @@ func initializeTestRepoComponent(ctx context.Context, t interface {
 	mockKeysReader := rsa.NewMockKeysReader(t)
 	mockImporter := importer.NewMockImporter(t)
 	mockDataviewerClient := dataviewer.NewMockDataviewerClient(t)
+	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
 	mocks := &Mocks{
@@ -76,7 +76,6 @@ func initializeTestRepoComponent(ctx context.Context, t interface {
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -89,6 +88,7 @@ func initializeTestRepoComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestRepoWithMocks := &testRepoWithMocks{
 		repoComponentImpl: componentRepoComponentImpl,
@@ -122,7 +122,6 @@ func initializeTestPromptComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -135,12 +134,12 @@ func initializeTestPromptComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -153,6 +152,7 @@ func initializeTestPromptComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestPromptWithMocks := &testPromptWithMocks{
 		promptComponentImpl: componentPromptComponentImpl,
@@ -186,7 +186,6 @@ func initializeTestUserComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -198,12 +197,12 @@ func initializeTestUserComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -216,6 +215,7 @@ func initializeTestUserComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestUserWithMocks := &testUserWithMocks{
 		userComponentImpl: componentUserComponentImpl,
@@ -250,7 +250,6 @@ func initializeTestSpaceComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -262,12 +261,12 @@ func initializeTestSpaceComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -280,6 +279,7 @@ func initializeTestSpaceComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestSpaceWithMocks := &testSpaceWithMocks{
 		spaceComponentImpl: componentSpaceComponentImpl,
@@ -314,7 +314,6 @@ func initializeTestModelComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -326,12 +325,12 @@ func initializeTestModelComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -344,6 +343,7 @@ func initializeTestModelComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestModelWithMocks := &testModelWithMocks{
 		modelComponentImpl: componentModelComponentImpl,
@@ -378,7 +378,6 @@ func initializeTestAccountingComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -390,12 +389,12 @@ func initializeTestAccountingComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -408,6 +407,7 @@ func initializeTestAccountingComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestAccountingWithMocks := &testAccountingWithMocks{
 		accountingComponentImpl: componentAccountingComponentImpl,
@@ -459,7 +459,6 @@ func initializeTestGitHTTPComponent(ctx context.Context, t interface {
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -472,6 +471,7 @@ func initializeTestGitHTTPComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestGitHTTPWithMocks := &testGitHTTPWithMocks{
 		gitHTTPComponentImpl: componentGitHTTPComponentImpl,
@@ -504,7 +504,6 @@ func initializeTestDiscussionComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -517,12 +516,12 @@ func initializeTestDiscussionComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -535,6 +534,7 @@ func initializeTestDiscussionComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestDiscussionWithMocks := &testDiscussionWithMocks{
 		discussionComponentImpl: componentDiscussionComponentImpl,
@@ -567,7 +567,6 @@ func initializeTestRuntimeArchComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -580,12 +579,12 @@ func initializeTestRuntimeArchComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -598,6 +597,7 @@ func initializeTestRuntimeArchComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestRuntimeArchWithMocks := &testRuntimeArchWithMocks{
 		runtimeArchitectureComponentImpl: componentRuntimeArchitectureComponentImpl,
@@ -633,7 +633,6 @@ func initializeTestMirrorComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -645,12 +644,12 @@ func initializeTestMirrorComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -663,6 +662,7 @@ func initializeTestMirrorComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestMirrorWithMocks := &testMirrorWithMocks{
 		mirrorComponentImpl: componentMirrorComponentImpl,
@@ -696,7 +696,6 @@ func initializeTestCollectionComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -709,12 +708,12 @@ func initializeTestCollectionComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -727,6 +726,7 @@ func initializeTestCollectionComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestCollectionWithMocks := &testCollectionWithMocks{
 		collectionComponentImpl: componentCollectionComponentImpl,
@@ -759,7 +759,6 @@ func initializeTestBroadcastComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -772,12 +771,12 @@ func initializeTestBroadcastComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -790,6 +789,7 @@ func initializeTestBroadcastComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestBroadcastWithMocks := &testBroadcastWithMocks{
 		broadcastComponentImpl: componentBroadcastComponentImpl,
@@ -823,7 +823,6 @@ func initializeTestCodeComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -836,12 +835,12 @@ func initializeTestCodeComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -854,6 +853,7 @@ func initializeTestCodeComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestCodeWithMocks := &testCodeWithMocks{
 		codeComponentImpl: componentCodeComponentImpl,
@@ -866,11 +866,8 @@ func initializeTestMultiSyncComponent(ctx context.Context, t interface {
 	Cleanup(func())
 	mock.TestingT
 }) *testMultiSyncWithMocks {
-	config := ProvideTestConfig()
 	mockStores := tests.NewMockStores(t)
-	mockGitServer := gitserver.NewMockGitServer(t)
-	mockAuthorizer := rebac.NewMockAuthorizer(t)
-	componentMultiSyncComponentImpl := NewTestMultiSyncComponent(config, mockStores, mockGitServer, mockAuthorizer)
+	componentMultiSyncComponentImpl := NewTestMultiSyncComponent(mockStores)
 	mockAccountingComponent := component.NewMockAccountingComponent(t)
 	mockRepoComponent := component.NewMockRepoComponent(t)
 	mockTagComponent := component.NewMockTagComponent(t)
@@ -887,8 +884,8 @@ func initializeTestMultiSyncComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
+	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -901,12 +898,12 @@ func initializeTestMultiSyncComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -919,6 +916,7 @@ func initializeTestMultiSyncComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestMultiSyncWithMocks := &testMultiSyncWithMocks{
 		multiSyncComponentImpl: componentMultiSyncComponentImpl,
@@ -954,7 +952,6 @@ func initializeTestInternalComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -965,12 +962,12 @@ func initializeTestInternalComponent(ctx context.Context, t interface {
 	mockImporter := importer.NewMockImporter(t)
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -983,6 +980,7 @@ func initializeTestInternalComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestInternalWithMocks := &testInternalWithMocks{
 		internalComponentImpl: componentInternalComponentImpl,
@@ -1016,7 +1014,6 @@ func initializeTestMirrorSourceComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1029,12 +1026,12 @@ func initializeTestMirrorSourceComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1047,6 +1044,7 @@ func initializeTestMirrorSourceComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestMirrorSourceWithMocks := &testMirrorSourceWithMocks{
 		mirrorSourceComponentImpl: componentMirrorSourceComponentImpl,
@@ -1081,7 +1079,6 @@ func initializeTestSpaceResourceComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -1093,12 +1090,12 @@ func initializeTestSpaceResourceComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1111,6 +1108,7 @@ func initializeTestSpaceResourceComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestSpaceResourceWithMocks := &testSpaceResourceWithMocks{
 		spaceResourceComponentImpl: componentSpaceResourceComponentImpl,
@@ -1145,7 +1143,6 @@ func initializeTestTagComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1157,12 +1154,12 @@ func initializeTestTagComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1175,6 +1172,7 @@ func initializeTestTagComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestTagWithMocks := &testTagWithMocks{
 		tagComponentImpl: componentTagComponentImpl,
@@ -1208,7 +1206,6 @@ func initializeTestRecomComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1221,12 +1218,12 @@ func initializeTestRecomComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1239,6 +1236,7 @@ func initializeTestRecomComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestRecomWithMocks := &testRecomWithMocks{
 		recomComponentImpl: componentRecomComponentImpl,
@@ -1272,7 +1270,6 @@ func initializeTestSpaceSdkComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1285,12 +1282,12 @@ func initializeTestSpaceSdkComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1303,76 +1300,13 @@ func initializeTestSpaceSdkComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestSpaceSdkWithMocks := &testSpaceSdkWithMocks{
 		spaceSdkComponentImpl: componentSpaceSdkComponentImpl,
 		mocks:                 mocks,
 	}
 	return componentTestSpaceSdkWithMocks
-}
-
-func initializeTestTelemetryComponent(ctx context.Context, t interface {
-	Cleanup(func())
-	mock.TestingT
-}) *testTelemetryWithMocks {
-	config := ProvideTestConfig()
-	mockStores := tests.NewMockStores(t)
-	componentTelemetryComponentImpl := NewTestTelemetryComponent(config, mockStores)
-	mockAccountingComponent := component.NewMockAccountingComponent(t)
-	mockRepoComponent := component.NewMockRepoComponent(t)
-	mockTagComponent := component.NewMockTagComponent(t)
-	mockSpaceComponent := component.NewMockSpaceComponent(t)
-	mockRuntimeArchitectureComponent := component.NewMockRuntimeArchitectureComponent(t)
-	mockSensitiveComponent := component.NewMockSensitiveComponent(t)
-	mockClusterComponent := component.NewMockClusterComponent(t)
-	componentMockedComponents := &mockedComponents{
-		accounting:          mockAccountingComponent,
-		repo:                mockRepoComponent,
-		tag:                 mockTagComponent,
-		space:               mockSpaceComponent,
-		runtimeArchitecture: mockRuntimeArchitectureComponent,
-		sensitive:           mockSensitiveComponent,
-		cluster:             mockClusterComponent,
-	}
-	mockGitServer := gitserver.NewMockGitServer(t)
-	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
-	mockClient := s3.NewMockClient(t)
-	mockDeployer := deploy.NewMockDeployer(t)
-	mockCache := cache.NewMockCache(t)
-	mockAccountingClient := accounting.NewMockAccountingClient(t)
-	mockReader := parquet.NewMockReader(t)
-	mockModerationSvcClient := rpc.NewMockModerationSvcClient(t)
-	mockKeysReader := rsa.NewMockKeysReader(t)
-	mockImporter := importer.NewMockImporter(t)
-	mockDataviewerClient := dataviewer.NewMockDataviewerClient(t)
-	multisyncMockClient := multisync.NewMockClient(t)
-	mockCore := s3.NewMockCore(t)
-	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
-	mocks := &Mocks{
-		stores:           mockStores,
-		components:       componentMockedComponents,
-		gitServer:        mockGitServer,
-		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
-		s3Client:         mockClient,
-		deployer:         mockDeployer,
-		cache:            mockCache,
-		accountingClient: mockAccountingClient,
-		preader:          mockReader,
-		moderationClient: mockModerationSvcClient,
-		rsaReader:        mockKeysReader,
-		importer:         mockImporter,
-		dataviewerClient: mockDataviewerClient,
-		multiSyncClient:  multisyncMockClient,
-		s3Core:           mockCore,
-		checker:          mockGitCallbackChecker,
-	}
-	componentTestTelemetryWithMocks := &testTelemetryWithMocks{
-		telemetryComponentImpl: componentTelemetryComponentImpl,
-		mocks:                  mocks,
-	}
-	return componentTestTelemetryWithMocks
 }
 
 func initializeTestClusterComponent(ctx context.Context, t interface {
@@ -1401,7 +1335,6 @@ func initializeTestClusterComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -1413,12 +1346,12 @@ func initializeTestClusterComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1431,6 +1364,7 @@ func initializeTestClusterComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestClusterWithMocks := &testClusterWithMocks{
 		clusterComponentImpl: componentClusterComponentImpl,
@@ -1465,7 +1399,6 @@ func initializeTestEvaluationComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -1477,12 +1410,12 @@ func initializeTestEvaluationComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1495,6 +1428,7 @@ func initializeTestEvaluationComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestEvaluationWithMocks := &testEvaluationWithMocks{
 		evaluationComponentImpl: componentEvaluationComponentImpl,
@@ -1528,7 +1462,6 @@ func initializeTestHFDatasetComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1541,12 +1474,12 @@ func initializeTestHFDatasetComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1559,6 +1492,7 @@ func initializeTestHFDatasetComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestHFDatasetWithMocks := &testHFDatasetWithMocks{
 		hFDatasetComponentImpl: componentHFDatasetComponentImpl,
@@ -1592,7 +1526,6 @@ func initializeTestRepoFileComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1605,12 +1538,12 @@ func initializeTestRepoFileComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1623,6 +1556,7 @@ func initializeTestRepoFileComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestRepoFileWithMocks := &testRepoFileWithMocks{
 		repoFileComponentImpl: componentRepoFileComponentImpl,
@@ -1657,7 +1591,6 @@ func initializeTestSensitiveComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1669,12 +1602,12 @@ func initializeTestSensitiveComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1687,6 +1620,7 @@ func initializeTestSensitiveComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestSensitiveWithMocks := &testSensitiveWithMocks{
 		sensitiveComponentImpl: componentSensitiveComponentImpl,
@@ -1720,7 +1654,6 @@ func initializeTestSSHKeyComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1733,12 +1666,12 @@ func initializeTestSSHKeyComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1751,6 +1684,7 @@ func initializeTestSSHKeyComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestSSHKeyWithMocks := &testSSHKeyWithMocks{
 		sSHKeyComponentImpl: componentSSHKeyComponentImpl,
@@ -1784,7 +1718,6 @@ func initializeTestListComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1797,12 +1730,12 @@ func initializeTestListComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1815,76 +1748,13 @@ func initializeTestListComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestListWithMocks := &testListWithMocks{
 		listComponentImpl: componentListComponentImpl,
 		mocks:             mocks,
 	}
 	return componentTestListWithMocks
-}
-
-func initializeTestSyncClientSettingComponent(ctx context.Context, t interface {
-	Cleanup(func())
-	mock.TestingT
-}) *testSyncClientSettingWithMocks {
-	config := ProvideTestConfig()
-	mockStores := tests.NewMockStores(t)
-	componentSyncClientSettingComponentImpl := NewTestSyncClientSettingComponent(config, mockStores)
-	mockAccountingComponent := component.NewMockAccountingComponent(t)
-	mockRepoComponent := component.NewMockRepoComponent(t)
-	mockTagComponent := component.NewMockTagComponent(t)
-	mockSpaceComponent := component.NewMockSpaceComponent(t)
-	mockRuntimeArchitectureComponent := component.NewMockRuntimeArchitectureComponent(t)
-	mockSensitiveComponent := component.NewMockSensitiveComponent(t)
-	mockClusterComponent := component.NewMockClusterComponent(t)
-	componentMockedComponents := &mockedComponents{
-		accounting:          mockAccountingComponent,
-		repo:                mockRepoComponent,
-		tag:                 mockTagComponent,
-		space:               mockSpaceComponent,
-		runtimeArchitecture: mockRuntimeArchitectureComponent,
-		sensitive:           mockSensitiveComponent,
-		cluster:             mockClusterComponent,
-	}
-	mockGitServer := gitserver.NewMockGitServer(t)
-	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
-	mockClient := s3.NewMockClient(t)
-	mockDeployer := deploy.NewMockDeployer(t)
-	mockCache := cache.NewMockCache(t)
-	mockAccountingClient := accounting.NewMockAccountingClient(t)
-	mockReader := parquet.NewMockReader(t)
-	mockModerationSvcClient := rpc.NewMockModerationSvcClient(t)
-	mockKeysReader := rsa.NewMockKeysReader(t)
-	mockImporter := importer.NewMockImporter(t)
-	mockDataviewerClient := dataviewer.NewMockDataviewerClient(t)
-	multisyncMockClient := multisync.NewMockClient(t)
-	mockCore := s3.NewMockCore(t)
-	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
-	mocks := &Mocks{
-		stores:           mockStores,
-		components:       componentMockedComponents,
-		gitServer:        mockGitServer,
-		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
-		s3Client:         mockClient,
-		deployer:         mockDeployer,
-		cache:            mockCache,
-		accountingClient: mockAccountingClient,
-		preader:          mockReader,
-		moderationClient: mockModerationSvcClient,
-		rsaReader:        mockKeysReader,
-		importer:         mockImporter,
-		dataviewerClient: mockDataviewerClient,
-		multiSyncClient:  multisyncMockClient,
-		s3Core:           mockCore,
-		checker:          mockGitCallbackChecker,
-	}
-	componentTestSyncClientSettingWithMocks := &testSyncClientSettingWithMocks{
-		syncClientSettingComponentImpl: componentSyncClientSettingComponentImpl,
-		mocks:                          mocks,
-	}
-	return componentTestSyncClientSettingWithMocks
 }
 
 func initializeTestEventComponent(ctx context.Context, t interface {
@@ -1912,7 +1782,6 @@ func initializeTestEventComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1925,12 +1794,12 @@ func initializeTestEventComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -1943,6 +1812,7 @@ func initializeTestEventComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestEventWithMocks := &testEventWithMocks{
 		eventComponentImpl: componentEventComponentImpl,
@@ -1977,7 +1847,6 @@ func initializeTestLicenseComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -1989,12 +1858,12 @@ func initializeTestLicenseComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2007,6 +1876,7 @@ func initializeTestLicenseComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestLicenseWithMocks := &testLicenseWithMocks{
 		licenseComponentImpl: componentLicenseComponentImpl,
@@ -2041,7 +1911,6 @@ func initializeTestImportComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2053,12 +1922,12 @@ func initializeTestImportComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2071,6 +1940,7 @@ func initializeTestImportComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestImportWithMocks := &testImportWithMocks{
 		importComponentImpl: componentImportComponentImpl,
@@ -2104,7 +1974,6 @@ func initializeTestSpaceTemplateComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2117,12 +1986,12 @@ func initializeTestSpaceTemplateComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2135,6 +2004,7 @@ func initializeTestSpaceTemplateComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestSpaceTemplateWithMocks := &testSpaceTemplateWithMocks{
 		spaceTemplateComponentImpl: componentSpaceTemplateComponentImpl,
@@ -2168,7 +2038,6 @@ func initializeTestRuleComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2181,12 +2050,12 @@ func initializeTestRuleComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2199,6 +2068,7 @@ func initializeTestRuleComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestRuleWithMocks := &testRuleWithMocks{
 		ruleComponentImpl: componentRuleComponentImpl,
@@ -2233,7 +2103,6 @@ func initializeTestMCPServerComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2246,12 +2115,12 @@ func initializeTestMCPServerComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2264,6 +2133,7 @@ func initializeTestMCPServerComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestMCPServerWithMocks := &testMCPServerWithMocks{
 		mcpServerComponentImpl: componentMcpServerComponentImpl,
@@ -2297,7 +2167,6 @@ func initializeTestMCPScannerComponent(ctx context.Context, t interface {
 		cluster:             mockClusterComponent,
 	}
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2310,12 +2179,12 @@ func initializeTestMCPScannerComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2328,6 +2197,7 @@ func initializeTestMCPScannerComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestMCPScannerWithMocks := &testMCPScannerWithMocks{
 		mcpScannerComponentImpl: componentMcpScannerComponentImpl,
@@ -2361,7 +2231,6 @@ func initializeTestStatComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2374,12 +2243,12 @@ func initializeTestStatComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2392,6 +2261,7 @@ func initializeTestStatComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestStatComponentWithMocks := &testStatComponentWithMocks{
 		statComponentImpl: componentStatComponentImpl,
@@ -2425,7 +2295,6 @@ func initializeTestLLMServiceComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2438,12 +2307,12 @@ func initializeTestLLMServiceComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2456,6 +2325,7 @@ func initializeTestLLMServiceComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestLLMServiceComponentWithMocks := &testLLMServiceComponentWithMocks{
 		llmServiceComponentImpl: componentLlmServiceComponentImpl,
@@ -2489,7 +2359,6 @@ func initializeTestNotebookComponent(ctx context.Context, t interface {
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -2501,12 +2370,12 @@ func initializeTestNotebookComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2519,6 +2388,7 @@ func initializeTestNotebookComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestNotebookWithMocks := &testNotebookWithMocks{
 		notebookComponentImpl: componentNotebookComponentImpl,
@@ -2552,7 +2422,6 @@ func initializeTestMirrorNamespaceMappingComponent(ctx context.Context, t interf
 	}
 	mockGitServer := gitserver.NewMockGitServer(t)
 	mockUserSvcClient := rpc.NewMockUserSvcClient(t)
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2565,12 +2434,12 @@ func initializeTestMirrorNamespaceMappingComponent(ctx context.Context, t interf
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2583,6 +2452,7 @@ func initializeTestMirrorNamespaceMappingComponent(ctx context.Context, t interf
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestMirrorNamespaceMappingWithMocks := &testMirrorNamespaceMappingWithMocks{
 		mirrorNamespaceMappingComponentImpl: componentMirrorNamespaceMappingComponentImpl,
@@ -2633,7 +2503,6 @@ func initializeTestXnetComponent(ctx context.Context, t interface {
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2646,6 +2515,7 @@ func initializeTestXnetComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestXnetWithMocks := &testXnetWithMocks{
 		XnetComponentImpl: xnetComponentImpl,
@@ -2680,7 +2550,6 @@ func initializeTestSkillComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
 	mockAccountingClient := accounting.NewMockAccountingClient(t)
@@ -2692,12 +2561,12 @@ func initializeTestSkillComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2710,6 +2579,7 @@ func initializeTestSkillComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestSkillWithMocks := &testSkillWithMocks{
 		skillComponentImpl: componentSkillComponentImpl,
@@ -2745,7 +2615,6 @@ func initializeTestDatasetComponent(ctx context.Context, t interface {
 		sensitive:           mockSensitiveComponent,
 		cluster:             mockClusterComponent,
 	}
-	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mockClient := s3.NewMockClient(t)
 	mockDeployer := deploy.NewMockDeployer(t)
 	mockCache := cache.NewMockCache(t)
@@ -2758,12 +2627,12 @@ func initializeTestDatasetComponent(ctx context.Context, t interface {
 	multisyncMockClient := multisync.NewMockClient(t)
 	mockCore := s3.NewMockCore(t)
 	mockGitCallbackChecker := checker.NewMockGitCallbackChecker(t)
+	mockXnetSvcClient := rpc.NewMockXnetSvcClient(t)
 	mocks := &Mocks{
 		stores:           mockStores,
 		components:       componentMockedComponents,
 		gitServer:        mockGitServer,
 		userSvcClient:    mockUserSvcClient,
-		xnetClient:       mockXnetSvcClient,
 		s3Client:         mockClient,
 		deployer:         mockDeployer,
 		cache:            mockCache,
@@ -2776,6 +2645,7 @@ func initializeTestDatasetComponent(ctx context.Context, t interface {
 		multiSyncClient:  multisyncMockClient,
 		s3Core:           mockCore,
 		checker:          mockGitCallbackChecker,
+		xnetClient:       mockXnetSvcClient,
 	}
 	componentTestDatasetWithMocks := &testDatasetWithMocks{
 		datasetComponentImpl: componentDatasetComponentImpl,
@@ -2891,11 +2761,6 @@ type testSpaceSdkWithMocks struct {
 	mocks *Mocks
 }
 
-type testTelemetryWithMocks struct {
-	*telemetryComponentImpl
-	mocks *Mocks
-}
-
 type testClusterWithMocks struct {
 	*clusterComponentImpl
 	mocks *Mocks
@@ -2928,11 +2793,6 @@ type testSSHKeyWithMocks struct {
 
 type testListWithMocks struct {
 	*listComponentImpl
-	mocks *Mocks
-}
-
-type testSyncClientSettingWithMocks struct {
-	*syncClientSettingComponentImpl
 	mocks *Mocks
 }
 

@@ -16,10 +16,7 @@ type SyncHandler struct {
 }
 
 func NewSyncHandler(config *config.Config) (*SyncHandler, error) {
-	c, err := component.NewMultiSyncComponent(config)
-	if err != nil {
-		return nil, fmt.Errorf("failed to create multi sync component: %w", err)
-	}
+	c := component.NewMultiSyncComponent()
 	return &SyncHandler{
 		c: c,
 	}, nil

@@ -34,14 +34,6 @@ type CreateMirrorReq struct {
 	AuthorizedRepositoryID int64 `json:"-"`
 }
 
-// MirrorFromSaasReq identifies an existing repository and the user requesting a SaaS mirror sync.
-type MirrorFromSaasReq struct {
-	Namespace   string
-	Name        string
-	RepoType    RepositoryType
-	CurrentUser string
-}
-
 // SyncMirrorParams contains optional controls for a manual mirror synchronization.
 type SyncMirrorParams struct {
 	// Urgent routes the synchronization through the urgent mirror queues.
@@ -57,16 +49,8 @@ type SyncMirrorReq struct {
 	Urgent      bool
 }
 
-// MirrorFromSaasResponse identifies the mirror task accepted for asynchronous execution.
-type MirrorFromSaasResponse struct {
-	RepositoryID int64            `json:"repository_id"`
-	MirrorID     int64            `json:"mirror_id"`
-	TaskID       int64            `json:"task_id"`
-	Status       MirrorTaskStatus `json:"status"`
-}
-
-// MirrorFromSaasStatusReq identifies a repository and an optional task observed by the caller.
-type MirrorFromSaasStatusReq struct {
+// MirrorSyncStatusReq identifies a repository and an optional task observed by the caller.
+type MirrorSyncStatusReq struct {
 	Namespace       string
 	Name            string
 	RepoType        RepositoryType

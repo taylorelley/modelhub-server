@@ -191,7 +191,7 @@ func (r *RProxyHandler) getSvcName(ctx *gin.Context) string {
 		parts := strings.SplitN(ctx.Request.URL.Path, "/", 5)
 		return parts[2]
 	} else {
-		// for case: https://dx1jpfny9hq8.cn-beijing.aliyun.space.opencsg.com
+		// for case: https://dx1jpfny9hq8.us-east-1.space.example.com
 		domainParts := strings.SplitN(host, ".", 2)
 		appSrvName := domainParts[0]
 		return appSrvName

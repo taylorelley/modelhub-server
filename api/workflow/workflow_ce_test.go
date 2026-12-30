@@ -43,7 +43,6 @@ type workflowTester struct {
 	mocks     struct {
 		callback         *mock_callback.MockGitCallbackComponent
 		recom            *mock_component.MockRecomComponent
-		multisync        *mock_component.MockMultiSyncComponent
 		modeltree        *mock_component.MockModelTreeComponent
 		gitServer        *mock_git.MockGitServer
 		temporal         *mock_temporal.MockClient
@@ -74,9 +73,6 @@ func newWorkflowTester(t *testing.T) (*workflowTester, error) {
 	mr := mock_component.NewMockRecomComponent(t)
 	tester.mocks.recom = mr
 
-	mm := mock_component.NewMockMultiSyncComponent(t)
-	tester.mocks.multisync = mm
-
 	mrp := mock_component.NewMockRepoComponent(t)
 	tester.mocks.repoComponent = mrp
 	mit := mock_component.NewMockIndustryTagComponent(t)
@@ -95,7 +91,7 @@ func newWorkflowTester(t *testing.T) (*workflowTester, error) {
 	mtc.EXPECT().GetScheduleClient().Return(tester.scheduler)
 
 	err := workflow.StartWorkflowDI(
-		cfg, mcb, mr, mg, mm, tester.mocks.stores.SyncClientSettingMock(), mtc, scanner, mrp, mit, nil, true,
+		cfg, mcb, mr, mg, mtc, scanner, mrp, mit, nil, true,
 	)
 
 	if err != nil {

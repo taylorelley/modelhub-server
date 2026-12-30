@@ -133,7 +133,7 @@ const statusClientClosedRequest = 499
 // must be verified with a real inference request instead of counting as a
 // health-check failure: 404/405 mean the models endpoint is not served at
 // all, and 429/499 mean the models route is rate-limited or dropped while
-// inference may still be healthy (providers such as Aliyun throttle
+// inference may still be healthy (some providers throttle
 // concurrent /models calls but serve /chat/completions normally). Auth and
 // bad-request failures stay terminal: the inference probe would fail the
 // same way.

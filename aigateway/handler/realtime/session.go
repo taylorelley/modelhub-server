@@ -25,7 +25,7 @@ import (
 
 const (
 	// wsReadLimit caps a single WebSocket message.  Audio chunks arrive as
-	// base64-encoded PCM inside JSON text frames; DashScope accepts up to
+	// base64-encoded PCM inside JSON text frames; upstreams accept up to
 	// 15 MB per input_audio_buffer.append event, so the gateway must not
 	// reject a legal chunk before it reaches the upstream.  16 MB covers that
 	// limit with room for the JSON envelope.
@@ -171,7 +171,7 @@ func (h *Handler) connectUpstream(c *gin.Context, p *types.RequestPlan, requeste
 	}
 
 	dialHeaders := http.Header{}
-	if beta := realtimeBetaHeader(intent, dialect, c.GetHeader(headerOpenAIBeta)); beta != "" {
+	if beta := realtimeBetaHeader(intent, c.GetHeader(headerOpenAIBeta)); beta != "" {
 		dialHeaders.Set(headerOpenAIBeta, beta)
 	}
 	upstreamConn, err := h.dialUpstream(h.shutdownCtx, dialURL, p.ModelTarget, dialHeaders)
@@ -362,23 +362,19 @@ func upstreamModelName(p *types.RequestPlan) string {
 // realtimeBetaHeader decides whether the upstream handshake carries the
 // OpenAI Realtime Beta selector.  GA transcription sessions must not send it:
 // the Beta API is retired and GA clients omit the header.  A transcription
-// client that explicitly sent the Beta header keeps it (beta compatibility),
-// and DashScope's documented examples still include it.  Speech-to-speech
-// sessions keep the merged 1719 behavior (no header).
-func realtimeBetaHeader(intent string, dialect transcriptionDialect, clientValue string) string {
+// client that explicitly sent the Beta header keeps it (beta compatibility).
+// Speech-to-speech sessions send no header.
+func realtimeBetaHeader(intent, clientValue string) string {
 	if intent != IntentTranscription {
 		return ""
-	}
-	if dialect.name == dashScopeTranscriptionDialect.name {
-		return betaRealtimeHeaderValue
 	}
 	return strings.TrimSpace(clientValue)
 }
 
 // upstreamDialURL builds the upstream WebSocket URL from the plan's backend
 // URL: it normalizes the scheme (http→ws, https→wss) and appends the upstream
-// model name as the ?model= query parameter, which both OpenAI and DashScope
-// realtime endpoints require (except for OpenAI transcription sessions, which
+// model name as the ?model= query parameter, which realtime
+// endpoints require (except for OpenAI transcription sessions, which
 // select the model in session.update instead).
 func upstreamDialURL(p *types.RequestPlan, opts dialOptions) (string, error) {
 	raw := p.BackendURL
@@ -543,11 +539,7 @@ func (s *session) writeOutput(msgType int, data []byte) error {
 	defer s.writingOutput.Store(false)
 	if msgType == websocket.TextMessage {
 		if s.relay != nil {
-			rewritten, shouldForward := s.relay.observeUpstream(data)
-			if !shouldForward {
-				return nil
-			}
-			data = rewritten
+			s.relay.observeUpstream(data)
 			if delta, ok := s.relay.takeUsageDelta(); ok {
 				s.addUsage(delta)
 			}
@@ -800,8 +792,8 @@ func (s *session) usageSnapshot() realtimeUsage {
 // session totals, and signals the settlement worker to feed THIS response's
 // increment into the per-user TPM window while the session runs.  The
 // increment is coalesced if a previous one is still being committed, so the
-// cost per response is bounded.  Both OpenAI and DashScope realtime upstreams
-// report usage on response.done; events without a usage block are ignored.
+// cost per response is bounded.  Realtime upstreams report
+// usage on response.done; events without a usage block are ignored.
 func (s *session) captureUsage(data []byte) {
 	var event responseDoneEvent
 	if err := json.Unmarshal(data, &event); err != nil {

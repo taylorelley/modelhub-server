@@ -335,64 +335,16 @@ type MailMessage struct {
 	DataJson  string    `json:"data_json"`
 }
 
-type LarkMessagePriority string
+const ()
 
-const (
-	LarkMessagePriorityHigh   LarkMessagePriority = "high"
-	LarkMessagePriorityNormal LarkMessagePriority = "normal"
-)
+const ()
 
-type LarkMessageType string
-
-const (
-	LarkMessageTypeText        LarkMessageType = "text"
-	LarkMessageTypePost        LarkMessageType = "post"
-	LarkMessageTypeInteractive LarkMessageType = "interactive"
-)
-
-type LarkMessageReceiveIDType string
-
-const (
-	LarkMessageReceiveIDTypeOpenID LarkMessageReceiveIDType = "open_id"
-	LarkMessageReceiveIDTypeChatID LarkMessageReceiveIDType = "chat_id"
-)
-
-func (t LarkMessageReceiveIDType) String() string {
-	return string(t)
-}
-
-func (t LarkMessageReceiveIDType) IsValid() bool {
-	switch t {
-	case LarkMessageReceiveIDTypeOpenID, LarkMessageReceiveIDTypeChatID:
-		return true
-	default:
-		return false
-	}
-}
-
-type LarkReceiver struct {
-	Type LarkMessageReceiveIDType `json:"type"`
-	ID   string                   `json:"id"`
-}
-
-type LarkMessage struct {
-	Priority      LarkMessagePriority      `json:"priority"`
-	MsgType       LarkMessageType          `json:"msg_type"`
-	ReceiveIDType LarkMessageReceiveIDType `json:"receive_id_type"`
-	ReceiveID     string                   `json:"receive_id"`
-	Content       string                   `json:"content"`
-
-	ID        string    `json:"id"`
-	CreatedAt time.Time `json:"created_at"`
-	Size      int       `json:"size"`
-}
+const ()
 
 type MessageChannel string
 
 const (
-	MessageChannelLark            MessageChannel = "lark"
 	MessageChannelEmail           MessageChannel = "email"
-	MessageChannelSMS             MessageChannel = "sms"
 	MessageChannelInternalMessage MessageChannel = "internal-message"
 )
 
@@ -561,15 +513,6 @@ type SendLLMLogSyncMailInput struct {
 	ErrorMessage    string
 	StartedAt       string
 	FinishedAt      string
-}
-
-type SMSReq struct {
-	PhoneNumbers []string `json:"phone_numbers"`
-	SignName     string   `json:"sign_name"`
-	TemplateCode string   `json:"template_code"`
-
-	Params    []string          `json:"params"`
-	MapParams map[string]string `json:"map_params"`
 }
 
 type EmailInvoiceCreatedNotification struct {

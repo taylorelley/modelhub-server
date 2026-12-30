@@ -16,9 +16,8 @@ import (
 )
 
 type stores struct {
-	syncClientSetting database.SyncClientSettingStore
-	deployTask        database.DeployTaskStore
-	argoWorkFlow      database.ArgoWorkFlowStore
+	deployTask   database.DeployTaskStore
+	argoWorkFlow database.ArgoWorkFlowStore
 }
 
 type Activities struct {
@@ -26,7 +25,6 @@ type Activities struct {
 	callback               callback.GitCallbackComponent
 	recom                  component.RecomComponent
 	gitServer              gitserver.GitServer
-	multisync              component.MultiSyncComponent
 	rftScanner             component.RuntimeArchitectureComponent
 	repoComponent          component.RepoComponent
 	industryTag            component.IndustryTagComponent
@@ -43,17 +41,14 @@ func NewActivities(
 	callback callback.GitCallbackComponent,
 	recom component.RecomComponent,
 	gitServer gitserver.GitServer,
-	multisync component.MultiSyncComponent,
-	syncClientSetting database.SyncClientSettingStore,
 	rftScanner component.RuntimeArchitectureComponent,
 	repoComponent component.RepoComponent,
 	industryTag component.IndustryTagComponent,
 	asyncGenerationService aigatewaytask.AsyncGenerationService,
 ) *Activities {
 	stores := stores{
-		syncClientSetting: syncClientSetting,
-		deployTask:        database.NewDeployTaskStore(),
-		argoWorkFlow:      database.NewArgoWorkFlowStore(),
+		deployTask:   database.NewDeployTaskStore(),
+		argoWorkFlow: database.NewArgoWorkFlowStore(),
 	}
 
 	return &Activities{
@@ -61,7 +56,6 @@ func NewActivities(
 		callback:               callback,
 		recom:                  recom,
 		gitServer:              gitServer,
-		multisync:              multisync,
 		stores:                 stores,
 		rftScanner:             rftScanner,
 		repoComponent:          repoComponent,

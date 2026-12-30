@@ -996,7 +996,7 @@ func TestUpstreamDialURL(t *testing.T) {
 			want:      "ws://127.0.0.1:8080/realtime?model=omni",
 		},
 		{
-			name:      "transcription intent keeps the model query for DashScope",
+			name:      "transcription intent keeps the model query by default",
 			target:    "https://host/api-ws/v1/realtime",
 			modelName: "qwen3-asr-flash-realtime",
 			opts:      dialOptions{intent: IntentTranscription},
@@ -1059,25 +1059,22 @@ func TestUpstreamHandshakeErrorKeepsStatusAndCode(t *testing.T) {
 
 // TestRealtimeBetaHeader verifies the GA/Beta selector policy: GA transcription
 // sessions omit the retired Beta header, a client that asked for Beta keeps it,
-// DashScope examples include it, and speech-to-speech keeps the merged 1719
+// and speech-to-speech keeps the merged 1719
 // behavior (no header).
 func TestRealtimeBetaHeader(t *testing.T) {
 	tests := []struct {
 		name     string
 		intent   string
-		dialect  transcriptionDialect
 		client   string
 		expected string
 	}{
-		{name: "omni keeps no beta header", dialect: genericTranscriptionDialect},
-		{name: "dashscope keeps beta", intent: IntentTranscription, dialect: dashScopeTranscriptionDialect, expected: betaRealtimeHeaderValue},
-		{name: "openai GA omits beta", intent: IntentTranscription, dialect: openAITranscriptionDialect},
-		{name: "openai beta client forwards", intent: IntentTranscription, dialect: openAITranscriptionDialect, client: betaRealtimeHeaderValue, expected: betaRealtimeHeaderValue},
-		{name: "generic GA omits beta", intent: IntentTranscription, dialect: genericTranscriptionDialect},
+		{name: "omni keeps no beta header"},
+		{name: "GA omits beta", intent: IntentTranscription},
+		{name: "beta client forwards", intent: IntentTranscription, client: betaRealtimeHeaderValue, expected: betaRealtimeHeaderValue},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			assert.Equal(t, tt.expected, realtimeBetaHeader(tt.intent, tt.dialect, tt.client))
+			assert.Equal(t, tt.expected, realtimeBetaHeader(tt.intent, tt.client))
 		})
 	}
 }

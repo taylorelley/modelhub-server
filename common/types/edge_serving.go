@@ -240,7 +240,7 @@ type ListEdgeNodesReq struct {
 	Page      int            `json:"page"`
 }
 
-// EdgeEarningsReq selects one calendar month (UTC+8 business month) of
+// EdgeEarningsReq selects one calendar month (UTC business month) of
 // earnings, formatted "2006-01".
 type EdgeEarningsReq struct {
 	Month     string `json:"month"`
@@ -299,7 +299,7 @@ const (
 	EdgeSettlementRevoked EdgeSettlementStatus = "revoked"
 )
 
-// EdgeStatement is one owner's bill for one business month (UTC+8). All
+// EdgeStatement is one owner's bill for one business month (UTC). All
 // amounts are whole cents rounded from the per-request records: Amount is
 // what callers paid, OwnerAmount the owner's share and PlatformAmount the
 // rest, so OwnerAmount + PlatformAmount == Amount.

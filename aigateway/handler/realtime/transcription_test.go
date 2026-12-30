@@ -163,85 +163,6 @@ func closeClient(t *testing.T, conn *websocket.Conn) {
 
 // --- Tests ---
 
-// TestTranscriptionDashScopeNormalizationAndDurationBilling covers the primary
-// streaming-ASR path: DashScope partial text events are converted to OpenAI
-// deltas, the final transcript passes through, and the session is metered by
-// the appended PCM duration.
-func TestTranscriptionDashScopeNormalizationAndDurationBilling(t *testing.T) {
-	upstreamURL, upstream := newScriptedUpstream(t, func(conn *websocket.Conn, eventType string, _ []byte) {
-		switch eventType {
-		case "session.update":
-			_ = conn.WriteMessage(websocket.TextMessage, []byte(`{"type":"session.updated"}`))
-		case "input_audio_buffer.commit":
-			for _, event := range []string{
-				`{"type":"conversation.item.input_audio_transcription.text","event_id":"e1","item_id":"item_1","content_index":0,"text":"你好","stash":""}`,
-				`{"type":"conversation.item.input_audio_transcription.text","event_id":"e2","item_id":"item_1","content_index":0,"text":"你好世界","stash":""}`,
-				`{"type":"conversation.item.input_audio_transcription.completed","event_id":"e3","item_id":"item_1","content_index":0,"transcript":"你好世界"}`,
-			} {
-				_ = conn.WriteMessage(websocket.TextMessage, []byte(event))
-			}
-		case "session.finish":
-			_ = conn.WriteMessage(websocket.TextMessage, []byte(`{"type":"session.finished","event_id":"e4"}`))
-		}
-	})
-
-	usageRecorder := newFakeUsageRecorder()
-	planner := &fakePlanner{target: testTranscriptionModelTarget(upstreamURL+"/api-ws/v1/realtime", "dashscope", "qwen3-asr-flash-realtime")}
-	gateway := newTestGateway(t, planner, Deps{UsageRecorder: usageRecorder})
-	defer gateway.Close()
-
-	client := dialTranscriptionClient(t, gateway.URL, "model=my-asr-model&intent=transcription", nil)
-
-	// DashScope-native session config: 16 kHz PCM16 mono, manual turn handling.
-	sessionUpdate := `{"type":"session.update","session":{"input_audio_format":"pcm","sample_rate":16000,"turn_detection":null}}`
-	require.NoError(t, client.WriteMessage(websocket.TextMessage, []byte(sessionUpdate)))
-	require.JSONEq(t, `{"type":"session.updated"}`, string(readClientEvent(t, client)))
-
-	// One second of PCM16 mono at 16 kHz.
-	pcm := base64.StdEncoding.EncodeToString(make([]byte, 32000))
-	appendEvent := `{"type":"input_audio_buffer.append","audio":"` + pcm + `"}`
-	require.NoError(t, client.WriteMessage(websocket.TextMessage, []byte(appendEvent)))
-	require.NoError(t, client.WriteMessage(websocket.TextMessage, []byte(`{"type":"input_audio_buffer.commit"}`)))
-
-	// The gateway keeps the model query for DashScope and does not add intent.
-	waitFor(t, func() bool { return upstream.getQuery() != nil })
-	query := upstream.getQuery()
-	assert.Equal(t, "qwen3-asr-flash-realtime", query.Get("model"))
-	assert.Empty(t, query.Get("intent"))
-
-	// Upstream credentials come from the model config; the client API key must
-	// never be forwarded.
-	headers := upstream.getHeaders()
-	require.NotNil(t, headers)
-	assert.Equal(t, "Bearer upstream-secret", headers.Get("Authorization"))
-	assert.Equal(t, "realtime=v1", headers.Get("OpenAI-Beta"))
-
-	// Partial text becomes incremental OpenAI deltas correlated by item_id.
-	firstDelta := readClientEvent(t, client)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","event_id":"e1","item_id":"item_1","content_index":0,"delta":"你好"}`, string(firstDelta))
-	secondDelta := readClientEvent(t, client)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","event_id":"e2","item_id":"item_1","content_index":0,"delta":"世界"}`, string(secondDelta))
-
-	// The completed event passes through unchanged.
-	completed := readClientEvent(t, client)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.completed","event_id":"e3","item_id":"item_1","content_index":0,"transcript":"你好世界"}`, string(completed))
-
-	// session.finish is forwarded upstream and its session.finished reply is
-	// relayed to the client.
-	require.NoError(t, client.WriteMessage(websocket.TextMessage, []byte(`{"type":"session.finish"}`)))
-	assert.JSONEq(t, `{"type":"session.finished","event_id":"e4"}`, string(readClientEvent(t, client)))
-	waitFor(t, func() bool { return upstream.firstReceived("session.finish") != nil })
-
-	closeClient(t, client)
-	call := usageRecorder.waitCall(t)
-	require.NotNil(t, call.Usage)
-	assert.Equal(t, "qwen3-asr-flash-realtime", call.TargetModelName)
-	assert.InDelta(t, 1.0, call.Usage.Duration, 0.01)
-	assert.Equal(t, "你好世界", call.Usage.CompletionDesc)
-	assert.Equal(t, string(commontypes.DataTypeAudio), call.Usage.DataType)
-	assert.Equal(t, int64(1), call.Usage.CompletionRC)
-}
-
 // TestTranscriptionOpenAIInjectModelAndTokenUsage covers the OpenAI dialect:
 // the model moves from the query string into session.update, and token usage
 // reported on the completed event is recorded.
@@ -357,62 +278,16 @@ func TestTranscriptionLegacySessionModelRewrite(t *testing.T) {
 	assert.Equal(t, "pcm16", envelope.Session.InputAudioFormat)
 }
 
-// TestTranscriptionCumulativeUsage covers the two usage shapes: DashScope
-// reports a running session total (latest wins), OpenAI reports per-segment
-// amounts (summed).
-func TestTranscriptionCumulativeUsage(t *testing.T) {
-	dashScope := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
-	dashScope.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"你好","usage":{"input_tokens":44,"output_tokens":19,"input_token_details":{"cached_tokens":2}}}`))
-	dashScope.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"world","usage":{"input_tokens":88,"output_tokens":38,"input_token_details":{"cached_tokens":4}}}`))
-	snap := dashScope.snapshot()
-	assert.Equal(t, int64(88), snap.InputTokens)
-	assert.Equal(t, int64(38), snap.OutputTokens)
-	assert.Equal(t, int64(4), snap.CachedTokens)
-	assert.Equal(t, "你好\nworld", snap.Transcript)
-
-	openAI := newTranscriptionRelay(openAITranscriptionDialect, "")
-	openAI.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"你","usage":{"input_tokens":10,"output_tokens":2}}`))
-	openAI.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"好","usage":{"input_tokens":5,"output_tokens":1}}`))
-	snap = openAI.snapshot()
+// TestTranscriptionSumsUsage verifies that per-segment usage is summed and transcripts are joined.
+func TestTranscriptionSumsUsage(t *testing.T) {
+	relay := newTranscriptionRelay(openAITranscriptionDialect, "")
+	relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"hello","usage":{"input_tokens":10,"output_tokens":2,"input_token_details":{"cached_tokens":2}}}`))
+	relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"world","usage":{"input_tokens":5,"output_tokens":1,"input_token_details":{"cached_tokens":1}}}`))
+	snap := relay.snapshot()
 	assert.Equal(t, int64(15), snap.InputTokens)
 	assert.Equal(t, int64(3), snap.OutputTokens)
-}
-
-// TestTranscriptionPartialNormalization covers the confirmed-prefix contract:
-// `text` is already confirmed and `stash` is a separate tentative suffix, so
-// text is never trimmed; a suppressed revision must not replace the emitted
-// baseline and cause duplicate text later.
-func TestTranscriptionPartialNormalization(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
-
-	// The confirmed text happens to end with the same word as the stash; it
-	// must still be forwarded in full.
-	event, forward := relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","item_id":"i1","content_index":0,"text":"你好世界","stash":"世界"}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","item_id":"i1","content_index":0,"delta":"你好世界"}`, string(event))
-
-	// A longer confirmed prefix yields only the newly grown suffix.
-	event, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","item_id":"i1","content_index":0,"text":"你好世界呀","stash":"呀"}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","item_id":"i1","content_index":0,"delta":"呀"}`, string(event))
-
-	// A duplicate partial is not forwarded.
-	_, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","item_id":"i1","content_index":0,"text":"你好世界呀","stash":"呀"}`))
-	assert.False(t, forward)
-
-	// A non-monotonic revision cannot be expressed as a delta; the completed
-	// event remains authoritative.  The emitted baseline is kept, so later
-	// growth only appends the genuinely new suffix.
-	_, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","item_id":"i1","content_index":0,"text":"你好"}`))
-	assert.False(t, forward)
-	event, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","item_id":"i1","content_index":0,"text":"你好世界呀啊","stash":"啊"}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","item_id":"i1","content_index":0,"delta":"啊"}`, string(event))
-
-	// A separate item starts a fresh delta stream.
-	event, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","item_id":"i2","content_index":0,"text":"world","stash":""}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","item_id":"i2","content_index":0,"delta":"world"}`, string(event))
+	assert.Equal(t, int64(3), snap.CachedTokens)
+	assert.Equal(t, "hello\nworld", snap.Transcript)
 }
 
 // TestTranscriptionNullSessionConfig verifies that null transcription blocks
@@ -466,231 +341,14 @@ func TestTranscriptionNullSessionConfig(t *testing.T) {
 	assert.Equal(t, "gpt-4o-transcribe", gaSession.Session.Audio.Input.Transcription.Model)
 }
 
-// TestTranscriptionNullSessionConfigDashScope verifies the DashScope dialect
-// normalizes null session/config objects instead of forwarding null.
-func TestTranscriptionNullSessionConfigDashScope(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "qwen3-asr-flash-realtime")
-
-	out := relay.observeClient([]byte(`{"type":"session.update","session":null}`))
-	var envelope struct {
-		EventID string                     `json:"event_id"`
-		Session map[string]json.RawMessage `json:"session"`
-	}
-	require.NoError(t, json.Unmarshal(out, &envelope))
-	assert.NotEmpty(t, envelope.EventID)
-	require.NotNil(t, envelope.Session, "session must be an object, not null")
-
-	out = relay.observeClient([]byte(`{"type":"session.update","session":{"input_audio_format":"pcm","input_audio_transcription":null,"turn_detection":null}}`))
-	var withNulls struct {
-		Session struct {
-			InputAudioTranscription map[string]json.RawMessage `json:"input_audio_transcription"`
-			TurnDetection           json.RawMessage            `json:"turn_detection"`
-		} `json:"session"`
-	}
-	require.NoError(t, json.Unmarshal(out, &withNulls))
-	require.NotNil(t, withNulls.Session.InputAudioTranscription, "transcription config must be an object")
-	assert.JSONEq(t, `null`, string(withNulls.Session.TurnDetection), "turn_detection null keeps its manual-mode meaning")
-}
-
-// TestTranscriptionSynthesizesSegmentIDs covers the real DashScope behavior:
-// committed/delta/completed events carry no item_id, so the gateway allocates
-// one per segment and injects it into every event of that segment.
-func TestTranscriptionSynthesizesSegmentIDs(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
-
-	// Speech start: conversation.item.created has no item id.
-	out, forward := relay.observeUpstream([]byte(`{"type":"conversation.item.created","item":{"object":"realtime.item","type":"message"}}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_1"`)
-
-	// The commit notification gets the same id.
-	out, forward = relay.observeUpstream([]byte(`{"type":"input_audio_buffer.committed","event_id":"e1"}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_1"`)
-
-	// Partial and final of segment 1 share the id.
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","text":"你好","stash":""}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","delta":"你好","item_id":"item_1"}`, string(out))
-
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"你好"}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_id":"item_1"`)
-
-	// Segment 2 gets a fresh id.
-	out, forward = relay.observeUpstream([]byte(`{"type":"input_audio_buffer.committed","event_id":"e2"}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_2"`)
-
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","text":"world","stash":""}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","delta":"world","item_id":"item_2"}`, string(out))
-
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"world"}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_id":"item_2"`)
-}
-
-// TestTranscriptionBindsVADVendorItemID covers VAD mode: speech_started carries
-// a vendor item_id, and the later id-less item/committed/delta/completed events
-// must reuse that ID instead of allocating a different one.
-func TestTranscriptionBindsVADVendorItemID(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
-
-	out, forward := relay.observeUpstream([]byte(`{"type":"input_audio_buffer.speech_started","item_id":"item_vendor","audio_start_ms":0}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_id":"item_vendor"`)
-
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.created","item":{"type":"message"}}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"id":"item_vendor"`)
-
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","text":"你好","stash":""}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","delta":"你好","item_id":"item_vendor"}`, string(out))
-
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"你好"}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_id":"item_vendor"`)
-
-	// The next VAD segment binds its own vendor id.
-	out, forward = relay.observeUpstream([]byte(`{"type":"input_audio_buffer.speech_started","item_id":"item_vendor_2","audio_start_ms":1000}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_id":"item_vendor_2"`)
-}
-
-// TestTranscriptionCreatedNestedIDBound verifies that a vendor-provided nested
-// item.id is bound instead of being overwritten by a synthesized ID.
-func TestTranscriptionCreatedNestedIDBound(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
-
-	out, forward := relay.observeUpstream([]byte(`{"type":"conversation.item.created","item":{"id":"vendor_nested","type":"message"}}`))
-	require.True(t, forward)
-	var created struct {
-		Item struct {
-			ID string `json:"id"`
-		} `json:"item"`
-	}
-	require.NoError(t, json.Unmarshal(out, &created))
-	assert.Equal(t, "vendor_nested", created.Item.ID)
-
-	// A later id-less final reuses the vendor's nested identity.
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"你好"}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_id":"vendor_nested"`)
-}
-
-// TestTranscriptionFailedEventClosesSegment verifies that a failed segment is
-// closed, so a later id-less manual segment gets a fresh identity and baseline.
-func TestTranscriptionFailedEventClosesSegment(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
-
-	out, forward := relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","text":"你好","stash":""}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","delta":"你好","item_id":"item_1"}`, string(out))
-
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.failed","content_index":0,"error":{"code":"InternalError","message":"boom"}}`))
-	require.True(t, forward)
-	assert.Contains(t, string(out), `"item_id":"item_1"`)
-
-	// The failed item must not leak its identity or partial baseline into the
-	// next segment.
-	out, forward = relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.text","text":"world","stash":""}`))
-	require.True(t, forward)
-	assert.JSONEq(t, `{"type":"conversation.item.input_audio_transcription.delta","delta":"world","item_id":"item_2"}`, string(out))
-}
-
-// TestTranscriptionDashScopeRewritesDeclaredModel ensures a client-named
-// TestTranscriptionDashScopeSessionTranslation covers the DashScope dialect's
-// flat session.update shape: a client-declared model is dropped (the URL
-// selects the model), flat fields are preserved, and a missing event_id is
-// added because DashScope documents it for client events.
-func TestTranscriptionDashScopeSessionTranslation(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "qwen3-asr-flash-realtime")
-
-	out := relay.observeClient([]byte(`{"type":"session.update","session":{"input_audio_format":"pcm","sample_rate":16000,"input_audio_transcription":{"model":"my-asr-model","language":"zh"}}}`))
-	var envelope struct {
-		EventID string `json:"event_id"`
-		Session struct {
-			InputAudioFormat        string `json:"input_audio_format"`
-			SampleRate              int    `json:"sample_rate"`
-			InputAudioTranscription struct {
-				Model    string `json:"model"`
-				Language string `json:"language"`
-			} `json:"input_audio_transcription"`
-		} `json:"session"`
-	}
-	require.NoError(t, json.Unmarshal(out, &envelope))
-	assert.NotEmpty(t, envelope.EventID, "DashScope client events carry an event_id")
-	assert.Equal(t, "pcm", envelope.Session.InputAudioFormat)
-	assert.Equal(t, 16000, envelope.Session.SampleRate)
-	assert.Equal(t, "zh", envelope.Session.InputAudioTranscription.Language)
-	assert.Empty(t, envelope.Session.InputAudioTranscription.Model, "the URL query selects the model")
-
-	// Without a transcription block the flat fields pass through unchanged.
-	out = relay.observeClient([]byte(`{"type":"session.update","session":{"input_audio_format":"pcm","sample_rate":16000}}`))
-	var flat struct {
-		EventID string `json:"event_id"`
-		Session struct {
-			InputAudioFormat string `json:"input_audio_format"`
-			SampleRate       int    `json:"sample_rate"`
-			Audio            string `json:"audio"`
-		} `json:"session"`
-	}
-	require.NoError(t, json.Unmarshal(out, &flat))
-	assert.NotEmpty(t, flat.EventID)
-	assert.Equal(t, "pcm", flat.Session.InputAudioFormat)
-	assert.Equal(t, 16000, flat.Session.SampleRate)
-}
-
-// TestTranscriptionDashScopeTranslatesGASessionUpdate verifies that the public
-// OpenAI GA transcription session shape is flattened for DashScope.
-func TestTranscriptionDashScopeTranslatesGASessionUpdate(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "qwen3-asr-flash-realtime")
-
-	input := `{"type":"session.update","session":{"type":"transcription","audio":{"input":{"format":{"type":"audio/pcm","rate":16000},"transcription":{"model":"my-asr-model","language":"zh"},"turn_detection":null}}}}`
-	out := relay.observeClient([]byte(input))
-
-	var envelope struct {
-		EventID string `json:"event_id"`
-		Session struct {
-			InputAudioFormat        string `json:"input_audio_format"`
-			SampleRate              int    `json:"sample_rate"`
-			InputAudioTranscription struct {
-				Language string `json:"language"`
-				Model    string `json:"model"`
-			} `json:"input_audio_transcription"`
-			TurnDetection json.RawMessage `json:"turn_detection"`
-			Audio         json.RawMessage `json:"audio"`
-			Type          string          `json:"type"`
-		} `json:"session"`
-	}
-	require.NoError(t, json.Unmarshal(out, &envelope))
-	assert.NotEmpty(t, envelope.EventID)
-	assert.Equal(t, "pcm", envelope.Session.InputAudioFormat)
-	assert.Equal(t, 16000, envelope.Session.SampleRate)
-	assert.Equal(t, "zh", envelope.Session.InputAudioTranscription.Language)
-	assert.Empty(t, envelope.Session.InputAudioTranscription.Model)
-	assert.JSONEq(t, `null`, string(envelope.Session.TurnDetection))
-	assert.Empty(t, envelope.Session.Audio, "the nested GA object is replaced")
-	assert.Empty(t, envelope.Session.Type)
-
-	// Explicit flat fields win over the nested GA values.
-	input = `{"type":"session.update","session":{"input_audio_format":"opus","sample_rate":8000,"audio":{"input":{"format":{"type":"audio/pcm","rate":16000}}}}}`
-	out = relay.observeClient([]byte(input))
-	require.NoError(t, json.Unmarshal(out, &envelope))
-	assert.Equal(t, "opus", envelope.Session.InputAudioFormat)
-	assert.Equal(t, 8000, envelope.Session.SampleRate)
-}
-
-// TestTranscriptionOpenAIDeltasPassThrough ensures OpenAI partial events are
-// not rewritten.
-func TestTranscriptionOpenAIDeltasPassThrough(t *testing.T) {
+// TestTranscriptionDeltasAreNotMetered ensures partial events do not reach the
+// billed transcript or usage.
+func TestTranscriptionDeltasAreNotMetered(t *testing.T) {
 	relay := newTranscriptionRelay(openAITranscriptionDialect, "")
-	input := `{"type":"conversation.item.input_audio_transcription.delta","item_id":"i1","delta":"hel"}`
-	event, forward := relay.observeUpstream([]byte(input))
-	require.True(t, forward)
-	assert.JSONEq(t, input, string(event))
+	relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.delta","item_id":"i1","delta":"hel"}`))
+	snapshot := relay.snapshot()
+	assert.Empty(t, snapshot.Transcript)
+	assert.Zero(t, snapshot.OutputTokens)
 }
 
 // TestAudioPayloadLength covers the allocation-free append length scan for
@@ -741,7 +399,7 @@ func TestTranscriptionDurationMeteringFormats(t *testing.T) {
 // TestTranscriptionOpusUsesWallClock ensures a compressed format is measured
 // from its first to its last append, excluding idle time after the last chunk.
 func TestTranscriptionOpusUsesWallClock(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
+	relay := newTranscriptionRelay(genericTranscriptionDialect, "")
 	relay.observeClient([]byte(`{"type":"session.update","session":{"input_audio_format":"opus"}}`))
 	// The format only becomes effective after the upstream confirms it.
 	relay.observeUpstream([]byte(`{"type":"session.updated"}`))
@@ -759,11 +417,11 @@ func TestTranscriptionOpusUsesWallClock(t *testing.T) {
 // TestTranscriptionCompressedUsesUpstreamDuration prefers the upstream's
 // reported audio duration for compressed formats.
 func TestTranscriptionCompressedUsesUpstreamDuration(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
+	relay := newTranscriptionRelay(genericTranscriptionDialect, "")
 	relay.observeClient([]byte(`{"type":"session.update","session":{"input_audio_format":"opus"}}`))
 	relay.observeUpstream([]byte(`{"type":"session.updated"}`))
 	relay.observeClient([]byte(`{"type":"input_audio_buffer.append","audio":"` + base64.StdEncoding.EncodeToString(make([]byte, 64000)) + `"}`))
-	relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"你好","usage":{"duration":4}}`))
+	relay.observeUpstream([]byte(`{"type":"conversation.item.input_audio_transcription.completed","transcript":"hello","usage":{"duration":4}}`))
 	snapshot := relay.snapshot()
 	assert.InDelta(t, 4.0, snapshot.DurationSeconds, 0.01)
 }
@@ -771,10 +429,10 @@ func TestTranscriptionCompressedUsesUpstreamDuration(t *testing.T) {
 // TestTranscriptionFormatSwitchKeepsBothSegments verifies that switching between
 // byte-measured and wall-clock formats accumulates both segments.
 func TestTranscriptionFormatSwitchKeepsBothSegments(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
-	pcm := `{"type":"input_audio_buffer.append","audio":"` + base64.StdEncoding.EncodeToString(make([]byte, 16000)) + `"}`
+	relay := newTranscriptionRelay(genericTranscriptionDialect, "")
+	pcm := `{"type":"input_audio_buffer.append","audio":"` + base64.StdEncoding.EncodeToString(make([]byte, 24000)) + `"}`
 
-	// Default DashScope format: PCM16 16 kHz, 16000 bytes = 0.5 s.
+	// Default format: PCM16 24 kHz, 24000 bytes = 0.5 s.
 	relay.observeClient([]byte(pcm))
 
 	// Switch to opus: the PCM segment is flushed, then wall-clock appends.
@@ -785,7 +443,7 @@ func TestTranscriptionFormatSwitchKeepsBothSegments(t *testing.T) {
 	relay.observeClient([]byte(`{"type":"input_audio_buffer.append","audio":"` + base64.StdEncoding.EncodeToString(make([]byte, 64000)) + `"}`))
 
 	// Switch back to PCM: the opus segment is flushed, then another 0.5 s.
-	relay.observeClient([]byte(`{"type":"session.update","session":{"input_audio_format":"pcm","sample_rate":16000}}`))
+	relay.observeClient([]byte(`{"type":"session.update","session":{"input_audio_format":"pcm","sample_rate":24000}}`))
 	relay.observeUpstream([]byte(`{"type":"session.updated"}`))
 	relay.observeClient([]byte(pcm))
 
@@ -797,7 +455,7 @@ func TestTranscriptionFormatSwitchKeepsBothSegments(t *testing.T) {
 // TestTranscriptionRejectedUpdateKeepsConfirmedFormat verifies that a rejected
 // session.update does not change the metering format of later audio.
 func TestTranscriptionRejectedUpdateKeepsConfirmedFormat(t *testing.T) {
-	relay := newTranscriptionRelay(dashScopeTranscriptionDialect, "")
+	relay := newTranscriptionRelay(genericTranscriptionDialect, "")
 
 	// A valid 8 kHz update is confirmed first.
 	relay.observeClient([]byte(`{"type":"session.update","session":{"input_audio_format":"pcm","sample_rate":8000}}`))
@@ -876,8 +534,6 @@ func TestResolveTranscriptionDialect(t *testing.T) {
 		target   string
 		wantName string
 	}{
-		{name: "dashscope provider", provider: "dashscope", target: "https://x/realtime", wantName: "dashscope"},
-		{name: "aliyun host", target: "https://ws.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime", wantName: "dashscope"},
 		{name: "openai provider", provider: "openai", target: "https://x/realtime", wantName: "openai"},
 		{name: "openai host", target: "https://api.openai.com/v1/realtime", wantName: "openai"},
 		{name: "unknown defaults to generic", provider: "custom", target: "https://x/realtime", wantName: "generic"},

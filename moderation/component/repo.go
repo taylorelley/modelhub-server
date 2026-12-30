@@ -194,7 +194,7 @@ func (c *repoComponentImpl) processFile(ctx context.Context, file *database.Repo
 	defer reader.Close()
 	fc := checker.GetFileChecker(file.FileType, file.Path, file.LfsRelativePath)
 	// Datasets (even public ones) require authentication to access their files,
-	// so the Aliyun moderation service cannot fetch them via the download URL
+	// so a remote moderation service cannot fetch them via the download URL
 	// (it gets a 401). Therefore we only pass the Reader so that
 	// ImageFileChecker checks image content by stream (upload to S3 +
 	// presigned URL).

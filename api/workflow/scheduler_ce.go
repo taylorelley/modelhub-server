@@ -4,9 +4,11 @@ package workflow
 
 import (
 	"context"
+	"errors"
 	"fmt"
 
 	enumspb "go.temporal.io/api/enums/v1"
+	"go.temporal.io/api/serviceerror"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/worker"
 	"opencsg.com/csghub-server/api/workflow/activity"
@@ -19,21 +21,11 @@ func RegisterCronJobs(config *config.Config, temporalClient temporal.Client) err
 	var err error
 	scheduler := newScheduleClient(temporalClient.GetScheduleClient())
 
-	_, err = scheduler.Create(context.Background(), client.ScheduleOptions{
-		ID: "sync-as-client-schedule",
-		Spec: client.ScheduleSpec{
-			CronExpressions: []string{config.CronJob.SyncAsClientCronExpression},
-		},
-		Overlap: enumspb.SCHEDULE_OVERLAP_POLICY_SKIP,
-		Action: &client.ScheduleWorkflowAction{
-			ID:        "sync-as-client-workflow",
-			TaskQueue: CronJobQueueName,
-			Workflow:  SyncAsClientWorkflow,
-			Args:      []interface{}{},
-		},
-	})
-	if err != nil && err.Error() != types.AlreadyScheduledMessage {
-		return fmt.Errorf("unable to create schedule, error:%w", err)
+	// Remove the schedule that earlier versions created to pull repositories from OpenCSG.
+	var notFound *serviceerror.NotFound
+	err = scheduler.GetHandle(context.Background(), "sync-as-client-schedule").Delete(context.Background())
+	if err != nil && !errors.As(err, &notFound) {
+		return fmt.Errorf("unable to delete the retired sync-as-client schedule: %w", err)
 	}
 
 	_, err = scheduler.Create(context.Background(), client.ScheduleOptions{
@@ -116,7 +108,6 @@ func RegisterCronWorker(config *config.Config, temporalClient temporal.Client, a
 	wfWorker := temporalClient.NewWorker(CronJobQueueName, worker.Options{})
 	wfWorker.RegisterActivity(activities)
 
-	wfWorker.RegisterWorkflow(SyncAsClientWorkflow)
 	wfWorker.RegisterWorkflow(CalcRecomScoreWorkflow)
 	wfWorker.RegisterWorkflow(DeletePendingDeletionWorkflow)
 	wfWorker.RegisterWorkflow(ProcessAIGatewayAsyncGenerationsWorkflow)

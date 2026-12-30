@@ -1,7 +1,6 @@
 package common
 
 import (
-	"crypto/tls"
 	"encoding/binary"
 	"encoding/json"
 	"fmt"
@@ -22,8 +21,8 @@ type TensorSummary struct {
 
 // GetModelInfo fetches and parses metadata from a list of files to extract model information
 // file List contains the whole path of the file
-// https://hub.opencsg.com/csg/Qwen/Qwen2-1.5B-Instruct/resolve/main/model-00001-of-0002.safetensors
-// https://hub.opencsg.com/csg/Qwen/Qwen2-1.5B-Instruct/resolve/main/model-00001-of-0002.safetensors
+// https://modelhub.example.com/csg/Qwen/Qwen2-1.5B-Instruct/resolve/main/model-00001-of-0002.safetensors
+// https://modelhub.example.com/csg/Qwen/Qwen2-1.5B-Instruct/resolve/main/model-00001-of-0002.safetensors
 func GetModelInfo(fileList []string, minContext int, config *types.ModelConfig) (*types.ModelInfo, error) {
 
 	modelInfo := &types.ModelInfo{}
@@ -158,14 +157,7 @@ func calculateTensorParams(shape []int) int64 {
 
 // fetchSafetensorsMetadata fetches the metadata header from a safetensors file
 var fetchSafetensorsMetadata = func(url string) (map[string]any, error) {
-	// Create a custom http.Transport that skips TLS verification
-	tr := &http.Transport{
-		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
-	}
-	client := &http.Client{Transport: tr}
-	if strings.HasPrefix(url, "http://") {
-		client = &http.Client{}
-	}
+	client := http.DefaultClient
 
 	// Fetch the first 8 bytes of the file
 	req, err := http.NewRequest("GET", url, nil)

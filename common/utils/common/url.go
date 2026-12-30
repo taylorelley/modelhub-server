@@ -236,7 +236,7 @@ func isPrivateIPv4(ip net.IP) bool {
 		return true
 	case ip[0] == 100 && ip[1]&0xc0 == 64:
 		// 100.64.0.0/10 shared address space (RFC 6598), e.g. the
-		// 100.100.200.200 metadata endpoint on Alibaba Cloud.
+		// 100.100.200.200 cloud metadata endpoint.
 		return true
 	case ip[0] >= 240:
 		// 240.0.0.0/4 reserved range including broadcast.

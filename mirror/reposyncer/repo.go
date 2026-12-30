@@ -53,15 +53,14 @@ type RepoSyncWorker struct {
 	sourcePolicy    common.PublicHTTPPolicy
 	recordLatestLFS func(context.Context, int64, int64, string, []string) error
 
-	mirrorTaskStore        database.MirrorTaskStore
-	repoStore              database.RepoStore
-	promptPrefixStore      database.PromptPrefixStore
-	llmConfigStore         database.LLMConfigStore
-	syncClientSettingStore database.SyncClientSettingStore
-	git                    gitserver.GitServer
-	config                 *config.Config
-	msgSender              hook.MessageSender
-	httpClient             *http.Client
+	mirrorTaskStore   database.MirrorTaskStore
+	repoStore         database.RepoStore
+	promptPrefixStore database.PromptPrefixStore
+	llmConfigStore    database.LLMConfigStore
+	git               gitserver.GitServer
+	config            *config.Config
+	msgSender         hook.MessageSender
+	httpClient        *http.Client
 	// workflowClient starts the git push callback workflow when a sync finishes
 	// without LFS objects. It is initialized once the temporal client is up.
 	workflowClient temporal.Client
@@ -80,7 +79,6 @@ func NewRepoSyncWorker(config *config.Config) (*RepoSyncWorker, error) {
 	w.repoStore = database.NewRepoStore()
 	w.promptPrefixStore = database.NewPromptPrefixStore(config)
 	w.llmConfigStore = database.NewLLMConfigStore(config)
-	w.syncClientSettingStore = database.NewSyncClientSettingStore()
 	w.mirrorTaskStore = database.NewMirrorTaskStore()
 	w.config = config
 	w.sourcePolicy.TrustedDomains = config.Mirror.TrustedDomains
@@ -189,14 +187,6 @@ func (w *RepoSyncWorker) SyncRepo(
 		RepoType:     mirror.Repository.RepositoryType,
 		RelativePath: relativePath,
 	}
-	if mirror.Repository.IsOpenCSGRepo() && !w.config.Saas {
-		syncClientSetting, err := w.syncClientSettingStore.First(ctx)
-		if err != nil {
-			return RepoSyncResult{Task: mt}, fmt.Errorf("failed to find sync client setting, error: %w", err)
-		}
-		req.MirrorToken = syncClientSetting.Token
-	}
-
 	if err := w.checkSourceURL(ctx, mirror.SourceUrl, mirror.Username, mirror.AccessToken); err != nil {
 		return RepoSyncResult{Task: mt}, err
 	}

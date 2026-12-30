@@ -15,6 +15,7 @@ import (
 	"go.temporal.io/sdk/testsuite"
 	mocktemporal "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/temporal"
 	"opencsg.com/csghub-server/api/workflow"
+	"opencsg.com/csghub-server/builder/temporal"
 	"opencsg.com/csghub-server/common/config"
 	"opencsg.com/csghub-server/common/types"
 )
@@ -198,6 +199,6 @@ func (r *publicationWorkflowRecorder) RegisterWorkflow(w interface{}) {
 	r.TestWorkflowEnvironment.RegisterWorkflow(w)
 }
 
-func (s *publicationScheduleRecorder) GetHandle(context.Context, string) client.ScheduleHandle {
-	panic("unexpected GetHandle")
+func (s *publicationScheduleRecorder) GetHandle(ctx context.Context, id string) client.ScheduleHandle {
+	return temporal.NewTestScheduler().GetHandle(ctx, id)
 }

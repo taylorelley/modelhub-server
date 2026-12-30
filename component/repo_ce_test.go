@@ -905,38 +905,6 @@ func TestRepoComponentImpl_Update(t *testing.T) {
 	})
 }
 
-func TestRepoComponent_RemoteDiff(t *testing.T) {
-	ctx := context.TODO()
-	repoComp := initializeTestRepoComponent(ctx, t)
-
-	req := types.RemoteDiffReq{
-		Namespace:    "test-namespace",
-		Name:         "test-repo",
-		RepoType:     types.ModelRepo,
-		LeftCommitID: "left-commit-id",
-	}
-
-	resp := []types.RemoteDiffs{
-		{
-			Added:    []string{"file1"},
-			Removed:  []string{"file2"},
-			Modified: []string{"file3"},
-		},
-	}
-
-	repoComp.mocks.multiSyncClient.EXPECT().Diff(ctx, req).Return(resp, nil)
-
-	req1 := types.GetDiffBetweenCommitsReq{
-		Namespace:    "test-namespace",
-		Name:         "test-repo",
-		RepoType:     types.ModelRepo,
-		LeftCommitID: "left-commit-id",
-	}
-	res, err := repoComp.RemoteDiff(ctx, req1)
-	require.Nil(t, err)
-	assert.Equal(t, resp, res)
-}
-
 func TestRepoComponent_CheckAccountAndResource(t *testing.T) {
 	ctx := context.TODO()
 	repo := initializeTestRepoComponent(ctx, t)

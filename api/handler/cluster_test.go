@@ -110,10 +110,7 @@ func Test_GetDeploysReport(t *testing.T) {
 
 	start := "2024-01-01 00:00:00"
 	end := "2024-01-31"
-	loc, err := time.LoadLocation("Asia/Shanghai")
-	require.NoError(t, err)
-
-	endDate, err := time.ParseInLocation("2006-01-02", end, loc)
+	endDate, err := time.ParseInLocation("2006-01-02", end, time.UTC)
 	require.NoError(t, err)
 	expectedEnd := endDate.Add(24*time.Hour - time.Nanosecond)
 	tester.mocks.clusterComponent.EXPECT().

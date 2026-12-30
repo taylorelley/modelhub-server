@@ -227,7 +227,7 @@ func (h *adminSharedRouteHandler) CommonNotificationTypes(ctx *gin.Context) { h.
 // @Description Requires an active administrator role; original business authorization and data scope are preserved.
 // @Tags Admin Common
 // @Produce json
-// @Param timezone query string false "Timezone" default(Asia/Shanghai)
+// @Param timezone query string false "Timezone" default(UTC)
 // @Success 200 {object} types.Response{data=types.NotificationSetting}
 // @Failure 400 {object} types.APIBadRequest
 // @Failure 401 {object} types.APIUnauthorized
@@ -273,7 +273,7 @@ func (h *adminSharedRouteHandler) CommonNotificationCount(ctx *gin.Context) { h.
 // @Tags Admin Common
 // @Produce json
 // @Param limit path int true "Maximum number of notifications"
-// @Param timezone query string false "Timezone" default(Asia/Shanghai)
+// @Param timezone query string false "Timezone" default(UTC)
 // @Success 200 {object} types.Response{data=types.NewNotifications}
 // @Failure 400 {object} types.APIBadRequest
 // @Failure 401 {object} types.APIUnauthorized
@@ -1930,10 +1930,8 @@ func createAdminAssetTagReadRoutes(apiGroup *gin.RouterGroup, middlewareCollecti
 	apiGroup.GET("/admin/asset/tag/tags/categories", middlewareCollection.Auth.PlatformAdmin(types.AdminAssetTag), (&adminSharedRouteHandler{target: tags.AllCategories}).AssetTagCategories)
 }
 
-// createAdminAssetSyncExclusiveRoutes authorizes synchronization settings and queue reads independently of mirrors.
-func createAdminAssetSyncExclusiveRoutes(apiGroup *gin.RouterGroup, middlewareCollection middleware.MiddlewareCollection, settings *handler.SyncClientSettingHandler, mirror *handler.MirrorHandler) {
-	apiGroup.GET("/sync/client_setting", middlewareCollection.License.Check, middlewareCollection.Auth.PlatformAdmin(types.AdminAssetSync), settings.Show)
-	apiGroup.POST("/sync/client_setting", middlewareCollection.License.Check, middlewareCollection.Auth.PlatformAdmin(types.AdminAssetSync), settings.Create)
+// createAdminAssetSyncExclusiveRoutes authorizes synchronization queue reads independently of mirrors.
+func createAdminAssetSyncExclusiveRoutes(apiGroup *gin.RouterGroup, middlewareCollection middleware.MiddlewareCollection, mirror *handler.MirrorHandler) {
 	// Register the queue outside the mirror group so its callers only need asset/sync.
 	apiGroup.GET("/mirror/repos", middlewareCollection.Auth.PlatformAdmin(types.AdminAssetSync), mirror.Repos)
 }

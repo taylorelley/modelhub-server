@@ -2,12 +2,13 @@ package database
 
 import (
 	"context"
+	"regexp"
+	"testing"
+
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/dialect/pgdialect"
-	"regexp"
-	"testing"
 )
 
 func TestHistoryAuditComparisonProjection(t *testing.T) {

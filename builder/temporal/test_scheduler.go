@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	"go.temporal.io/api/serviceerror"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/testsuite"
 )
@@ -32,6 +33,13 @@ func (ts *TestScheduler) Execute(id string, env *testsuite.TestWorkflowEnvironme
 	env.ExecuteWorkflow(act.Workflow, act.Args...)
 }
 
+// GetHandle returns a handle for a schedule that does not exist; only deleting it is supported.
 func (ts *TestScheduler) GetHandle(context.Context, string) client.ScheduleHandle {
-	panic("unexpected GetHandle")
+	return missingScheduleHandle{}
+}
+
+type missingScheduleHandle struct{ client.ScheduleHandle }
+
+func (missingScheduleHandle) Delete(context.Context) error {
+	return serviceerror.NewNotFound("schedule not found")
 }

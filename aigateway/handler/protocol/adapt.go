@@ -342,7 +342,7 @@ func nativeBackendURL(clientProtocol types.Protocol, target RoutingTarget) strin
 		// The declared key tells us WHICH protocol the override serves, not
 		// the URL's shape: the value may be a complete endpoint URL (pass
 		// through untouched — e.g. DeepSeek's /anthropic/messages) or a
-		// base URL (append the standard path — e.g. a DashScope apps
+		// base URL (append the standard path — e.g. an application
 		// .../apps/anthropic namespace gets /v1/messages appended).
 		// probeURLFor inspects the path to tell the two shapes apart and
 		// shares those rules with the connection-test probe.

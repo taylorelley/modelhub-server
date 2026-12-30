@@ -17,8 +17,8 @@ import (
 
 const (
 	// stagingBranchCleanupUser is the identity used for system-initiated branch deletion.
-	stagingBranchCleanupUser = "csghub-server"
-	stagingBranchCleanupMail = "csghub-server@opencsg.com"
+	stagingBranchCleanupUser = "modelhub-server"
+	stagingBranchCleanupMail = "modelhub-server@localhost"
 )
 
 var (

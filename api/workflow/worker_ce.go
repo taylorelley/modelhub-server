@@ -14,7 +14,6 @@ import (
 	"opencsg.com/csghub-server/api/workflow/activity"
 	"opencsg.com/csghub-server/builder/git"
 	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/store/database"
 	"opencsg.com/csghub-server/builder/temporal"
 	"opencsg.com/csghub-server/common/config"
 	"opencsg.com/csghub-server/component"
@@ -35,10 +34,6 @@ func StartWorkflow(cfg *config.Config, registerAsWorker bool) error {
 		return err
 	}
 	gitserver, err := git.NewGitServer(cfg)
-	if err != nil {
-		return err
-	}
-	multisync, err := component.NewMultiSyncComponent(cfg)
 	if err != nil {
 		return err
 	}
@@ -74,7 +69,7 @@ func StartWorkflow(cfg *config.Config, registerAsWorker bool) error {
 
 	return StartWorkflowDI(
 		cfg, gitcallback, recom,
-		gitserver, multisync, database.NewSyncClientSettingStore(), client,
+		gitserver, client,
 		rftScanner, repoComponent, industryTag, asyncGenSvc, registerAsWorker,
 	)
 }
@@ -84,8 +79,6 @@ func StartWorkflowDI(
 	callback callback.GitCallbackComponent,
 	recom component.RecomComponent,
 	gitServer gitserver.GitServer,
-	multisync component.MultiSyncComponent,
-	syncClientSetting database.SyncClientSettingStore,
 	temporalClient temporal.Client,
 	rftScanner component.RuntimeArchitectureComponent,
 	repoComponent component.RepoComponent,
@@ -95,7 +88,7 @@ func StartWorkflowDI(
 ) error {
 	if registerAsWorker {
 		worker := temporalClient.NewWorker(HandlePushQueueName, worker.Options{})
-		act := activity.NewActivities(cfg, callback, recom, gitServer, multisync, syncClientSetting, rftScanner, repoComponent, industryTag, asyncGenerationService)
+		act := activity.NewActivities(cfg, callback, recom, gitServer, rftScanner, repoComponent, industryTag, asyncGenerationService)
 		worker.RegisterActivity(act)
 
 		worker.RegisterWorkflow(HandlePushWorkflow)

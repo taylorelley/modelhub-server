@@ -74,7 +74,7 @@ func chatCompletionsRequest(input types.SampleInput) (*types.SampleRequest, erro
 
 // chatCompletionsAudioRequest builds a chat-completions sample whose user message
 // carries an input_audio content part (a tiny WAV as a data URL) instead of text,
-// used for automatic-speech-recognition models such as DashScope qwen3-asr-flash.
+// used for automatic-speech-recognition models such as qwen3-asr-flash.
 func chatCompletionsAudioRequest(input types.SampleInput) (*types.SampleRequest, error) {
 	dataURL := "data:audio/wav;base64," + base64.StdEncoding.EncodeToString(sampleWAV)
 	dto := types.ChatCompletionRequest{

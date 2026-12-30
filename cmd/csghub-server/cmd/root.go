@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log/slog"
 	"os"
+	"strings"
 
 	temporal_worker "opencsg.com/csghub-server/cmd/csghub-server/cmd/temporal-worker"
 	"opencsg.com/csghub-server/common/log"
@@ -41,6 +42,22 @@ var RootCmd = &cobra.Command{
 	Use:          "csghub-server",
 	Short:        "Back-end API server for starhub.",
 	SilenceUsage: true,
+	// Runs before the hooks of the subcommands, see cobra.EnableTraverseRunHooks.
+	PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
+		return checkServiceSecrets(strings.TrimPrefix(cmd.CommandPath(), cmd.Root().Name()+" "))
+	},
+}
+
+// checkServiceSecrets stops a service from starting without the secrets it relies on.
+func checkServiceSecrets(service string) error {
+	if !config.RequiresSecrets(service) {
+		return nil
+	}
+	cfg, err := config.LoadConfig()
+	if err != nil {
+		return err
+	}
+	return cfg.CheckServiceSecrets(service)
 }
 
 func init() {
@@ -55,6 +72,7 @@ func init() {
 	RootCmd.PersistentFlags().StringVarP(&logFormat, "log-format", "f", "json", "set log format to json or text. default is json")
 	RootCmd.PersistentFlags().StringVarP(&configFile, "config", "", "", "set config file path.")
 	RootCmd.DisableAutoGenTag = true
+	cobra.EnableTraverseRunHooks = true
 
 	cobra.OnInitialize(func() {
 		setupLog(logLevel, logFormat)

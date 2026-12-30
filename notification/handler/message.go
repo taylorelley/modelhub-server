@@ -328,7 +328,7 @@ func (h *NotificationHandler) UpdateNotificationSetting(c *gin.Context) {
 // @Tags Notifications
 // @Produce json
 // @Param limit path int true "The maximum number of new notifications to poll"
-// @Param timezone query string false "Timezone" default(Asia/Shanghai)
+// @Param timezone query string false "Timezone" default(UTC)
 // @Success 200  {object}  types.Response{data=types.NewNotifications} "OK"
 // @Failure 400  {object}  types.APIBadRequest "Bad request"
 // @Failure 401  {object}  types.APIUnauthorized "Unauthorized"
@@ -375,7 +375,7 @@ func (h *NotificationHandler) PollNewNotifications(c *gin.Context) {
 // @Summary Get notification settings
 // @Description get settings or default settings
 // @Tags Notifications
-// @Param timezone query string false "Timezone" default(Asia/Shanghai)
+// @Param timezone query string false "Timezone" default(UTC)
 // @Produce json
 // @Success 200  {object}  types.Response{data=types.NotificationSetting} "OK"
 // @Failure 400  {object}  types.APIBadRequest "Bad request"

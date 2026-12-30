@@ -2,8 +2,9 @@ package common
 
 import (
 	"encoding/json"
-	"opencsg.com/csghub-server/common/types"
 	"testing"
+
+	"opencsg.com/csghub-server/common/types"
 )
 
 func TestGetModelInfo_LegacyFallback(t *testing.T) {

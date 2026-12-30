@@ -1393,12 +1393,10 @@ func TestAdminAssetSyncRoutesRequireOwnPermission(t *testing.T) {
 	proxy, err := handler.NewInternalServiceProxyHandler("http://example.invalid")
 	require.NoError(t, err)
 	createLfsSyncRoutes(group, mc, proxy)
-	createAdminAssetSyncExclusiveRoutes(group, mc, &handler.SyncClientSettingHandler{}, &handler.MirrorHandler{})
+	createAdminAssetSyncExclusiveRoutes(group, mc, &handler.MirrorHandler{})
 	unexpected := func(ctx *gin.Context) { t.Fatal("permission checks must stop before business handlers") }
 	createAdminAssetSyncRoutes(group, mc, unexpected, unexpected)
 	routes := []struct{ method, path string }{
-		{http.MethodGet, "/api/v1/sync/client_setting"},
-		{http.MethodPost, "/api/v1/sync/client_setting"},
 		{http.MethodGet, "/api/v1/mirror/repos"},
 		{http.MethodPost, "/api/v1/admin/asset/sync/lfs_sync/cancel"},
 	}
@@ -1425,8 +1423,8 @@ func TestAdminAssetSyncRoutesRequireOwnPermission(t *testing.T) {
 	require.Equal(t, http.StatusForbidden, response.Code)
 }
 
-// TestAdminAssetSyncExclusiveRoutesPreserveLicense checks settings retain their license gate without inheriting mirror authorization.
-func TestAdminAssetSyncExclusiveRoutesPreserveLicense(t *testing.T) {
+// TestAdminAssetSyncExclusiveRoutesDoNotInheritMirrorAuthorization checks sync routes keep their own permission.
+func TestAdminAssetSyncExclusiveRoutesDoNotInheritMirrorAuthorization(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	engine := gin.New()
 	group := engine.Group("/api/v1")
@@ -1444,22 +1442,10 @@ func TestAdminAssetSyncExclusiveRoutesPreserveLicense(t *testing.T) {
 			ctx.Next()
 		}
 	}
-	licenseCalls := 0
-	mc.License.Check = func(ctx *gin.Context) {
-		licenseCalls++
-		ctx.AbortWithStatus(http.StatusPaymentRequired)
-	}
-	createAdminAssetSyncExclusiveRoutes(group, mc, &handler.SyncClientSettingHandler{}, &handler.MirrorHandler{})
-	for _, method := range []string{http.MethodGet, http.MethodPost} {
-		response := httptest.NewRecorder()
-		engine.ServeHTTP(response, httptest.NewRequest(method, "/api/v1/sync/client_setting", nil))
-		require.Equal(t, http.StatusPaymentRequired, response.Code, method)
-	}
-	require.Equal(t, 2, licenseCalls)
+	createAdminAssetSyncExclusiveRoutes(group, mc, &handler.MirrorHandler{})
 	response := httptest.NewRecorder()
 	engine.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/mirror/repos", nil))
 	require.Equal(t, http.StatusNoContent, response.Code)
-	require.Equal(t, 2, licenseCalls, "mirror queue reads must preserve their original license behavior")
 }
 
 // TestAdminAssetSyncRetryPreservesRepositoryContext checks every repository kind and prevents missing repositories reaching the handler.

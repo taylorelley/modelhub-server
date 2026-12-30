@@ -19,7 +19,6 @@ import (
 	mock_cache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/mirror/cache"
 	"opencsg.com/csghub-server/builder/deploy"
 	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/multisync"
 	"opencsg.com/csghub-server/builder/rebac"
 	"opencsg.com/csghub-server/builder/rpc"
 	"opencsg.com/csghub-server/builder/store/s3"
@@ -114,7 +113,7 @@ func NewTestMirrorNamespaceMappingComponent(config *config.Config, stores *tests
 	}
 }
 
-func NewTestRepoComponent(config *config.Config, stores *tests.MockStores, rpcUser rpc.UserSvcClient, gitServer gitserver.GitServer, tagComponent TagComponent, s3Client s3.Client, deployer deploy.Deployer, cache cache.Cache, accountingComponent AccountingComponent, multiSyncClient multisync.Client, xnetClient rpc.XnetSvcClient, clusterComponent ClusterComponent, authorizer rebac.Authorizer) *repoComponentImpl {
+func NewTestRepoComponent(config *config.Config, stores *tests.MockStores, rpcUser rpc.UserSvcClient, gitServer gitserver.GitServer, tagComponent TagComponent, s3Client s3.Client, deployer deploy.Deployer, cache cache.Cache, accountingComponent AccountingComponent, xnetClient rpc.XnetSvcClient, clusterComponent ClusterComponent, authorizer rebac.Authorizer) *repoComponentImpl {
 	return &repoComponentImpl{
 		userStore:                      stores.User,
 		orgStore:                       stores.Org,
@@ -131,7 +130,6 @@ func NewTestRepoComponent(config *config.Config, stores *tests.MockStores, rpcUs
 		mirrorSourceStore:              stores.MirrorSource,
 		tokenStore:                     stores.AccessToken,
 		syncVersionStore:               stores.SyncVersion,
-		syncClientSettingStore:         stores.SyncClientSetting,
 		runtimeFrameworksStore:         stores.RuntimeFramework,
 		deployTaskStore:                stores.DeployTask,
 		deployer:                       deployer,
@@ -140,7 +138,6 @@ func NewTestRepoComponent(config *config.Config, stores *tests.MockStores, rpcUs
 		accountingComponent:            accountingComponent,
 		spaceResourceStore:             stores.SpaceResource,
 		fileStore:                      stores.File,
-		multiSyncClient:                multiSyncClient,
 		mirrorTaskStore:                stores.MirrorTaskStore,
 		argoWorkFlowStore:              stores.Workflow,
 		dataviewerStore:                stores.ViewerStore,

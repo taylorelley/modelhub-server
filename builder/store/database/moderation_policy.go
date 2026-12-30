@@ -38,8 +38,7 @@ func LoadModerationPolicy(ctx context.Context, base *config.Config) (ModerationP
 	if err != nil {
 		return row, err
 	}
-	// Legacy secrets and connection URLs are owned by deployment configuration.
-	row.Settings.AccessKeyID, row.Settings.AccessKeySecret = base.SensitiveCheck.AccessKeyID, base.SensitiveCheck.AccessKeySecret
+	// Connection URLs are owned by deployment configuration.
 	row.Settings.LLM.Guard = base.SensitiveCheck.LLM.Guard
 	row.Settings.LLM.GuardStream = base.SensitiveCheck.LLM.GuardStream
 	row.Settings.PromptInjection.Model = base.SensitiveCheck.PromptInjection.Model
@@ -49,7 +48,6 @@ func LoadModerationPolicy(ctx context.Context, base *config.Config) (ModerationP
 func SaveModerationPolicy(ctx context.Context, row ModerationPolicyRow) error {
 	previous := row.Revision
 	row.Revision++
-	row.Settings.AccessKeyID, row.Settings.AccessKeySecret = "", ""
 	row.Settings.LLM.Guard, row.Settings.LLM.GuardStream, row.Settings.PromptInjection.Model = config.ModelConfig{}, config.ModelConfig{}, config.ModelConfig{}
 	var result sql.Result
 	var err error
