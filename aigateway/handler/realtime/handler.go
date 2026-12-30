@@ -27,10 +27,10 @@ import (
 	"sync"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/handler/openaiplanerr"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/openaiplanerr"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
 )
 
 // Task is the high-level task type recorded for realtime sessions.

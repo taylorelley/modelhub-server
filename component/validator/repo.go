@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 func ValidateRepoPath(path string) error {

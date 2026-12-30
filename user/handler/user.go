@@ -14,20 +14,20 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commonlog "github.com/taylorelley/modelhub-server/common/log"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	apicomponent "github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/user/component"
+	"github.com/taylorelley/modelhub-server/user/workflow"
+	workflowCommon "github.com/taylorelley/modelhub-server/user/workflow/common"
 	"go.temporal.io/sdk/client"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	commonlog "opencsg.com/csghub-server/common/log"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	apicomponent "opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/user/component"
-	"opencsg.com/csghub-server/user/workflow"
-	workflowCommon "opencsg.com/csghub-server/user/workflow/common"
 )
 
 type UserHandler struct {
@@ -622,9 +622,9 @@ func (h *UserHandler) handleSigninCallback(ctx *gin.Context, code, oauthState, r
 		}
 		targetUrl = fmt.Sprintf("%s?apikey=%s&portal_url=%s&jwt=%s", codeSoulerEndpoint, starshipApiKey, h.signinSuccessRedirectURL, signed)
 	} else if routingState == LITE {
-		liteToken, err := h.atc.GetOrCreateFirstAvaiToken(ctx, jwtToken.CurrentUser, string(types.AccessTokenAppCSGHub), "csglite")
+		liteToken, err := h.atc.GetOrCreateFirstAvaiToken(ctx, jwtToken.CurrentUser, string(types.AccessTokenAppModelHub), "csglite")
 		if err != nil {
-			errMsg := fmt.Sprintf("failed to get user %s csghub access token for login from %s", jwtToken.CurrentUser, routingState)
+			errMsg := fmt.Sprintf("failed to get user %s modelhub access token for login from %s", jwtToken.CurrentUser, routingState)
 			slog.ErrorContext(ctx.Request.Context(), errMsg, slog.String("code_fingerprint", commonlog.CredentialFingerprint("oauth_code", code)), slog.Any("error", commonlog.SafeError(err)))
 			h.redirectToSigninFailure(ctx, errMsg)
 			return

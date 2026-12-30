@@ -15,12 +15,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/handler/protocol"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/proxy"
-	commonType "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/protocol"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
+	commonType "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // --- Test doubles ---
@@ -43,7 +43,7 @@ func (f *fakePlanner) Plan(c *gin.Context, meta *types.RequestMetadata) (*types.
 	decision, err := protocol.ResolveRouting(types.Protocol(meta.Protocol), protocol.RoutingTarget{
 		ModelID:          f.target.Model.ID,
 		Target:           f.target.Target,
-		CSGHubHosted:     f.target.Model.SvcName != "",
+		ModelHubHosted:   f.target.Model.SvcName != "",
 		RuntimeFramework: f.target.Model.RuntimeFramework,
 		ImageID:          f.target.Model.ImageID,
 		ProtocolOverride: f.target.Upstream.MetadataProtocol(),

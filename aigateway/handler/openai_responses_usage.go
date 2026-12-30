@@ -6,13 +6,13 @@ import (
 	"log/slog"
 	"time"
 
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
-	"opencsg.com/csghub-server/api/httpbase"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func (h *OpenAIHandlerImpl) newResponsesTokenCounter(modelTarget *resolvedModelTarget) token.ResponsesTokenCounter {

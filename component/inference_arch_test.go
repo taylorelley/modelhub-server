@@ -6,9 +6,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	mockdatabase "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	mockdatabase "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestInferenceArchComponent_GetInferenceArch(t *testing.T) {

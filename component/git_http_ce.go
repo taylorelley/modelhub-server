@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"log/slog"
 
-	"opencsg.com/csghub-server/builder/git"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/builder/git"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 func NewGitHTTPComponentImpl(config *config.Config) (GitHTTPComponent, error) {

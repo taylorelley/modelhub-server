@@ -16,12 +16,12 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockavailability "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/component/availability"
-	mockdatabase "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/aigateway/sample"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
+	mockavailability "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/component/availability"
+	mockdatabase "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/aigateway/sample"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 // mockTransport provides a configurable RoundTripper for HTTP tests.

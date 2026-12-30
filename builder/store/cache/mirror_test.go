@@ -5,7 +5,7 @@ import (
 	"github.com/alicebob/miniredis/v2"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"strings"
 	"testing"
 	"time"

@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func createTestLLMConfigForUpstream(ctx context.Context, t *testing.T, db *database.DB, modelName string) *database.LLMConfig {
@@ -29,24 +29,24 @@ func TestUpstreamStore_GetBySourceID(t *testing.T) {
 	cfg := createTestLLMConfigForUpstream(ctx, t, db, "test-get-by-source-id")
 
 	// No upstream exists initially.
-	found, err := store.GetBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 99999)
+	found, err := store.GetBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 99999)
 	require.NoError(t, err)
 	require.Nil(t, found)
 
-	// Create an upstream with csghub source.
+	// Create an upstream with modelhub source.
 	up := &database.Upstream{
 		LLMConfigID: cfg.ID,
 		URL:         "http://internal-svc:8080/v1",
 		Weight:      1,
 		Enabled:     true,
 		ModelName:   "model-a",
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    5001,
 		Metadata: &types.UpstreamMetadata{
 			InternalModelInfo: &types.InternalModelInfo{
-				CSGHubModelID:  "namespace/model-a",
-				SourceDeployID: 5001,
-				SvcName:        "svc-5001",
+				ModelHubModelID: "namespace/model-a",
+				SourceDeployID:  5001,
+				SvcName:         "svc-5001",
 			},
 		},
 	}
@@ -54,17 +54,17 @@ func TestUpstreamStore_GetBySourceID(t *testing.T) {
 	require.NoError(t, err)
 
 	// Should find it now.
-	found, err = store.GetBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 5001)
+	found, err = store.GetBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 5001)
 	require.NoError(t, err)
 	require.NotNil(t, found)
 	require.Equal(t, up.ID, found.ID)
 	require.Equal(t, "http://internal-svc:8080/v1", found.URL)
-	require.Equal(t, types.UpstreamSourceCSGHubDeploy, found.Source)
+	require.Equal(t, types.UpstreamSourceModelHubDeploy, found.Source)
 	require.NotNil(t, found.Metadata)
 	require.NotNil(t, found.Metadata.InternalModelInfo)
 	require.Equal(t, int64(5001), found.Metadata.InternalModelInfo.SourceDeployID)
 
-	// External source should not match the csghub upstream.
+	// External source should not match the modelhub upstream.
 	foundExt, err := store.GetBySourceID(ctx, types.UpstreamSourceExternal, 5001)
 	require.NoError(t, err)
 	require.Nil(t, foundExt)
@@ -77,29 +77,29 @@ func TestUpstreamStore_GetLLMConfigIDBySourceID(t *testing.T) {
 	cfg := createTestLLMConfigForUpstream(ctx, t, db, "test-get-llm-config-id-by-source")
 
 	// No upstream exists for this deploy initially.
-	found, err := store.GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 6001)
+	found, err := store.GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 6001)
 	require.NoError(t, err)
 	require.Equal(t, int64(0), found)
 
-	// Create an upstream with csghub source pointing at the llm_config.
+	// Create an upstream with modelhub source pointing at the llm_config.
 	up := &database.Upstream{
 		LLMConfigID: cfg.ID,
 		URL:         "http://llm-config-id:8080/v1",
 		Weight:      1,
 		Enabled:     true,
 		ModelName:   "model-llm-config-id",
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    6001,
 	}
 	err = store.Create(ctx, up)
 	require.NoError(t, err)
 
 	// Both upstream and llm_config exist — should resolve the llm_config_id.
-	found, err = store.GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 6001)
+	found, err = store.GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 6001)
 	require.NoError(t, err)
 	require.Equal(t, cfg.ID, found)
 
-	// External source should not match the csghub upstream.
+	// External source should not match the modelhub upstream.
 	external, err := store.GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceExternal, 6001)
 	require.NoError(t, err)
 	require.Equal(t, int64(0), external)
@@ -107,7 +107,7 @@ func TestUpstreamStore_GetLLMConfigIDBySourceID(t *testing.T) {
 	// Orphaned upstream (llm_config deleted) — the join should yield no row.
 	_, err = db.Core.NewDelete().Model((*database.LLMConfig)(nil)).Where("id = ?", cfg.ID).Exec(ctx)
 	require.NoError(t, err)
-	orphan, err := store.GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 6001)
+	orphan, err := store.GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 6001)
 	require.NoError(t, err)
 	require.Equal(t, int64(0), orphan)
 }
@@ -124,12 +124,12 @@ func TestUpstreamStore_UpsertInternalDeployTarget_Create(t *testing.T) {
 		Weight:      1,
 		Enabled:     true,
 		ModelName:   "model-upsert-create",
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    7001,
 		Metadata: &types.UpstreamMetadata{
 			InternalModelInfo: &types.InternalModelInfo{
-				CSGHubModelID:  "ns/model-upsert-create",
-				SourceDeployID: 7001,
+				ModelHubModelID: "ns/model-upsert-create",
+				SourceDeployID:  7001,
 			},
 		},
 	}
@@ -139,7 +139,7 @@ func TestUpstreamStore_UpsertInternalDeployTarget_Create(t *testing.T) {
 	require.NotZero(t, up.ID, "ID should be set after create")
 
 	// Verify it was persisted.
-	found, err := store.GetBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 7001)
+	found, err := store.GetBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 7001)
 	require.NoError(t, err)
 	require.NotNil(t, found)
 	require.Equal(t, "http://upsert-create:8080/v1", found.URL)
@@ -159,12 +159,12 @@ func TestUpstreamStore_UpsertInternalDeployTarget_Update(t *testing.T) {
 		Weight:      1,
 		Enabled:     true,
 		ModelName:   "model-original",
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    8001,
 		Metadata: &types.UpstreamMetadata{
 			InternalModelInfo: &types.InternalModelInfo{
-				CSGHubModelID:  "ns/model-original",
-				SourceDeployID: 8001,
+				ModelHubModelID: "ns/model-original",
+				SourceDeployID:  8001,
 			},
 		},
 	}
@@ -179,13 +179,13 @@ func TestUpstreamStore_UpsertInternalDeployTarget_Update(t *testing.T) {
 		Weight:      1,
 		Enabled:     false,
 		ModelName:   "model-updated",
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    8001,
 		Metadata: &types.UpstreamMetadata{
 			InternalModelInfo: &types.InternalModelInfo{
-				CSGHubModelID:  "ns/model-updated",
-				SourceDeployID: 8001,
-				SvcName:        "svc-8001",
+				ModelHubModelID: "ns/model-updated",
+				SourceDeployID:  8001,
+				SvcName:         "svc-8001",
 			},
 		},
 	}
@@ -196,7 +196,7 @@ func TestUpstreamStore_UpsertInternalDeployTarget_Update(t *testing.T) {
 	require.Equal(t, original.ID, updated.ID, "upsert should update existing row, not create new")
 
 	// Verify the persisted values.
-	found, err := store.GetBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 8001)
+	found, err := store.GetBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 8001)
 	require.NoError(t, err)
 	require.NotNil(t, found)
 	require.Equal(t, "http://updated:9090/v1", found.URL)
@@ -221,12 +221,12 @@ func TestUpstreamStore_UpsertInternalDeployTarget_UpdatePreservesAuthHeader(t *t
 		Enabled:     true,
 		ModelName:   "model-auth",
 		AuthHeader:  "Bearer admin-secret-token",
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    9001,
 		Metadata: &types.UpstreamMetadata{
 			InternalModelInfo: &types.InternalModelInfo{
-				CSGHubModelID:  "ns/model-auth",
-				SourceDeployID: 9001,
+				ModelHubModelID: "ns/model-auth",
+				SourceDeployID:  9001,
 			},
 		},
 	}
@@ -237,7 +237,7 @@ func TestUpstreamStore_UpsertInternalDeployTarget_UpdatePreservesAuthHeader(t *t
 	originalCiphertext := original.EncryptedAuthHeader
 
 	// Verify auth_header was persisted.
-	found, err := store.GetBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 9001)
+	found, err := store.GetBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 9001)
 	require.NoError(t, err)
 	require.NotNil(t, found)
 	require.Equal(t, "Bearer admin-secret-token", found.AuthHeader)
@@ -250,13 +250,13 @@ func TestUpstreamStore_UpsertInternalDeployTarget_UpdatePreservesAuthHeader(t *t
 		Enabled:     true,
 		ModelName:   "model-auth-updated",
 		AuthHeader:  "", // sync always sends empty — admin config should survive.
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    9001,
 		Metadata: &types.UpstreamMetadata{
 			InternalModelInfo: &types.InternalModelInfo{
-				CSGHubModelID:  "ns/model-auth",
-				SourceDeployID: 9001,
-				SvcName:        "svc-9001",
+				ModelHubModelID: "ns/model-auth",
+				SourceDeployID:  9001,
+				SvcName:         "svc-9001",
 			},
 		},
 	}
@@ -264,7 +264,7 @@ func TestUpstreamStore_UpsertInternalDeployTarget_UpdatePreservesAuthHeader(t *t
 	require.NoError(t, err)
 
 	// Verify auth_header was preserved, but URL was updated.
-	found, err = store.GetBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 9001)
+	found, err = store.GetBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 9001)
 	require.NoError(t, err)
 	require.NotNil(t, found)
 	require.Equal(t, "http://updated:9090/v1", found.URL, "URL should be updated")
@@ -277,7 +277,7 @@ func TestUpstreamStore_UpsertInternalDeployTarget_UpdatePreservesAuthHeader(t *t
 	other := createTestLLMConfigForUpstream(ctx, t, db, "test-upsert-auth-rebind")
 	updated.LLMConfigID = other.ID
 	require.NoError(t, store.UpsertInternalDeployTarget(ctx, updated))
-	found, err = store.GetBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, 9001)
+	found, err = store.GetBySourceID(ctx, types.UpstreamSourceModelHubDeploy, 9001)
 	require.NoError(t, err)
 	require.Equal(t, other.ID, found.LLMConfigID)
 	require.NotEqual(t, originalCiphertext, found.EncryptedAuthHeader)
@@ -291,17 +291,17 @@ func TestUpstreamStore_ListEnabledBySource(t *testing.T) {
 	store := database.NewUpstreamStoreWithDB(db, nil)
 	cfg := createTestLLMConfigForUpstream(ctx, t, db, "test-list-by-source")
 
-	// Create two csghub upstreams (one enabled, one disabled) and one external.
+	// Create two modelhub upstreams (one enabled, one disabled) and one external.
 	// Note: Upstream.Enabled has bun tag default:true, so when the Go zero value
 	// (false) is inserted, the DB defaults it to true. We must explicitly update
 	// the column afterward to set enabled=false.
 	up1 := &database.Upstream{
-		LLMConfigID: cfg.ID, URL: "http://csghub-1:8080/v1", Weight: 1, Enabled: true,
-		ModelName: "m1", Source: types.UpstreamSourceCSGHubDeploy, SourceID: 1001,
+		LLMConfigID: cfg.ID, URL: "http://modelhub-1:8080/v1", Weight: 1, Enabled: true,
+		ModelName: "m1", Source: types.UpstreamSourceModelHubDeploy, SourceID: 1001,
 	}
 	up2 := &database.Upstream{
-		LLMConfigID: cfg.ID, URL: "http://csghub-2:8080/v1", Weight: 1,
-		ModelName: "m2", Source: types.UpstreamSourceCSGHubDeploy, SourceID: 1002,
+		LLMConfigID: cfg.ID, URL: "http://modelhub-2:8080/v1", Weight: 1,
+		ModelName: "m2", Source: types.UpstreamSourceModelHubDeploy, SourceID: 1002,
 	}
 	up3 := &database.Upstream{
 		LLMConfigID: cfg.ID, URL: "http://ext-1:8080/v1", Weight: 1, Enabled: true,
@@ -317,8 +317,8 @@ func TestUpstreamStore_ListEnabledBySource(t *testing.T) {
 		Exec(ctx)
 	require.NoError(t, err)
 
-	// List enabled csghub upstreams — should only return up1.
-	result, err := store.ListEnabledBySource(ctx, types.UpstreamSourceCSGHubDeploy)
+	// List enabled modelhub upstreams — should only return up1.
+	result, err := store.ListEnabledBySource(ctx, types.UpstreamSourceModelHubDeploy)
 	require.NoError(t, err)
 	require.Len(t, result, 1)
 	require.Equal(t, up1.ID, result[0].ID)
@@ -752,13 +752,13 @@ var sqlFixturesUpstream = testutil.NewSharedSQLFixtures(testutil.SQLFixtureDefin
 			"default": `[
 {"sql":"INSERT INTO \"llm_configs\" (\"id\", \"model_name\", \"official_name\", \"api_endpoint\", \"auth_header\", \"type\", \"enabled\", \"provider\", \"routing_policy\", \"metadata\", \"need_sensitive_check\", \"repo_id\", \"model_size_b\", \"access_policy\", \"rate_limit\", \"created_at\", \"updated_at\") VALUES (DEFAULT, 'test-list-by-source', DEFAULT, '', '', 16, TRUE, '', '{\"strategy\":\"\"}', DEFAULT, FALSE, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT) RETURNING \"id\", \"official_name\", \"metadata\", \"repo_id\", \"model_size_b\", \"access_policy\", \"rate_limit\", \"created_at\", \"updated_at\"","rows":[[172,"",null,null,{"float":0},"public",null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]],"columns_ref":"llmConfigsFields_3015dbd"},
 {"sql":"SELECT profile - 'provider' - 'model' FROM aigateway_reasoning_profiles WHERE jsonb_typeof(profile) = 'object' AND btrim(model) <> '' AND starts_with( lower(COALESCE(NULLIF(btrim('m1'), ''), (SELECT btrim(model_name) FROM llm_configs WHERE id = 172), '')), lower(btrim(model))) ORDER BY length(btrim(model)) DESC, (lower(btrim(provider)) = lower(btrim(''))) DESC, id LIMIT 1","columns":["?column?"]},
-{"sql":"INSERT INTO \"ai_gateway_upstreams\" (\"reasoning_config\", \"id\", \"llm_config_id\", \"url\", \"weight\", \"enabled\", \"model_name\", \"auth_header\", \"credential_version\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"source\", \"source_id\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\") VALUES (DEFAULT, DEFAULT, 172, 'http://csghub-1:8080/v1', 1, TRUE, 'm1', DEFAULT, 1, DEFAULT, DEFAULT, DEFAULT, 'csghub', 1001, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT) RETURNING \"reasoning_config\", \"id\", \"auth_header\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\"","rows":[[30,null,null,false,false,false,0,null,null,null,null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]],"columns_ref":"aiGatewayUpstreamsFields_713dc3a"},
+{"sql":"INSERT INTO \"ai_gateway_upstreams\" (\"reasoning_config\", \"id\", \"llm_config_id\", \"url\", \"weight\", \"enabled\", \"model_name\", \"auth_header\", \"credential_version\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"source\", \"source_id\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\") VALUES (DEFAULT, DEFAULT, 172, 'http://modelhub-1:8080/v1', 1, TRUE, 'm1', DEFAULT, 1, DEFAULT, DEFAULT, DEFAULT, 'csghub', 1001, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT) RETURNING \"reasoning_config\", \"id\", \"auth_header\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\"","rows":[[30,null,null,false,false,false,0,null,null,null,null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]],"columns_ref":"aiGatewayUpstreamsFields_713dc3a"},
 {"sql":"SELECT profile - 'provider' - 'model' FROM aigateway_reasoning_profiles WHERE jsonb_typeof(profile) = 'object' AND btrim(model) <> '' AND starts_with( lower(COALESCE(NULLIF(btrim('m2'), ''), (SELECT btrim(model_name) FROM llm_configs WHERE id = 172), '')), lower(btrim(model))) ORDER BY length(btrim(model)) DESC, (lower(btrim(provider)) = lower(btrim(''))) DESC, id LIMIT 1","columns":["?column?"]},
-{"sql":"INSERT INTO \"ai_gateway_upstreams\" (\"reasoning_config\", \"id\", \"llm_config_id\", \"url\", \"weight\", \"enabled\", \"model_name\", \"auth_header\", \"credential_version\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"source\", \"source_id\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\") VALUES (DEFAULT, DEFAULT, 172, 'http://csghub-2:8080/v1', 1, DEFAULT, 'm2', DEFAULT, 1, DEFAULT, DEFAULT, DEFAULT, 'csghub', 1002, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT) RETURNING \"reasoning_config\", \"id\", \"enabled\", \"auth_header\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\"","columns":["id","enabled","auth_header","provider","health_check_enabled","circuit_breaker_enabled","is_full_url","priority","supported_endpoints","tags","metadata","capacity_policy","created_at","updated_at"],"rows":[[31,true,null,null,false,false,false,0,null,null,null,null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]]},
+{"sql":"INSERT INTO \"ai_gateway_upstreams\" (\"reasoning_config\", \"id\", \"llm_config_id\", \"url\", \"weight\", \"enabled\", \"model_name\", \"auth_header\", \"credential_version\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"source\", \"source_id\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\") VALUES (DEFAULT, DEFAULT, 172, 'http://modelhub-2:8080/v1', 1, DEFAULT, 'm2', DEFAULT, 1, DEFAULT, DEFAULT, DEFAULT, 'csghub', 1002, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT) RETURNING \"reasoning_config\", \"id\", \"enabled\", \"auth_header\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\"","columns":["id","enabled","auth_header","provider","health_check_enabled","circuit_breaker_enabled","is_full_url","priority","supported_endpoints","tags","metadata","capacity_policy","created_at","updated_at"],"rows":[[31,true,null,null,false,false,false,0,null,null,null,null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]]},
 {"sql":"SELECT profile - 'provider' - 'model' FROM aigateway_reasoning_profiles WHERE jsonb_typeof(profile) = 'object' AND btrim(model) <> '' AND starts_with( lower(COALESCE(NULLIF(btrim('m3'), ''), (SELECT btrim(model_name) FROM llm_configs WHERE id = 172), '')), lower(btrim(model))) ORDER BY length(btrim(model)) DESC, (lower(btrim(provider)) = lower(btrim(''))) DESC, id LIMIT 1","columns":["?column?"]},
 {"sql":"INSERT INTO \"ai_gateway_upstreams\" (\"reasoning_config\", \"id\", \"llm_config_id\", \"url\", \"weight\", \"enabled\", \"model_name\", \"auth_header\", \"credential_version\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"source\", \"source_id\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\") VALUES (DEFAULT, DEFAULT, 172, 'http://ext-1:8080/v1', 1, TRUE, 'm3', DEFAULT, 1, DEFAULT, DEFAULT, DEFAULT, 'external', DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT, DEFAULT) RETURNING \"reasoning_config\", \"id\", \"auth_header\", \"provider\", \"health_check_enabled\", \"circuit_breaker_enabled\", \"source_id\", \"is_full_url\", \"priority\", \"supported_endpoints\", \"tags\", \"metadata\", \"capacity_policy\", \"created_at\", \"updated_at\"","rows":[[32,null,null,false,false,0,false,0,null,null,null,null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]],"columns_ref":"aiGatewayUpstreamsFields_6cd23c5"},
 {"sql":"UPDATE \"ai_gateway_upstreams\" AS \"upstream\" SET enabled = false WHERE (id = 31)","affected":1},
-{"sql":"SELECT \"upstream\".\"reasoning_config\", \"upstream\".\"id\", \"upstream\".\"llm_config_id\", \"upstream\".\"url\", \"upstream\".\"weight\", \"upstream\".\"enabled\", \"upstream\".\"model_name\", \"upstream\".\"auth_header\", \"upstream\".\"credential_version\", \"upstream\".\"provider\", \"upstream\".\"health_check_enabled\", \"upstream\".\"circuit_breaker_enabled\", \"upstream\".\"source\", \"upstream\".\"source_id\", \"upstream\".\"is_full_url\", \"upstream\".\"priority\", \"upstream\".\"supported_endpoints\", \"upstream\".\"tags\", \"upstream\".\"metadata\", \"upstream\".\"capacity_policy\", \"upstream\".\"created_at\", \"upstream\".\"updated_at\" FROM \"ai_gateway_upstreams\" AS \"upstream\" WHERE (source = 'csghub') AND (enabled = true) ORDER BY \"id\" ASC","rows":[[30,172,"http://csghub-1:8080/v1",1,true,"m1",null,1,null,false,false,"csghub",1001,false,0,null,null,null,null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]],"columns_ref":"aiGatewayUpstreamsFields_f057027"},
+{"sql":"SELECT \"upstream\".\"reasoning_config\", \"upstream\".\"id\", \"upstream\".\"llm_config_id\", \"upstream\".\"url\", \"upstream\".\"weight\", \"upstream\".\"enabled\", \"upstream\".\"model_name\", \"upstream\".\"auth_header\", \"upstream\".\"credential_version\", \"upstream\".\"provider\", \"upstream\".\"health_check_enabled\", \"upstream\".\"circuit_breaker_enabled\", \"upstream\".\"source\", \"upstream\".\"source_id\", \"upstream\".\"is_full_url\", \"upstream\".\"priority\", \"upstream\".\"supported_endpoints\", \"upstream\".\"tags\", \"upstream\".\"metadata\", \"upstream\".\"capacity_policy\", \"upstream\".\"created_at\", \"upstream\".\"updated_at\" FROM \"ai_gateway_upstreams\" AS \"upstream\" WHERE (source = 'csghub') AND (enabled = true) ORDER BY \"id\" ASC","rows":[[30,172,"http://modelhub-1:8080/v1",1,true,"m1",null,1,null,false,false,"csghub",1001,false,0,null,null,null,null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]],"columns_ref":"aiGatewayUpstreamsFields_f057027"},
 {"rows":[[32,172,"http://ext-1:8080/v1",1,true,"m3",null,1,null,false,false,"external",0,false,0,null,null,null,null,{"time":"2026-11-04T17:18:47.897188Z"},{"time":"2026-11-04T17:18:47.897188Z"}]],"sql_ref":"selectAiGatewayUpstreams_fecac4c","columns_ref":"aiGatewayUpstreamsFields_f057027"}
 ]`,
 		},

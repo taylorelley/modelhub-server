@@ -6,13 +6,13 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/git"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/git"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func NewSpaceComponent(config *config.Config) (SpaceComponent, error) {

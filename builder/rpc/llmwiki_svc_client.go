@@ -15,8 +15,8 @@ import (
 	"slices"
 
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type LLMWikiSvcClient interface {
@@ -101,7 +101,7 @@ const (
 	llmWikiDeleteSchemaVersion = "knowledge-base-delete-request.v1"
 	llmWikiErrorBodyLimit      = 4096
 	llmWikiErrorCodeKBDeleted  = "KB_DELETED"
-	llmWikiDeleteReason        = "knowledge base deleted via csghub-server"
+	llmWikiDeleteReason        = "knowledge base deleted via modelhub-server"
 )
 
 // llmWikiStatusError carries the upstream HTTP status and parsed error code so
@@ -291,7 +291,7 @@ func (c *LLMWikiSvcHttpClientImpl) doJSONEx(ctx context.Context, method, path st
 		req.Header.Set("Content-Type", "application/json")
 	}
 	if actorID != "" {
-		req.Header.Set(types.HeaderCSGHubActorID, actorID)
+		req.Header.Set(types.HeaderModelHubActorID, actorID)
 	}
 	for key, value := range headers {
 		req.Header.Set(key, value)

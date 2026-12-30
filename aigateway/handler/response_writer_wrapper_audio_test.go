@@ -10,9 +10,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	audioadapter "opencsg.com/csghub-server/aigateway/component/adapter/audio"
-	"opencsg.com/csghub-server/aigateway/token"
-	commontypes "opencsg.com/csghub-server/common/types"
+	audioadapter "github.com/taylorelley/modelhub-server/aigateway/component/adapter/audio"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 type failingAudioResponseWriter struct {

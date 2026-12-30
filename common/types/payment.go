@@ -1,7 +1,7 @@
 package types
 
 import (
-	"opencsg.com/csghub-server/common/utils/payment/consts"
+	"github.com/taylorelley/modelhub-server/common/utils/payment/consts"
 	"time"
 )
 

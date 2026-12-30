@@ -23,6 +23,6 @@ sglang generate --model-path FastVideo/FastVideo-FastH3-Omni-8-Step-V1 ...
 
 No weights live in this repository.
 
-CSGHub copy: `_overlay/materialize.py` reads the base repo from
+ModelHub copy: `_overlay/materialize.py` reads the base repo from
 `FASTH3_OMNI_BASE_DIR` instead of downloading it from Hugging Face. The other
 files are unchanged from revision `953ede55daf20a70cc6f0b59464293e2f408608c`.

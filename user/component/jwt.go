@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // gitReadJWTValidity is the fixed lifetime of repository read credentials.
@@ -170,7 +170,7 @@ func (c *jwtComponentImpl) buildClaims(u *database.User, expireAt time.Time) *ty
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(expireAt),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),
-			Issuer:    "OpenCSG",
+			Issuer:    "ModelHub",
 		},
 	}
 }
@@ -181,7 +181,7 @@ func (c *jwtComponentImpl) parseClaims(token string) (*types.JWTClaims, error) {
 		func(token *jwt.Token) (interface{}, error) {
 			return c.SigningKey, nil
 		},
-		jwt.WithIssuer("OpenCSG"),
+		jwt.WithIssuer("ModelHub"),
 	)
 	if err != nil {
 		if errors.Is(err, jwt.ErrTokenExpired) {
@@ -218,7 +218,7 @@ func (c *jwtComponentImpl) GenerateGitReadToken(ctx context.Context, uuid, repos
 	now := time.Now()
 	expires := now.Add(gitReadJWTValidity).Truncate(time.Second)
 	claims.RegisteredClaims = jwt.RegisteredClaims{
-		Subject: u.UUID, Issuer: "OpenCSG", Audience: jwt.ClaimStrings{types.GitReadJWTAudience},
+		Subject: u.UUID, Issuer: "ModelHub", Audience: jwt.ClaimStrings{types.GitReadJWTAudience},
 		IssuedAt: jwt.NewNumericDate(now), ExpiresAt: jwt.NewNumericDate(expires),
 	}
 	token, err := c.signClaims(claims)

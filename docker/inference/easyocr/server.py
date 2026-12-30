@@ -1,4 +1,4 @@
-"""CSGHub EasyOCR inference server.
+"""ModelHub EasyOCR inference server.
 
 Serves POST /ocr for the AIGateway EasyOCR adapter: multipart image upload with
 an optional comma-separated language list, answered with a flat line list.
@@ -30,7 +30,7 @@ from decode_image import ImageValidationError, decode_image
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="CSGHub EasyOCR Inference API", version="1.0.0")
+app = FastAPI(title="ModelHub EasyOCR Inference API", version="1.0.0")
 
 DEFAULT_LANGS = ["ch_sim", "en"]
 ALL_LANGS = set(all_lang_list)
@@ -280,7 +280,7 @@ def health():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CSGHub EasyOCR inference API server")
+    parser = argparse.ArgumentParser(description="ModelHub EasyOCR inference API server")
     parser.add_argument("--host", default="0.0.0.0", help="Bind host")
     parser.add_argument("--port", type=int, default=8000, help="Bind port")
     parser.add_argument("--device", default=os.getenv("EASYOCR_DEVICE", "cuda"), help="cuda or cpu")

@@ -11,7 +11,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/openai/openai-go/v3"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 var _ Counter = (*chatTokenCounterImpl)(nil)

@@ -9,13 +9,13 @@ import (
 	"net/url"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/handler/protocol"
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonType "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/protocol"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonType "github.com/taylorelley/modelhub-server/common/types"
 
-	"opencsg.com/csghub-server/aigateway/component"
-	"opencsg.com/csghub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/component"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
 )
 
 type chatCounterAttemptConfigurator interface {
@@ -271,7 +271,7 @@ func applyChatFallbackTarget(p chatFallbackAttempt) {
 	// the chat_fallback rewrite covers /responses-tailed upstreams.
 	if decision, err := protocol.ResolveRouting(types.Protocol(clientProtocol), protocol.RoutingTarget{
 		Target:             targetURL,
-		CSGHubHosted:       modelTarget.Model != nil && modelTarget.Model.SvcName != "",
+		ModelHubHosted:     modelTarget.Model != nil && modelTarget.Model.SvcName != "",
 		SupportedEndpoints: upstream.SupportedEndpoints,
 		IsFullURL:          upstream.IsFullURL,
 		ProtocolOverride:   upstream.MetadataProtocol(),

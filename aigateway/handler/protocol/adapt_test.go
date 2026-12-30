@@ -5,8 +5,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestDetectUpstreamProtocol(t *testing.T) {
@@ -46,8 +46,8 @@ func TestDetectUpstreamProtocol(t *testing.T) {
 			expected: types.ProtocolChat,
 		},
 		{
-			name:     "csghub hosted defaults to chat",
-			target:   RoutingTarget{Target: "http://model-svc:8080", CSGHubHosted: true},
+			name:     "modelhub hosted defaults to chat",
+			target:   RoutingTarget{Target: "http://model-svc:8080", ModelHubHosted: true},
 			expected: types.ProtocolChat,
 		},
 		{
@@ -140,9 +140,9 @@ func TestResolveRoutingAdapter(t *testing.T) {
 			expectedProto:  types.ProtocolChat,
 		},
 		{
-			name:           "messages to chat via csghub hosted",
+			name:           "messages to chat via modelhub hosted",
 			clientProtocol: types.ProtocolMessages,
-			target:         RoutingTarget{Target: "http://model-svc:8080", CSGHubHosted: true},
+			target:         RoutingTarget{Target: "http://model-svc:8080", ModelHubHosted: true},
 			expectedKind:   AdapterMessagesToChat,
 			expectedProto:  types.ProtocolChat,
 		},
@@ -354,7 +354,7 @@ func TestResolveRoutingEmptyTarget(t *testing.T) {
 
 // TestResolveRoutingNativeFallback verifies that when the upstream protocol
 // cannot be inferred from the URL or metadata, and the model is NOT
-// CSGHub-hosted, the routing falls back to the client's own protocol (native
+// ModelHub-hosted, the routing falls back to the client's own protocol (native
 // passthrough) rather than forcing the Chat adapter.  This is critical for
 // Claude Code compatibility: an external Anthropic-native upstream whose URL
 // does not end in /v1/messages should receive the request natively, not through
@@ -389,9 +389,9 @@ func TestResolveRoutingNativeFallback(t *testing.T) {
 			expectedProto:  types.ProtocolResponses,
 		},
 		{
-			name:           "messages client, csghub hosted → still chat adapter (no fallback)",
+			name:           "messages client, modelhub hosted → still chat adapter (no fallback)",
 			clientProtocol: types.ProtocolMessages,
-			target:         RoutingTarget{Target: "http://model-svc:8080", CSGHubHosted: true},
+			target:         RoutingTarget{Target: "http://model-svc:8080", ModelHubHosted: true},
 			expectedMode:   ModeAdapter,
 			expectedProto:  types.ProtocolChat,
 		},
@@ -423,19 +423,19 @@ func TestAdaptBackendURL(t *testing.T) {
 		assert.Equal(t, "https://vllm.example.com/v1/chat/completions", decision.BackendURL)
 	})
 
-	t.Run("csghub hosted chat - append path", func(t *testing.T) {
+	t.Run("modelhub hosted chat - append path", func(t *testing.T) {
 		decision, err := ResolveRouting(types.ProtocolMessages, RoutingTarget{
-			Target:       "http://model-svc:8080",
-			CSGHubHosted: true,
+			Target:         "http://model-svc:8080",
+			ModelHubHosted: true,
 		})
 		require.NoError(t, err)
 		assert.Equal(t, "http://model-svc:8080/v1/chat/completions", decision.BackendURL)
 	})
 
-	t.Run("csghub hosted responses - append path", func(t *testing.T) {
+	t.Run("modelhub hosted responses - append path", func(t *testing.T) {
 		decision, err := ResolveRouting(types.ProtocolMessages, RoutingTarget{
 			Target:           "http://model-svc:8080",
-			CSGHubHosted:     true,
+			ModelHubHosted:   true,
 			ProtocolOverride: "responses",
 		})
 		require.NoError(t, err)
@@ -517,10 +517,10 @@ func TestResolveRoutingDeclaredFormat(t *testing.T) {
 		assert.Equal(t, "https://gw.example.com/v1/responses", decision.BackendURL)
 	})
 
-	t.Run("declared format on CSGHub-hosted bare host appends path", func(t *testing.T) {
+	t.Run("declared format on ModelHub-hosted bare host appends path", func(t *testing.T) {
 		decision, err := ResolveRouting(types.ProtocolChat, RoutingTarget{
 			Target:             "http://model-svc:8080",
-			CSGHubHosted:       true,
+			ModelHubHosted:     true,
 			SupportedEndpoints: map[commontypes.ApiFormat]string{"chat": ""},
 		})
 		require.NoError(t, err)

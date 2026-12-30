@@ -17,11 +17,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/rpc"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestSpeechPipelineHandler_ExecuteSensitiveGate verifies that the speech

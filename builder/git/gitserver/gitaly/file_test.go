@@ -13,19 +13,19 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	database_mock "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	gitalypb_mock "github.com/taylorelley/modelhub-server/_mocks/gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/tidwall/sjson"
 	"gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
-	gitalypb_mock "opencsg.com/csghub-server/_mocks/gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
-	database_mock "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type MockGrpcStreamClient[T any] struct {

@@ -120,22 +120,22 @@ const (
 	CSGBotHeaderSessionID = "X-CSG-Session-Id"
 
 	// Custom UI invocation context is set by RProxy after resolving the public agent.
-	CSGHubBaseURLHeader            = "X-CSGHub-Base-URL"
-	CSGHubAgentBaseURLHeader       = "X-CSGHub-Agent-Base-URL"
-	CSGHubAgentAuthModeHeader      = "X-CSGHub-Agent-Auth-Mode"
-	CSGHubAgentKindHeader          = "X-CSGHub-Agent-Kind"
-	CSGHubAgentGuestMaxCountHeader = "X-CSGHub-Agent-Guest-Max-Count"
-	// CSGHubAgentSandboxURLHeader is the signed-in sandbox proxy base for a
+	ModelHubBaseURLHeader            = "X-CSGHub-Base-URL"
+	ModelHubAgentBaseURLHeader       = "X-CSGHub-Agent-Base-URL"
+	ModelHubAgentAuthModeHeader      = "X-CSGHub-Agent-Auth-Mode"
+	ModelHubAgentKindHeader          = "X-CSGHub-Agent-Kind"
+	ModelHubAgentGuestMaxCountHeader = "X-CSGHub-Agent-Guest-Max-Count"
+	// ModelHubAgentSandboxURLHeader is the signed-in sandbox proxy base for a
 	// runtime agent; the UI sends non-chat agent API calls there, under
-	// /api/v1/agents/{CSGHubAgentSandboxAgentNameHeader}/...
-	CSGHubAgentSandboxURLHeader       = "X-CSGHub-Agent-Sandbox-URL"
-	CSGHubAgentSandboxAgentNameHeader = "X-CSGHub-Agent-Sandbox-Agent-Name"
-	CSGHubAgentAuthModeAnonymous      = "anonymous"
-	CSGHubAgentAuthModeUserToken      = "user-token"
+	// /api/v1/agents/{ModelHubAgentSandboxAgentNameHeader}/...
+	ModelHubAgentSandboxURLHeader       = "X-CSGHub-Agent-Sandbox-URL"
+	ModelHubAgentSandboxAgentNameHeader = "X-CSGHub-Agent-Sandbox-Agent-Name"
+	ModelHubAgentAuthModeAnonymous      = "anonymous"
+	ModelHubAgentAuthModeUserToken      = "user-token"
 
-	// CSGHubGuestIDHeader carries a client-generated UUIDv4 for anonymous
+	// ModelHubGuestIDHeader carries a client-generated UUIDv4 for anonymous
 	// logical-agent execution on the shared-sandbox responses path.
-	CSGHubGuestIDHeader = "X-CSG-Guest-ID"
+	ModelHubGuestIDHeader = "X-CSG-Guest-ID"
 
 	// CSGRelay headers are forwarded to the relay service. The gateway
 	// overwrites the user UUID with the authenticated identity.
@@ -196,11 +196,11 @@ type GuestLogicalShareResolution struct {
 	Target  *GuestLogicalShareTarget
 }
 
-// LLM-Wiki trust headers injected by CSGHub when proxying to llmservice.
-const HeaderCSGHubActorID = "X-CSGHub-Actor-ID"
-const HeaderCSGHubActorName = "X-CSGHub-Actor-Name"
-const HeaderCSGHubDecisionID = "X-CSGHub-Decision-ID"
-const HeaderCSGHubPolicyVersion = "X-CSGHub-Policy-Version"
+// LLM-Wiki trust headers injected by ModelHub when proxying to llmservice.
+const HeaderModelHubActorID = "X-CSGHub-Actor-ID"
+const HeaderModelHubActorName = "X-CSGHub-Actor-Name"
+const HeaderModelHubDecisionID = "X-CSGHub-Decision-ID"
+const HeaderModelHubPolicyVersion = "X-CSGHub-Policy-Version"
 
 // AgentKnowledgeBaseIDPattern matches agent knowledge base content IDs used in
 // LLM-Wiki management proxy and MCP proxy paths.

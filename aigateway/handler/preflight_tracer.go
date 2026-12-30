@@ -3,8 +3,8 @@ package handler
 import (
 	"context"
 
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // preflightStarterAdapter implements plan.PreflightStarter by wrapping the

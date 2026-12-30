@@ -64,73 +64,73 @@ var (
 
 func InitMetrics() {
 	HttpPanicsTotal = promauto.NewCounter(prometheus.CounterOpts{
-		Name: "csghub_http_panics_total",
+		Name: "modelhub_http_panics_total",
 		Help: "Total number of HTTP panics",
 	})
 
 	WebhookRequestsTotal = promauto.NewCounter(prometheus.CounterOpts{
-		Name: "csghub_webhook_requests_total",
+		Name: "modelhub_webhook_requests_total",
 		Help: "Total number of webhook requests from runner server",
 	})
 
 	WebhookRequestDuration = promauto.NewHistogramVec(prometheus.HistogramOpts{
-		Name:    "csghub_webhook_request_duration_seconds",
+		Name:    "modelhub_webhook_request_duration_seconds",
 		Help:    "Duration of webhook requests in seconds",
 		Buckets: prometheus.DefBuckets,
 	}, []string{"method", "endpoint", "status"})
 
 	ClusterHeartbeatLastTimestamp = promauto.NewGaugeVec(prometheus.GaugeOpts{
-		Name: "csghub_cluster_heartbeat_last_timestamp_seconds",
+		Name: "modelhub_cluster_heartbeat_last_timestamp_seconds",
 		Help: "Timestamp of the last cluster heartbeat received",
 	}, []string{"cluster_id", "region"})
 
 	// AIGateway upstream health state gauge
 	// Labels: upstream_id, model_name, provider, state
 	AIGatewayUpstreamHealthState = promauto.NewGaugeVec(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_upstream_health_state",
+		Name: "modelhub_aigateway_upstream_health_state",
 		Help: "Health state of aigateway upstreams (0=unhealthy, 1=degraded, 2=healthy)",
 	}, []string{"upstream_id", "model_name", "provider", "state"})
 
 	// AIGateway upstream circuit state gauge
 	// Labels: upstream_id, model_name, provider, circuit_state
 	AIGatewayUpstreamCircuitState = promauto.NewGaugeVec(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_upstream_circuit_state",
+		Name: "modelhub_aigateway_upstream_circuit_state",
 		Help: "Circuit breaker state of aigateway upstreams (0=open, 1=half_open, 2=closed)",
 	}, []string{"upstream_id", "model_name", "provider", "circuit_state"})
 
 	// AIGateway upstream health check latency
 	AIGatewayUpstreamHealthLatency = promauto.NewGaugeVec(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_upstream_health_latency_ms",
+		Name: "modelhub_aigateway_upstream_health_latency_ms",
 		Help: "Last health check latency in milliseconds for aigateway upstreams",
 	}, []string{"upstream_id", "url"})
 
 	AIGatewayHealthCheckProbeActive = promauto.NewGauge(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_health_check_probe_active",
+		Name: "modelhub_aigateway_health_check_probe_active",
 		Help: "Number of active AIGateway upstream health probes",
 	})
 	AIGatewayHealthCheckPersistenceActive = promauto.NewGauge(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_health_check_persistence_active",
+		Name: "modelhub_aigateway_health_check_persistence_active",
 		Help: "Number of active AIGateway health-state persistence operations",
 	})
 	AIGatewayHealthCheckPersistenceQueue = promauto.NewGauge(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_health_check_persistence_queue_depth",
+		Name: "modelhub_aigateway_health_check_persistence_queue_depth",
 		Help: "Number of queued AIGateway health-state persistence operations",
 	})
 	AIGatewayHealthCheckSweepDuration = promauto.NewHistogram(prometheus.HistogramOpts{
-		Name: "csghub_aigateway_health_check_sweep_duration_seconds",
+		Name: "modelhub_aigateway_health_check_sweep_duration_seconds",
 		Help: "Duration of an AIGateway health-check sweep in seconds",
 		// Cover at least one full check interval so over-interval sweeps are
 		// distinguishable from +Inf.
 		Buckets: []float64{1, 5, 15, 30, 60, 120, 300},
 	})
 	AIGatewayHealthCheckSweepsSkipped = promauto.NewCounter(prometheus.CounterOpts{
-		Name: "csghub_aigateway_health_check_sweeps_skipped_total",
+		Name: "modelhub_aigateway_health_check_sweeps_skipped_total",
 		Help: "Number of AIGateway health-check sweeps skipped because another sweep was running",
 	})
 
 	// AIGateway chat upstream attempt count.
 	AIGatewayChatUpstreamAttemptTotal = promauto.NewCounterVec(prometheus.CounterOpts{
-		Name: "csghub_aigateway_chat_upstream_attempt_total",
+		Name: "modelhub_aigateway_chat_upstream_attempt_total",
 		Help: "Total number of AIGateway chat upstream attempts",
 	}, []string{"phase", "provider", "model_name", "status_class", "retryable"})
 
@@ -142,7 +142,7 @@ func InitMetrics() {
 	// error_type is empty for successful requests; for failures it identifies
 	// the error category (e.g. "rate_limit", "timeout", "upstream_error").
 	AIGatewayRequestTotal = promauto.NewCounterVec(prometheus.CounterOpts{
-		Name: "csghub_aigateway_request_total",
+		Name: "modelhub_aigateway_request_total",
 		Help: "Total number of AIGateway requests",
 	}, []string{"request_model", "model", "provider", "status_class", "status_code", "is_stream", "error_type"})
 
@@ -152,7 +152,7 @@ func InitMetrics() {
 	// inference requests land, so histogram_quantile() produces accurate P50/P90
 	// values.  Long-tail buckets (2m–1h) cover slow batch/long-generation requests.
 	AIGatewayRequestDuration = promauto.NewHistogramVec(prometheus.HistogramOpts{
-		Name: "csghub_aigateway_request_duration_ms",
+		Name: "modelhub_aigateway_request_duration_ms",
 		Help: "AIGateway request total latency in milliseconds",
 		Buckets: []float64{
 			50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000, 5000, 10000, 30000, 60000,
@@ -165,7 +165,7 @@ func InitMetrics() {
 	// TTFT is more latency-sensitive than total duration, so extra density is
 	// added in the 600–4000 ms range where streaming first-token typically lands.
 	AIGatewayTTFT = promauto.NewHistogramVec(prometheus.HistogramOpts{
-		Name: "csghub_aigateway_ttft_ms",
+		Name: "modelhub_aigateway_ttft_ms",
 		Help: "AIGateway time to first token in milliseconds (streaming only)",
 		Buckets: []float64{
 			50, 100, 200, 300, 500, 600, 700, 800, 900, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 10000, 30000, 60000,
@@ -177,13 +177,13 @@ func InitMetrics() {
 	// Labels: request_model, model, provider, token_type
 	// (prompt/completion/cached/cache_creation).
 	AIGatewayTokensTotal = promauto.NewCounterVec(prometheus.CounterOpts{
-		Name: "csghub_aigateway_tokens_total",
+		Name: "modelhub_aigateway_tokens_total",
 		Help: "Total AIGateway token consumption",
 	}, []string{"request_model", "model", "provider", "token_type"})
 
 	// AIGateway active requests (dashboard: real-time concurrency).
 	AIGatewayActiveRequests = promauto.NewGauge(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_active_requests",
+		Name: "modelhub_aigateway_active_requests",
 		Help: "Number of active AIGateway requests being processed",
 	})
 
@@ -195,13 +195,13 @@ func InitMetrics() {
 	// unavailable — keep it out of the "accepted" series when monitoring
 	// protection health.
 	AIGatewayAdmissionTotal = promauto.NewCounterVec(prometheus.CounterOpts{
-		Name: "csghub_aigateway_admission_requests_total",
+		Name: "modelhub_aigateway_admission_requests_total",
 		Help: "Total AIGateway capacity admission decisions (accepted/queued/rejected derivable from the decision label; rejection reason from the reason label)",
 	}, []string{"decision", "reason", "model", "provider"})
 
 	// AIGateway admission decision latency (single Redis round trip).
 	AIGatewayAdmissionDecisionLatency = promauto.NewHistogramVec(prometheus.HistogramOpts{
-		Name:    "csghub_aigateway_admission_decision_latency_ms",
+		Name:    "modelhub_aigateway_admission_decision_latency_ms",
 		Help:    "AIGateway capacity admission decision latency in milliseconds",
 		Buckets: []float64{0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000},
 	}, []string{"model"})
@@ -209,7 +209,7 @@ func InitMetrics() {
 	// AIGateway admission Redis operation failures (per operation:
 	// check/finalize/renew). These degrade to fail-open behavior.
 	AIGatewayAdmissionRedisErrors = promauto.NewCounterVec(prometheus.CounterOpts{
-		Name: "csghub_aigateway_admission_redis_errors_total",
+		Name: "modelhub_aigateway_admission_redis_errors_total",
 		Help: "Total AIGateway capacity admission Redis operation errors",
 	}, []string{"operation"})
 
@@ -218,14 +218,14 @@ func InitMetrics() {
 	// Values are the Redis-side counters as of the last observation; the
 	// selected upstream of an admitted request reports post-acquire values.
 	AIGatewayUpstreamCapacityCurrent = promauto.NewGaugeVec(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_upstream_capacity_current",
+		Name: "modelhub_aigateway_upstream_capacity_current",
 		Help: "Current upstream capacity usage observed by admission (observational, refreshed at check/observation time)",
 	}, []string{"model", "upstream_id", "dimension"})
 
 	// AIGateway upstream capacity blocked events per dimension — a nonzero
 	// rate means the upstream saturates that dimension.
 	AIGatewayUpstreamCapacityBlockedTotal = promauto.NewCounterVec(prometheus.CounterOpts{
-		Name: "csghub_aigateway_upstream_capacity_blocked_total",
+		Name: "modelhub_aigateway_upstream_capacity_blocked_total",
 		Help: "Total admission checks where an upstream was blocked on a capacity dimension",
 	}, []string{"model", "upstream_id", "dimension"})
 
@@ -234,7 +234,7 @@ func InitMetrics() {
 	// Labels: request_model (model ID the client asked for), model (resolved
 	// model), provider, upstream_id.
 	AIGatewayAdmissionQueueDepth = promauto.NewGaugeVec(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_admission_queue_depth",
+		Name: "modelhub_aigateway_admission_queue_depth",
 		Help: "Current number of valid tickets waiting in an upstream's admission reservation queue (observational)",
 	}, []string{"request_model", "model", "provider", "upstream_id"})
 
@@ -243,7 +243,7 @@ func InitMetrics() {
 	// HTTP 408), disconnected (client gone), reroute (upstream unavailable).
 	// Labels: request_model, model, provider, outcome.
 	AIGatewayAdmissionQueueWait = promauto.NewHistogramVec(prometheus.HistogramOpts{
-		Name: "csghub_aigateway_admission_queue_wait_ms",
+		Name: "modelhub_aigateway_admission_queue_wait_ms",
 		Help: "Time a request spent waiting in the admission reservation queue, by outcome",
 		Buckets: []float64{
 			10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 20000, 30000, 60000, 120000, 300000,
@@ -254,7 +254,7 @@ func InitMetrics() {
 	// enqueued / promoted / queue_full / queue_timeout / queue_disconnect /
 	// queue_reroute / claim_lost / cancel.
 	AIGatewayAdmissionQueueEvents = promauto.NewCounterVec(prometheus.CounterOpts{
-		Name: "csghub_aigateway_admission_queue_events_total",
+		Name: "modelhub_aigateway_admission_queue_events_total",
 		Help: "Total admission reservation queue lifecycle events",
 	}, []string{"model", "event"})
 }

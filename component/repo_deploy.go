@@ -17,15 +17,15 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-version"
-	"opencsg.com/csghub-server/builder/deploy"
-	deployStatus "opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/loki"
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	deployStatus "github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // get runtime framework list with type
@@ -375,7 +375,7 @@ func (c *repoComponentImpl) AllowAccessByRepoID(ctx context.Context, repoID int6
 }
 
 // check access endpoint for rproxy. Public endpoints require an authenticated
-// user (any valid user access token per issue csghub-portal#3416). Private
+// user (any valid user access token per issue modelhub-portal#3416). Private
 // endpoints require the owner, an organization member, or a caller identified
 // by an organization token for the owner namespace.
 func (c *repoComponentImpl) AllowAccessEndpoint(ctx context.Context, currentUser string, deploy *database.Deploy) (bool, error) {
@@ -435,7 +435,7 @@ func (c *repoComponentImpl) AllowAccessDeploy(ctx context.Context, req types.Dep
 
 // CheckDeployPermissionForUser verifies read access on a deploy and returns
 // the acting user together with the deploy. Dedicated instances follow the
-// issue csghub-portal#3416 rules: the owner and organization members with read
+// issue modelhub-portal#3416 rules: the owner and organization members with read
 // permission may view an instance; system administrators and unrelated users
 // have no implicit access. Legacy deploys without owner_namespace keep the
 // creator/admin/same-org fallback.
@@ -584,10 +584,10 @@ func (c *repoComponentImpl) DeleteDeploy(ctx context.Context, delReq types.Deplo
 	publishDeployUpstreamSyncEvent(ctx, bldmq.DeployUpstreamSyncDeleteSubject, delReq.DeployID)
 
 	if delReq.DeployType == types.ServerlessType {
-		llmID := fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeServerless, repoPath)
+		llmID := fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeServerless, repoPath)
 		// Off-line the corresponding price info
 		pDelReq := types.AcctPriceOffLineReq{
-			SkuType:    types.SKUCSGHub,
+			SkuType:    types.SKUModelHub,
 			ResourceID: llmID,
 		}
 		_, err = c.accountingComponent.OffLinePrice(ctx, pDelReq)
@@ -710,7 +710,7 @@ func (c *repoComponentImpl) attachUpstreamLLMConfigID(ctx context.Context, deplo
 		return
 	}
 	llmConfigID, err := c.upstreamStore.GetLLMConfigIDBySourceID(
-		ctx, types.UpstreamSourceCSGHubDeploy, resDeploy.DeployID)
+		ctx, types.UpstreamSourceModelHubDeploy, resDeploy.DeployID)
 	if err != nil {
 		slog.WarnContext(ctx, "failed to resolve llm_config for deploy",
 			slog.Any("deployId", resDeploy.DeployID), slog.Any("error", err))

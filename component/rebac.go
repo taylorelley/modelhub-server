@@ -5,9 +5,9 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 // ensureNamespaceRelationship reconciles the direct owner of a user or organization namespace.

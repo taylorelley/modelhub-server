@@ -3,15 +3,15 @@ package component
 import (
 	"context"
 	"fmt"
+	"github.com/taylorelley/modelhub-server/builder/moderationpolicy"
 	"log/slog"
-	"opencsg.com/csghub-server/builder/moderationpolicy"
 	"slices"
 
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component/tagparser"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component/tagparser"
 )
 
 type TagComponent interface {

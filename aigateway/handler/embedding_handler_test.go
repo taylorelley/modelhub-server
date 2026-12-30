@@ -13,12 +13,12 @@ import (
 	"github.com/openai/openai-go/v3"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcomp "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/component"
-	mocktoken "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	commontypes "opencsg.com/csghub-server/common/types"
+	mockcomp "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/component"
+	mocktoken "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestEmbeddingPipelineExecute_ProxiesEndpointPathToUpstream pins how the

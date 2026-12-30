@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/errorx"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
 )
 
 type accountUserStoreImpl struct {

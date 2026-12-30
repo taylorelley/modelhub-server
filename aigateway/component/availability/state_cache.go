@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
 )
 
 const (

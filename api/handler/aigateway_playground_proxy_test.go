@@ -12,11 +12,11 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockrpc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mockrpc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type playgroundProbe struct {

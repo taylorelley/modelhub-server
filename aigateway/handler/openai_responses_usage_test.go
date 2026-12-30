@@ -10,13 +10,13 @@ import (
 	"testing"
 	"testing/synctest"
 
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestNewResponsesTokenCounterWithNilModel(t *testing.T) {

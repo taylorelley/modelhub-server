@@ -162,7 +162,7 @@ func ParseAuthHeaders(raw string) (map[string]string, error) {
 	return nil, fmt.Errorf("auth header is neither a JSON header map nor a Bearer token")
 }
 
-// InternalHost returns the virtual-host override for CSGHub-hosted deploy
+// InternalHost returns the virtual-host override for ModelHub-hosted deploy
 // upstreams, or "" when the metadata carries none.
 func (uc UpstreamConfig) InternalHost() string {
 	if uc.Metadata != nil && uc.Metadata.InternalModelInfo != nil {

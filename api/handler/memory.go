@@ -7,11 +7,11 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	common "opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	common "github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 type MemoryHandler struct {

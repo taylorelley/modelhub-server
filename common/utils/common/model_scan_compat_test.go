@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestGetModelInfo_LegacyFallback(t *testing.T) {

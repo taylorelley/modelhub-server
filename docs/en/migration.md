@@ -12,9 +12,9 @@ Before using ModelHub Server locally, it is necessary to manually create the dat
 
 | Variable | Meaning | Default Value |
 | --- | --- | --- |
-| STARHUB_DATABASE_DRIVER | Database driver, e.g., pg | pg |
-| STARHUB_DATABASE_DSN | Database connection DSN | none; e.g. `postgresql://modelhub:<password>@localhost:5432/modelhub_server?sslmode=disable` |
-| STARHUB_SERVER_TIMEZONE | Application-wide timezone (used for formatting Loki log timestamps) | UTC |
+| MODELHUB_DATABASE_DRIVER | Database driver, e.g., pg | pg |
+| MODELHUB_DATABASE_DSN | Database connection DSN | none; e.g. `postgresql://modelhub:<password>@localhost:5432/modelhub_server?sslmode=disable` |
+| MODELHUB_SERVER_TIMEZONE | Application-wide timezone (used for formatting Loki log timestamps) | UTC |
 
 ## Initializing Database Migrations
 
@@ -22,10 +22,10 @@ After creating the database, execute the command to manually initialize migratio
 
 ```bash
 # Compile the project
-go build -o bin/starhub ./cmd/csghub-server
+go build -o bin/modelhub-server ./cmd/modelhub-server
 
 # Initialize migrations
-./bin/starhub migration init
+./bin/modelhub-server migration init
 ```
 
 By specifying the migration initialization command, two tables (`bun_migrations` and `bun_migration_locks`) will be created in the database to manage migration versions.
@@ -35,7 +35,7 @@ By specifying the migration initialization command, two tables (`bun_migrations`
 After initializing database migrations, it's necessary to execute them to initialize the database.
 
 ```bash
-./bin/starhub migration migrate
+./bin/modelhub-server migration migrate
 ```
 
 ## Creating Database Migrations
@@ -44,13 +44,13 @@ During the contribution process to ModelHub Server, there might be a need to add
 
 ```bash
 # Create a .sql format migration file
-./bin/starhub migration create_sql <migration_name>
+./bin/modelhub-server migration create_sql <migration_name>
 
 # Create a .go format migration file
-./bin/starhub migration create_go <migration_name>
+./bin/modelhub-server migration create_go <migration_name>
 ```
 
-For example, to create a migration file named `create_users` for creating a `users` table, you can execute `./bin/starhub migration create_go create_users`. This command will create a migration file in the `builder/store/database/migrations` directory with a format like `20240103065315_create_users.go`.
+For example, to create a migration file named `create_users` for creating a `users` table, you can execute `./bin/modelhub-server migration create_go create_users`. This command will create a migration file in the `builder/store/database/migrations` directory with a format like `20240103065315_create_users.go`.
 
 Then, you can add the following content to this file:
 
@@ -78,9 +78,9 @@ type User struct {
 }
 ```
 
-After that, execute `./bin/starhub migration migrate`, and the users table will be created with four columns: `id`, `username`, `created_at`, and `updated_at`.
+After that, execute `./bin/modelhub-server migration migrate`, and the users table will be created with four columns: `id`, `username`, `created_at`, and `updated_at`.
 
-At this point, you may need to add a unique index to the `username` field. You can create a `.sql` format migration file for this task. Use the command `./bin/starhub migration create_sql add_index_for_users` to create a migration file named `add_index_for_users`. This command will generate two files, one named `20240104063114_add_index_for_users.up.sql` and the other named `20240104063114_add_index_for_users.down.sql`. The difference lies in the presence of the `up` and `down` keywords before `.sql`. The file with `up` contains SQL statements executed during migration (`./bin/starhub migration migrate`), and the file with `down` contains statements executed during rollback (`./bin/starhub migration rollback`). Add the following content to `20240104063114_add_index_for_users.up.sql`:
+At this point, you may need to add a unique index to the `username` field. You can create a `.sql` format migration file for this task. Use the command `./bin/modelhub-server migration create_sql add_index_for_users` to create a migration file named `add_index_for_users`. This command will generate two files, one named `20240104063114_add_index_for_users.up.sql` and the other named `20240104063114_add_index_for_users.down.sql`. The difference lies in the presence of the `up` and `down` keywords before `.sql`. The file with `up` contains SQL statements executed during migration (`./bin/modelhub-server migration migrate`), and the file with `down` contains statements executed during rollback (`./bin/modelhub-server migration rollback`). Add the following content to `20240104063114_add_index_for_users.up.sql`:
 
 ```sql
 CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username ON users(username);
@@ -92,7 +92,7 @@ In `20240104063114_add_index_for_users.down.sql`, add the following content:
 DROP INDEX IF EXISTS idx_users_username;
 ```
 
-This way, executing `./bin/starhub migration migrate` will create an index named `idx_users_username`, and executing `./bin/starhub migration rollback` will remove the index named `idx_users_username`.
+This way, executing `./bin/modelhub-server migration migrate` will create an index named `idx_users_username`, and executing `./bin/modelhub-server migration rollback` will remove the index named `idx_users_username`.
 
 *Note: If you need to write multiple SQL statements in a .sql file, use -bun:split to separate them. For example:*
 

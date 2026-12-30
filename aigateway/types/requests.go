@@ -6,7 +6,7 @@ import (
 
 	"github.com/openai/openai-go/v3"
 
-	commonweights "opencsg.com/csghub-server/common/types"
+	commonweights "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // ChatCompletionRequest represents a chat completion request

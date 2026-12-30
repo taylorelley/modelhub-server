@@ -2,7 +2,7 @@
 
 package component
 
-import "opencsg.com/csghub-server/common/types"
+import "github.com/taylorelley/modelhub-server/common/types"
 
 func indexMultiSource(hfPath, msPath, csgPath string) types.MultiSource {
 	return types.MultiSource{

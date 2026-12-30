@@ -5,10 +5,10 @@ import (
 	"log/slog"
 	"time"
 
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	utils "opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	utils "github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 const PRINT_STRING_LEN = 1000

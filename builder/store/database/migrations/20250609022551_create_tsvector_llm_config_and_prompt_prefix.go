@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/common/config"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/config"
 )
 
 func init() {

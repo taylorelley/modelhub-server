@@ -5,7 +5,7 @@ package callback
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func (c *gitCallbackComponentImpl) updateDescriptionFromReadme(ctx context.Context, repoType, namespace, repoName, ref string) error {

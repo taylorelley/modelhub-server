@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func upstreamByURL(url string) commontypes.UpstreamConfig {

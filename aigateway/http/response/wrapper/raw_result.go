@@ -1,6 +1,6 @@
 package wrapper
 
-import "opencsg.com/csghub-server/aigateway/types"
+import "github.com/taylorelley/modelhub-server/aigateway/types"
 
 // visionMaxRawResultBytes bounds the upstream body accepted for a vision
 // response that carries raw_result. The check applies only when the client asked

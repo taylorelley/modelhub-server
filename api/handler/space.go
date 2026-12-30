@@ -11,12 +11,12 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 func NewSpaceHandler(config *config.Config) (*SpaceHandler, error) {
@@ -61,7 +61,7 @@ type SpaceHandler struct {
 // @Param        license_tag query string false "filter by license tag"
 // @Param        language_tag query string false "filter by language tag"
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        sdk query string false "filter by space sdk"
 // @Param        status query string false "filter by space status" Enums(Building, BuildingFailed, Deploying, DeployFailed, Running, RuntimeError, Stopped, Sleeping, NoAppFile, NoNGINXConf)
 // @Param        per query int false "per" default(20)

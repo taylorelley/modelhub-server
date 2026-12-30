@@ -13,10 +13,10 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/aigateway/types"
-	prom "opencsg.com/csghub-server/builder/prometheus"
-	"opencsg.com/csghub-server/builder/store/database"
+	mockcache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	prom "github.com/taylorelley/modelhub-server/builder/prometheus"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 type fakeCircuitStore struct {
@@ -740,7 +740,7 @@ func TestCircuitBreaker_PersistCircuitState_MetricReporting(t *testing.T) {
 	// Create a fresh registry so we don't pollute the global default registry.
 	reg := prometheus.NewRegistry()
 	metric := prometheus.NewGaugeVec(prometheus.GaugeOpts{
-		Name: "csghub_aigateway_upstream_circuit_state",
+		Name: "modelhub_aigateway_upstream_circuit_state",
 		Help: "Circuit breaker state of aigateway upstreams (0=open, 1=half_open, 2=closed)",
 	}, []string{"upstream_id", "model_name", "provider", "circuit_state"})
 	reg.MustRegister(metric)
@@ -806,7 +806,7 @@ func assertCircuitMetricValue(t *testing.T, reg *prometheus.Registry, upstreamID
 	require.Len(t, families, 1, "expect exactly one metric family")
 
 	family := families[0]
-	require.Equal(t, "csghub_aigateway_upstream_circuit_state", family.GetName())
+	require.Equal(t, "modelhub_aigateway_upstream_circuit_state", family.GetName())
 	require.Len(t, family.GetMetric(), 1, "expect exactly one metric")
 
 	m := family.GetMetric()[0]

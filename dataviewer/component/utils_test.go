@@ -8,17 +8,17 @@ import (
 	"context"
 
 	"github.com/stretchr/testify/mock"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/accounting"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/importer"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/parquet"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rsa"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/mirror/cache"
-	"opencsg.com/csghub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/accounting"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/importer"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/parquet"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rsa"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/mirror/cache"
+	"github.com/taylorelley/modelhub-server/common/tests"
 )
 
 func initializeTestDatasetViewerComponent(ctx context.Context, t interface {

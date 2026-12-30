@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // ValidateKey rejects unconfigured or short commit session keys.

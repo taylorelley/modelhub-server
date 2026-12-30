@@ -4,8 +4,8 @@ package router
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // createAdminRoutes has no sensitive word administration endpoints in this edition.

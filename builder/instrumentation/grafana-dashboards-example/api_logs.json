@@ -148,7 +148,7 @@
             "uid": "${DS_LOKI}"
           },
           "editorMode": "code",
-          "expr": "sum by () (count_over_time({service_name=\"csghub-api\"} | status>=200 | status<400 [5m]))",
+          "expr": "sum by () (count_over_time({service_name=\"modelhub-api\"} | status>=200 | status<400 [5m]))",
           "legendFormat": "2xx, 3xx",
           "queryType": "range",
           "refId": "200-300"
@@ -159,7 +159,7 @@
             "uid": "${DS_LOKI}"
           },
           "editorMode": "code",
-          "expr": "sum by () (count_over_time({service_name=\"csghub-api\"} | status>=400 [5m]))",
+          "expr": "sum by () (count_over_time({service_name=\"modelhub-api\"} | status>=400 [5m]))",
           "hide": false,
           "legendFormat": "4xx",
           "queryType": "range",
@@ -171,7 +171,7 @@
             "uid": "${DS_LOKI}"
           },
           "editorMode": "code",
-          "expr": "sum by () (count_over_time({service_name=\"csghub-api\"} | status>=500 [5m]))",
+          "expr": "sum by () (count_over_time({service_name=\"modelhub-api\"} | status>=500 [5m]))",
           "hide": false,
           "legendFormat": "5xx",
           "queryType": "range",
@@ -207,7 +207,7 @@
       "targets": [
         {
           "editorMode": "builder",
-          "expr": "{service_name=\"csghub-api\"} | line_format `{{.detected_level}} {{ if eq \"http request\" __line__ }} {{.method}} {{.status}} {{.url}} {{else}} {{__line__}} {{end}}`",
+          "expr": "{service_name=\"modelhub-api\"} | line_format `{{.detected_level}} {{ if eq \"http request\" __line__ }} {{.method}} {{.status}} {{.url}} {{else}} {{__line__}} {{end}}`",
           "queryType": "range",
           "refId": "A",
           "datasource": {

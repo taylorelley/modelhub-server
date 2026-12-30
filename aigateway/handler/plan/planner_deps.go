@@ -5,8 +5,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // ModelResolver resolves a model ID to a concrete upstream target.

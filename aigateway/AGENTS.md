@@ -4,9 +4,9 @@
 
 ## 1. One-Sentence Summary
 
-**AIGateway is an OpenAI-compatible (and Anthropic Messages) AI inference gateway**: it exposes a unified `/v1/*` API externally and internally handles "model resolution → protocol routing → reverse proxy to upstream inference services → usage/billing/LLM log/trace collection and accounting." It is the entry point for external clients calling AI models on the CSGHub platform.
+**AIGateway is an OpenAI-compatible (and Anthropic Messages) AI inference gateway**: it exposes a unified `/v1/*` API externally and internally handles "model resolution → protocol routing → reverse proxy to upstream inference services → usage/billing/LLM log/trace collection and accounting." It is the entry point for external clients calling AI models on the ModelHub platform.
 
-Service directory: `aigateway/`; entry point: `cmd/csghub-server/cmd/aigateway/launch.go` (start with `go run -tags=saas cmd/csghub-server/main.go aigateway launch --config=common/config/local.toml`).
+Service directory: `aigateway/`; entry point: `cmd/modelhub-server/cmd/aigateway/launch.go` (start with `go run -tags=saas cmd/modelhub-server/main.go aigateway launch --config=common/config/local.toml`).
 
 ---
 
@@ -98,7 +98,7 @@ The bridge between them: `handler/anthropic_handler.go`'s `AnthropicHandlerImpl`
 | **Responses** | `responses_to_chat` | Native | — |
 | **Messages** | `messages_to_chat` | `messages_to_responses` | Native |
 
-- `ResolveRouting()` logic: first `DetectUpstreamProtocol()` (priority: explicit metadata declaration → URL path inference → CSGHub-managed default Chat → fallback Chat), then look up the matrix.
+- `ResolveRouting()` logic: first `DetectUpstreamProtocol()` (priority: explicit metadata declaration → URL path inference → ModelHub-managed default Chat → fallback Chat), then look up the matrix.
 - Three result states: `ModeNative` (protocols match, pass through directly), `ModeAdapter` (select adapter for conversion), `ModeDisabled` (no adapter available, reject with error rather than silently dropping parameters).
 - `AdapterKind` constants (`protocol/adapt.go`): `AdapterMessagesToChat`, `AdapterMessagesToResponses`, `AdapterResponsesToChat`. Unimplemented adapters are commented out as placeholders.
 - Anthropic adapter implementations: `handler/anthropic/to_chat_adapter.go` (Messages→Chat), `handler/anthropic/to_responses_adapter.go` (Messages→Responses), `handler/anthropic/native.go` (Messages native passthrough).
@@ -224,7 +224,7 @@ go build ./aigateway/...
 go test ./aigateway/handler/anthropic/... ./aigateway/types/...
 
 # Start the service
-go run -tags=saas cmd/csghub-server/main.go aigateway launch --config=common/config/local.toml
+go run -tags=saas cmd/modelhub-server/main.go aigateway launch --config=common/config/local.toml
 ```
 ---
 

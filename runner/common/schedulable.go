@@ -3,8 +3,8 @@ package common
 import (
 	"errors"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	corev1 "k8s.io/api/core/v1"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // ErrNoSchedulableNode is returned when the API server supplied a non-empty

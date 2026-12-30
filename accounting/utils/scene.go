@@ -1,6 +1,6 @@
 package utils
 
-import "opencsg.com/csghub-server/common/types"
+import "github.com/taylorelley/modelhub-server/common/types"
 
 func IsUseVoucher(scene types.SceneType) bool {
 	switch scene {
@@ -75,19 +75,19 @@ func GetSkuUnitTypeByScene(scene types.SceneType) types.SkuUnitType {
 func GetSKUTypeByScene(scene types.SceneType) types.SKUType {
 	switch scene {
 	case types.SceneModelInference:
-		return types.SKUCSGHub
+		return types.SKUModelHub
 	case types.SceneSpace:
-		return types.SKUCSGHub
+		return types.SKUModelHub
 	case types.SceneModelFinetune:
-		return types.SKUCSGHub
+		return types.SKUModelHub
 	case types.SceneMultiSync:
-		return types.SKUCSGHub
+		return types.SKUModelHub
 	case types.SceneEvaluation:
-		return types.SKUCSGHub
+		return types.SKUModelHub
 	case types.SceneModelServerless:
-		return types.SKUCSGHub
+		return types.SKUModelHub
 	case types.SceneMultiModalServerless:
-		return types.SKUCSGHub
+		return types.SKUModelHub
 	case types.SceneStarship:
 		return types.SKUStarship
 	case types.SceneGuiAgent:

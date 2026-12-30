@@ -9,17 +9,17 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	deploycommon "opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/proxy"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	commonlog "opencsg.com/csghub-server/common/log"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	deploycommon "github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commonlog "github.com/taylorelley/modelhub-server/common/log"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 var ErrUnauthorized = errors.New("user not found in session, please access with jwt token first")
@@ -129,13 +129,13 @@ func (r *RProxyHandler) Proxy(ctx *gin.Context) {
 }
 
 func stripAgentProxyContextHeaders(header http.Header) {
-	header.Del(types.CSGHubBaseURLHeader)
-	header.Del(types.CSGHubAgentBaseURLHeader)
-	header.Del(types.CSGHubAgentAuthModeHeader)
-	header.Del(types.CSGHubAgentKindHeader)
-	header.Del(types.CSGHubAgentGuestMaxCountHeader)
-	header.Del(types.CSGHubAgentSandboxURLHeader)
-	header.Del(types.CSGHubAgentSandboxAgentNameHeader)
+	header.Del(types.ModelHubBaseURLHeader)
+	header.Del(types.ModelHubAgentBaseURLHeader)
+	header.Del(types.ModelHubAgentAuthModeHeader)
+	header.Del(types.ModelHubAgentKindHeader)
+	header.Del(types.ModelHubAgentGuestMaxCountHeader)
+	header.Del(types.ModelHubAgentSandboxURLHeader)
+	header.Del(types.ModelHubAgentSandboxAgentNameHeader)
 	header.Del(types.CSGBotHeaderAgentName)
 }
 

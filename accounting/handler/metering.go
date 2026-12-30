@@ -5,11 +5,11 @@ import (
 	"log/slog"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/accounting/component"
-	"opencsg.com/csghub-server/accounting/utils"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/accounting/component"
+	"github.com/taylorelley/modelhub-server/accounting/utils"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 func NewMeteringHandler() (*MeteringHandler, error) {

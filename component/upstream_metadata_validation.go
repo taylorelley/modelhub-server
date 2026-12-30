@@ -3,7 +3,7 @@ package component
 import (
 	"fmt"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func validateUpstreamMetadata(metadata *types.UpstreamMetadata) error {

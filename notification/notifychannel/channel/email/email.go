@@ -6,16 +6,16 @@ import (
 	"fmt"
 	"log/slog"
 
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	notifychannel "github.com/taylorelley/modelhub-server/notification/notifychannel"
+	emailclient "github.com/taylorelley/modelhub-server/notification/notifychannel/channel/email/client"
+	emailworkflow "github.com/taylorelley/modelhub-server/notification/notifychannel/channel/email/workflow"
+	"github.com/taylorelley/modelhub-server/notification/utils"
 	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 	sdktemporal "go.temporal.io/sdk/temporal"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	notifychannel "opencsg.com/csghub-server/notification/notifychannel"
-	emailclient "opencsg.com/csghub-server/notification/notifychannel/channel/email/client"
-	emailworkflow "opencsg.com/csghub-server/notification/notifychannel/channel/email/workflow"
-	"opencsg.com/csghub-server/notification/utils"
 )
 
 type EmailChannel struct {

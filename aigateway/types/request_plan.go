@@ -3,7 +3,7 @@ package types
 import (
 	"net/http"
 
-	commonType "opencsg.com/csghub-server/common/types"
+	commonType "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // RequestMetadata describes "what this request is" via lightweight parsing.

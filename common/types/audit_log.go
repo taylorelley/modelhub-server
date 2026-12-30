@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"opencsg.com/csghub-server/common/types/enum"
+	"github.com/taylorelley/modelhub-server/common/types/enum"
 )
 
 type QueryAuditLogReq struct {

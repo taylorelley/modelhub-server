@@ -11,11 +11,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	dcommon "opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	dcommon "github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestRepoComponent_UpdateRepo_VisibilityWithWrite verifies CE visibility authorization.

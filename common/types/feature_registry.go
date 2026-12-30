@@ -29,7 +29,7 @@ const featureDefaultLanguage = "en-US"
 // FeatureDefinition identifies one license feature flag or numeric limit.
 //
 // All definitions live in feature_catalog.go; business code references those
-// variables instead of raw keys. CSGHub keys are "<namespace>.<category>.<name>"; a
+// variables instead of raw keys. ModelHub keys are "<namespace>.<category>.<name>"; a
 // product that owns a key segment (CSGLite, "lite") uses
 // "<namespace>.<segment>.<name>". The namespace is "feature" for boolean
 // flags and "quota" for integer limits.

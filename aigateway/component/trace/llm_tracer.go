@@ -3,7 +3,7 @@ package trace
 import (
 	"context"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 type LLMTracer interface {

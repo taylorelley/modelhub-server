@@ -1,10 +1,10 @@
 package checker
 
 import (
-	"opencsg.com/csghub-server/builder/sensitive"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/sensitive"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 var contentChecker ss_type.SensitiveChecker

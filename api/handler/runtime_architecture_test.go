@@ -5,14 +5,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
+	workflow_mock "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/temporal"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/api/workflow"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"go.temporal.io/sdk/client"
 	temporal_mock "go.temporal.io/sdk/mocks"
-	workflow_mock "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/temporal"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/api/workflow"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type RuntimeArchitectureTester struct {

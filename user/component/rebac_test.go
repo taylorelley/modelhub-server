@@ -14,12 +14,12 @@ import (
 	"github.com/riverqueue/river/rivertype"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockrebac "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rebac"
-	mockdatabase "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/workhub"
-	"opencsg.com/csghub-server/common/types"
+	mockrebac "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rebac"
+	mockdatabase "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/workhub"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestEnsureNamespaceRelationshipWritesUserOwner verifies personal namespaces receive an owner tuple.

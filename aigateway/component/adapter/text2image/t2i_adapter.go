@@ -3,7 +3,7 @@ package text2image
 import (
 	"context"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 type T2IAdapter interface {

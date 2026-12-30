@@ -16,12 +16,12 @@ import (
 
 	"github.com/avast/retry-go/v4"
 	slogmulti "github.com/samber/slog-multi"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commonlog "github.com/taylorelley/modelhub-server/common/log"
+	"github.com/taylorelley/modelhub-server/common/utils/trace"
 	"go.opentelemetry.io/contrib/bridges/otelslog"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	commonlog "opencsg.com/csghub-server/common/log"
-	"opencsg.com/csghub-server/common/utils/trace"
 )
 
 type HttpDoer interface {
@@ -68,7 +68,7 @@ func NewHttpClient(endpoint string, opts ...RequestOption) *HttpClient {
 		}),
 	}
 	if cfg.Instrumentation.OTLPEndpoint != "" && cfg.Instrumentation.OTLPLogging {
-		handlers = append(handlers, otelslog.NewHandler("csghub-server"))
+		handlers = append(handlers, otelslog.NewHandler("modelhub-server"))
 	}
 	defaultClient.logger = slog.New(commonlog.NewRedactingHandler(slogmulti.Fanout(handlers...)))
 

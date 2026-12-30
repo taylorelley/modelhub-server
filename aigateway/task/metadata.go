@@ -1,8 +1,8 @@
 package task
 
 import (
-	"opencsg.com/csghub-server/builder/store/database"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func generationToTarget(generation database.AIGeneration) commontypes.AIGatewayAsyncGenerationTarget {

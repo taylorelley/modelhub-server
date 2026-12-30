@@ -4,7 +4,7 @@ package imagerunner
 
 import (
 	"context"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func (h *RemoteRunner) LabelNode(ctx context.Context, req *types.NodeLabel) error {

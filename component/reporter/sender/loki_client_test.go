@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"opencsg.com/csghub-server/builder/loki"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 
-	mock_loki "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/loki"
+	mock_loki "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/loki"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
@@ -175,9 +175,9 @@ func Test_lokiClient_logEntryToMap(t *testing.T) {
 					ServiceName:   "service-abc",
 					ContainerName: "container-abc",
 					Labels: map[string]string{
-						"csghub_label": "value1",
-						"other_label":  "value2",
-						"csghub_empty": "",
+						"csghub_label":   "value1",
+						"other_label":    "value2",
+						"modelhub_empty": "",
 					},
 				},
 			},

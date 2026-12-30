@@ -20,10 +20,5 @@
     "CSGCLAW_ROLE": "server",
     "CSGCLAW_PVC_MOUNT_PATH": "/home/picoclaw/.csgclaw",
     "SKILLS_POLL_INTERVAL": "600"
-  },
-  "custom_ui": {
-    "url": "https://opencsg-public-resource.oss-cn-beijing.aliyuncs.com/agentichub/agent-ui-framework/v1.0.6/bundle.tar.gz",
-    "sha256": "5e88fed8c367927d3d408d57d98488b2a7cd528898b75daacc0f3c5ef4d6e94e",
-    "sdk": "gradio"
   }
 }

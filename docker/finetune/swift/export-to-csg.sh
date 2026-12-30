@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Export fine-tuned model to CSGHUB using API
+# Export fine-tuned model to ModelHub using API
 # This script should be run after fine-tuning completes
 
 set -e
 
-echo "Starting export to CSGHUB using API..."
+echo "Starting export to ModelHub using API..."
 
 if [ -z "$HF_TOKEN" ]; then
     echo "Error: HF_TOKEN environment variable is required"
@@ -53,7 +53,7 @@ else
 fi
 
 # Export the model using swift export command with API endpoint
-echo "Exporting model to CSGHUB ..."
+echo "Exporting model to ModelHub ..."
 swift export \
     --model "${MODEL_PATH:-$MODEL_ID}" \
     --adapters "$EXPORT_DIR" \

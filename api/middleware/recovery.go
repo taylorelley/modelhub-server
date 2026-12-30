@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	bld "opencsg.com/csghub-server/builder/prometheus"
-	commonlog "opencsg.com/csghub-server/common/log"
-	"opencsg.com/csghub-server/common/utils/trace"
+	bld "github.com/taylorelley/modelhub-server/builder/prometheus"
+	commonlog "github.com/taylorelley/modelhub-server/common/log"
+	"github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 // Recovery returns a middleware that recovers from any panics and writes a 500 if there was one.

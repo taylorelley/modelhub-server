@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 // timeLayoutWithOffset carries an explicit offset so timestamptz comparisons

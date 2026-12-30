@@ -20,15 +20,15 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockapicomp "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/user/component"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	usercomponent "opencsg.com/csghub-server/user/component"
+	mockapicomp "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/user/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	usercomponent "github.com/taylorelley/modelhub-server/user/component"
 )
 
 // TestUserHandler_RejectsLastOrganizationAdmin verifies deletion and account closure return lastOrgAdmin.
@@ -389,7 +389,7 @@ func TestUserHandler_Casdoor(t *testing.T) {
 	slog.SetDefault(slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug})))
 	t.Cleanup(func() {
 		slog.SetDefault(originalLogger)
-		for _, secret := range []string{"signed_token", "starship_token", "csghub_token"} {
+		for _, secret := range []string{"signed_token", "starship_token", "modelhub_token"} {
 			assert.NotContains(t, logs.String(), secret)
 		}
 		assert.Contains(t, logs.String(), "generate login redirect url")
@@ -404,9 +404,9 @@ func TestUserHandler_Casdoor(t *testing.T) {
 
 	cfg := &config.Config{
 		APIServer: struct {
-			Port         int    `env:"STARHUB_SERVER_SERVER_PORT" default:"8080"`
-			PublicDomain string `env:"STARHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
-			SSHDomain    string `env:"STARHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
+			Port         int    `env:"MODELHUB_SERVER_SERVER_PORT" default:"8080"`
+			PublicDomain string `env:"MODELHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
+			SSHDomain    string `env:"MODELHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
 		}{
 			PublicDomain: "http://localhost:8080",
 		},
@@ -523,7 +523,7 @@ func TestUserHandler_Casdoor(t *testing.T) {
 		mockUserComp := component.NewMockUserComponent(t)
 		mockUserComp.On("Signin", mock.Anything, "123", LITE).Return(&types.JWTClaims{CurrentUser: "testuser"}, "signed_token", nil)
 		mockAccessTokenComp := new(component.MockAccessTokenComponent)
-		mockAccessTokenComp.On("GetOrCreateFirstAvaiToken", mock.Anything, "testuser", string(types.AccessTokenAppCSGHub), "csglite").Return("csghub_token", nil)
+		mockAccessTokenComp.On("GetOrCreateFirstAvaiToken", mock.Anything, "testuser", string(types.AccessTokenAppModelHub), "csglite").Return("modelhub_token", nil)
 
 		h := &UserHandler{
 			c:                              mockUserComp,
@@ -539,7 +539,7 @@ func TestUserHandler_Casdoor(t *testing.T) {
 		h.Casdoor(c)
 
 		assert.Equal(t, http.StatusFound, w.Code)
-		expectedURL := fmt.Sprintf("%s?token=%s&portal_url=%s&jwt=%s", mockLiteRedirectURL, "csghub_token", mockSigninSuccessRedirectURL, "signed_token")
+		expectedURL := fmt.Sprintf("%s?token=%s&portal_url=%s&jwt=%s", mockLiteRedirectURL, "modelhub_token", mockSigninSuccessRedirectURL, "signed_token")
 		assert.Equal(t, expectedURL, w.Header().Get("Location"))
 		contentLength := w.Header().Get("Content-Length")
 		assert.True(t, contentLength == "" || contentLength == "0", "Content-Length should be either empty or 0, got %s", contentLength)

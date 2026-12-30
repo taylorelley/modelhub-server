@@ -10,9 +10,9 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/dialect/pgdialect"
-	"opencsg.com/csghub-server/builder/store/database"
 )
 
 func TestUpstreamLoadSchemaMigrationRegistered(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // TaskKind re-exports the gateway task vocabulary for adapter implementations.

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"math"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // CreateTradeStatements creates both a buyer deduction statement and a seller income statement

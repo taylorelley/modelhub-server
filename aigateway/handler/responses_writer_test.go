@@ -8,7 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
 )
 
 func TestBufferCommonResponseWriterStatusDefaultsOK(t *testing.T) {

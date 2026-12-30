@@ -6,8 +6,8 @@ import (
 	"context"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func checkTagName(rf *database.RuntimeFramework, tag string) bool {

@@ -4,15 +4,15 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/builder/accounting"
-	"opencsg.com/csghub-server/builder/authz"
-	"opencsg.com/csghub-server/builder/rebac"
-	rebacfactory "opencsg.com/csghub-server/builder/rebac/factory"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/accounting"
+	"github.com/taylorelley/modelhub-server/builder/authz"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	rebacfactory "github.com/taylorelley/modelhub-server/builder/rebac/factory"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type accountingComponentImpl struct {

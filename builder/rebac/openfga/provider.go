@@ -10,12 +10,12 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	openfgav1 "github.com/openfga/api/proto/openfga/v1"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/common/config"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/structpb"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/common/config"
-	commontypes "opencsg.com/csghub-server/common/types"
 )
 
 // openFGAServer contains the embedded server operations used by the Provider.

@@ -13,9 +13,9 @@ import (
 	"net/url"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // ExecutionMode describes how a request should be executed.
@@ -64,7 +64,7 @@ func (d RoutingDecision) WireProtocol() types.Protocol {
 type RoutingTarget struct {
 	ModelID          string
 	Target           string // upstream URL
-	CSGHubHosted     bool
+	ModelHubHosted   bool
 	RuntimeFramework string
 	ImageID          string
 	UpstreamMetadata map[string]any
@@ -114,7 +114,7 @@ var adapterMatrix = map[types.Protocol]map[types.Protocol]AdapterKind{
 // upstream endpoint.  The decision follows the Native > Adapter > Reject
 // strategy.
 func ResolveRouting(clientProtocol types.Protocol, target RoutingTarget) (RoutingDecision, error) {
-	if strings.TrimSpace(target.Target) == "" && !target.CSGHubHosted {
+	if strings.TrimSpace(target.Target) == "" && !target.ModelHubHosted {
 		return RoutingDecision{}, fmt.Errorf("upstream target is empty")
 	}
 
@@ -153,15 +153,15 @@ func ResolveRouting(clientProtocol types.Protocol, target RoutingTarget) (Routin
 
 	// When the upstream protocol cannot be determined from metadata or URL
 	// (step 4 fallback in DetectUpstreamProtocol), and the model is not
-	// CSGHub-hosted, prefer the client's own protocol so the request takes
+	// ModelHub-hosted, prefer the client's own protocol so the request takes
 	// the native passthrough path.  This avoids wrongly adapting a Messages
 	// request to Chat when the upstream is actually Anthropic-native (e.g.
 	// an external endpoint whose URL does not end in /v1/messages).
-	// CSGHub-hosted models always use vLLM/SGLang which speak Chat, so they
+	// ModelHub-hosted models always use vLLM/SGLang which speak Chat, so they
 	// keep the Chat default regardless of the client protocol.
 	// A non-empty SupportedEndpoints declaration is an explicit statement of
 	// what the upstream speaks, so the passthrough must not override it.
-	if upstreamProtocol == types.ProtocolChat && !target.CSGHubHosted &&
+	if upstreamProtocol == types.ProtocolChat && !target.ModelHubHosted &&
 		clientProtocol != types.ProtocolChat &&
 		len(supported) == 0 &&
 		!hasExplicitProtocolMetadata(target) {
@@ -217,9 +217,9 @@ func ResolveRouting(clientProtocol types.Protocol, target RoutingTarget) (Routin
 
 // DetectUpstreamProtocol determines the protocol of an upstream endpoint.
 // Priority: explicit metadata declaration > URL path inference >
-// CSGHub runtime defaults > fallback to Chat.
+// ModelHub runtime defaults > fallback to Chat.
 //
-// Note: the Chat fallback for non-CSGHub-hosted external upstreams whose
+// Note: the Chat fallback for non-ModelHub-hosted external upstreams whose
 // protocol cannot be inferred from the URL is overridden in ResolveRouting,
 // which prefers the client protocol (native passthrough) in that case.
 func DetectUpstreamProtocol(target RoutingTarget) types.Protocol {
@@ -237,8 +237,8 @@ func DetectUpstreamProtocol(target RoutingTarget) types.Protocol {
 		return proto
 	}
 
-	// 3. CSGHub-hosted models default to Chat (vLLM/SGLang).
-	if target.CSGHubHosted {
+	// 3. ModelHub-hosted models default to Chat (vLLM/SGLang).
+	if target.ModelHubHosted {
 		return types.ProtocolChat
 	}
 
@@ -254,10 +254,10 @@ func DetectUpstreamProtocol(target RoutingTarget) types.Protocol {
 // Coupling note: this set is EXPLICIT-ONLY (map keys + metadata.protocol).
 // The component layer's UpstreamConfig.SupportsProtocol/
 // legacyDeclaredEndpoints (common/types) additionally falls back to URL
-// inference and the CSGHub chat default when classifying candidates for
+// inference and the ModelHub chat default when classifying candidates for
 // native-first selection. The split is deliberate: for undeclared upstreams
 // the routing layer's own legacy machinery (DetectUpstreamProtocol → URL
-// inference → CSGHub chat default, then the prefer-client-passthrough case)
+// inference → ModelHub chat default, then the prefer-client-passthrough case)
 // must stay authoritative, so SupportedProtocolsOf must not pre-empt it.
 // Consequence: a legacy URL-inferable upstream is native-capable for
 // selection but enters ResolveRouting through the legacy protocol_match /
@@ -332,10 +332,10 @@ func appendProtocolPath(rawURL string, clientProtocol types.Protocol) (string, b
 // recognized protocol tail (if any) stripped before the client protocol's
 // standard path is appended.
 func nativeBackendURL(clientProtocol types.Protocol, target RoutingTarget) string {
-	// CSGHub-hosted targets follow the hosted semantics: the URL is a bare
+	// ModelHub-hosted targets follow the hosted semantics: the URL is a bare
 	// service root and the standard path is appended for the protocol
 	// (identical to the legacy native-match path).
-	if target.CSGHubHosted {
+	if target.ModelHubHosted {
 		return adaptBackendURL(target, clientProtocol)
 	}
 	if override := declaredEndpointValue(target, clientProtocol); override != "" {
@@ -430,7 +430,7 @@ func inferProtocolFromURL(rawURL string) (types.Protocol, bool) {
 
 // adaptBackendURL rewrites the upstream URL to point at the correct path for
 // the detected upstream protocol.  Full-URL targets and URLs that already
-// carry a recognizable protocol path are used as-is; base URLs (CSGHub-hosted
+// carry a recognizable protocol path are used as-is; base URLs (ModelHub-hosted
 // models, or upstreams with an explicit API-format declaration whose URL has
 // no protocol path) get the standard path appended.
 func adaptBackendURL(target RoutingTarget, upstreamProtocol types.Protocol) string {
@@ -444,10 +444,10 @@ func adaptBackendURL(target RoutingTarget, upstreamProtocol types.Protocol) stri
 		return target.Target
 	}
 
-	// Append the standard path when the URL is a base URL: CSGHub-hosted
+	// Append the standard path when the URL is a base URL: ModelHub-hosted
 	// models always, and upstreams with an explicit API-format declaration
 	// whose URL carries no protocol path (base-URL configuration).
-	if !target.CSGHubHosted && len(SupportedProtocolsOf(target)) == 0 {
+	if !target.ModelHubHosted && len(SupportedProtocolsOf(target)) == 0 {
 		return target.Target
 	}
 	parsed, err := url.Parse(target.Target)
@@ -458,7 +458,7 @@ func adaptBackendURL(target RoutingTarget, upstreamProtocol types.Protocol) stri
 		// External SystemOne upstream URLs are complete business endpoints
 		// (never append); hosted deploys expose a bare service root, so the
 		// standard path is appended for them.
-		if target.CSGHubHosted {
+		if target.ModelHubHosted {
 			return appendEndpointPath(parsed, commontypes.ApiFormatSystemOne.StandardPathSegments()...)
 		}
 		return target.Target

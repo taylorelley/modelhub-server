@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestModelSerialization tests the custom serialization of Model struct
@@ -22,7 +22,7 @@ func TestModelSerialization(t *testing.T) {
 			SupportFunctionCall: true,
 		},
 		InternalModelInfo: InternalModelInfo{
-			CSGHubModelID:    "test/repo/path",
+			ModelHubModelID:  "test/repo/path",
 			OwnerUUID:        "test-owner-uuid",
 			ClusterID:        "test-cluster-id",
 			SvcName:          "test-service",
@@ -186,7 +186,7 @@ func TestModelUnmarshal(t *testing.T) {
 	}
 }
 
-// TestInferenceModelRoundTrip verifies that CSGHubModelID, OwnerUUID, and SvcType
+// TestInferenceModelRoundTrip verifies that ModelHubModelID, OwnerUUID, and SvcType
 // survive a Redis marshal→unmarshal cycle so that RecordUsage can always populate
 // resource_id for inference (llm_type=inference) models.
 func TestInferenceModelRoundTrip(t *testing.T) {
@@ -198,7 +198,7 @@ func TestInferenceModelRoundTrip(t *testing.T) {
 			OwnedBy: "Qwen",
 		},
 		InternalModelInfo: InternalModelInfo{
-			CSGHubModelID:    "Qwen/Qwen3Guard-Gen-0.6B",
+			ModelHubModelID:  "Qwen/Qwen3Guard-Gen-0.6B",
 			OwnerUUID:        "uuid-owner-123",
 			ClusterID:        "cluster-abc",
 			SvcName:          "fgufi9nytc00",
@@ -216,7 +216,7 @@ func TestInferenceModelRoundTrip(t *testing.T) {
 	var restored Model
 	require.NoError(t, json.Unmarshal(data, &restored), "unmarshal should not error")
 
-	require.Equal(t, original.CSGHubModelID, restored.CSGHubModelID, "CSGHubModelID must round-trip")
+	require.Equal(t, original.ModelHubModelID, restored.ModelHubModelID, "ModelHubModelID must round-trip")
 	require.Equal(t, original.OwnerUUID, restored.OwnerUUID, "OwnerUUID must round-trip")
 	require.Equal(t, original.SvcType, restored.SvcType, "SvcType must round-trip")
 	require.Equal(t, original.ClusterID, restored.ClusterID, "ClusterID must round-trip")
@@ -294,7 +294,7 @@ func TestModelAccessPolicySerialization(t *testing.T) {
 				Object:       "model",
 				AccessPolicy: "whitelist",
 			},
-			InternalModelInfo: InternalModelInfo{CSGHubModelID: "org/repo"},
+			InternalModelInfo: InternalModelInfo{ModelHubModelID: "org/repo"},
 		}
 		model.ForInternalUse()
 		data, err := json.Marshal(model)
@@ -335,7 +335,7 @@ func TestModelAccessPolicySerialization(t *testing.T) {
 				Object:       "model",
 				AccessPolicy: "whitelist",
 			},
-			InternalModelInfo: InternalModelInfo{CSGHubModelID: "org/repo", SvcType: 3},
+			InternalModelInfo: InternalModelInfo{ModelHubModelID: "org/repo", SvcType: 3},
 		}
 		model.ForInternalUse()
 		data, err := json.Marshal(model)

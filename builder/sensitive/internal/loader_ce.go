@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"time"
 
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 // Database loads sensitive words from database

@@ -1,7 +1,7 @@
 package sample
 
 import (
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 type Registry struct {

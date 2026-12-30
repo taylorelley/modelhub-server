@@ -12,10 +12,10 @@ import (
 
 	"golang.org/x/sync/singleflight"
 
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (

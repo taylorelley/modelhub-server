@@ -5,7 +5,7 @@ package callback
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // WatchAgentChange is a no-op in CE: agent sandbox deploy requires EE/saas components.

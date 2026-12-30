@@ -13,14 +13,14 @@ import (
 	"strings"
 	"time"
 
-	"opencsg.com/csghub-server/aigateway/component/router"
-	"opencsg.com/csghub-server/aigateway/sample"
-	aigatewaytypes "opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/cryptox"
+	"github.com/taylorelley/modelhub-server/aigateway/component/router"
+	"github.com/taylorelley/modelhub-server/aigateway/sample"
+	aigatewaytypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/cryptox"
 )
 
 // LLMServiceComponent is an interface that defines methods for interacting with LLM configurations.
@@ -775,7 +775,7 @@ func (s *llmServiceComponentImpl) DeleteLLMConfig(ctx context.Context, id int64)
 
 	// Off-line the corresponding price info
 	delReq := types.AcctPriceOffLineReq{
-		SkuType:    types.SKUCSGHub,
+		SkuType:    types.SKUModelHub,
 		ResourceID: fmt.Sprintf(types.ExternalLLMResourceFmt, llmName),
 	}
 	_, err = s.accountComponent.OffLinePrice(ctx, delReq)
@@ -973,10 +973,10 @@ func (s *llmServiceComponentImpl) UpdateUpstream(ctx context.Context, req *types
 	if err != nil {
 		return nil, fmt.Errorf("upstream not found: %w", err)
 	}
-	// Protect source-owned fields on internal (csghub) upstreams.
+	// Protect source-owned fields on internal (modelhub) upstreams.
 	// These fields are managed by the deploy sync and must not be overwritten
 	// by admin API updates. Only UI-configured fields are editable.
-	isCSGHubSource := dbUp.Source == types.UpstreamSourceCSGHubDeploy
+	isModelHubSource := dbUp.Source == types.UpstreamSourceModelHubDeploy
 
 	effectiveURL := dbUp.URL
 	if req.URL != nil {
@@ -984,8 +984,8 @@ func (s *llmServiceComponentImpl) UpdateUpstream(ctx context.Context, req *types
 	}
 	effectiveIsFullURL := dbUp.IsFullURL
 	effectiveSupported := dbUp.SupportedEndpoints
-	if isCSGHubSource {
-		// Source-owned probe fields are ignored for csghub upstreams, so the
+	if isModelHubSource {
+		// Source-owned probe fields are ignored for modelhub upstreams, so the
 		// stored values — not the request's — decide whether the health
 		// check can probe the endpoint.
 		effectiveURL = dbUp.URL
@@ -1017,18 +1017,18 @@ func (s *llmServiceComponentImpl) UpdateUpstream(ctx context.Context, req *types
 	wasCircuitBreakerEnabled := dbUp.CircuitBreakerEnabled
 
 	// Apply partial updates
-	if req.URL != nil && !isCSGHubSource {
+	if req.URL != nil && !isModelHubSource {
 		dbUp.URL = strings.TrimSpace(*req.URL)
 	}
-	if req.IsFullURL != nil && !isCSGHubSource {
+	if req.IsFullURL != nil && !isModelHubSource {
 		dbUp.IsFullURL = *req.IsFullURL
 	}
-	if req.SupportedEndpoints != nil && !isCSGHubSource {
+	if req.SupportedEndpoints != nil && !isModelHubSource {
 		dbUp.SupportedEndpoints = normalizeSupportedEndpoints(*req.SupportedEndpoints)
 	}
 	// Re-validate the effective combination: an update may flip is_full_url while
 	// keeping the stored declaration (or vice versa).
-	if !isCSGHubSource {
+	if !isModelHubSource {
 		if err := validateAPIFormat(dbUp.URL, dbUp.IsFullURL, dbUp.SupportedEndpoints); err != nil {
 			return nil, err
 		}
@@ -1042,14 +1042,14 @@ func (s *llmServiceComponentImpl) UpdateUpstream(ctx context.Context, req *types
 	if req.Enabled != nil {
 		dbUp.Enabled = *req.Enabled
 	}
-	if req.ModelName != nil && !isCSGHubSource {
+	if req.ModelName != nil && !isModelHubSource {
 		dbUp.ModelName = strings.TrimSpace(*req.ModelName)
 	}
-	if req.AuthHeader != nil && !isCSGHubSource {
+	if req.AuthHeader != nil && !isModelHubSource {
 		// Only an explicitly supplied credential replaces the stored value.
 		dbUp.AuthHeader = *req.AuthHeader
 	}
-	if req.Provider != nil && !isCSGHubSource {
+	if req.Provider != nil && !isModelHubSource {
 		dbUp.Provider = strings.TrimSpace(*req.Provider)
 	}
 	if req.HealthCheckEnabled != nil {
@@ -1096,8 +1096,8 @@ func (s *llmServiceComponentImpl) UpdateUpstream(ctx context.Context, req *types
 		if err := validateUpstreamMetadata(req.Metadata); err != nil {
 			return nil, err
 		}
-		if isCSGHubSource {
-			// For csghub upstreams, preserve sync-owned metadata fields
+		if isModelHubSource {
+			// For modelhub upstreams, preserve sync-owned metadata fields
 			// (InternalModelInfo including Host, Protocol) and only apply
 			// UI-configurable metadata (ResponsesChatAdapter). If the existing
 			// row has no metadata yet (e.g. not yet synced), clear the

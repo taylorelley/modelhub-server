@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // resolveRelativePath uses a caller-provided Gitaly path and falls back to repository metadata lookup.

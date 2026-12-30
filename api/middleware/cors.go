@@ -7,7 +7,7 @@ import (
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 // BuildCORS returns the shared gin CORS middleware driven by an origin

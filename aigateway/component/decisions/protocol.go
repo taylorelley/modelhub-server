@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 var ErrMissingRequiredFields = errors.New("success response is missing required fields (answers, usage)")

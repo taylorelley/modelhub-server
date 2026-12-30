@@ -11,9 +11,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	mockcom "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/runner/component"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/types"
+	mockcom "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/runner/component"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type DataflowTester struct {
@@ -144,10 +144,10 @@ func TestDataflowHandler_CreateDataflowWorkflowRedactsSecrets(t *testing.T) {
 			Name:  "echo",
 			Image: "alpine:latest",
 			Env: map[string]string{
-				"STARHUB_SERVER_S3_ACCESS_KEY_ID":     "oss-access-key-id",
-				"STARHUB_SERVER_S3_ACCESS_KEY_SECRET": "oss-access-key-secret",
-				"OPENCSG_LLMLOG_BUCKET":               "llmlog-bucket",
-				"SOURCE_DATASET":                      "LogSource/agentichub_request_response",
+				"MODELHUB_SERVER_S3_ACCESS_KEY_ID":     "oss-access-key-id",
+				"MODELHUB_SERVER_S3_ACCESS_KEY_SECRET": "oss-access-key-secret",
+				"MODELHUB_LLMLOG_BUCKET":               "llmlog-bucket",
+				"SOURCE_DATASET":                       "LogSource/agentichub_request_response",
 			},
 		},
 		AccessToken: "user-access-token",
@@ -177,18 +177,18 @@ func TestRedactDataflowJobReq(t *testing.T) {
 	req := &types.DataflowArgoJobReq{
 		JobID: "df-job-1",
 		Template: types.ArgoFlowTemplate{Env: map[string]string{
-			"starhub_server_s3_access_key_id": "id-value",
-			"db_password":                     "password-value",
-			"client_credential":               "credential-value",
-			"openai_api_key":                  "openai-key-value",
-			"plain":                           "plain-value",
+			"modelhub_server_s3_access_key_id": "id-value",
+			"db_password":                      "password-value",
+			"client_credential":                "credential-value",
+			"openai_api_key":                   "openai-key-value",
+			"plain":                            "plain-value",
 		}},
 		AccessToken: "token-value",
 	}
 
 	redacted := redactDataflowJobReq(req)
 
-	assert.Equal(t, dataflowRedactedValue, redacted.Template.Env["starhub_server_s3_access_key_id"])
+	assert.Equal(t, dataflowRedactedValue, redacted.Template.Env["modelhub_server_s3_access_key_id"])
 	assert.Equal(t, dataflowRedactedValue, redacted.Template.Env["db_password"])
 	assert.Equal(t, dataflowRedactedValue, redacted.Template.Env["client_credential"])
 	assert.Equal(t, dataflowRedactedValue, redacted.Template.Env["openai_api_key"])
@@ -196,7 +196,7 @@ func TestRedactDataflowJobReq(t *testing.T) {
 	assert.Equal(t, dataflowRedactedValue, redacted.AccessToken)
 
 	// Redaction must not modify the request that was sent to the component.
-	assert.Equal(t, "id-value", req.Template.Env["starhub_server_s3_access_key_id"])
+	assert.Equal(t, "id-value", req.Template.Env["modelhub_server_s3_access_key_id"])
 	assert.Equal(t, "token-value", req.AccessToken)
 
 	empty := redactDataflowJobReq(&types.DataflowArgoJobReq{JobID: "df-job-2"})

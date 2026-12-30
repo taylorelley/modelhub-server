@@ -4,9 +4,9 @@ import (
 	"context"
 	"log/slog"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/notifychannel"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/notifychannel"
 )
 
 // NotificationData is the data for a notification

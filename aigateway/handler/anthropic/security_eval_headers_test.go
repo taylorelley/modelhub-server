@@ -10,8 +10,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	commontrace "opencsg.com/csghub-server/common/utils/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	commontrace "github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 func TestExtractStripsSecurityEvalHeaders(t *testing.T) {

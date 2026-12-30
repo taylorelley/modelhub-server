@@ -7,17 +7,17 @@ import (
 	"log/slog"
 	"time"
 
+	aigatewaytask "github.com/taylorelley/modelhub-server/aigateway/task"
+	"github.com/taylorelley/modelhub-server/api/workflow/activity"
+	"github.com/taylorelley/modelhub-server/builder/git"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/component/callback"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/log"
 	"go.temporal.io/sdk/worker"
-	aigatewaytask "opencsg.com/csghub-server/aigateway/task"
-	"opencsg.com/csghub-server/api/workflow/activity"
-	"opencsg.com/csghub-server/builder/git"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/component/callback"
 )
 
 const HandlePushQueueName = "workflow_handle_push_queue"
@@ -43,7 +43,7 @@ func StartWorkflow(cfg *config.Config, registerAsWorker bool) error {
 		ConnectionOptions: client.ConnectionOptions{
 			GetSystemInfoTimeout: time.Duration(cfg.Temporal.GetSystemInfoTimeout) * time.Second,
 		},
-	}, "csghub-api")
+	}, "modelhub-api")
 	if err != nil {
 		return fmt.Errorf("unable to create workflow client, error: %w", err)
 	}

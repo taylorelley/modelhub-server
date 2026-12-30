@@ -9,7 +9,7 @@ import (
 
 	"github.com/jarcoal/httpmock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestLLMWikiSvcHttpClientCreateKnowledgeBase(t *testing.T) {
@@ -18,7 +18,7 @@ func TestLLMWikiSvcHttpClientCreateKnowledgeBase(t *testing.T) {
 		require.Equal(t, http.MethodPost, r.Method)
 		require.Equal(t, "/internal/v1/knowledge-bases", r.URL.Path)
 		require.Equal(t, "application/json", r.Header.Get("Content-Type"))
-		require.Equal(t, "user-uuid", r.Header.Get(types.HeaderCSGHubActorID))
+		require.Equal(t, "user-uuid", r.Header.Get(types.HeaderModelHubActorID))
 		key := r.Header.Get("Idempotency-Key")
 		require.True(t, strings.HasPrefix(key, "llmwiki-kb-create-"))
 		require.GreaterOrEqual(t, len(key), 16)
@@ -126,13 +126,13 @@ func TestLLMWikiSvcHttpClientUpdateKnowledgeBase(t *testing.T) {
 func TestLLMWikiSvcHttpClientDeleteKnowledgeBase(t *testing.T) {
 	endpoint := "http://llmwiki-delete"
 	httpmock.RegisterResponder(http.MethodGet, endpoint+"/internal/v1/knowledge-bases/kb-gone/resource-state", func(r *http.Request) (*http.Response, error) {
-		require.Equal(t, "user-uuid", r.Header.Get(types.HeaderCSGHubActorID))
+		require.Equal(t, "user-uuid", r.Header.Get(types.HeaderModelHubActorID))
 		return httpmock.NewStringResponse(http.StatusOK, `{
 			"schema_version":"resource-state.v2","kb_id":"kb-gone","resource_version":7
 		}`), nil
 	})
 	httpmock.RegisterResponder(http.MethodDelete, endpoint+"/internal/v1/knowledge-bases/kb-gone", func(r *http.Request) (*http.Response, error) {
-		require.Equal(t, "user-uuid", r.Header.Get(types.HeaderCSGHubActorID))
+		require.Equal(t, "user-uuid", r.Header.Get(types.HeaderModelHubActorID))
 		require.True(t, strings.HasPrefix(r.Header.Get("Idempotency-Key"), "llmwiki-kb-delete-"))
 		var body struct {
 			SchemaVersion   string `json:"schema_version"`
@@ -220,7 +220,7 @@ func TestLLMWikiSvcHttpClientGetKnowledgeBaseResourceState(t *testing.T) {
 	httpmock.RegisterResponder(http.MethodGet, endpoint+"/internal/v1/knowledge-bases/kb-east/resource-state", func(r *http.Request) (*http.Response, error) {
 		require.Equal(t, http.MethodGet, r.Method)
 		require.Equal(t, "/internal/v1/knowledge-bases/kb-east/resource-state", r.URL.Path)
-		require.Equal(t, "user-uuid", r.Header.Get(types.HeaderCSGHubActorID))
+		require.Equal(t, "user-uuid", r.Header.Get(types.HeaderModelHubActorID))
 		return httpmock.NewStringResponse(http.StatusOK, `{
 			"schema_version":"resource-state.v1","kb_id":"kb-east","resource_version":7,
 			"storage_profile_id":"storage-primary","desired_state":"present",

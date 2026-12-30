@@ -10,9 +10,9 @@ import (
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/dialect/pgdialect"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type recordingRepositoryDeletionJobClient struct {

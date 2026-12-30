@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func GetNamespaceAndNameFromGitPath(gitpath string) (string, string, error) {

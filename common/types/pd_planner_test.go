@@ -471,10 +471,10 @@ func TestPlanPD_TotalGPUsEqualsTP(t *testing.T) {
 	}
 }
 
-// ===== Real model tests from OpenCSG config.json =====
+// ===== Real model tests from ModelHub config.json =====
 
 // TestPlanPDRecommendation_DeepSeekV4Flash_RealConfig tests PD planning with
-// the actual config.json parameters from deepseek-ai/DeepSeek-V4-Flash on OpenCSG.
+// the actual config.json parameters from deepseek-ai/DeepSeek-V4-Flash on ModelHub.
 //
 // config.json values:
 //
@@ -522,7 +522,7 @@ func TestPlanPDRecommendation_DeepSeekV4Flash_RealConfig(t *testing.T) {
 }
 
 // TestPlanPDRecommendation_KimiK3_RealConfig tests PD planning with the actual
-// config.json parameters from moonshotai/Kimi-K3 on OpenCSG.
+// config.json parameters from moonshotai/Kimi-K3 on ModelHub.
 //
 // config.json values (text_config):
 //

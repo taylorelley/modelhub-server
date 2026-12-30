@@ -4,9 +4,9 @@ package router
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/user/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/user/handler"
 )
 
 // addDirectOrganizationMemberRoute leaves member binding search unavailable in CE.

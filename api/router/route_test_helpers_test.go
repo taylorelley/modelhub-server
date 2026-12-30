@@ -6,7 +6,7 @@ import (
 	"github.com/alicebob/miniredis/v2"
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 // TestNewRouterRejectsUnavailableGitJWTStore ensures every edition aborts router initialization on Redis failure.

@@ -3,7 +3,7 @@ package ocr
 import (
 	"errors"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 var (
@@ -62,7 +62,7 @@ func NewRegistry() *Registry {
 	return &Registry{
 		adapters: []Adapter{
 			// EasyOCR must stay ahead of PaddleX: PaddleXAdapter.CanHandle
-			// returns true for any Provider == "opencsg" model.
+			// returns true for any model with provider "modelhub" (or "opencsg", from an older database).
 			NewEasyOCRAdapter(),
 			NewPaddleXVLAdapter(),
 			NewPaddleXAdapter(),

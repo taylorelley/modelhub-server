@@ -71,8 +71,8 @@ func TestSupportsProtocol(t *testing.T) {
 		assert.Empty(t, uc.DeclaredProtocolEndpoint("messages"))
 	})
 
-	t.Run("CSGHub-hosted defaults to chat", func(t *testing.T) {
-		uc := UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceCSGHubDeploy}
+	t.Run("ModelHub-hosted defaults to chat", func(t *testing.T) {
+		uc := UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceModelHubDeploy}
 		assert.True(t, uc.SupportsProtocol("chat"))
 		assert.False(t, uc.SupportsProtocol("messages"))
 	})
@@ -100,7 +100,7 @@ func TestHasProtocolDeclaration(t *testing.T) {
 	assert.True(t, UpstreamConfig{SupportedEndpoints: map[ApiFormat]string{"chat": ""}}.HasProtocolDeclaration())
 	assert.True(t, UpstreamConfig{Metadata: &UpstreamMetadata{Protocol: "chat"}}.HasProtocolDeclaration())
 	assert.True(t, UpstreamConfig{URL: "https://api.openai.com/v1/responses"}.HasProtocolDeclaration())
-	assert.True(t, UpstreamConfig{URL: "http://svc:8080", Source: UpstreamSourceCSGHubDeploy}.HasProtocolDeclaration())
+	assert.True(t, UpstreamConfig{URL: "http://svc:8080", Source: UpstreamSourceModelHubDeploy}.HasProtocolDeclaration())
 	assert.False(t, UpstreamConfig{URL: "https://gw.example.com/custom"}.HasProtocolDeclaration())
 }
 
@@ -118,11 +118,11 @@ func TestResolveSampleEndpoint(t *testing.T) {
 		{"declared base chat-only gets chat path", UpstreamConfig{URL: "https://api.openai.com/v1", Source: UpstreamSourceExternal, SupportedEndpoints: map[ApiFormat]string{"chat": ""}}, "https://api.openai.com/v1/chat/completions"},
 		{"declared messages-only gets messages path", UpstreamConfig{URL: "https://api.anthropic.com/v1", Source: UpstreamSourceExternal, SupportedEndpoints: map[ApiFormat]string{"messages": ""}}, "https://api.anthropic.com/v1/messages"},
 		{"undeclared external stays as-is", UpstreamConfig{URL: "https://gw.example.com/custom", Source: UpstreamSourceExternal}, "https://gw.example.com/custom"},
-		{"csghub unknown-task deploy defaults to chat path", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceCSGHubDeploy}, "http://model-svc:8080/v1/chat/completions"},
-		{"csghub text-generation deploy defaults to chat path", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceCSGHubDeploy, Metadata: &UpstreamMetadata{InternalModelInfo: &InternalModelInfo{Task: "text-generation"}}}, "http://model-svc:8080/v1/chat/completions"},
-		{"csghub multimodal deploy keeps raw URL (registry skips)", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceCSGHubDeploy, Metadata: &UpstreamMetadata{InternalModelInfo: &InternalModelInfo{Task: "text-to-image"}}}, "http://model-svc:8080"},
-		{"csghub image-text-to-text deploy with expanded tasks keeps raw URL (probe reads raw task, not labels)", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceCSGHubDeploy, Metadata: &UpstreamMetadata{InternalModelInfo: &InternalModelInfo{Task: "image-text-to-text", Tasks: []string{"image-text-to-text", "text-generation"}}}}, "http://model-svc:8080"},
-		{"csghub typed-decisions deploy keeps raw URL (decision models do not serve chat)", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceCSGHubDeploy, Metadata: &UpstreamMetadata{InternalModelInfo: &InternalModelInfo{Task: "typed-decisions", RuntimeFramework: "vllm"}}}, "http://model-svc:8080"},
+		{"modelhub unknown-task deploy defaults to chat path", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceModelHubDeploy}, "http://model-svc:8080/v1/chat/completions"},
+		{"modelhub text-generation deploy defaults to chat path", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceModelHubDeploy, Metadata: &UpstreamMetadata{InternalModelInfo: &InternalModelInfo{Task: "text-generation"}}}, "http://model-svc:8080/v1/chat/completions"},
+		{"modelhub multimodal deploy keeps raw URL (registry skips)", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceModelHubDeploy, Metadata: &UpstreamMetadata{InternalModelInfo: &InternalModelInfo{Task: "text-to-image"}}}, "http://model-svc:8080"},
+		{"modelhub image-text-to-text deploy with expanded tasks keeps raw URL (probe reads raw task, not labels)", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceModelHubDeploy, Metadata: &UpstreamMetadata{InternalModelInfo: &InternalModelInfo{Task: "image-text-to-text", Tasks: []string{"image-text-to-text", "text-generation"}}}}, "http://model-svc:8080"},
+		{"modelhub typed-decisions deploy keeps raw URL (decision models do not serve chat)", UpstreamConfig{URL: "http://model-svc:8080", Source: UpstreamSourceModelHubDeploy, Metadata: &UpstreamMetadata{InternalModelInfo: &InternalModelInfo{Task: "typed-decisions", RuntimeFramework: "vllm"}}}, "http://model-svc:8080"},
 		{"all three declared probes chat first (override on messages ignored)", UpstreamConfig{URL: "https://vpc.example.com/compatible-mode/v1", Source: UpstreamSourceExternal, SupportedEndpoints: map[ApiFormat]string{"chat": "", "responses": "", "messages": "https://vpc.example.com/compatible-mode/apps/anthropic"}}, "https://vpc.example.com/compatible-mode/v1/chat/completions"},
 		{"messages-only upstream probes its override carrying its own path as-is", UpstreamConfig{Source: UpstreamSourceExternal, SupportedEndpoints: map[ApiFormat]string{"messages": "https://api.deepseek.com/anthropic/messages"}}, "https://api.deepseek.com/anthropic/messages"},
 		{"messages-only upstream with base override gets the messages path appended (stg shape)", UpstreamConfig{Source: UpstreamSourceExternal, SupportedEndpoints: map[ApiFormat]string{"messages": "https://vpc.example.com/compatible-mode/apps/anthropic"}}, "https://vpc.example.com/compatible-mode/apps/anthropic/v1/messages"},

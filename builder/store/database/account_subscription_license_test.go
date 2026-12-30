@@ -9,10 +9,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type subscriptionLicenseFixture struct {
@@ -98,7 +98,7 @@ func TestSubscriptionLicenseProductIsolation(t *testing.T) {
 	phase4DB := newFixtureStoreDB(t, sqlFixturesAccountSubscriptionLicense)
 	f := newSubscriptionLicenseFixtureWithDB(t, phase4DB, testutil.NewSQLFixtureUUID(t.Name()+"/subscription"), 5000)
 	ctx := context.Background()
-	for _, sku := range []types.SKUType{types.SKUCSGHub, types.SKUType(99)} {
+	for _, sku := range []types.SKUType{types.SKUModelHub, types.SKUType(99)} {
 		price, err := database.NewAccountPriceStoreWithDB(f.db).Create(ctx, database.AccountPrice{
 			SkuType: sku, SkuPrice: 1000, SkuUnit: 1, SkuUnitType: types.UnitMonth,
 			SkuKind: types.SKUTimeSpan, ResourceID: phase4UUID().String(),

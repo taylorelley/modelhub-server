@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/notifychannel/channel/email/workflow/activity"
 	"go.temporal.io/sdk/temporal"
 	"go.temporal.io/sdk/workflow"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/notifychannel/channel/email/workflow/activity"
 )
 
 const WorkflowBroadcastEmailQueueName = "workflow_broadcast_email_queue"

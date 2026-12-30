@@ -2,9 +2,9 @@ package handler
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/handler/anthropic"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	_ "opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/anthropic"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	_ "github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // AnthropicHandlerImpl extends OpenAIHandlerImpl to serve the Anthropic

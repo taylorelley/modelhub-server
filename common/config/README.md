@@ -1,13 +1,13 @@
-CSGHub server supports two configuration methods: using environment variables or configuration files. You can also combine them, for example, by placing non-sensitive configurations in a config file and overriding sensitive configurations with environment variables.
+ModelHub server supports two configuration methods: using environment variables or configuration files. You can also combine them, for example, by placing non-sensitive configurations in a config file and overriding sensitive configurations with environment variables.
 
 ### Using a Config File
 
-CSGHub supports TOML format for config files. When starting any service from the command line, you can specify the config file with the `--config` option:
+ModelHub supports TOML format for config files. When starting any service from the command line, you can specify the config file with the `--config` option:
 
 ```
-go run cmd/csghub-server/main.go start server --config local.toml
-go run cmd/csghub-server/main.go deploy runner --config local.toml
-go run cmd/csghub-server/main.go mirror repo-sync --config common/config/test.toml
+go run cmd/modelhub-server/main.go start server --config local.toml
+go run cmd/modelhub-server/main.go deploy runner --config local.toml
+go run cmd/modelhub-server/main.go mirror repo-sync --config common/config/test.toml
 ```
 
 We provide an [example config file](common/config/config.toml.example), you can rename it, modify as needed and use. All available configurations are defined in [this Go file](common/config/config.go). The TOML configuration uses snake_case naming convention, and names automatically map to corresponding struct field names.
@@ -16,7 +16,7 @@ If a config value is missing in the config file, the `default` tag value specifi
 
 ### Using Environment Variables
 
-CSGHub also supports configuration through environment variables. The relevant environment variable names are defined in [this Go file](common/config/config.go) under the `env` tag. If an environment variable is absent, the value in the `default` tag will be used.
+ModelHub also supports configuration through environment variables. The relevant environment variable names are defined in [this Go file](common/config/config.go) under the `env` tag. If an environment variable is absent, the value in the `default` tag will be used.
 
 ### Combining Config File with Environment Variables
 
@@ -24,7 +24,7 @@ You can use config file together with environment variables. When both are used,
 
 ### Organization Mode
 
-`STARHUB_SERVER_ORGANIZATION_ENABLE_UNIT` enables hierarchy mode in EE/SaaS.
+`MODELHUB_SERVER_ORGANIZATION_ENABLE_UNIT` enables hierarchy mode in EE/SaaS.
 CE always uses single-level organizations, even when this setting is `true`.
 Routes and organization stores use `Config.IsHierarchicalOrganization()` to
 resolve the effective mode consistently. A nil configuration uses single-level mode.
@@ -36,7 +36,7 @@ same SQL transaction as their business rows. The User service consumes these
 events through its dedicated River client:
 
 ```sh
-./starhub user launch --config /path/to/config.toml
+./modelhub-server user launch --config /path/to/config.toml
 ```
 
 User runs two leased clients for `organization_deletion` and

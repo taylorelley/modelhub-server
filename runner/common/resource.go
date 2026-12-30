@@ -3,10 +3,10 @@ package common
 import (
 	"log/slog"
 
+	rtypes "github.com/taylorelley/modelhub-server/runner/types"
+	nodeutils "github.com/taylorelley/modelhub-server/runner/utils"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
-	rtypes "opencsg.com/csghub-server/runner/types"
-	nodeutils "opencsg.com/csghub-server/runner/utils"
 )
 
 func GenerateResources(params rtypes.ResourceGeneratorParams) (*rtypes.GeneratedResources, error) {

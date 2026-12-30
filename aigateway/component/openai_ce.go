@@ -5,12 +5,12 @@ package component
 import (
 	"context"
 
-	"opencsg.com/csghub-server/aigateway/component/upstream"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/event"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/aigateway/component/upstream"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/event"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 type extendOpenai struct{}

@@ -9,7 +9,7 @@ import (
 
 	"github.com/XSAM/otelsql"
 	_ "github.com/marcboeker/go-duckdb"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 type Writer interface {

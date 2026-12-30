@@ -1,6 +1,6 @@
 package types
 
-import "opencsg.com/csghub-server/builder/rebac"
+import "github.com/taylorelley/modelhub-server/builder/rebac"
 
 const (
 	// OpenFgaStoreName is the name of the OpenFGA store.

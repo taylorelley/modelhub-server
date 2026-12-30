@@ -5,7 +5,7 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TaskKind is the vision pipeline task vocabulary. It is an alias of

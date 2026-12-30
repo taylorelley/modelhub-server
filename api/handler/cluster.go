@@ -9,12 +9,12 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	code "opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	code "github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 func NewClusterHandler(config *config.Config) (*ClusterHandler, error) {

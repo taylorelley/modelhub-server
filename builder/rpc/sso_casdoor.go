@@ -11,10 +11,10 @@ import (
 	"strings"
 
 	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commonlog "github.com/taylorelley/modelhub-server/common/log"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 	"golang.org/x/oauth2"
-	"opencsg.com/csghub-server/common/errorx"
-	commonlog "opencsg.com/csghub-server/common/log"
-	"opencsg.com/csghub-server/common/utils/common"
 )
 
 type casdoorClientImpl struct {
@@ -119,7 +119,7 @@ func (c *casdoorClientImpl) GetUserInfo(ctx context.Context, accessToken string)
 	if claims.User.Phone != "" && claims.User.CountryCode != "" {
 		phoneArea, err = common.GetPhoneAreaByCountryCode(claims.User.Phone, claims.User.CountryCode)
 		if err != nil {
-			// since phone area(stored in db) isn't invoked in csghub side currently, we just print the warning log
+			// since phone area(stored in db) isn't invoked in modelhub side currently, we just print the warning log
 			slog.Warn("failed to get phone area by country code", "name", claims.User.Name, "error", err)
 		}
 	}

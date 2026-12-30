@@ -8,11 +8,11 @@ import (
 	"time"
 
 	"github.com/grafana/sigil-sdk/go/sigil"
+	aigatewaytypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
 	"go.opentelemetry.io/otel/attribute"
 	oteltrace "go.opentelemetry.io/otel/trace"
-	aigatewaytypes "opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
 )
 
 type SigilConfig struct {

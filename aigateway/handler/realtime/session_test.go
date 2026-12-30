@@ -17,11 +17,11 @@ import (
 	"github.com/gorilla/websocket"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // --- Test doubles ---
@@ -410,7 +410,7 @@ func TestRealtimeSessionPassthroughAndUsage(t *testing.T) {
 	})
 	defer gateway.Close()
 
-	client := dialClient(t, gateway.URL, "my-realtime-model", http.Header{"Authorization": []string{"Bearer csghub-key"}})
+	client := dialClient(t, gateway.URL, "my-realtime-model", http.Header{"Authorization": []string{"Bearer modelhub-key"}})
 
 	// The payload deliberately keeps field order and double spaces: the
 	// passthrough contract is byte-for-byte, and a JSON-equality assertion
@@ -431,7 +431,7 @@ func TestRealtimeSessionPassthroughAndUsage(t *testing.T) {
 	require.NotNil(t, headers)
 	assert.Equal(t, "Bearer upstream-secret", headers.Get("Authorization"))
 	assert.NotEqual(t, "Bearer stale-model-secret", headers.Get("Authorization"))
-	assert.NotEqual(t, "Bearer csghub-key", headers.Get("Authorization"))
+	assert.NotEqual(t, "Bearer modelhub-key", headers.Get("Authorization"))
 	assert.Empty(t, headers.Get("OpenAI-Beta"))
 
 	// Upstream -> client passthrough: session.updated arrives unchanged.

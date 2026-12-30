@@ -4,8 +4,8 @@ import (
 	"errors"
 	"time"
 
-	"opencsg.com/csghub-server/common/utils/money"
-	"opencsg.com/csghub-server/common/utils/payment/consts"
+	"github.com/taylorelley/modelhub-server/common/utils/money"
+	"github.com/taylorelley/modelhub-server/common/utils/payment/consts"
 
 	"github.com/google/uuid"
 )
@@ -111,7 +111,7 @@ type SKUType int
 
 var (
 	SKUReserve      SKUType = 0 // system reserve
-	SKUCSGHub       SKUType = 1 // csghub server
+	SKUModelHub     SKUType = 1 // modelhub server
 	SKUStarship     SKUType = 2 // starship is deprecated
 	SKUUpstreamCost SKUType = 3 // upstream procurement cost; never used to charge users
 	SKUCSGLite      SKUType = 4 // CSGLite enterprise subscription
@@ -159,9 +159,9 @@ var (
 	ScenePayOrder        SceneType = 2 // create order to reduce fee
 	SceneCashCharge      SceneType = 3 // cash charge from user payment
 	ScenePaySubscription SceneType = 4 // pay subscription and reduce fee
-	// csghub
+	// modelhub
 	SceneModelInference       SceneType = 10 // model inference endpoint
-	SceneSpace                SceneType = 11 // csghub space
+	SceneSpace                SceneType = 11 // modelhub space
 	SceneModelFinetune        SceneType = 12 // model finetune
 	SceneMultiSync            SceneType = 13 // multi source sync
 	SceneEvaluation           SceneType = 14 // model evaluation
@@ -204,11 +204,11 @@ func (p RechargePurpose) IsValid() bool {
 type TokenUsageType string
 
 var (
-	ExternalInference                  TokenUsageType = "0"
-	CSGHubUserDeployedInference        TokenUsageType = "1"
-	CSGHubOtherDeployedInference       TokenUsageType = "2"
-	CSGHubServerlessInference          TokenUsageType = "3"
-	CSGHubOrganFellowDeployedInference TokenUsageType = "4"
+	ExternalInference                    TokenUsageType = "0"
+	ModelHubUserDeployedInference        TokenUsageType = "1"
+	ModelHubOtherDeployedInference       TokenUsageType = "2"
+	ModelHubServerlessInference          TokenUsageType = "3"
+	ModelHubOrganFellowDeployedInference TokenUsageType = "4"
 )
 
 type ChargeValueType int

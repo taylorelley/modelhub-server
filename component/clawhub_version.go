@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 // createOrUpdateVersion creates a new version or updates existing one

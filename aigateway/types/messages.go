@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	commonweights "opencsg.com/csghub-server/common/types"
+	commonweights "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // AnthropicMessagesRequest represents a POST /v1/messages request

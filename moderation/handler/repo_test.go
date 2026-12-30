@@ -5,10 +5,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
-	mockcomp "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/moderation/component"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/moderation/component"
+	mockcomp "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/moderation/component"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/moderation/component"
 )
 
 type RepoTester struct {

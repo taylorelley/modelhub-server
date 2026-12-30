@@ -9,11 +9,11 @@ import (
 	"github.com/alibabacloud-go/tea/tea"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestModelComponent_Index(t *testing.T) {
@@ -612,7 +612,7 @@ func TestModelComponent_Show_NonLocalRepo_WithSuccessfulMirrorTask(t *testing.T)
 		ID:     123,
 		Name:   "n",
 		Path:   "foo/bar",
-		Source: types.OpenCSGSource,
+		Source: types.ModelHubSource,
 		Metadata: database.Metadata{
 			Architecture: "llama",
 		},
@@ -664,7 +664,7 @@ func TestModelComponent_Show_NonLocalRepo_WithoutSuccessfulMirrorTask(t *testing
 		ID:     123,
 		Name:   "n",
 		Path:   "foo/bar",
-		Source: types.OpenCSGSource,
+		Source: types.ModelHubSource,
 		Metadata: database.Metadata{
 			Architecture: "llama",
 		},
@@ -717,7 +717,7 @@ func TestModelComponent_Show_NonLocalRepo_MirrorNotFound(t *testing.T) {
 		ID:     123,
 		Name:   "n",
 		Path:   "foo/bar",
-		Source: types.OpenCSGSource,
+		Source: types.ModelHubSource,
 		Metadata: database.Metadata{
 			Architecture: "llama",
 		},

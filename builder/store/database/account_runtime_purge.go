@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/schema"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // expiredAccountClosure measures elapsed hours on the database clock, including across DST changes.

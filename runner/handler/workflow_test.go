@@ -7,10 +7,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	mockcom "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/runner/component"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/types"
+	mockcom "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/runner/component"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type WorkFlowTester struct {

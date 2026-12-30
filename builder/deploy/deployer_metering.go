@@ -11,15 +11,15 @@ import (
 
 	"github.com/argoproj/argo-workflows/v3/pkg/apis/workflow/v1alpha1"
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/redis"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/redis"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func (d *deployer) startAcctMetering() {
 	for {
-		// run once every STARHUB_SERVER_SYNC_IN_MINUTES minutes
+		// run once every MODELHUB_SERVER_SYNC_IN_MINUTES minutes
 		// accounting interval in min, get from env config
 		startTimeSec := time.Now().Unix()
 		errLock := d.deployConfig.RedisLocker.GetServerAcctMeteringLock()

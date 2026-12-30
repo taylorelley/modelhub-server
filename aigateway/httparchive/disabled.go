@@ -3,8 +3,8 @@
 package httparchive
 
 import (
+	"github.com/taylorelley/modelhub-server/common/config"
 	"net/http"
-	"opencsg.com/csghub-server/common/config"
 )
 
 func WrapTransport(base http.RoundTripper) http.RoundTripper {

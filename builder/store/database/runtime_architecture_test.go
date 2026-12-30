@@ -8,8 +8,8 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/testutil"
 )
 
 // newRuntimeArchitectureMock creates an isolated Store using the shared Bun mock fixture.

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func (d *deployer) CreateDataflowJob(ctx context.Context, req *types.DataflowCreateReq) (*types.DataflowArgoJobResp, error) {

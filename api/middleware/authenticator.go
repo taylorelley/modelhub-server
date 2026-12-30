@@ -13,13 +13,13 @@ import (
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
@@ -360,12 +360,12 @@ func isValidAccessToken(c *gin.Context, userSvcClient rpc.UserSvcClient, token s
 func setAccessTokenIdentity(c *gin.Context, user *types.CheckAccessTokenResp, token string) bool {
 	if user != nil {
 		switch user.Application {
-		case types.AccessTokenAppCSGHub:
+		case types.AccessTokenAppModelHub:
 			httpbase.SetCurrentUser(c, user.Username)
 			httpbase.SetCurrentUserUUID(c, user.UserUUID)
 			nsUUID := user.NSUUID
 			if nsUUID == "" {
-				// user-scoped csghub token: personal namespace UUID equals the user UUID
+				// user-scoped modelhub token: personal namespace UUID equals the user UUID
 				nsUUID = user.UserUUID
 			}
 			httpbase.SetCurrentNamespaceUUID(c, nsUUID)
@@ -426,7 +426,7 @@ func parseJWTToken(signKey, tokenString string) (*types.JWTClaims, error) {
 func parseGitReadJWT(key, token string) (*types.GitReadJWTClaims, error) {
 	claims := new(types.GitReadJWTClaims)
 	_, err := jwt.ParseWithClaims(token, claims, func(*jwt.Token) (interface{}, error) { return []byte(key), nil },
-		jwt.WithValidMethods([]string{"HS256"}), jwt.WithIssuer("OpenCSG"), jwt.WithAudience(types.GitReadJWTAudience), jwt.WithExpirationRequired())
+		jwt.WithValidMethods([]string{"HS256"}), jwt.WithIssuer("ModelHub"), jwt.WithAudience(types.GitReadJWTAudience), jwt.WithExpirationRequired())
 	if err != nil {
 		return nil, err
 	}

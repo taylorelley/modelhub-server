@@ -9,18 +9,18 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/loki"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 
-	mockdeploy "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/deploy"
-	mockrpc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	mockComps "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
+	mockdeploy "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/deploy"
+	mockrpc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	mockComps "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
 )
 
 func NewTestFinetuneComponent(config *config.Config,

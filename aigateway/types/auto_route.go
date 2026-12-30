@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // Header names carrying the Semantic Router routing identity.  The router

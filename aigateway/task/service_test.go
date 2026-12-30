@@ -8,11 +8,11 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
-	taskprocessor "opencsg.com/csghub-server/aigateway/task/processor"
-	"opencsg.com/csghub-server/builder/event"
-	"opencsg.com/csghub-server/builder/mq"
-	"opencsg.com/csghub-server/builder/store/database"
-	commontypes "opencsg.com/csghub-server/common/types"
+	taskprocessor "github.com/taylorelley/modelhub-server/aigateway/task/processor"
+	"github.com/taylorelley/modelhub-server/builder/event"
+	"github.com/taylorelley/modelhub-server/builder/mq"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestAsyncGenerationServiceListPendingGenerations(t *testing.T) {

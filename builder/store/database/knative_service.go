@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 
 	corev1 "k8s.io/api/core/v1"
 )

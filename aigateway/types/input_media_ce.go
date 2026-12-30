@@ -6,7 +6,7 @@ import (
 	"context"
 	"encoding/json"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func WithChatInputMedia(ctx context.Context, _ commontypes.UpstreamConfig, _ json.RawMessage) context.Context {

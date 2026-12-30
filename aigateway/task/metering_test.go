@@ -8,10 +8,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/event"
-	"opencsg.com/csghub-server/builder/mq"
-	"opencsg.com/csghub-server/builder/store/database"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/event"
+	"github.com/taylorelley/modelhub-server/builder/mq"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // meteringMQ is a local mq.MessageQueue fake that can be told to fail publishes.

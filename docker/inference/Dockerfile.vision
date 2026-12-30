@@ -21,7 +21,7 @@ WORKDIR /etc/csghub
 # Pin torchvision to the base image's torch 2.9.1+cu128 pairing before the rest,
 # same reason as the easyocr GPU image.
 # huggingface-hub pinned <1.0: hf_hub 1.x snapshot_download lists files via the
-# /tree API, which CSGHub's /hf endpoint does not implement (0.x uses
+# /tree API, which ModelHub's /hf endpoint does not implement (0.x uses
 # model_info + siblings, which works). Same note as Dockerfile.paddleocr.
 RUN pip install --no-cache-dir torchvision==0.24.1 \
         --index-url https://download.pytorch.org/whl/cu128 && \

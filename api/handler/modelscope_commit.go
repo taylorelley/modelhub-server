@@ -7,7 +7,7 @@ import (
 	"path"
 	"strings"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type modelScopeCommitRequest struct {

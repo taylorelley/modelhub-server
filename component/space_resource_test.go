@@ -6,9 +6,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const validResourcesJSON = `{"cpu":{"num":"2","type":"intel"},"memory":"8G"}`
@@ -317,7 +317,7 @@ func TestSpaceResourceComponent_Delete(t *testing.T) {
 	)
 	sc.mocks.stores.SpaceResourceMock().EXPECT().Delete(ctx, database.SpaceResource{}).Return(nil)
 	sc.mocks.components.accounting.EXPECT().OffLinePrice(ctx, types.AcctPriceOffLineReq{
-		SkuType:    types.SKUCSGHub,
+		SkuType:    types.SKUModelHub,
 		ResourceID: "1",
 	}).Return(nil, nil)
 

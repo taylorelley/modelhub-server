@@ -9,13 +9,13 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/yuin/goldmark"
 	markdownast "github.com/yuin/goldmark/ast"
 	markdowntext "github.com/yuin/goldmark/text"
 	markdownutil "github.com/yuin/goldmark/util"
 	"golang.org/x/net/html"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 )
 
 var commentAudioExtensions = map[string]struct{}{

@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 const (

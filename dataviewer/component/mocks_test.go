@@ -1,23 +1,23 @@
 package component
 
 import (
+	mock_accounting "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/accounting"
+	mock_deploy "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/deploy"
+	mock_git "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	mock_importer "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/importer"
+	mock_preader "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/parquet"
+	mock_rpc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	mock_rsa "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rsa"
+	mock_s3 "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/s3"
 	"go.opentelemetry.io/otel"
-	mock_accounting "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/accounting"
-	mock_deploy "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/deploy"
-	mock_git "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/git/gitserver"
-	mock_importer "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/importer"
-	mock_preader "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/parquet"
-	mock_rpc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	mock_rsa "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rsa"
-	mock_s3 "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/s3"
 
-	mock_component "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	mock_cache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/mirror/cache"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/parquet"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/tests"
-	hubCom "opencsg.com/csghub-server/component"
+	mock_component "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	mock_cache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/mirror/cache"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/parquet"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	hubCom "github.com/taylorelley/modelhub-server/component"
 )
 
 type mockedComponents struct {

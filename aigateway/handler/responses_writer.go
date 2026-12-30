@@ -2,13 +2,13 @@ package handler
 
 import (
 	"bytes"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
 	"net/http"
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/aigateway/component"
-	"opencsg.com/csghub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/component"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
 )
 
 type bufferCommonResponseWriter struct {

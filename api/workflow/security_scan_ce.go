@@ -3,8 +3,8 @@
 package workflow
 
 import (
+	"github.com/taylorelley/modelhub-server/common/types"
 	"go.temporal.io/sdk/workflow"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func submitSecurityScanFromPush(_ workflow.Context, _ *types.GiteaCallbackPushReq) error { return nil }

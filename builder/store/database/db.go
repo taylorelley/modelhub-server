@@ -142,7 +142,7 @@ func NewDB(ctx context.Context, config DBConfig) (db *DB, err error) {
 		bundebug.FromEnv("DB_DEBUG"),
 	))
 	bunDB.AddQueryHook(bunotel.NewQueryHook(
-		bunotel.WithDBName("csghub"),
+		bunotel.WithDBName("modelhub"),
 		bunotel.WithFormattedQueries(true),
 	))
 	registerDatabaseHooks(bunDB, config.DisableAuditHook)

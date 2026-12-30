@@ -6,15 +6,15 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/notifychannel"
+	emailworkflow "github.com/taylorelley/modelhub-server/notification/notifychannel/channel/email/workflow"
+	"github.com/taylorelley/modelhub-server/notification/utils"
 	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/api/serviceerror"
 	"go.temporal.io/sdk/client"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/notifychannel"
-	emailworkflow "opencsg.com/csghub-server/notification/notifychannel/channel/email/workflow"
-	"opencsg.com/csghub-server/notification/utils"
 )
 
 type recordingEmailService struct {

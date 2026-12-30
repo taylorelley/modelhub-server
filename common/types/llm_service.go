@@ -15,18 +15,18 @@ import (
 type UpstreamSource string
 
 const (
-	UpstreamSourceExternal     UpstreamSource = "external"
-	UpstreamSourceCSGHubDeploy UpstreamSource = "csghub"
-	UpstreamSourceMixed        UpstreamSource = "mixed"
+	UpstreamSourceExternal       UpstreamSource = "external"
+	UpstreamSourceModelHubDeploy UpstreamSource = "csghub"
+	UpstreamSourceMixed          UpstreamSource = "mixed"
 	// UpstreamSourceLite marks an upstream served by a CSGLite node through
 	// the edge tunnel; source_id is the edge_serving_applications.id.
 	UpstreamSourceLite UpstreamSource = "lite"
 )
 
-// Resource ID format strings for external LLM (model ID) and CSGHub internal (path segment, repo path).
+// Resource ID format strings for external LLM (model ID) and ModelHub internal (path segment, repo path).
 const (
 	ExternalLLMResourceFmt = "thirdparty://%s"
-	CSGHubResourceFmt      = "csghub://%s/%s"
+	ModelHubResourceFmt    = "csghub://%s/%s"
 	// UpstreamCostResourceFmt scopes an upstream procurement-cost SKU
 	// (SKUUpstreamCost) to one upstream by its immutable ai_gateway_upstreams.id,
 	// so an LLM model rename never orphans cost rows.
@@ -36,7 +36,7 @@ const (
 // Resource ID scheme prefixes, for prefix checks without fmt.
 const (
 	ExternalLLMResourcePrefix = "thirdparty://"
-	CSGHubResourcePrefix      = "csghub://"
+	ModelHubResourcePrefix    = "csghub://"
 )
 
 const upstreamCostResourcePrefix = "upstream://"
@@ -73,14 +73,14 @@ func ModelIDFromResourceID(resourceID string, includeInference bool) string {
 	switch {
 	case strings.HasPrefix(resourceID, ExternalLLMResourcePrefix):
 		return strings.TrimPrefix(resourceID, ExternalLLMResourcePrefix)
-	case strings.HasPrefix(resourceID, CSGHubResourcePrefix):
+	case strings.HasPrefix(resourceID, ModelHubResourcePrefix):
 		// The type segment and the model segment must both be present:
 		// csghub:///ns/model and csghub://serverless/ are incomplete and
 		// resolve to no model id. Inference types are only accepted when the
 		// caller opts in via includeInference, so billing falls back to
 		// CustomerID for everything else instead of matching a quota by a
 		// malformed or unsupported key.
-		resourceType, modelID, found := strings.Cut(strings.TrimPrefix(resourceID, CSGHubResourcePrefix), "/")
+		resourceType, modelID, found := strings.Cut(strings.TrimPrefix(resourceID, ModelHubResourcePrefix), "/")
 		if !found || modelID == "" {
 			return ""
 		}
@@ -109,10 +109,10 @@ const (
 	ProviderTypeExternalLLM = "external_llm"
 )
 
-// InternalModelInfo carries deploy-derived fields for an internal (csghub) upstream.
+// InternalModelInfo carries deploy-derived fields for an internal (modelhub) upstream.
 // It is stored as part of UpstreamMetadata in the upstream's metadata JSONB column.
 type InternalModelInfo struct {
-	CSGHubModelID    string   `json:"csghub_model_id"`   // deploy.Repository.Path
+	ModelHubModelID  string   `json:"csghub_model_id"`   // deploy.Repository.Path
 	RepoName         string   `json:"repo_name"`         // deploy.Repository.Name
 	HFPath           string   `json:"hf_path"`           // deploy.Repository.HFPath
 	LegacyModelID    string   `json:"legacy_model_id"`   // BuildModelID result (matches public model ID)
@@ -151,7 +151,7 @@ type ReasoningRequestConfig struct {
 
 // UpstreamMetadata is the typed JSONB metadata for an upstream.
 // External upstreams may set protocol or adapter capabilities in metadata.
-// For csghub deploy upstreams, InternalModelInfo (including Host) is written
+// For modelhub deploy upstreams, InternalModelInfo (including Host) is written
 // by the deploy sync; ResponsesChatAdapter may be set by UI config.
 // HostOverride is retained for backward-compatible API output and legacy DB
 // row migration — new rows store host inside InternalModelInfo.Host.
@@ -370,7 +370,7 @@ func (uc UpstreamConfig) MetadataProtocol() string {
 
 // HasProtocolDeclaration reports whether the upstream carries an explicit or
 // inferable API-format declaration (SupportedEndpoints, metadata.protocol, a
-// recognizable URL terminal path, or the CSGHub-hosted chat default). When
+// recognizable URL terminal path, or the ModelHub-hosted chat default). When
 // false the upstream's protocol is unknown and the legacy routing applies:
 // the request is passed through natively with the client's own protocol.
 func (uc UpstreamConfig) HasProtocolDeclaration() bool {
@@ -380,13 +380,13 @@ func (uc UpstreamConfig) HasProtocolDeclaration() bool {
 	if _, ok := InferProtocolFromURLPath(uc.URL); ok {
 		return true
 	}
-	return uc.Source == UpstreamSourceCSGHubDeploy
+	return uc.Source == UpstreamSourceModelHubDeploy
 }
 
 // legacyDeclaredEndpoints resolves the declared endpoint map for upstreams
 // without an explicit SupportedEndpoints config (legacy rows): the
 // metadata.protocol override, the URL terminal path inference, or the
-// CSGHub-hosted chat default. Returns nil when nothing is declared.
+// ModelHub-hosted chat default. Returns nil when nothing is declared.
 func (uc UpstreamConfig) legacyDeclaredEndpoints() map[ApiFormat]string {
 	if proto := uc.MetadataProtocol(); proto != "" {
 		return map[ApiFormat]string{ApiFormat(proto).Normalized(): ""}
@@ -394,7 +394,7 @@ func (uc UpstreamConfig) legacyDeclaredEndpoints() map[ApiFormat]string {
 	if inferred, ok := InferProtocolFromURLPath(uc.URL); ok {
 		return map[ApiFormat]string{ApiFormat(inferred): ""}
 	}
-	if uc.Source == UpstreamSourceCSGHubDeploy {
+	if uc.Source == UpstreamSourceModelHubDeploy {
 		return map[ApiFormat]string{ApiFormatChat: ""}
 	}
 	return nil
@@ -405,7 +405,7 @@ func (uc UpstreamConfig) legacyDeclaredEndpoints() map[ApiFormat]string {
 // constants of aigateway/types). The explicit SupportedEndpoints map wins;
 // when it is empty the declaration is inferred from the metadata.protocol
 // declaration or the URL terminal path (legacy rows), and an undeclared
-// CSGHub-hosted upstream defaults to chat.
+// ModelHub-hosted upstream defaults to chat.
 func (uc UpstreamConfig) SupportsProtocol(p ApiFormat) bool {
 	declared := uc.declaredApiFormats()
 	if len(declared) == 0 {
@@ -423,7 +423,7 @@ func (uc UpstreamConfig) SupportsProtocol(p ApiFormat) bool {
 // (an override whose format is already a map key is folded in; its endpoint
 // value stays the map's). This mirrors SupportedProtocolsOf in the protocol
 // router so candidate selection and routing agree on what an upstream
-// explicitly declares. URL inference and the CSGHub chat default are NOT
+// explicitly declares. URL inference and the ModelHub chat default are NOT
 // part of this set — those are legacy fallbacks applied by the callers.
 func (uc UpstreamConfig) declaredApiFormats() map[ApiFormat]string {
 	declared := make(map[ApiFormat]string, len(uc.SupportedEndpoints)+1)
@@ -459,7 +459,7 @@ func (uc UpstreamConfig) DeclaredProtocolEndpoint(p ApiFormat) string {
 // (health check / connection test) should probe. A per-protocol endpoint
 // override is used as-is when set; otherwise full URLs and URLs that already
 // carry a recognizable protocol path are used as-is, and a base URL with a
-// declared API format (or a CSGHub-hosted deploy, which defaults to chat)
+// declared API format (or a ModelHub-hosted deploy, which defaults to chat)
 // gets the declared protocol's standard path appended — chat first when
 // several formats are declared.
 func ResolveSampleEndpoint(uc UpstreamConfig) string {
@@ -495,13 +495,13 @@ func ResolveSampleEndpoint(uc UpstreamConfig) string {
 		return raw
 	}
 	raw := strings.TrimSpace(uc.URL)
-	// Undeclared upstreams: CSGHub LLM deploys (vLLM/SGLang) expose a bare
+	// Undeclared upstreams: ModelHub LLM deploys (vLLM/SGLang) expose a bare
 	// service root and serve chat completions at /v1/chat/completions —
 	// probe there. Multimodal deploys (image/audio/video tasks) do not serve
 	// chat; keeping the URL raw makes the sample registry skip them (legacy
 	// behavior) instead of probing a 404 and marking them unhealthy. Every
 	// other undeclared upstream also stays raw (registry skips).
-	if len(declared) == 0 && raw != "" && !uc.IsFullURL && uc.Source == UpstreamSourceCSGHubDeploy && csghubDeployServesChat(uc.deployTask()) {
+	if len(declared) == 0 && raw != "" && !uc.IsFullURL && uc.Source == UpstreamSourceModelHubDeploy && modelhubDeployServesChat(uc.deployTask()) {
 		if resolved, ok := probeURLFor(raw, ApiFormatChat); ok {
 			return resolved
 		}
@@ -550,13 +550,13 @@ func probeURLFor(rawURL string, format ApiFormat) (string, bool) {
 	return format.ProbeOverrideURL(rawURL)
 }
 
-// csghubDeployServesChat reports whether a CSGHub deploy with the given
+// modelhubDeployServesChat reports whether a ModelHub deploy with the given
 // InternalModelInfo.Task serves chat completions. An unknown task ("") keeps
 // the chat probe (LLM deploys are the norm); known multimodal tasks opt out.
 // Task always carries the raw single deploy task (the expanded capability
 // labels live in InternalModelInfo.Tasks), so the exact-match comparison
 // here stays meaningful.
-func csghubDeployServesChat(task string) bool {
+func modelhubDeployServesChat(task string) bool {
 	t := strings.ToLower(strings.TrimSpace(task))
 	return t == "" || t == "text-generation"
 }
@@ -688,7 +688,7 @@ func (uc UpstreamConfig) EffectiveSampleEndpoint() string {
 	return ResolveSampleEndpoint(uc)
 }
 
-// deployTask extracts the CSGHub deploy task from metadata, if any.
+// deployTask extracts the ModelHub deploy task from metadata, if any.
 func (uc UpstreamConfig) deployTask() string {
 	if uc.Metadata != nil && uc.Metadata.InternalModelInfo != nil {
 		return uc.Metadata.InternalModelInfo.Task
@@ -933,12 +933,12 @@ type SearchLLMConfig struct {
 	Types        []int  `json:"types"`   // Type flags to match (configs that include any of these flags are returned)
 	Enabled      *bool  `json:"enabled"` // Enabled filter
 	// Source filters by the origin of the config's upstreams: "csghub" keeps
-	// configs whose upstreams are all CSGHub deploys, "external" keeps
-	// configs with no csghub-sourced upstream (including configs without
+	// configs whose upstreams are all ModelHub deploys, "external" keeps
+	// configs with no modelhub-sourced upstream (including configs without
 	// upstreams). Mirrors the portal's source column, so what the list
 	// displays is what the filter matches; mixed-source configs match
 	// neither value.
-	Source    string `json:"source"`     // Optional source filter: csghub | external
+	Source    string `json:"source"`     // Optional source filter: modelhub | external
 	SortBy    string `json:"sort_by"`    // Sortable field: model_size_b | updated_at
 	SortOrder string `json:"sort_order"` // ASC | DESC
 	// AvailableFirst prepends an availability-first ordering before the
@@ -963,7 +963,7 @@ type GatewayModelListQuery struct {
 	LLMTypes []string `json:"llm_types"`
 	// Task filters by pipeline task (exact element match, case-insensitive).
 	Task string `json:"task"`
-	// HasAssociatedModel filters by whether the model is linked to a CSGHub
+	// HasAssociatedModel filters by whether the model is linked to a ModelHub
 	// model repository (internal models, or externals with a linked repo).
 	HasAssociatedModel *bool `json:"has_associated_model"`
 	// CallerUUID drives visibility: private internal models are only visible

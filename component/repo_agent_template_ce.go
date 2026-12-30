@@ -5,7 +5,7 @@ package component
 import (
 	"context"
 
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 // syncAgentTemplatesAfterPathChange is a no-op: agent templates are an EE/SaaS feature.

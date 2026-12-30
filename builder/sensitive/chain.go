@@ -4,9 +4,9 @@ import (
 	"log/slog"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/sensitive/internal"
-	"opencsg.com/csghub-server/common/config"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/sensitive/internal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 // ProviderName constants for consistency

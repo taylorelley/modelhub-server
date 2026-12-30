@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestGetModelInfo_MLXQuantization(t *testing.T) {

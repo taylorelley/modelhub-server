@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestOpenAICompatibleAdapter_CanHandle(t *testing.T) {

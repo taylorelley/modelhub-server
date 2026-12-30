@@ -7,7 +7,7 @@ import (
 	"log/slog"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 var _ Counter = (*responsesTokenCounterImpl)(nil)

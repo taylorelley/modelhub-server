@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
 )
 
 // MetricsRecorderWriter is the small, read-only subset of a response/retry

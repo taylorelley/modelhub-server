@@ -12,12 +12,12 @@ func TestExtractDisplayNameFromEmail(t *testing.T) {
 	}{
 		{
 			name:     "simple email with lowercase",
-			email:    "community@opencsg.com",
+			email:    "community@modelhub.com",
 			expected: "Community",
 		},
 		{
 			name:     "email with uppercase",
-			email:    "Contact@opencsg.com",
+			email:    "Contact@modelhub.com",
 			expected: "Contact",
 		},
 		{

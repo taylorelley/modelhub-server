@@ -16,16 +16,16 @@ import (
 
 	"github.com/blang/semver/v4"
 	gguf "github.com/gpustack/gguf-parser-go"
+	"github.com/taylorelley/modelhub-server/builder/git"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 	"gopkg.in/yaml.v3"
-	"opencsg.com/csghub-server/builder/git"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
 )
 
 var (
@@ -1205,8 +1205,8 @@ func listConfigJSONFiles(subPath string) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("getting current directory error: %w", err)
 	}
-	// replace cmd/csghub-server
-	currentDir = strings.Replace(currentDir, "cmd/csghub-server", "", 1)
+	// replace cmd/modelhub-server
+	currentDir = strings.Replace(currentDir, "cmd/modelhub-server", "", 1)
 	enginePath := filepath.Join(currentDir, "configs", subPath)
 	if _, err = os.Stat(enginePath); err != nil {
 		return nil, err

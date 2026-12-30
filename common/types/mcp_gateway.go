@@ -127,7 +127,7 @@ const (
 )
 
 const (
-	CSGHubAccessToken = "CSGHubAccessToken"
+	ModelHubAccessToken = "CSGHubAccessToken"
 
 	GatewayCapabilityCacheTTL = 1 * time.Hour
 )

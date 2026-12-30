@@ -6,11 +6,11 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
+	coredb "github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	coredb "opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // TestNewOrgStore_UsesDefaultDBAndMode verifies that the constructor persists the supplied mode in the default database.

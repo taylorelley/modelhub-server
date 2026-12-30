@@ -12,14 +12,14 @@ import (
 	"strings"
 	"time"
 
-	aigatewaycomp "opencsg.com/csghub-server/aigateway/component"
-	"opencsg.com/csghub-server/aigateway/component/adapter/text2video"
-	"opencsg.com/csghub-server/aigateway/httparchive"
-	taskprocessor "opencsg.com/csghub-server/aigateway/task/processor"
-	types "opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	commontypes "opencsg.com/csghub-server/common/types"
+	aigatewaycomp "github.com/taylorelley/modelhub-server/aigateway/component"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/text2video"
+	"github.com/taylorelley/modelhub-server/aigateway/httparchive"
+	taskprocessor "github.com/taylorelley/modelhub-server/aigateway/task/processor"
+	types "github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 type videoProcessor struct {

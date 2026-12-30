@@ -7,21 +7,21 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/api/workflow/activity"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	enumspb "go.temporal.io/api/enums/v1"
 	"go.temporal.io/api/serviceerror"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/worker"
-	"opencsg.com/csghub-server/api/workflow/activity"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func RegisterCronJobs(config *config.Config, temporalClient temporal.Client) error {
 	var err error
 	scheduler := newScheduleClient(temporalClient.GetScheduleClient())
 
-	// Remove the schedule that earlier versions created to pull repositories from OpenCSG.
+	// Remove the schedule that earlier versions created to pull repositories from ModelHub.
 	var notFound *serviceerror.NotFound
 	err = scheduler.GetHandle(context.Background(), "sync-as-client-schedule").Delete(context.Background())
 	if err != nil && !errors.As(err, &notFound) {

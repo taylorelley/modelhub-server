@@ -11,11 +11,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"opencsg.com/csghub-server/aigateway/component/pii"
-	"opencsg.com/csghub-server/aigateway/component/securityevents"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	aitypes "opencsg.com/csghub-server/aigateway/types"
-	commontrace "opencsg.com/csghub-server/common/utils/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/component/pii"
+	"github.com/taylorelley/modelhub-server/aigateway/component/securityevents"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	aitypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	commontrace "github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 // fakePiiMasker records how the chat Extract hook gated the masker. The

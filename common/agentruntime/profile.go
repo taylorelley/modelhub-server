@@ -14,8 +14,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"opencsg.com/csghub-server/common/types"
-	agentruntimeconfig "opencsg.com/csghub-server/configs/agent_runtime"
+	"github.com/taylorelley/modelhub-server/common/types"
+	agentruntimeconfig "github.com/taylorelley/modelhub-server/configs/agent_runtime"
 )
 
 type Profile struct {

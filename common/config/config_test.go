@@ -16,7 +16,7 @@ func TestAccountClosureRetentionConfig(t *testing.T) {
 	previousFile := configFile
 	SetConfigFile("")
 	t.Cleanup(func() { SetConfigFile(previousFile) })
-	const key = "OPENCSG_USER_SERVER_ACCOUNT_CLOSURE_RETENTION_DAYS"
+	const key = "MODELHUB_USER_SERVER_ACCOUNT_CLOSURE_RETENTION_DAYS"
 	t.Setenv(key, "")
 	require.NoError(t, os.Unsetenv(key))
 	cfg, err := loadConfig()
@@ -45,7 +45,7 @@ func TestInvitationCreditScheduleConfig(t *testing.T) {
 	previousFile := configFile
 	SetConfigFile("")
 	t.Cleanup(func() { SetConfigFile(previousFile) })
-	const key = "STARHUB_SERVER_CRON_JOB_RELEASE_INVITATION_CREDIT_CRON_EXPRESSION"
+	const key = "MODELHUB_SERVER_CRON_JOB_RELEASE_INVITATION_CREDIT_CRON_EXPRESSION"
 	t.Setenv(key, "")
 	require.NoError(t, os.Unsetenv(key))
 	cfg, err := loadConfig()
@@ -61,7 +61,7 @@ func TestInvitationAwardEligibilityWindowConfig(t *testing.T) {
 	previousFile := configFile
 	SetConfigFile("")
 	t.Cleanup(func() { SetConfigFile(previousFile) })
-	const key = "OPENCSG_USER_SERVER_INVITATION_AWARD_ELIGIBILITY_WINDOW"
+	const key = "MODELHUB_USER_SERVER_INVITATION_AWARD_ELIGIBILITY_WINDOW"
 	t.Setenv(key, "")
 	require.NoError(t, os.Unsetenv(key))
 	cfg, err := loadConfig()
@@ -87,7 +87,7 @@ func TestConfigRealNameVerification(t *testing.T) {
 		{name: "disabled", value: "false"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			const key = "OPENCSG_USER_SERVER_ENABLE_REAL_NAME_VERIFICATION"
+			const key = "MODELHUB_USER_SERVER_ENABLE_REAL_NAME_VERIFICATION"
 			t.Setenv(key, tc.value)
 			if tc.value == "" {
 				require.NoError(t, os.Unsetenv(key))
@@ -106,23 +106,23 @@ func TestConfig_loadConfig(t *testing.T) {
 	t.Cleanup(func() { SetConfigFile(previousFile) })
 	// Isolate every configuration input asserted by these file, default, and environment scenarios.
 	for _, key := range []string{
-		"STARHUB_SERVER_FRONTEND_URL",
-		"STARHUB_SERVER_INSTANCE_ID",
-		"STARHUB_SERVER_SERVER_PORT",
-		"STARHUB_SERVER_SSH_DOMAIN",
-		"STARHUB_SERVER_SENSITIVE_CHECK_ENABLE_SSL",
-		"STARHUB_SERVER_POSTHOG_ENABLED",
-		"STARHUB_SERVER_POSTHOG_PROJECT_TOKEN",
-		"STARHUB_SERVER_POSTHOG_API_HOST",
-		"STARHUB_SERVER_POSTHOG_ENVIRONMENT",
-		"STARHUB_SERVER_ORGANIZATION_ENABLE_UNIT",
-		"OPENCSG_AIGATEWAY_HEALTH_CHECK_PROBE_WORKERS",
-		"OPENCSG_AIGATEWAY_HEALTH_CHECK_PERSISTENCE_WORKERS",
-		"STARHUB_SERVER_REBAC_OPENFGA_LIST_OBJECT_MAX_RESULT",
-		"STARHUB_SERVER_REPOSITORY_ACCESS_LIST_CACHE_TTL",
-		"STARHUB_SERVER_FEDERATION_ADAPTER_ENDPOINT",
-		"STARHUB_SERVER_FEDERATION_ADAPTER_PORT",
-		"OPENCSG_CREDENTIAL_MASTER_KEY_BASE64",
+		"MODELHUB_SERVER_FRONTEND_URL",
+		"MODELHUB_SERVER_INSTANCE_ID",
+		"MODELHUB_SERVER_SERVER_PORT",
+		"MODELHUB_SERVER_SSH_DOMAIN",
+		"MODELHUB_SERVER_SENSITIVE_CHECK_ENABLE_SSL",
+		"MODELHUB_SERVER_POSTHOG_ENABLED",
+		"MODELHUB_SERVER_POSTHOG_PROJECT_TOKEN",
+		"MODELHUB_SERVER_POSTHOG_API_HOST",
+		"MODELHUB_SERVER_POSTHOG_ENVIRONMENT",
+		"MODELHUB_SERVER_ORGANIZATION_ENABLE_UNIT",
+		"MODELHUB_AIGATEWAY_HEALTH_CHECK_PROBE_WORKERS",
+		"MODELHUB_AIGATEWAY_HEALTH_CHECK_PERSISTENCE_WORKERS",
+		"MODELHUB_SERVER_REBAC_OPENFGA_LIST_OBJECT_MAX_RESULT",
+		"MODELHUB_SERVER_REPOSITORY_ACCESS_LIST_CACHE_TTL",
+		"MODELHUB_SERVER_FEDERATION_ADAPTER_ENDPOINT",
+		"MODELHUB_SERVER_FEDERATION_ADAPTER_PORT",
+		"MODELHUB_CREDENTIAL_MASTER_KEY_BASE64",
 	} {
 		t.Setenv(key, "")
 		require.NoError(t, os.Unsetenv(key))
@@ -138,12 +138,12 @@ func TestConfig_loadConfig(t *testing.T) {
 
 	t.Run("config env", func(t *testing.T) {
 		SetConfigFile("")
-		t.Setenv("STARHUB_SERVER_INSTANCE_ID", "foo")
-		t.Setenv("STARHUB_SERVER_SERVER_PORT", "6789")
-		t.Setenv("STARHUB_SERVER_POSTHOG_ENABLED", "true")
-		t.Setenv("STARHUB_SERVER_POSTHOG_PROJECT_TOKEN", "phc_test")
-		t.Setenv("STARHUB_SERVER_POSTHOG_API_HOST", "https://example.posthog.test")
-		t.Setenv("STARHUB_SERVER_POSTHOG_ENVIRONMENT", "staging")
+		t.Setenv("MODELHUB_SERVER_INSTANCE_ID", "foo")
+		t.Setenv("MODELHUB_SERVER_SERVER_PORT", "6789")
+		t.Setenv("MODELHUB_SERVER_POSTHOG_ENABLED", "true")
+		t.Setenv("MODELHUB_SERVER_POSTHOG_PROJECT_TOKEN", "phc_test")
+		t.Setenv("MODELHUB_SERVER_POSTHOG_API_HOST", "https://example.posthog.test")
+		t.Setenv("MODELHUB_SERVER_POSTHOG_ENVIRONMENT", "staging")
 		cfg, err := loadConfig()
 		require.Nil(t, err)
 
@@ -162,7 +162,7 @@ func TestConfig_loadConfig(t *testing.T) {
 
 	t.Run("repository access cache TTL env", func(t *testing.T) {
 		SetConfigFile("")
-		t.Setenv("STARHUB_SERVER_REPOSITORY_ACCESS_LIST_CACHE_TTL", "90")
+		t.Setenv("MODELHUB_SERVER_REPOSITORY_ACCESS_LIST_CACHE_TTL", "90")
 		cfg, err := loadConfig()
 		require.NoError(t, err)
 		require.Equal(t, 90, cfg.Search.RepositoryAccessListCacheTTL)
@@ -180,7 +180,7 @@ func TestConfig_loadConfig(t *testing.T) {
 
 	t.Run("rebac list objects limit env", func(t *testing.T) {
 		SetConfigFile("")
-		t.Setenv("STARHUB_SERVER_REBAC_OPENFGA_LIST_OBJECT_MAX_RESULT", "1200")
+		t.Setenv("MODELHUB_SERVER_REBAC_OPENFGA_LIST_OBJECT_MAX_RESULT", "1200")
 		cfg, err := loadConfig()
 		require.NoError(t, err)
 		require.Equal(t, 1200, cfg.Rebac.OpenFGAListObjectMaxResult)
@@ -188,7 +188,7 @@ func TestConfig_loadConfig(t *testing.T) {
 
 	t.Run("file and env", func(t *testing.T) {
 		SetConfigFile("test.toml")
-		t.Setenv("STARHUB_SERVER_INSTANCE_ID", "foobar")
+		t.Setenv("MODELHUB_SERVER_INSTANCE_ID", "foobar")
 		cfg, err := loadConfig()
 		require.Nil(t, err)
 
@@ -199,9 +199,9 @@ func TestConfig_loadConfig(t *testing.T) {
 
 	t.Run("federation adapter env", func(t *testing.T) {
 		SetConfigFile("")
-		t.Setenv("STARHUB_SERVER_FEDERATION_ADAPTER_ENDPOINT", "https://10.10.3.100")
-		t.Setenv("STARHUB_SERVER_FEDERATION_ADAPTER_PORT", "9101")
-		t.Setenv("OPENCSG_CREDENTIAL_MASTER_KEY_BASE64", "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=")
+		t.Setenv("MODELHUB_SERVER_FEDERATION_ADAPTER_ENDPOINT", "https://10.10.3.100")
+		t.Setenv("MODELHUB_SERVER_FEDERATION_ADAPTER_PORT", "9101")
+		t.Setenv("MODELHUB_CREDENTIAL_MASTER_KEY_BASE64", "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=")
 
 		cfg, err := loadConfig()
 		require.Nil(t, err)
@@ -243,7 +243,7 @@ func TestConfigRepositoryAccessCacheTTLTOML(t *testing.T) {
 func TestConfigCasdoorInvitationQuota(t *testing.T) {
 	previous := configFile
 	t.Cleanup(func() { SetConfigFile(previous) })
-	const key = "STARHUB_SERVER_CASDOOR_INVITATION_QUOTA"
+	const key = "MODELHUB_SERVER_CASDOOR_INVITATION_QUOTA"
 	t.Setenv(key, "")
 	require.NoError(t, os.Unsetenv(key))
 	SetConfigFile("")
@@ -268,10 +268,10 @@ func TestConfigCasdoorInvitationQuota(t *testing.T) {
 func TestConfigCORSAllowedOrigins(t *testing.T) {
 	t.Run("env list", func(t *testing.T) {
 		SetConfigFile("")
-		t.Setenv("STARHUB_SERVER_CORS_ALLOWED_ORIGINS", "https://hub.opencsg.com,https://*.opencsg.com")
+		t.Setenv("MODELHUB_SERVER_CORS_ALLOWED_ORIGINS", "https://hub.modelhub.com,https://*.modelhub.com")
 		cfg, err := loadConfig()
 		require.NoError(t, err)
-		require.Equal(t, []string{"https://hub.opencsg.com", "https://*.opencsg.com"}, cfg.CORS.AllowedOrigins)
+		require.Equal(t, []string{"https://hub.modelhub.com", "https://*.modelhub.com"}, cfg.CORS.AllowedOrigins)
 	})
 
 	t.Run("toml list", func(t *testing.T) {
@@ -287,11 +287,11 @@ func TestConfigCORSAllowedOrigins(t *testing.T) {
 
 	t.Run("default list is empty and falls back to derivation", func(t *testing.T) {
 		SetConfigFile("")
-		previous, wasSet := os.LookupEnv("STARHUB_SERVER_CORS_ALLOWED_ORIGINS")
-		require.NoError(t, os.Unsetenv("STARHUB_SERVER_CORS_ALLOWED_ORIGINS"))
+		previous, wasSet := os.LookupEnv("MODELHUB_SERVER_CORS_ALLOWED_ORIGINS")
+		require.NoError(t, os.Unsetenv("MODELHUB_SERVER_CORS_ALLOWED_ORIGINS"))
 		t.Cleanup(func() {
 			if wasSet {
-				_ = os.Setenv("STARHUB_SERVER_CORS_ALLOWED_ORIGINS", previous)
+				_ = os.Setenv("MODELHUB_SERVER_CORS_ALLOWED_ORIGINS", previous)
 			}
 		})
 		cfg, err := loadConfig()
@@ -302,7 +302,7 @@ func TestConfigCORSAllowedOrigins(t *testing.T) {
 
 func TestRouterGenerationDefaultsAndOverrides(t *testing.T) {
 	SetConfigFile("")
-	for _, key := range []string{"OPENCSG_AIGATEWAY_ROUTER_GENERATION_ENABLED", "OPENCSG_AIGATEWAY_ROUTER_CACHE_ENVIRONMENT", "OPENCSG_AIGATEWAY_ROUTER_CACHE_NAMESPACE"} {
+	for _, key := range []string{"MODELHUB_AIGATEWAY_ROUTER_GENERATION_ENABLED", "MODELHUB_AIGATEWAY_ROUTER_CACHE_ENVIRONMENT", "MODELHUB_AIGATEWAY_ROUTER_CACHE_NAMESPACE"} {
 		t.Setenv(key, "")
 		require.NoError(t, os.Unsetenv(key))
 	}
@@ -310,10 +310,10 @@ func TestRouterGenerationDefaultsAndOverrides(t *testing.T) {
 	require.NoError(t, err)
 	require.True(t, cfg.AIGateway.SemanticRouter.GenerationEnabled)
 	require.Equal(t, "default", cfg.AIGateway.SemanticRouter.CacheEnvironment)
-	require.Equal(t, "csghub", cfg.AIGateway.SemanticRouter.CacheNamespace)
-	t.Setenv("OPENCSG_AIGATEWAY_ROUTER_GENERATION_ENABLED", "false")
-	t.Setenv("OPENCSG_AIGATEWAY_ROUTER_CACHE_ENVIRONMENT", "stg")
-	t.Setenv("OPENCSG_AIGATEWAY_ROUTER_CACHE_NAMESPACE", "isolated")
+	require.Equal(t, "modelhub", cfg.AIGateway.SemanticRouter.CacheNamespace)
+	t.Setenv("MODELHUB_AIGATEWAY_ROUTER_GENERATION_ENABLED", "false")
+	t.Setenv("MODELHUB_AIGATEWAY_ROUTER_CACHE_ENVIRONMENT", "stg")
+	t.Setenv("MODELHUB_AIGATEWAY_ROUTER_CACHE_NAMESPACE", "isolated")
 	cfg, err = loadConfig()
 	require.NoError(t, err)
 	require.False(t, cfg.AIGateway.SemanticRouter.GenerationEnabled)
@@ -326,7 +326,7 @@ func TestPersonalAccessTokenLimitConfiguration(t *testing.T) {
 	previous := configFile
 	t.Cleanup(func() { SetConfigFile(previous) })
 	SetConfigFile("")
-	const key = "OPENCSG_USER_SERVER_PERSONAL_ACCESS_TOKEN_LIMIT"
+	const key = "MODELHUB_USER_SERVER_PERSONAL_ACCESS_TOKEN_LIMIT"
 	t.Setenv(key, "")
 	require.NoError(t, os.Unsetenv(key))
 	cfg, err := loadConfig()
@@ -344,7 +344,7 @@ func TestAPIKeyLimitConfiguration(t *testing.T) {
 	previous := configFile
 	t.Cleanup(func() { SetConfigFile(previous) })
 	SetConfigFile("")
-	for _, key := range []string{"OPENCSG_USER_SERVER_PERSONAL_API_KEY_LIMIT", "OPENCSG_USER_SERVER_ORGANIZATION_API_KEY_LIMIT"} {
+	for _, key := range []string{"MODELHUB_USER_SERVER_PERSONAL_API_KEY_LIMIT", "MODELHUB_USER_SERVER_ORGANIZATION_API_KEY_LIMIT"} {
 		t.Setenv(key, "")
 		require.NoError(t, os.Unsetenv(key))
 	}
@@ -352,13 +352,13 @@ func TestAPIKeyLimitConfiguration(t *testing.T) {
 	require.NoError(t, err)
 	require.EqualValues(t, 3, cfg.User.PersonalAPIKeyLimit)
 	require.EqualValues(t, 10, cfg.User.OrganizationAPIKeyLimit)
-	t.Setenv("OPENCSG_USER_SERVER_PERSONAL_API_KEY_LIMIT", "0")
-	t.Setenv("OPENCSG_USER_SERVER_ORGANIZATION_API_KEY_LIMIT", "25")
+	t.Setenv("MODELHUB_USER_SERVER_PERSONAL_API_KEY_LIMIT", "0")
+	t.Setenv("MODELHUB_USER_SERVER_ORGANIZATION_API_KEY_LIMIT", "25")
 	cfg, err = loadConfig()
 	require.NoError(t, err)
 	require.Zero(t, cfg.User.PersonalAPIKeyLimit)
 	require.EqualValues(t, 25, cfg.User.OrganizationAPIKeyLimit)
-	t.Setenv("OPENCSG_USER_SERVER_PERSONAL_API_KEY_LIMIT", "-1")
+	t.Setenv("MODELHUB_USER_SERVER_PERSONAL_API_KEY_LIMIT", "-1")
 	_, err = loadConfig()
 	require.Error(t, err)
 }
@@ -424,9 +424,9 @@ func TestConfig_loadConfig_UserRateLimit(t *testing.T) {
 			writeConfig(t, tc.toml)
 			t.Cleanup(func() { SetConfigFile("") })
 			for _, key := range []string{
-				"OPENCSG_AIGATEWAY_USER_RATE_LIMIT_ENABLED",
-				"OPENCSG_AIGATEWAY_USER_RATE_LIMIT_MAX_RPM",
-				"OPENCSG_AIGATEWAY_USER_RATE_LIMIT_MAX_TPM",
+				"MODELHUB_AIGATEWAY_USER_RATE_LIMIT_ENABLED",
+				"MODELHUB_AIGATEWAY_USER_RATE_LIMIT_MAX_RPM",
+				"MODELHUB_AIGATEWAY_USER_RATE_LIMIT_MAX_TPM",
 			} {
 				t.Setenv(key, "")
 				require.NoError(t, os.Unsetenv(key))
@@ -452,7 +452,7 @@ func TestModelRequestTimeoutConfig(t *testing.T) {
 		{"default", "", 3600}, {"override", "1800", 1800},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			const key = "STARHUB_SERVER_MODEL_REQUEST_TIMEOUT_SECONDS"
+			const key = "MODELHUB_SERVER_MODEL_REQUEST_TIMEOUT_SECONDS"
 			t.Setenv(key, tc.value)
 			if tc.value == "" {
 				require.NoError(t, os.Unsetenv(key))
@@ -479,8 +479,8 @@ func TestSpaceRequestTimeoutConfig(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			for key, value := range map[string]string{
-				"STARHUB_SERVER_MODEL_REQUEST_TIMEOUT_SECONDS": tc.model,
-				"STARHUB_SERVER_SPACE_REQUEST_TIMEOUT_SECONDS": tc.space,
+				"MODELHUB_SERVER_MODEL_REQUEST_TIMEOUT_SECONDS": tc.model,
+				"MODELHUB_SERVER_SPACE_REQUEST_TIMEOUT_SECONDS": tc.space,
 			} {
 				t.Setenv(key, value)
 				if value == "" {
@@ -499,23 +499,23 @@ func TestSpaceRequestTimeoutConfig(t *testing.T) {
 func TestConfigDefaultsIgnoreInheritedEnvironment(t *testing.T) {
 	cmd := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestConfig_loadConfig$", "-test.count=2", "-test.v", "-test.timeout=20s")
 	cmd.Env = append(os.Environ(),
-		"STARHUB_SERVER_FRONTEND_URL=https://caller.example.test",
-		"STARHUB_SERVER_INSTANCE_ID=caller-instance",
-		"STARHUB_SERVER_SERVER_PORT=9001",
-		"STARHUB_SERVER_SSH_DOMAIN=ssh://caller.example.test:2223",
-		"STARHUB_SERVER_SENSITIVE_CHECK_ENABLE_SSL=false",
-		"STARHUB_SERVER_POSTHOG_ENABLED=false",
-		"STARHUB_SERVER_POSTHOG_PROJECT_TOKEN=caller-test-project",
-		"STARHUB_SERVER_POSTHOG_API_HOST=https://caller.posthog.test",
-		"STARHUB_SERVER_POSTHOG_ENVIRONMENT=caller",
-		"STARHUB_SERVER_FEDERATION_ADAPTER_ENDPOINT=https://caller.fedap.test",
-		"STARHUB_SERVER_FEDERATION_ADAPTER_PORT=9999",
-		"OPENCSG_CREDENTIAL_MASTER_KEY_BASE64=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
-		"STARHUB_SERVER_ORGANIZATION_ENABLE_UNIT=true",
-		"OPENCSG_AIGATEWAY_HEALTH_CHECK_PROBE_WORKERS=7",
-		"OPENCSG_AIGATEWAY_HEALTH_CHECK_PERSISTENCE_WORKERS=2",
-		"STARHUB_SERVER_REBAC_OPENFGA_LIST_OBJECT_MAX_RESULT=37",
-		"STARHUB_SERVER_REPOSITORY_ACCESS_LIST_CACHE_TTL=17",
+		"MODELHUB_SERVER_FRONTEND_URL=https://caller.example.test",
+		"MODELHUB_SERVER_INSTANCE_ID=caller-instance",
+		"MODELHUB_SERVER_SERVER_PORT=9001",
+		"MODELHUB_SERVER_SSH_DOMAIN=ssh://caller.example.test:2223",
+		"MODELHUB_SERVER_SENSITIVE_CHECK_ENABLE_SSL=false",
+		"MODELHUB_SERVER_POSTHOG_ENABLED=false",
+		"MODELHUB_SERVER_POSTHOG_PROJECT_TOKEN=caller-test-project",
+		"MODELHUB_SERVER_POSTHOG_API_HOST=https://caller.posthog.test",
+		"MODELHUB_SERVER_POSTHOG_ENVIRONMENT=caller",
+		"MODELHUB_SERVER_FEDERATION_ADAPTER_ENDPOINT=https://caller.fedap.test",
+		"MODELHUB_SERVER_FEDERATION_ADAPTER_PORT=9999",
+		"MODELHUB_CREDENTIAL_MASTER_KEY_BASE64=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+		"MODELHUB_SERVER_ORGANIZATION_ENABLE_UNIT=true",
+		"MODELHUB_AIGATEWAY_HEALTH_CHECK_PROBE_WORKERS=7",
+		"MODELHUB_AIGATEWAY_HEALTH_CHECK_PERSISTENCE_WORKERS=2",
+		"MODELHUB_SERVER_REBAC_OPENFGA_LIST_OBJECT_MAX_RESULT=37",
+		"MODELHUB_SERVER_REPOSITORY_ACCESS_LIST_CACHE_TTL=17",
 	)
 	output, err := cmd.CombinedOutput()
 	require.NoErrorf(t, err, "%s", output)
@@ -527,7 +527,7 @@ func TestJWTValidityConfiguration(t *testing.T) {
 	previousFile := configFile
 	SetConfigFile("")
 	t.Cleanup(func() { SetConfigFile(previousFile) })
-	const key = "STARHUB_JWT_VALIDATE_HOUR"
+	const key = "MODELHUB_JWT_VALIDATE_HOUR"
 	t.Setenv(key, "")
 	require.NoError(t, os.Unsetenv(key))
 	cfg, err := loadConfig()

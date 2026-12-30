@@ -4,10 +4,10 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/common/types"
+	emailactivity "github.com/taylorelley/modelhub-server/notification/notifychannel/channel/email/workflow/activity"
 	"go.temporal.io/sdk/activity"
 	"go.temporal.io/sdk/testsuite"
-	"opencsg.com/csghub-server/common/types"
-	emailactivity "opencsg.com/csghub-server/notification/notifychannel/channel/email/workflow/activity"
 )
 
 func TestBroadcastEmailWorkflowSendsExplicitRecipientList(t *testing.T) {

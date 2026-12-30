@@ -10,7 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // ErrMissingRequiredFields marks a 2xx body that decodes as JSON but lacks

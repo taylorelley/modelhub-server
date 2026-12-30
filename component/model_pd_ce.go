@@ -5,7 +5,7 @@ package component
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // checkAndBuildPDConfig is a no-op for CE builds that do not support PD disaggregation.

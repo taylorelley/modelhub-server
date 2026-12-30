@@ -1,4 +1,4 @@
-# CSGHub Notebook Images Building
+# ModelHub Notebook Images Building
 
 ## Login Container Registry
 

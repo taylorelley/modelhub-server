@@ -3,9 +3,9 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
 	"net/http"
 	"net/http/httptest"
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
 	"strings"
 	"testing"
 	"time"
@@ -13,9 +13,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcomp "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/component"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/rpc"
+	mockcomp "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/component"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
 )
 
 func TestResponsesNativeNonStreamWriterRewritesResponseID(t *testing.T) {

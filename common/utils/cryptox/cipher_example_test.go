@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"opencsg.com/csghub-server/common/utils/cryptox"
+	"github.com/taylorelley/modelhub-server/common/utils/cryptox"
 )
 
 // ExampleCipher_EncryptString demonstrates how to initialize a cipher, encrypt a

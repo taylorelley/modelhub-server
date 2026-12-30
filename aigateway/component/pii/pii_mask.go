@@ -3,7 +3,7 @@ package pii
 import (
 	"context"
 
-	aitypes "opencsg.com/csghub-server/aigateway/types"
+	aitypes "github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // MaskOutcome reports what one MaskChatRequest call did, so callers can tell

@@ -4,8 +4,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/taylorelley/modelhub-server/common/types"
 	corev1 "k8s.io/api/core/v1"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func TestMergeNodeAffinity(t *testing.T) {

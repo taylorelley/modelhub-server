@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-# Download the model repository (inference code + weights) from CSGHub.
+# Download the model repository (inference code + weights) from ModelHub.
 python3 /etc/csghub/entry.py
 
 # The AudioFly repo ships its own `ldm` package and references

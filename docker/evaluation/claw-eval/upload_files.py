@@ -12,7 +12,7 @@ s3_ssl_enabled = json.loads(os.environ.get("S3_SSL_ENABLED", "false"))
 
 # Gateway upload configuration
 upload_via_gateway = os.environ.get("UPLOAD_VIA_GATEWAY", "false").lower() == "true"
-gateway_url = os.environ.get("STARHUB_SERVER_PUBLIC_DOMAIN", "").rstrip("/")
+gateway_url = os.environ.get("MODELHUB_SERVER_PUBLIC_DOMAIN", "").rstrip("/")
 access_token = os.environ.get("ACCESS_TOKEN", "")
 
 if not upload_via_gateway:
@@ -34,7 +34,7 @@ def upload_to_minio(object_name: str, location_file: str) -> None:
 
 def upload_via_gateway_func(object_name: str, location_file: str) -> str:
     if not gateway_url:
-        raise ValueError("STARHUB_SERVER_PUBLIC_DOMAIN is not set but UPLOAD_VIA_GATEWAY=true")
+        raise ValueError("MODELHUB_SERVER_PUBLIC_DOMAIN is not set but UPLOAD_VIA_GATEWAY=true")
     if not access_token:
         raise ValueError("ACCESS_TOKEN is not set but UPLOAD_VIA_GATEWAY=true")
     import requests

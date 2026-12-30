@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type UserVerifyStoreImpl struct {

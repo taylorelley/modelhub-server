@@ -3,9 +3,9 @@ package common
 import (
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"go.temporal.io/sdk/workflow"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 )
 
 const (

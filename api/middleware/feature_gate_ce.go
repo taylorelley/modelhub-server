@@ -4,9 +4,9 @@ package middleware
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 // CE and license-issuing SaaS variants have no license gating: the feature

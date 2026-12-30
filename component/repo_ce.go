@@ -8,16 +8,16 @@ import (
 	"fmt"
 	"log/slog"
 
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/git"
-	rebacfactory "opencsg.com/csghub-server/builder/rebac/factory"
-	"opencsg.com/csghub-server/builder/rpc"
-	storecache "opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	msgMq "opencsg.com/csghub-server/mq"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/git"
+	rebacfactory "github.com/taylorelley/modelhub-server/builder/rebac/factory"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	storecache "github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	msgMq "github.com/taylorelley/modelhub-server/mq"
 )
 
 type extendRepoImpl struct{}

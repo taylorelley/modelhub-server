@@ -1,8 +1,8 @@
 package utils
 
 import (
+	"github.com/taylorelley/modelhub-server/common/types"
 	corev1 "k8s.io/api/core/v1"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // MergeNodeAffinity merges multiple NodeAffinity objects into one.

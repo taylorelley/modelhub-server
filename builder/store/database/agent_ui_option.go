@@ -3,8 +3,8 @@ package database
 import (
 	"context"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // AgentUIOptionStore lists Spaces eligible to serve as an agent's UI.

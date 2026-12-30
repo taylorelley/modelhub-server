@@ -7,9 +7,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	comp "opencsg.com/csghub-server/aigateway/component"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/database"
+	comp "github.com/taylorelley/modelhub-server/aigateway/component"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 func Test_extractNamespaceTarget(t *testing.T) {

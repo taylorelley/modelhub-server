@@ -8,11 +8,11 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/component/adapter/text2video"
-	taskprocessor "opencsg.com/csghub-server/aigateway/task/processor"
-	"opencsg.com/csghub-server/aigateway/token"
-	aigwtypes "opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/text2video"
+	taskprocessor "github.com/taylorelley/modelhub-server/aigateway/task/processor"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	aigwtypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 type fakeOpenAIComponent struct {

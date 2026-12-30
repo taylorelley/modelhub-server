@@ -10,10 +10,10 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestJwtComponent_GenerateToken(t *testing.T) {
@@ -213,7 +213,7 @@ func TestJwtComponent_GenerateGitReadToken(t *testing.T) {
 			require.Equal(t, "remote-user", credential.Username)
 			require.WithinDuration(t, time.Now().Add(72*time.Hour), credential.ExpiresAt, 2*time.Second)
 			claims := new(types.GitReadJWTClaims)
-			_, err = jwt.ParseWithClaims(credential.Token, claims, func(*jwt.Token) (interface{}, error) { return []byte(tc.key), nil }, jwt.WithValidMethods([]string{"HS256"}), jwt.WithIssuer("OpenCSG"), jwt.WithAudience(types.GitReadJWTAudience), jwt.WithExpirationRequired())
+			_, err = jwt.ParseWithClaims(credential.Token, claims, func(*jwt.Token) (interface{}, error) { return []byte(tc.key), nil }, jwt.WithValidMethods([]string{"HS256"}), jwt.WithIssuer("ModelHub"), jwt.WithAudience(types.GitReadJWTAudience), jwt.WithExpirationRequired())
 			require.NoError(t, err)
 			require.Equal(t, tc.uuid, claims.Subject)
 			require.Equal(t, jwt.ClaimStrings{"repo_read"}, claims.Audience)

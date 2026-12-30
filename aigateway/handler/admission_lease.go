@@ -10,9 +10,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonlog "opencsg.com/csghub-server/common/log"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonlog "github.com/taylorelley/modelhub-server/common/log"
 )
 
 // Capacity admission lease helpers shared by the chat and responses

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestExpiredBranch(t *testing.T) {

@@ -5,8 +5,8 @@ package router
 import (
 	"log/slog"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/user/component"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/user/component"
 )
 
 // NewCredentialProviderServer is the CE no-op: the substrate credential

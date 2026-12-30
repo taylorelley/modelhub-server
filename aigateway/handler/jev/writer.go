@@ -8,8 +8,8 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	jevcomp "opencsg.com/csghub-server/aigateway/component/jev"
-	"opencsg.com/csghub-server/aigateway/types"
+	jevcomp "github.com/taylorelley/modelhub-server/aigateway/component/jev"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // systemoneResponseWriter buffers the proxied upstream response.  System One

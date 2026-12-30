@@ -12,11 +12,11 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"
-	coredb "opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/database/migrations"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	coredb "github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database/migrations"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestOrganizationUnitMemberStore_UpsertAndRemove verifies organization-scoped idempotent membership writes.

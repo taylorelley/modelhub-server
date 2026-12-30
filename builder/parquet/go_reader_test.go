@@ -8,8 +8,8 @@ import (
 
 	"github.com/spf13/cast"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/builder/parquet"
 	"go.opentelemetry.io/otel"
-	"opencsg.com/csghub-server/builder/parquet"
 )
 
 func initReader() *parquet.ParquetGoReader {

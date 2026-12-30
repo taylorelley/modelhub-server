@@ -10,14 +10,14 @@ import (
 	"strings"
 	"time"
 
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
 
 	"github.com/gin-gonic/gin"
 	"github.com/openai/openai-go/v3"
-	"opencsg.com/csghub-server/aigateway/component"
-	"opencsg.com/csghub-server/aigateway/handler/streamdecoder"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/component"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/streamdecoder"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 type responsesAdapterStreamWriter struct {

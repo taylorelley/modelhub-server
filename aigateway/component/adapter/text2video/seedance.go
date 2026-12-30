@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // SeedanceAdapter normalizes BytePlus ModelArk Seedance video generation APIs.

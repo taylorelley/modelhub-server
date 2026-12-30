@@ -3,11 +3,11 @@ package workflow
 import (
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/user/workflow/activity"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/worker"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/user/workflow/activity"
 )
 
 const WorkflowUserDeletionQueueName = "workflow_user_deletion_queue"

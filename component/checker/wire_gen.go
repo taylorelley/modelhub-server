@@ -9,9 +9,9 @@ package checker
 import (
 	"context"
 	"github.com/stretchr/testify/mock"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/common/tests"
 )
 
 // Injectors from wire.go:

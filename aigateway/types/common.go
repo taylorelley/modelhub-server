@@ -1,10 +1,10 @@
 package types
 
 import (
+	"github.com/taylorelley/modelhub-server/aigateway/httparchive"
 	"net/http"
-	"opencsg.com/csghub-server/aigateway/httparchive"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // inboundCredentialHeaders are credentials issued to the gateway (the caller's

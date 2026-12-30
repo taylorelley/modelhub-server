@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 const (

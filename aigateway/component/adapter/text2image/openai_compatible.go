@@ -6,9 +6,9 @@ import (
 	"slices"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/compress"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/compress"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 var openAIProviders = []string{"openai", "azure", "infini-ai"}

@@ -6,8 +6,8 @@ import (
 	"os"
 
 	"github.com/casdoor/casdoor-go-sdk/casdoorsdk"
+	"github.com/taylorelley/modelhub-server/common/config"
 	"golang.org/x/oauth2"
-	"opencsg.com/csghub-server/common/config"
 )
 
 const (

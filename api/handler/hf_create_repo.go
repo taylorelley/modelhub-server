@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type hfCreateRepoRequest struct {

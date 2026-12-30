@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // ResourceStopRequest carries a captured runtime and its ban record ID (zero for self-closure).

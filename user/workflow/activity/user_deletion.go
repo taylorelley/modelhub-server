@@ -4,11 +4,11 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/user/component"
+	"github.com/taylorelley/modelhub-server/user/workflow/common"
 	"go.temporal.io/sdk/activity"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/user/component"
-	"opencsg.com/csghub-server/user/workflow/common"
 )
 
 func DeleteUserAndRelations(ctx context.Context, user common.User, config *config.Config) error {

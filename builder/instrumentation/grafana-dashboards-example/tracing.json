@@ -136,7 +136,7 @@
               "scope": "resource",
               "tag": "service.name",
               "value": [
-                "csghub-api"
+                "modelhub-api"
               ],
               "valueType": "string"
             },

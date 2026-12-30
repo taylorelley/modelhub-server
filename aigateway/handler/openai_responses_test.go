@@ -3,7 +3,7 @@ package handler
 import (
 	"testing"
 
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
 
 	"github.com/stretchr/testify/require"
 )

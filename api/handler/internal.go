@@ -11,15 +11,15 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/api/workflow"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/commitsession"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component"
+	dvCom "github.com/taylorelley/modelhub-server/dataviewer/common"
 	"go.temporal.io/sdk/client"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/api/workflow"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/commitsession"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component"
-	dvCom "opencsg.com/csghub-server/dataviewer/common"
 )
 
 func NewInternalHandler(config *config.Config) (*InternalHandler, error) {
@@ -216,7 +216,7 @@ func (h *InternalHandler) PreReceive(ctx *gin.Context) {
 func (h *InternalHandler) PostReceive(ctx *gin.Context) {
 	welcomeMessage := h.config.Git.WelcomeMessage
 	if welcomeMessage == "" {
-		welcomeMessage = "Welcome to OpenCSG!"
+		welcomeMessage = "Welcome to ModelHub!"
 	}
 	successResp := gin.H{
 		"reference_counter_decreased": true,

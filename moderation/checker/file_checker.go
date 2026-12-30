@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/avast/retry-go/v4"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 var knownTextFileExts = []string{".md", ".txt", ".csv", ".json", ".jsonl", ".html",

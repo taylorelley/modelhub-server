@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 var _ Counter = (*ImageUsageCounter)(nil)

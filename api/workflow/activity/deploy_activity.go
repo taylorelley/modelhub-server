@@ -13,17 +13,17 @@ import (
 	"strings"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/deploy/imagebuilder"
+	"github.com/taylorelley/modelhub-server/builder/deploy/imagerunner"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	utilcommon "github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/component/reporter"
 	"go.temporal.io/sdk/activity"
 	"go.temporal.io/sdk/log"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/deploy/imagebuilder"
-	"opencsg.com/csghub-server/builder/deploy/imagerunner"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	utilcommon "opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/component/reporter"
 )
 
 const (
@@ -1160,7 +1160,7 @@ func (a *DeployActivity) setInferenceEnv(envMap map[string]string, deployInfo *d
 
 	// Runtime framework port for model
 	envMap["port"] = strconv.Itoa(deployInfo.ContainerPort)
-	envMap["HF_ENDPOINT"] = a.cfg.ModelDownloadEndpoint // "https://hub.opencsg-stg.com/"
+	envMap["HF_ENDPOINT"] = a.cfg.ModelDownloadEndpoint // "https://modelhub.example.com/"
 	envMap["HF_HUB_OFFLINE"] = "1"
 	envMap["HF_TASK"] = string(deployInfo.Task)
 	if vllmEnforceEagerEnabled(deployInfo.EngineArgs) {

@@ -15,14 +15,14 @@ import (
 	"net/url"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/component/adapter/ocr"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/http/response/wrapper"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/proxy"
-	commontrace "opencsg.com/csghub-server/common/utils/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/ocr"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/http/response/wrapper"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
+	commontrace "github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 // OcrHandlerImpl extends OpenAIHandlerImpl to serve the /v1/ocr endpoint

@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestAccountPriceStore_Create(t *testing.T) {
@@ -98,7 +98,7 @@ func TestAccountPriceStore_GetLatestByTime(t *testing.T) {
 
 	prices := []*database.AccountPrice{
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r",
 			SkuUnitType: "u", SkuDesc: "a", SkuStatus: types.SkuStatusEnabled, Resolution: "low",
 		},
 		{
@@ -106,15 +106,15 @@ func TestAccountPriceStore_GetLatestByTime(t *testing.T) {
 			SkuUnitType: "u", SkuDesc: "b", SkuStatus: types.SkuStatusEnabled, Resolution: "low",
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r",
 			SkuUnitType: "u", SkuDesc: "c", SkuStatus: types.SkuStatusEnabled, Resolution: "low",
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUTimeSpan, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUTimeSpan, ResourceID: "r",
 			SkuUnitType: "u", SkuDesc: "d", SkuStatus: types.SkuStatusEnabled, Resolution: "low",
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r",
 			SkuUnitType: "u", SkuDesc: "e", SkuStatus: types.SkuStatusEnabled, Resolution: "low",
 		},
 	}
@@ -136,7 +136,7 @@ func TestAccountPriceStore_GetLatestByTime(t *testing.T) {
 	}
 
 	p, err := store.GetLatestByTime(ctx, types.AcctPriceQueryReq{
-		SkuType:     types.SKUCSGHub,
+		SkuType:     types.SKUModelHub,
 		ResourceID:  "r",
 		PriceTime:   dt.Add(8 * time.Hour),
 		SkuKind:     types.SKUPackageAddon,
@@ -155,23 +155,23 @@ func TestAccountPriceStore_ListBySkuType(t *testing.T) {
 
 	prices := []*database.AccountPrice{
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r",
 			SkuUnitType: "u", SkuDesc: "a", SkuStatus: types.SkuStatusEnabled,
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "c",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "c",
 			SkuUnitType: "u", SkuDesc: "b", SkuStatus: types.SkuStatusEnabled,
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r",
 			SkuUnitType: "u", SkuDesc: "c", SkuStatus: types.SkuStatusEnabled,
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r",
 			SkuUnitType: "u", SkuDesc: "d", SkuStatus: types.SkuStatusDisabled,
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r",
 			SkuUnitType: "u", SkuDesc: "e", SkuStatus: types.SkuStatusDisabled,
 		},
 		{
@@ -194,7 +194,7 @@ func TestAccountPriceStore_ListBySkuType(t *testing.T) {
 	}
 
 	data, count, err := store.ListBySkuType(ctx, types.AcctPriceListDBReq{
-		SkuType:   types.SKUCSGHub,
+		SkuType:   types.SKUModelHub,
 		SkuStatus: types.SkuStatusEnabled,
 		Page:      1,
 		Per:       10,
@@ -205,7 +205,7 @@ func TestAccountPriceStore_ListBySkuType(t *testing.T) {
 	require.Equal(t, "c/b/a", namesFunc(data))
 
 	data, count, err = store.ListBySkuType(ctx, types.AcctPriceListDBReq{
-		SkuType:   types.SKUCSGHub,
+		SkuType:   types.SKUModelHub,
 		SkuKind:   types.SKUPackageAddon,
 		SkuStatus: types.SkuStatusEnabled,
 		Page:      1,
@@ -217,7 +217,7 @@ func TestAccountPriceStore_ListBySkuType(t *testing.T) {
 	require.Equal(t, "b/a", namesFunc(data))
 
 	data, count, err = store.ListBySkuType(ctx, types.AcctPriceListDBReq{
-		SkuType:    types.SKUCSGHub,
+		SkuType:    types.SKUModelHub,
 		SkuKind:    types.SKUPackageAddon,
 		ResourceID: []string{"r"},
 		SkuStatus:  types.SkuStatusEnabled,
@@ -240,15 +240,15 @@ func TestAccountPriceStore_ListBySkuType_WithSort(t *testing.T) {
 
 	prices := []*database.AccountPrice{
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
 			SkuUnitType: "u", SkuDesc: "a", SkuStatus: types.SkuStatusEnabled,
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r3",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r3",
 			SkuUnitType: "u", SkuDesc: "b", SkuStatus: types.SkuStatusEnabled,
 		},
 		{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r2",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r2",
 			SkuUnitType: "u", SkuDesc: "c", SkuStatus: types.SkuStatusEnabled,
 		},
 	}
@@ -259,7 +259,7 @@ func TestAccountPriceStore_ListBySkuType_WithSort(t *testing.T) {
 	}
 
 	data, count, err := store.ListBySkuType(ctx, types.AcctPriceListDBReq{
-		SkuType:   types.SKUCSGHub,
+		SkuType:   types.SKUModelHub,
 		Page:      1,
 		Per:       10,
 		SortBy:    "resource_id",
@@ -343,30 +343,30 @@ func TestAccountPriceStore_BatchCreate(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "disable old enabled prices and keep latest", Run: func() {
 			old1, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
 				SkuDesc: "old_1", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
 			old2, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
 				SkuDesc: "old_2", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
 			old3, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r2",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r2",
 				SkuDesc: "old_3", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
 			prices := []database.AccountPrice{
 				{
-					SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
+					SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
 					SkuDesc: "new_1", SkuStatus: types.SkuStatusEnabled,
 				},
 				{
-					SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r2",
+					SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r2",
 					SkuDesc: "new_2", SkuStatus: types.SkuStatusEnabled,
 				},
 			}
@@ -435,19 +435,19 @@ func TestAccountPriceStore_ListBySkuTypeAndKinds(t *testing.T) {
 
 		prices := []*database.AccountPrice{
 			{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r1",
 				SkuUnitType: "u", SkuDesc: "a", SkuStatus: types.SkuStatusEnabled,
 			},
 			{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPackageAddon, ResourceID: "r2",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPackageAddon, ResourceID: "r2",
 				SkuUnitType: "u", SkuDesc: "b", SkuStatus: types.SkuStatusEnabled,
 			},
 			{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r1",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r1",
 				SkuUnitType: "u", SkuDesc: "c", SkuStatus: types.SkuStatusEnabled,
 			},
 			{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r2",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r2",
 				SkuUnitType: "u", SkuDesc: "d", SkuStatus: types.SkuStatusEnabled,
 			},
 			{
@@ -471,7 +471,7 @@ func TestAccountPriceStore_ListBySkuTypeAndKinds(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "list by sku_type and multiple sku_kinds", Run: func() {
 			result, err := store.ListBySkuTypeAndKinds(ctx, types.AcctPriceListByKindsReq{
-				SkuType:  types.SKUCSGHub,
+				SkuType:  types.SKUModelHub,
 				SkuKinds: []types.SKUKind{types.SKUPackageAddon, types.SKUPayAsYouGo},
 			})
 			require.Nil(t, err)
@@ -481,7 +481,7 @@ func TestAccountPriceStore_ListBySkuTypeAndKinds(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "list by sku_type and single sku_kind", Run: func() {
 			result, err := store.ListBySkuTypeAndKinds(ctx, types.AcctPriceListByKindsReq{
-				SkuType:  types.SKUCSGHub,
+				SkuType:  types.SKUModelHub,
 				SkuKinds: []types.SKUKind{types.SKUPackageAddon},
 			})
 			require.Nil(t, err)
@@ -491,7 +491,7 @@ func TestAccountPriceStore_ListBySkuTypeAndKinds(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "list with resource_id filter", Run: func() {
 			result, err := store.ListBySkuTypeAndKinds(ctx, types.AcctPriceListByKindsReq{
-				SkuType:    types.SKUCSGHub,
+				SkuType:    types.SKUModelHub,
 				SkuKinds:   []types.SKUKind{types.SKUPackageAddon, types.SKUPayAsYouGo},
 				ResourceID: "r1",
 			})
@@ -512,7 +512,7 @@ func TestAccountPriceStore_ListBySkuTypeAndKinds(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "list with non-existent resource_id", Run: func() {
 			result, err := store.ListBySkuTypeAndKinds(ctx, types.AcctPriceListByKindsReq{
-				SkuType:    types.SKUCSGHub,
+				SkuType:    types.SKUModelHub,
 				SkuKinds:   []types.SKUKind{types.SKUPackageAddon},
 				ResourceID: "non_existent",
 			})
@@ -536,19 +536,19 @@ func TestAccountPriceStore_OffLineBySkuTypeAndResourceID(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "disable enabled prices matching sku_type and resource_id", Run: func() {
 			p1, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r1",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r1",
 				SkuDesc: "price_1", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
 			p2, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r1",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r1",
 				SkuDesc: "price_2", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
 			err = store.OffLineBySkuTypeAndResourceID(ctx, types.AcctPriceOffLineReq{
-				SkuType:    types.SKUCSGHub,
+				SkuType:    types.SKUModelHub,
 				ResourceID: "r1",
 			})
 			require.Nil(t, err)
@@ -566,8 +566,8 @@ func TestAccountPriceStore_OffLineBySkuTypeAndResourceID(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "do not affect prices with different sku_type", Run: func() {
 			p1, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r2",
-				SkuDesc: "csghub_price", SkuStatus: types.SkuStatusEnabled,
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r2",
+				SkuDesc: "modelhub_price", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
@@ -578,7 +578,7 @@ func TestAccountPriceStore_OffLineBySkuTypeAndResourceID(t *testing.T) {
 			require.Nil(t, err)
 
 			err = store.OffLineBySkuTypeAndResourceID(ctx, types.AcctPriceOffLineReq{
-				SkuType:    types.SKUCSGHub,
+				SkuType:    types.SKUModelHub,
 				ResourceID: "r2",
 			})
 			require.Nil(t, err)
@@ -596,19 +596,19 @@ func TestAccountPriceStore_OffLineBySkuTypeAndResourceID(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "do not affect prices with different resource_id", Run: func() {
 			p1, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r3",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r3",
 				SkuDesc: "target_price", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
 			p2, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r4",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r4",
 				SkuDesc: "other_price", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
 			err = store.OffLineBySkuTypeAndResourceID(ctx, types.AcctPriceOffLineReq{
-				SkuType:    types.SKUCSGHub,
+				SkuType:    types.SKUModelHub,
 				ResourceID: "r3",
 			})
 			require.Nil(t, err)
@@ -626,21 +626,21 @@ func TestAccountPriceStore_OffLineBySkuTypeAndResourceID(t *testing.T) {
 
 		fixtureCases = append(fixtureCases, testutil.SQLFixtureCase{Name: "do not affect already disabled prices", Run: func() {
 			p1, err := store.Create(ctx, database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r5",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r5",
 				SkuDesc: "enabled_price", SkuStatus: types.SkuStatusEnabled,
 			})
 			require.Nil(t, err)
 
 			// Manually insert a disabled price (bypassing Create's auto-disable logic)
 			p2 := &database.AccountPrice{
-				SkuType: types.SKUCSGHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r5",
+				SkuType: types.SKUModelHub, SkuKind: types.SKUPayAsYouGo, ResourceID: "r5",
 				SkuDesc: "already_disabled", SkuStatus: types.SkuStatusDisabled,
 			}
 			_, err = db.Core.NewInsert().Model(p2).Exec(ctx)
 			require.Nil(t, err)
 
 			err = store.OffLineBySkuTypeAndResourceID(ctx, types.AcctPriceOffLineReq{
-				SkuType:    types.SKUCSGHub,
+				SkuType:    types.SKUModelHub,
 				ResourceID: "r5",
 			})
 			require.Nil(t, err)
@@ -679,7 +679,7 @@ func TestAccountPriceStore_CountByResourceIDs(t *testing.T) {
 		SkuPrice:   100,
 		SkuUnit:    1,
 		SkuDesc:    "test1",
-		ResourceID: fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeServerless, "ns1/model-a"),
+		ResourceID: fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeServerless, "ns1/model-a"),
 		SkuKind:    types.SKUPayAsYouGo,
 	})
 	require.Nil(t, err)
@@ -689,7 +689,7 @@ func TestAccountPriceStore_CountByResourceIDs(t *testing.T) {
 		SkuPrice:   200,
 		SkuUnit:    1,
 		SkuDesc:    "test2",
-		ResourceID: fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeInference, "ns1/model-a"),
+		ResourceID: fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeInference, "ns1/model-a"),
 		SkuKind:    types.SKUPayAsYouGo,
 	})
 	require.Nil(t, err)
@@ -699,29 +699,29 @@ func TestAccountPriceStore_CountByResourceIDs(t *testing.T) {
 		SkuPrice:   300,
 		SkuUnit:    1,
 		SkuDesc:    "test3",
-		ResourceID: fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeServerless, "ns2/other"),
+		ResourceID: fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeServerless, "ns2/other"),
 		SkuKind:    types.SKUPayAsYouGo,
 	})
 	require.Nil(t, err)
 
 	// Match both serverless and inference for model-a: 2 prices
 	count, err := store.CountByResourceIDs(ctx, []string{
-		fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeServerless, "ns1/model-a"),
-		fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeInference, "ns1/model-a"),
+		fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeServerless, "ns1/model-a"),
+		fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeInference, "ns1/model-a"),
 	})
 	require.Nil(t, err)
 	require.Equal(t, 2, count)
 
 	// Only serverless for other: 1 price
 	count, err = store.CountByResourceIDs(ctx, []string{
-		fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeServerless, "ns2/other"),
+		fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeServerless, "ns2/other"),
 	})
 	require.Nil(t, err)
 	require.Equal(t, 1, count)
 
 	// No match
 	count, err = store.CountByResourceIDs(ctx, []string{
-		fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeServerless, "ns1/nonexistent"),
+		fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeServerless, "ns1/nonexistent"),
 	})
 	require.Nil(t, err)
 	require.Equal(t, 0, count)
@@ -1059,14 +1059,14 @@ var sqlFixturesAccountPrice = testutil.NewSharedSQLFixtures(testutil.SQLFixtureD
 			"default": `[
 {"tx":"begin"},
 {"affected":0,"sql_ref":"updateAccountPrices_d7cfc2a"},
-{"sql":"INSERT INTO \"account_prices\" (\"id\", \"sku_type\", \"sku_price\", \"sku_unit\", \"sku_desc\", \"resource_id\", \"sku_unit_type\", \"sku_price_currency\", \"sku_kind\", \"quota\", \"sku_price_id\", \"discount\", \"use_limit_price\", \"resolution\", \"sku_status\", \"sku_cached_price\", \"time_rule_id\", \"created_at\", \"updated_at\") VALUES (DEFAULT, 1, 0, 0, 'csghub_price', 'r2', '', '', 1, '', 0, 0, 0, '', 1, 0, DEFAULT, DEFAULT, DEFAULT) RETURNING \"id\", \"time_rule_id\", \"created_at\", \"updated_at\"","columns":["id","created_at","updated_at"],"rows":[[25,{"time":"2026-11-04T17:38:09.769972Z"},{"time":"2026-11-04T17:38:09.769972Z"}]]},
+{"sql":"INSERT INTO \"account_prices\" (\"id\", \"sku_type\", \"sku_price\", \"sku_unit\", \"sku_desc\", \"resource_id\", \"sku_unit_type\", \"sku_price_currency\", \"sku_kind\", \"quota\", \"sku_price_id\", \"discount\", \"use_limit_price\", \"resolution\", \"sku_status\", \"sku_cached_price\", \"time_rule_id\", \"created_at\", \"updated_at\") VALUES (DEFAULT, 1, 0, 0, 'modelhub_price', 'r2', '', '', 1, '', 0, 0, 0, '', 1, 0, DEFAULT, DEFAULT, DEFAULT) RETURNING \"id\", \"time_rule_id\", \"created_at\", \"updated_at\"","columns":["id","created_at","updated_at"],"rows":[[25,{"time":"2026-11-04T17:38:09.769972Z"},{"time":"2026-11-04T17:38:09.769972Z"}]]},
 {"tx":"commit"},
 {"tx":"begin"},
 {"sql":"UPDATE \"account_prices\" AS \"account_price\" SET sku_status = 9 WHERE (sku_type = 0) AND (sku_kind = 1) AND (resource_id = 'r2') AND (time_rule_id = 0) AND (sku_status = 1)","affected":0},
 {"sql":"INSERT INTO \"account_prices\" (\"id\", \"sku_type\", \"sku_price\", \"sku_unit\", \"sku_desc\", \"resource_id\", \"sku_unit_type\", \"sku_price_currency\", \"sku_kind\", \"quota\", \"sku_price_id\", \"discount\", \"use_limit_price\", \"resolution\", \"sku_status\", \"sku_cached_price\", \"time_rule_id\", \"created_at\", \"updated_at\") VALUES (DEFAULT, 0, 0, 0, 'reserve_price', 'r2', '', '', 1, '', 0, 0, 0, '', 1, 0, DEFAULT, DEFAULT, DEFAULT) RETURNING \"id\", \"time_rule_id\", \"created_at\", \"updated_at\"","columns":["id","created_at","updated_at"],"rows":[[26,{"time":"2026-11-04T17:38:09.769972Z"},{"time":"2026-11-04T17:38:09.769972Z"}]]},
 {"tx":"commit"},
 {"sql":"UPDATE \"account_prices\" AS \"account_price\" SET sku_status = 9 WHERE (sku_type = 1) AND (resource_id = 'r2') AND (sku_status = 1)","affected":1},
-{"sql":"SELECT \"account_price\".\"id\", \"account_price\".\"sku_type\", \"account_price\".\"sku_price\", \"account_price\".\"sku_unit\", \"account_price\".\"sku_desc\", \"account_price\".\"resource_id\", \"account_price\".\"sku_unit_type\", \"account_price\".\"sku_price_currency\", \"account_price\".\"sku_kind\", \"account_price\".\"quota\", \"account_price\".\"sku_price_id\", \"account_price\".\"discount\", \"account_price\".\"use_limit_price\", \"account_price\".\"resolution\", \"account_price\".\"sku_status\", \"account_price\".\"sku_cached_price\", \"account_price\".\"time_rule_id\", \"account_price\".\"created_at\", \"account_price\".\"updated_at\" FROM \"account_prices\" AS \"account_price\" WHERE (id=25)","rows":[[25,1,0,0,"csghub_price","r2","","",1,"",0,{"float":0},0,"",9,0,{"time":"2026-11-04T17:38:09.769972Z"},{"time":"2026-11-04T17:38:09.769972Z"}]],"columns_ref":"accountPricesFields_a3a9d9b"},
+{"sql":"SELECT \"account_price\".\"id\", \"account_price\".\"sku_type\", \"account_price\".\"sku_price\", \"account_price\".\"sku_unit\", \"account_price\".\"sku_desc\", \"account_price\".\"resource_id\", \"account_price\".\"sku_unit_type\", \"account_price\".\"sku_price_currency\", \"account_price\".\"sku_kind\", \"account_price\".\"quota\", \"account_price\".\"sku_price_id\", \"account_price\".\"discount\", \"account_price\".\"use_limit_price\", \"account_price\".\"resolution\", \"account_price\".\"sku_status\", \"account_price\".\"sku_cached_price\", \"account_price\".\"time_rule_id\", \"account_price\".\"created_at\", \"account_price\".\"updated_at\" FROM \"account_prices\" AS \"account_price\" WHERE (id=25)","rows":[[25,1,0,0,"modelhub_price","r2","","",1,"",0,{"float":0},0,"",9,0,{"time":"2026-11-04T17:38:09.769972Z"},{"time":"2026-11-04T17:38:09.769972Z"}]],"columns_ref":"accountPricesFields_a3a9d9b"},
 {"sql":"SELECT \"account_price\".\"id\", \"account_price\".\"sku_type\", \"account_price\".\"sku_price\", \"account_price\".\"sku_unit\", \"account_price\".\"sku_desc\", \"account_price\".\"resource_id\", \"account_price\".\"sku_unit_type\", \"account_price\".\"sku_price_currency\", \"account_price\".\"sku_kind\", \"account_price\".\"quota\", \"account_price\".\"sku_price_id\", \"account_price\".\"discount\", \"account_price\".\"use_limit_price\", \"account_price\".\"resolution\", \"account_price\".\"sku_status\", \"account_price\".\"sku_cached_price\", \"account_price\".\"time_rule_id\", \"account_price\".\"created_at\", \"account_price\".\"updated_at\" FROM \"account_prices\" AS \"account_price\" WHERE (id=26)","rows":[[26,0,0,0,"reserve_price","r2","","",1,"",0,{"float":0},0,"",1,0,{"time":"2026-11-04T17:38:09.769972Z"},{"time":"2026-11-04T17:38:09.769972Z"}]],"columns_ref":"accountPricesFields_a3a9d9b"}
 ]`,
 		},

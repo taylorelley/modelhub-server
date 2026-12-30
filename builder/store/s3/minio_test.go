@@ -14,8 +14,8 @@ import (
 	"github.com/minio/minio-go/v7"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 func TestMinIO_UploadAndValidate(t *testing.T) {

@@ -1,4 +1,4 @@
-"""Download LongCat base and Avatar checkpoints from CSGHub."""
+"""Download LongCat base and Avatar checkpoints from ModelHub."""
 
 import os
 import time

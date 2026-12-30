@@ -5,13 +5,13 @@ import (
 	"strings"
 	"time"
 
-	aigatewaycomp "opencsg.com/csghub-server/aigateway/component"
-	taskprocessor "opencsg.com/csghub-server/aigateway/task/processor"
-	"opencsg.com/csghub-server/aigateway/task/processor/video"
-	"opencsg.com/csghub-server/builder/event"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	commontypes "opencsg.com/csghub-server/common/types"
+	aigatewaycomp "github.com/taylorelley/modelhub-server/aigateway/component"
+	taskprocessor "github.com/taylorelley/modelhub-server/aigateway/task/processor"
+	"github.com/taylorelley/modelhub-server/aigateway/task/processor/video"
+	"github.com/taylorelley/modelhub-server/builder/event"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (

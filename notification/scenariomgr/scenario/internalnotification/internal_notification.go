@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/notifychannel"
-	"opencsg.com/csghub-server/notification/scenariomgr"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/notifychannel"
+	"github.com/taylorelley/modelhub-server/notification/scenariomgr"
 )
 
 // implement scenariomgr.GetDataFunc to get site internal message data

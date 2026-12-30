@@ -5,11 +5,11 @@ import (
 	"fmt"
 
 	"github.com/minio/minio-go/v7"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/builder/workhub"
-	"opencsg.com/csghub-server/common/config"
-	commonutil "opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/builder/workhub"
+	"github.com/taylorelley/modelhub-server/common/config"
+	commonutil "github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 type repositoryDeletionLFSStore interface {

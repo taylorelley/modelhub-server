@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/handler/protocol"
-	commontypes "opencsg.com/csghub-server/common/types"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/protocol"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 type ResponsesExecutionMode string
@@ -29,7 +29,7 @@ type RoutingDecision struct {
 type RoutingTarget struct {
 	ModelID          string
 	Target           string
-	CSGHubHosted     bool
+	ModelHubHosted   bool
 	RuntimeFramework string
 	ImageID          string
 	// SupportedEndpoints maps a declared API format (chat / responses /
@@ -101,7 +101,7 @@ func ResolveRouting(modelTarget RoutingTarget) (RoutingDecision, error) {
 		return RoutingDecision{}, fmt.Errorf("model target is nil")
 	}
 	target := strings.TrimSpace(modelTarget.Target)
-	parsed, err := parseResponsesRoutingTarget(target, modelTarget.CSGHubHosted)
+	parsed, err := parseResponsesRoutingTarget(target, modelTarget.ModelHubHosted)
 	if err != nil {
 		return RoutingDecision{}, fmt.Errorf("cannot resolve responses mode from upstream url %q: %w", target, err)
 	}
@@ -111,12 +111,12 @@ func ResolveRouting(modelTarget RoutingTarget) (RoutingDecision, error) {
 	// the endpoint speaks Responses), a declared chat-only upstream goes
 	// through the chat adapter without further probing.
 	//
-	// CSGHub-hosted targets are exempt: their declaration is backfilled/sync
+	// ModelHub-hosted targets are exempt: their declaration is backfilled/sync
 	// derived ({"chat": null}), not an admin assertion, so they always go
 	// through resolveHostedRouting whose runtime version gating decides
 	// between native responses and the chat adapter.
 	declared := modelTarget.DeclaredProtocols()
-	if len(declared) > 0 && !modelTarget.CSGHubHosted {
+	if len(declared) > 0 && !modelTarget.ModelHubHosted {
 		switch {
 		case declared[string(commontypes.ApiFormatResponses)]:
 			return RoutingDecision{
@@ -144,7 +144,7 @@ func ResolveRouting(modelTarget RoutingTarget) (RoutingDecision, error) {
 		return RoutingDecision{Mode: ResponsesModeChatAdapter, BackendURL: target, Reason: "upstream_url_chat_completions"}, nil
 	}
 
-	if modelTarget.CSGHubHosted {
+	if modelTarget.ModelHubHosted {
 		return resolveHostedRouting(modelTarget, parsed)
 	}
 
@@ -195,19 +195,19 @@ func resolveHostedRouting(modelTarget RoutingTarget, parsed *url.URL) (RoutingDe
 	switch {
 	case isHostedLlamaCpp(runtime, image):
 		backendURL := appendEndpointPath(parsed, "v1", "responses")
-		return RoutingDecision{Mode: ResponsesModeNative, BackendURL: backendURL, Reason: "csghub_hosted_llama_cpp_native"}, nil
+		return RoutingDecision{Mode: ResponsesModeNative, BackendURL: backendURL, Reason: "modelhub_hosted_llama_cpp_native"}, nil
 	case isHostedVLLM(runtime, image) && isVLLMNativeResponsesCapable(runtime, image):
 		backendURL := appendEndpointPath(parsed, "v1", "responses")
-		return RoutingDecision{Mode: ResponsesModeNative, BackendURL: backendURL, Reason: "csghub_hosted_vllm_native"}, nil
+		return RoutingDecision{Mode: ResponsesModeNative, BackendURL: backendURL, Reason: "modelhub_hosted_vllm_native"}, nil
 	case isHostedVLLM(runtime, image):
-		return RoutingDecision{Mode: ResponsesModeChatAdapter, BackendURL: appendEndpointPath(parsed, "v1", "chat", "completions"), Reason: "csghub_hosted_vllm_chat_adapter"}, nil
+		return RoutingDecision{Mode: ResponsesModeChatAdapter, BackendURL: appendEndpointPath(parsed, "v1", "chat", "completions"), Reason: "modelhub_hosted_vllm_chat_adapter"}, nil
 	case isHostedSGLang(runtime, image) && isSGLangNativeResponsesCapable(runtime, image):
 		backendURL := appendEndpointPath(parsed, "v1", "responses")
-		return RoutingDecision{Mode: ResponsesModeNative, BackendURL: backendURL, Reason: "csghub_hosted_sglang_native"}, nil
+		return RoutingDecision{Mode: ResponsesModeNative, BackendURL: backendURL, Reason: "modelhub_hosted_sglang_native"}, nil
 	case strings.Contains(runtime, "sglang") || strings.Contains(image, "sglang"):
-		return RoutingDecision{Mode: ResponsesModeChatAdapter, BackendURL: appendEndpointPath(parsed, "v1", "chat", "completions"), Reason: "csghub_hosted_sglang_chat_adapter"}, nil
+		return RoutingDecision{Mode: ResponsesModeChatAdapter, BackendURL: appendEndpointPath(parsed, "v1", "chat", "completions"), Reason: "modelhub_hosted_sglang_chat_adapter"}, nil
 	default:
-		return RoutingDecision{Mode: ResponsesModeDisabled, Reason: "unsupported_csghub_hosted_runtime"}, nil
+		return RoutingDecision{Mode: ResponsesModeDisabled, Reason: "unsupported_modelhub_hosted_runtime"}, nil
 	}
 }
 

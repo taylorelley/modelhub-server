@@ -9,10 +9,10 @@ INT8.
 
 ## Configuration
 
-Required in a CSGHub deployment:
+Required in a ModelHub deployment:
 
-- `HF_ENDPOINT`: CSGHub endpoint.
-- `ACCESS_TOKEN`: CSGHub access token when the repositories are private.
+- `HF_ENDPOINT`: ModelHub endpoint.
+- `ACCESS_TOKEN`: ModelHub access token when the repositories are private.
 - `REPO_ID`: Avatar repository passed by the deployment.
 
 Optional settings include `REVISION`, `BASE_MODEL_REVISION`, `GPU_NUM` (default

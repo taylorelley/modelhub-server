@@ -12,11 +12,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/component"
 
-	mc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/notification/component"
+	mc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/notification/component"
 )
 
 // _mock for test

@@ -7,17 +7,17 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	mock_git "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	mock_cache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/cache"
+	mock_temporal "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/temporal"
+	mock_component "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	mock_callback "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component/callback"
+	"github.com/taylorelley/modelhub-server/api/workflow"
+	"github.com/taylorelley/modelhub-server/api/workflow/activity"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/tests"
 	"go.temporal.io/sdk/testsuite"
-	mock_git "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/git/gitserver"
-	mock_cache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/cache"
-	mock_temporal "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/temporal"
-	mock_component "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	mock_callback "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component/callback"
-	"opencsg.com/csghub-server/api/workflow"
-	"opencsg.com/csghub-server/api/workflow/activity"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/tests"
 )
 
 // TestRegisterPendingModelPublicationSchedule keeps automatic publication out of CE.

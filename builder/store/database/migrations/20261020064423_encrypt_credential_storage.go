@@ -9,9 +9,9 @@ import (
 	"encoding/hex"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/utils/cryptox"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/utils/cryptox"
 )
 
 // credentialMigrationVersion freezes the format independently of runtime models.

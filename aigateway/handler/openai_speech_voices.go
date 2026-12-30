@@ -9,9 +9,9 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/proxy"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
 )
 
 // ListVoices godoc
@@ -276,7 +276,7 @@ func (w voicesPassthroughWriter) Flush() {
 // voicesProxyPath derives the upstream path for voices requests. External
 // model endpoints are configured with the full speech API path (e.g.
 // https://host/v1/audio/speech), so the speech suffix is remapped to the
-// voices path. CSGHub serverless endpoints have no path and pass the incoming
+// voices path. ModelHub serverless endpoints have no path and pass the incoming
 // request path through unchanged.
 func voicesProxyPath(c *gin.Context, endpoint string) string {
 	if endpoint == "" {

@@ -11,8 +11,8 @@ import (
 	"time"
 
 	"github.com/openai/openai-go/v3"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/common/utils/trace"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 type ReverseProxy interface {

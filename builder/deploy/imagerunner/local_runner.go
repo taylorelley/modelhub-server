@@ -3,10 +3,10 @@ package imagerunner
 import (
 	"context"
 
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/common/types"
-	runnerTypes "opencsg.com/csghub-server/runner/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/common/types"
+	runnerTypes "github.com/taylorelley/modelhub-server/runner/types"
 )
 
 var _ Runner = (*LocalRunner)(nil)

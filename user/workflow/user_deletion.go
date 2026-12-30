@@ -6,10 +6,10 @@ import (
 	"go.temporal.io/sdk/temporal"
 	"go.temporal.io/sdk/workflow"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/user/workflow/activity"
-	"opencsg.com/csghub-server/user/workflow/common"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/user/workflow/activity"
+	"github.com/taylorelley/modelhub-server/user/workflow/common"
 )
 
 func UserDeletionWorkflow(ctx workflow.Context, user common.User, config *config.Config) error {

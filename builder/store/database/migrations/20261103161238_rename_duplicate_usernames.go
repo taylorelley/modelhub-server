@@ -21,9 +21,9 @@ import (
 	"time"
 	"unicode/utf16"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/utils/common"
 )
 
 // init registers a database-only historical cleanup, without jobs or login triggers.

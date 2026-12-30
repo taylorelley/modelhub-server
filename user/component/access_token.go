@@ -13,16 +13,16 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/builder/accounting"
-	"opencsg.com/csghub-server/builder/git"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	rebacfactory "opencsg.com/csghub-server/builder/rebac/factory"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/cryptox"
+	"github.com/taylorelley/modelhub-server/builder/accounting"
+	"github.com/taylorelley/modelhub-server/builder/git"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	rebacfactory "github.com/taylorelley/modelhub-server/builder/rebac/factory"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/cryptox"
 )
 
 var ErrUserNotFound = errors.New("user not found, please login first")
@@ -156,7 +156,7 @@ func (c *accessTokenComponentImpl) createAccessToken(ctx context.Context, req *t
 
 	var token *database.AccessToken
 	var quotas []*database.AccountAccessTokenQuota
-	// csghub token is shared with git server
+	// modelhub token is shared with git server
 	switch req.Application {
 	case types.AccessTokenAppGit:
 		tokenContent := c.genUnique()
@@ -461,9 +461,9 @@ func (c *accessTokenComponentImpl) RefreshToken(ctx context.Context, refreshReq 
 		Application: t.Application,
 		Permission:  t.Permission,
 	}
-	// csghub token is shared with git server
+	// modelhub token is shared with git server
 	switch req.Application {
-	case "", types.AccessTokenAppCSGHub:
+	case "", types.AccessTokenAppModelHub:
 		newToken := &database.AccessToken{
 			Name:        req.TokenName,
 			Permission:  req.Permission,

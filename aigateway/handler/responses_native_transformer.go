@@ -3,11 +3,11 @@ package handler
 import (
 	"encoding/json"
 	"fmt"
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 type responsesNativePayloadTransformer struct {

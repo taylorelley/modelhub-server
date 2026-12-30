@@ -17,8 +17,8 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // blockingSQLMockConn pauses inside a driver call to expose affinity check/execute gaps.
@@ -385,7 +385,7 @@ func TestSQLMockPreparedStatementCannotEscapeTransaction(t *testing.T) {
 
 // TestSQLMockCredentialEnvironmentIsolation pins fixture keys and restores the caller's valid key.
 func TestSQLMockCredentialEnvironmentIsolation(t *testing.T) {
-	const variable = "OPENCSG_CREDENTIAL_MASTER_KEY_BASE64"
+	const variable = "MODELHUB_CREDENTIAL_MASTER_KEY_BASE64"
 	external := base64.StdEncoding.EncodeToString([]byte(strings.Repeat("x", 32)))
 	t.Setenv(variable, external)
 	t.Run("fixture", func(t *testing.T) {
@@ -611,7 +611,7 @@ func TestSQLFixtureCasesOwnState(t *testing.T) {
 			count++
 		}
 		cases := []SQLFixtureCase{{Name: "first", Run: check}, {Name: "second case", Run: check}}
-		switch os.Getenv("CSGHUB_SQLMOCK_MANIFEST_PROBE") {
+		switch os.Getenv("MODELHUB_SQLMOCK_MANIFEST_PROBE") {
 		case "missing":
 			cases = cases[:1]
 		case "extra":
@@ -630,7 +630,7 @@ func TestSQLFixtureCasesRejectManifestDrift(t *testing.T) {
 			ctx, cancel := sqlFixtureSubtestContext(t)
 			defer cancel()
 			cmd := sqlFixtureSubtestCommand(ctx, "TestSQLFixtureCasesOwnState/second_case")
-			cmd.Env = append(os.Environ(), "CSGHUB_SQLMOCK_MANIFEST_PROBE="+mode)
+			cmd.Env = append(os.Environ(), "MODELHUB_SQLMOCK_MANIFEST_PROBE="+mode)
 			output, err := cmd.CombinedOutput()
 			require.Error(t, err, "an invalid scenario manifest must fail the selected test")
 			require.Contains(t, string(output), "TestSQLFixtureCasesOwnState/second_case")
@@ -714,7 +714,7 @@ func TestSQLMockCancellationUnblocksConcurrentRetry(t *testing.T) {
 
 // TestSQLFixtureSubtestProcessLifecycle proves that both child alarms and cancellation reap a blocked process.
 func TestSQLFixtureSubtestProcessLifecycle(t *testing.T) {
-	const probe = "CSGHUB_SQLMOCK_SUBPROCESS_PROBE"
+	const probe = "MODELHUB_SQLMOCK_SUBPROCESS_PROBE"
 	const ready = "sqlmock subprocess is ready"
 	if mode := os.Getenv(probe); mode != "" {
 		require.Contains(t, []string{"timeout", "cancellation"}, mode)

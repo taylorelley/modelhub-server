@@ -3,7 +3,7 @@ package types
 import (
 	"time"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // API market sources: where a listed model is served from.
@@ -53,7 +53,7 @@ type MarketModel struct {
 	ContextLength       int      `json:"context_length,omitempty"`
 	Quantization        string   `json:"quantization,omitempty"`
 	SupportFunctionCall bool     `json:"support_function_call,omitempty"`
-	// RepoPath links the model to its CSGHub model repository, when it has
+	// RepoPath links the model to its ModelHub model repository, when it has
 	// one; the market's detail page and playground live there.
 	RepoPath string           `json:"repo_path,omitempty"`
 	Pricing  *ModelScenePrice `json:"pricing,omitempty"`

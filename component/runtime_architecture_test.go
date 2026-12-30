@@ -17,11 +17,11 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestRuntimeArchComponent_ListByRuntimeFrameworkID(t *testing.T) {
@@ -188,7 +188,7 @@ func TestRuntimeArchComponent_AddResourceTag(t *testing.T) {
 // func TestRuntimeArchComponent_GetGPUMemoryForFinetune(t *testing.T) {
 // 	fileList := []string{}
 // 	//fileList append from 00001 to model-00001-of-00004.safetensors
-// 	fileList = append(fileList, "https://hub.opencsg-stg.com/csg/xzgan001/Tiny-LLM/resolve/main/model.safetensors")
+// 	fileList = append(fileList, "https://modelhub.example.com/csg/xzgan001/Tiny-LLM/resolve/main/model.safetensors")
 // 	modelInfo, err := common.GetModelInfo(fileList, 512)
 // 	require.Nil(t, err)
 // 	modelInfo.HiddenSize = 3584
@@ -767,7 +767,7 @@ func chdirToServerCommand(t *testing.T) {
 	t.Helper()
 	_, testFile, _, ok := runtime.Caller(0)
 	require.True(t, ok)
-	t.Chdir(filepath.Join(filepath.Dir(testFile), "..", "cmd", "csghub-server"))
+	t.Chdir(filepath.Join(filepath.Dir(testFile), "..", "cmd", "modelhub-server"))
 }
 
 func TestMergeEngineArgs(t *testing.T) {
@@ -1244,7 +1244,7 @@ func TestGetMetadataFromGGUF_SkipsProjector(t *testing.T) {
 }
 
 // TestGetMetadataFromGGUF_Remote parses the headers of a real multimodal GGUF
-// repo on hub.opencsg.com. It needs network access, so it only runs when
+// repo on hub.modelhub.com. It needs network access, so it only runs when
 // CSGHUB_REMOTE_GGUF_TEST is set.
 func TestGetMetadataFromGGUF_Remote(t *testing.T) {
 	if os.Getenv("CSGHUB_REMOTE_GGUF_TEST") == "" {

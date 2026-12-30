@@ -16,8 +16,8 @@ import (
 )
 
 var lintPath = []string{
-	"opencsg.com/csghub-server/api/handler",
-	"opencsg.com/csghub-server/dataviewer/handler",
+	"github.com/taylorelley/modelhub-server/api/handler",
+	"github.com/taylorelley/modelhub-server/dataviewer/handler",
 }
 
 func main() {

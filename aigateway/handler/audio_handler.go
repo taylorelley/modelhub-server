@@ -13,13 +13,13 @@ import (
 	"net/url"
 
 	"github.com/gin-gonic/gin"
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/proxy"
-	commontrace "opencsg.com/csghub-server/common/utils/trace"
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
+	commontrace "github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 // AudioHandlerImpl extends OpenAIHandlerImpl to serve the

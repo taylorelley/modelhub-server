@@ -5,8 +5,8 @@ package workflow
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func DatasetForkWorkflow(ctx context.Context, req types.CreateForkReq, config *config.Config) error {

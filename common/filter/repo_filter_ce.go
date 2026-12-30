@@ -2,7 +2,7 @@
 
 package filter
 
-import "opencsg.com/csghub-server/common/config"
+import "github.com/taylorelley/modelhub-server/common/config"
 
 func NewRepoFilter(_ *config.Config) RepoFilter {
 	return nil

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 func TestRegistryGetAdapter(t *testing.T) {
@@ -53,6 +53,11 @@ func TestFunASRAdapter_CanHandle(t *testing.T) {
 		{
 			name:  "opencsg provider",
 			model: &types.Model{ExternalModelInfo: types.ExternalModelInfo{Provider: "opencsg"}},
+			want:  true,
+		},
+		{
+			name:  "modelhub provider",
+			model: &types.Model{ExternalModelInfo: types.ExternalModelInfo{Provider: "modelhub"}},
 			want:  true,
 		},
 		{

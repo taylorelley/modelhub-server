@@ -22,8 +22,8 @@ SELECT
     'code',
     'system/csghub-docs-agent',
     true, -- public
-    'CSGHub Docs Agent',
-    'Expert documentation assistant for CSGHub platform',
+    'ModelHub Docs Agent',
+    'Expert documentation assistant for ModelHub platform',
     true, -- built_in
     '{"system_type": "csghub-docs", "model": "", "capabilities": ["file-upload"]}'::jsonb,
     NOW(),

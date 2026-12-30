@@ -12,7 +12,7 @@ import (
 	"github.com/jarcoal/httpmock"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 // TestMain activates the default HTTP mock for tests that use the package transport.

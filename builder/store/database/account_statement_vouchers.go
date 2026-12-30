@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/accounting/utils"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/accounting/utils"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func deductFeeToVouchers(ctx context.Context, tx bun.Tx, input AccountStatement, feeValue, usageFraction float64) (float64, error) {

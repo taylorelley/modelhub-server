@@ -7,10 +7,10 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types/enum"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/dialect"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/types/enum"
 )
 
 type UserTag struct {

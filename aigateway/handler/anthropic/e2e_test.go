@@ -14,11 +14,11 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/handler/protocol"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonType "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/protocol"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonType "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // --- Test doubles ---
@@ -46,7 +46,7 @@ func (f *fakePlanner) Plan(c *gin.Context, meta *types.RequestMetadata) (*types.
 	decision, err := protocol.ResolveRouting(types.Protocol(meta.Protocol), protocol.RoutingTarget{
 		ModelID:          f.target.Model.ID,
 		Target:           f.target.Target,
-		CSGHubHosted:     isTestCSGHubHosted(f.target),
+		ModelHubHosted:   isTestModelHubHosted(f.target),
 		RuntimeFramework: f.target.Model.RuntimeFramework,
 		ImageID:          f.target.Model.ImageID,
 		ProtocolOverride: f.target.Upstream.MetadataProtocol(),
@@ -90,7 +90,7 @@ func (f *fakePlanner) Plan(c *gin.Context, meta *types.RequestMetadata) (*types.
 	return pl, nil
 }
 
-func isTestCSGHubHosted(mt *types.ModelTarget) bool {
+func isTestModelHubHosted(mt *types.ModelTarget) bool {
 	return mt != nil && mt.Model != nil && mt.Model.SvcName != ""
 }
 
@@ -1015,9 +1015,9 @@ func TestE2E_SensitiveContent(t *testing.T) {
 	assert.Contains(t, resp.Content[0].Text, "content blocked")
 }
 
-// --- CSGHub hosted test ---
+// --- ModelHub hosted test ---
 
-func TestE2E_CSGHubHosted_ToChat(t *testing.T) {
+func TestE2E_ModelHubHosted_ToChat(t *testing.T) {
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, "/v1/chat/completions", r.URL.Path)
 		w.Header().Set("Content-Type", "application/json")
@@ -1029,7 +1029,7 @@ func TestE2E_CSGHubHosted_ToChat(t *testing.T) {
 			"model": "test-model",
 			"choices": [{
 				"index": 0,
-				"message": {"role": "assistant", "content": "Hello from CSGHub!"},
+				"message": {"role": "assistant", "content": "Hello from ModelHub!"},
 				"finish_reason": "stop"
 			}],
 			"usage": {"prompt_tokens": 5, "completion_tokens": 4, "total_tokens": 9}
@@ -1058,7 +1058,7 @@ func TestE2E_CSGHubHosted_ToChat(t *testing.T) {
 	require.Equal(t, 200, w.Code)
 	var resp types.AnthropicMessagesResponse
 	require.NoError(t, json.Unmarshal(w.Body.Bytes(), &resp))
-	assert.Equal(t, "Hello from CSGHub!", resp.Content[0].Text)
+	assert.Equal(t, "Hello from ModelHub!", resp.Content[0].Text)
 }
 
 // --- Helper: read request body ---
@@ -1643,7 +1643,7 @@ func TestE2E_Billing_NotRecorded_OnError(t *testing.T) {
 // --- Claude Code compatibility tests ---
 
 // TestE2E_ClaudeCode_NativeFallback verifies that when a Messages request is
-// sent to an external (non-CSGHub-hosted) upstream whose URL does not end in a
+// sent to an external (non-ModelHub-hosted) upstream whose URL does not end in a
 // recognizable protocol path (e.g. /v1/messages), the request takes the native
 // passthrough path instead of being adapted to Chat.  This is the core fix for
 // Claude Code compatibility: Claude Code sends standard Anthropic tools
@@ -1773,12 +1773,12 @@ func TestE2E_ClaudeCode_NativeFallback_Stream(t *testing.T) {
 	assert.False(t, hasType, "streaming tools should not have 'type' field on native path")
 }
 
-// TestE2E_ClaudeCode_CSGHubHosted_StillChat verifies that CSGHub-hosted models
+// TestE2E_ClaudeCode_ModelHubHosted_StillChat verifies that ModelHub-hosted models
 // (vLLM/SGLang) still default to Chat protocol even when the client sends a
-// Messages request.  The native fallback must NOT apply to CSGHub-hosted models.
-func TestE2E_ClaudeCode_CSGHubHosted_StillChat(t *testing.T) {
+// Messages request.  The native fallback must NOT apply to ModelHub-hosted models.
+func TestE2E_ClaudeCode_ModelHubHosted_StillChat(t *testing.T) {
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// CSGHub-hosted → must go to /v1/chat/completions, not native.
+		// ModelHub-hosted → must go to /v1/chat/completions, not native.
 		assert.Equal(t, "/v1/chat/completions", r.URL.Path)
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(200)

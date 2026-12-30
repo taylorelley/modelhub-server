@@ -4,7 +4,7 @@
 
 The Dockerfiles that are generated for users' spaces build on these images. Which one is used depends on the type of space.
 
-Push the images to the registry that your runner uses (`STARHUB_SERVER_DOCKER_REG_BASE`), in the `opencsghq` namespace. The examples use `ghcr.io/taylorelley`.
+Push the images to the registry that your runner uses (`MODELHUB_SERVER_DOCKER_REG_BASE`), in the `opencsghq` namespace. The examples use `ghcr.io/taylorelley`.
 
 Base images are named:
 

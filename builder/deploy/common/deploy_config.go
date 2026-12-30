@@ -4,8 +4,8 @@ import (
 	"log/slog"
 	"time"
 
-	"opencsg.com/csghub-server/builder/redis"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/builder/redis"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 type DeployConfig struct {

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 var _ Counter = (*VideoUsageCounter)(nil)

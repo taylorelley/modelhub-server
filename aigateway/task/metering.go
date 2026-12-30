@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"log/slog"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 func (s *asyncGenerationService) publishMeteringEvent(ctx context.Context, generation *database.AIGeneration) error {

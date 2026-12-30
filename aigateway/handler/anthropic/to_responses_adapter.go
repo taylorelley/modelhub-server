@@ -10,8 +10,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/openai/openai-go/v3"
-	"opencsg.com/csghub-server/aigateway/handler/streamdecoder"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/streamdecoder"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // adaptToResponses converts the Anthropic Messages request to an OpenAI

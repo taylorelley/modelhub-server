@@ -4,20 +4,20 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
-	commentMediaBucket        = "opencsg-public-resource"
+	commentMediaBucket        = "modelhub-public-resource"
 	commentMediaEndpoint      = "cdn.example.com"
-	commentMediaVHostAudioURL = "https://opencsg-public-resource.cdn.example.com/audio/11111111-1111-4111-8111-111111111111.mp3"
-	commentMediaPathAudioURL  = "https://cdn.example.com/opencsg-public-resource/audio/22222222-2222-4222-8222-222222222222.wav"
-	commentMediaVHostVideoURL = "https://opencsg-public-resource.cdn.example.com/video/33333333-3333-4333-8333-333333333333.mp4"
+	commentMediaVHostAudioURL = "https://modelhub-public-resource.cdn.example.com/audio/11111111-1111-4111-8111-111111111111.mp3"
+	commentMediaPathAudioURL  = "https://cdn.example.com/modelhub-public-resource/audio/22222222-2222-4222-8222-222222222222.wav"
+	commentMediaVHostVideoURL = "https://modelhub-public-resource.cdn.example.com/video/33333333-3333-4333-8333-333333333333.mp4"
 )
 
 func TestExtractCommentMediaRefs_MarkdownImages(t *testing.T) {
-	content := "![alt](https://opencsg-public-resource.cdn.example.com/11111111-1111-4111-8111-111111111111.png) text " +
-		"![b](https://cdn.example.com/opencsg-public-resource/22222222-2222-4222-8222-222222222222.jpg)"
+	content := "![alt](https://modelhub-public-resource.cdn.example.com/11111111-1111-4111-8111-111111111111.png) text " +
+		"![b](https://cdn.example.com/modelhub-public-resource/22222222-2222-4222-8222-222222222222.jpg)"
 	refs, err := ExtractCommentMediaRefs(content, commentMediaBucket, commentMediaEndpoint, "", 10)
 	require.NoError(t, err)
 	require.Len(t, refs, 2)
@@ -48,9 +48,9 @@ func TestExtractCommentMediaRefs_OSSVirtualHostVideoURL(t *testing.T) {
 	// Real-world Aliyun OSS virtual-host URL form: bucket.oss-<region>.aliyuncs.com/key.mp4
 	// The bucket/endpoint must resolve so the ref is accepted for async moderation.
 	const (
-		ossBucket   = "opencsg-public-resource"
+		ossBucket   = "modelhub-public-resource"
 		ossEndpoint = "oss-cn-beijing.aliyuncs.com"
-		ossVideoURL = "https://opencsg-public-resource.oss-cn-beijing.aliyuncs.com/comment/c9ada965-6b7f-47e0-8bdd-3495acc616f4.mp4"
+		ossVideoURL = "https://modelhub-public-resource.oss-cn-beijing.aliyuncs.com/comment/c9ada965-6b7f-47e0-8bdd-3495acc616f4.mp4"
 	)
 	content := "![v](" + ossVideoURL + ")"
 	refs, err := ExtractCommentMediaRefs(content, ossBucket, ossEndpoint, "", 10)
@@ -91,13 +91,13 @@ func TestExtractCommentMediaRefs_ExternalImageRejected(t *testing.T) {
 }
 
 func TestExtractCommentMediaRefs_NonUUIDObjectRejected(t *testing.T) {
-	content := `<img src="https://opencsg-public-resource.cdn.example.com/a.png">`
+	content := `<img src="https://modelhub-public-resource.cdn.example.com/a.png">`
 	_, err := ExtractCommentMediaRefs(content, commentMediaBucket, commentMediaEndpoint, "", 10)
 	require.Error(t, err)
 }
 
 func TestExtractCommentMediaRefs_ControlledUUIDImageAccepted(t *testing.T) {
-	content := `<img src="https://opencsg-public-resource.cdn.example.com/33333333-3333-4333-8333-333333333333.png">`
+	content := `<img src="https://modelhub-public-resource.cdn.example.com/33333333-3333-4333-8333-333333333333.png">`
 	refs, err := ExtractCommentMediaRefs(content, commentMediaBucket, commentMediaEndpoint, "", 10)
 	require.NoError(t, err)
 	require.Len(t, refs, 1)
@@ -183,7 +183,7 @@ func mustResourceKey(t *testing.T, ref types.MediaRef) string {
 // unrelated hosts must still be rejected.
 func TestExtractCommentMediaRefs_DualstackHostForms(t *testing.T) {
 	const (
-		bucket = "opencsg-public-resource"
+		bucket = "modelhub-public-resource"
 		region = "us-east-2"
 		// endpoint is the normalized configured endpoint (dualstack form)
 		endpoint = "s3.dualstack.us-east-2.amazonaws.com"

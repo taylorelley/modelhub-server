@@ -3,13 +3,13 @@ package router
 import (
 	"fmt"
 
-	"opencsg.com/csghub-server/builder/instrumentation"
+	"github.com/taylorelley/modelhub-server/builder/instrumentation"
 
 	"github.com/gin-contrib/pprof"
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/moderation/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/moderation/handler"
 )
 
 func NewRouter(config *config.Config) (*gin.Engine, error) {

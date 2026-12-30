@@ -4,12 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"opencsg.com/csghub-server/builder/moderationpolicy"
+	"github.com/taylorelley/modelhub-server/builder/moderationpolicy"
 
-	utils "opencsg.com/csghub-server/common/utils/common"
+	utils "github.com/taylorelley/modelhub-server/common/utils/common"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // CommentMediaPolicy is the single media-safety gate before a comment write.

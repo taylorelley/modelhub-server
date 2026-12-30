@@ -9,20 +9,20 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	modelhubtemporal "github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component"
+	workflowcommon "github.com/taylorelley/modelhub-server/moderation/workflow/common"
 	temporalclient "go.temporal.io/sdk/client"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/api/httpbase"
-	csghubtemporal "opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component"
-	workflowcommon "opencsg.com/csghub-server/moderation/workflow/common"
 )
 
 type discussionTemporalStub struct {
-	csghubtemporal.Client
+	modelhubtemporal.Client
 	executeWorkflow func(context.Context, temporalclient.StartWorkflowOptions, interface{}, ...interface{}) (temporalclient.WorkflowRun, error)
 }
 

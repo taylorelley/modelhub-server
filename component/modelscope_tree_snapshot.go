@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
-	storecache "opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/common/types"
+	storecache "github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (

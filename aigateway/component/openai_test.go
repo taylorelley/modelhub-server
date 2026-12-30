@@ -13,13 +13,13 @@ import (
 	"github.com/stretchr/testify/mock"
 
 	"github.com/stretchr/testify/require"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestFilterAndPaginateModels(t *testing.T) {
@@ -664,14 +664,14 @@ func TestBuildUsageMeteringEventUsesPublicModelID(t *testing.T) {
 					Metadata: map[string]any{types.MetaKeyLLMType: commontypes.ProviderTypeServerless},
 				},
 				InternalModelInfo: types.InternalModelInfo{
-					CSGHubModelID: "Qwen/Qwen3-32B",
-					SvcName:       "serverless-qwen3-32b",
+					ModelHubModelID: "Qwen/Qwen3-32B",
+					SvcName:         "serverless-qwen3-32b",
 				},
 			},
 			wantCustomer:  "Qwen/Qwen3-32B",
 			wantResource:  "csghub://serverless/Qwen/Qwen3-32B",
 			wantScene:     commontypes.SceneModelServerless,
-			wantOwnerType: commontypes.CSGHubServerlessInference,
+			wantOwnerType: commontypes.ModelHubServerlessInference,
 		},
 		{
 			name: "inference endpoint",
@@ -681,15 +681,15 @@ func TestBuildUsageMeteringEventUsesPublicModelID(t *testing.T) {
 					Metadata: map[string]any{types.MetaKeyLLMType: commontypes.ProviderTypeInference},
 				},
 				InternalModelInfo: types.InternalModelInfo{
-					CSGHubModelID: "Qwen/Qwen3-32B",
-					OwnerUUID:     nsUUID,
-					SvcName:       "u-owner-qwen3-32b-abc123",
+					ModelHubModelID: "Qwen/Qwen3-32B",
+					OwnerUUID:       nsUUID,
+					SvcName:         "u-owner-qwen3-32b-abc123",
 				},
 			},
 			wantCustomer:  "Qwen/Qwen3-32B:2f",
 			wantResource:  "csghub://inference/Qwen/Qwen3-32B",
 			wantScene:     commontypes.SceneModelServerless,
-			wantOwnerType: commontypes.CSGHubUserDeployedInference,
+			wantOwnerType: commontypes.ModelHubUserDeployedInference,
 		},
 		{
 			name: "external model remains unchanged",
@@ -1216,7 +1216,7 @@ func TestComputeModelListAvailability(t *testing.T) {
 }
 
 // buildInternalLLMConfigForVisibility builds an llm_config with a single
-// csghub-sourced upstream carrying the given internal model info, for
+// modelhub-sourced upstream carrying the given internal model info, for
 // llmConfigToModel visibility tests.
 func buildInternalLLMConfigForVisibility(info commontypes.InternalModelInfo) *database.LLMConfig {
 	return &database.LLMConfig{
@@ -1228,7 +1228,7 @@ func buildInternalLLMConfigForVisibility(info commontypes.InternalModelInfo) *da
 				ID:      11,
 				URL:     "http://svc:8080/v1",
 				Enabled: true,
-				Source:  commontypes.UpstreamSourceCSGHubDeploy,
+				Source:  commontypes.UpstreamSourceModelHubDeploy,
 				Metadata: &commontypes.UpstreamMetadata{
 					InternalModelInfo: &info,
 				},
@@ -1247,13 +1247,13 @@ func TestLLMConfigToModel_VisibilityBySecureLevel(t *testing.T) {
 	ownerUUID := "owner-uuid"
 
 	baseInfo := commontypes.InternalModelInfo{
-		CSGHubModelID:  "ns/model",
-		LegacyModelID:  "model:abc",
-		OwnerUUID:      ownerUUID,
-		OwnerUsername:  "owner",
-		OwnerNamespace: "owner",
-		SvcType:        commontypes.InferenceType,
-		SourceDeployID: 100,
+		ModelHubModelID: "ns/model",
+		LegacyModelID:   "model:abc",
+		OwnerUUID:       ownerUUID,
+		OwnerUsername:   "owner",
+		OwnerNamespace:  "owner",
+		SvcType:         commontypes.InferenceType,
+		SourceDeployID:  100,
 	}
 
 	t.Run("public inference model visible to non-owner", func(t *testing.T) {

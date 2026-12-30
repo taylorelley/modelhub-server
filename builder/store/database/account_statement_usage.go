@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"log/slog"
 
+	"github.com/taylorelley/modelhub-server/accounting/utils"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/accounting/utils"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // updateFeeBill writes the bill row of one real money movement (cash or

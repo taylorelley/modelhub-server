@@ -4,9 +4,9 @@ import (
 	"context"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/handler/realtime"
-	_ "opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/realtime"
+	_ "github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // RealtimeHandlerImpl extends OpenAIHandlerImpl to serve the OpenAI Realtime

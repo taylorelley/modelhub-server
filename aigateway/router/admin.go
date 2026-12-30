@@ -4,8 +4,8 @@ package router
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/handler"
-	"opencsg.com/csghub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/aigateway/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
 )
 
 // createAdminTokenPlanModelRoutes leaves subscription administration unavailable outside SaaS.

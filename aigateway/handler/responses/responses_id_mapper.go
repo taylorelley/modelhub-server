@@ -13,7 +13,7 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 const (
@@ -28,7 +28,7 @@ var (
 
 type IDClaims struct {
 	NamespaceUUID string `json:"namespace_uuid"`
-	// UpstreamID is zero for CSGHub-hosted models that do not have an upstream row.
+	// UpstreamID is zero for ModelHub-hosted models that do not have an upstream row.
 	UpstreamID         int64  `json:"upstream_id"`
 	UpstreamResponseID string `json:"upstream_response_id"`
 }

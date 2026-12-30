@@ -9,11 +9,11 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/mock"
-	mockchecker "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types/sensitive"
-	"opencsg.com/csghub-server/builder/sensitive"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	mockchecker "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/sensitive"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 func TestChainImpl_PassTextCheck(t *testing.T) {

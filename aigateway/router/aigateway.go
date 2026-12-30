@@ -10,20 +10,20 @@ import (
 	"time"
 
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	"opencsg.com/csghub-server/aigateway/httparchive"
-	bldprometheus "opencsg.com/csghub-server/builder/prometheus"
+	"github.com/taylorelley/modelhub-server/aigateway/httparchive"
+	bldprometheus "github.com/taylorelley/modelhub-server/builder/prometheus"
 
-	"opencsg.com/csghub-server/builder/instrumentation"
+	"github.com/taylorelley/modelhub-server/builder/instrumentation"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/cookie"
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/handler"
-	gwmw "opencsg.com/csghub-server/aigateway/middleware"
-	gatewaytypes "opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/i18n"
+	"github.com/taylorelley/modelhub-server/aigateway/handler"
+	gwmw "github.com/taylorelley/modelhub-server/aigateway/middleware"
+	gatewaytypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/i18n"
 )
 
 // NewRouter initializes handlers and registers authenticated service routes.
@@ -55,7 +55,7 @@ func NewRouter(config *config.Config) (*gin.Engine, func(), error) {
 		Secure:   config.EnableHTTPS,
 		HttpOnly: true,
 	})
-	r.Use(sessions.Sessions("opencsg_jwt_session", store))
+	r.Use(sessions.Sessions("modelhub_jwt_session", store))
 	r.Use(middleware.BuildJwtSession(config.JWT.SigningKey))
 
 	bldprometheus.InitMetrics()

@@ -9,19 +9,19 @@ import (
 	"math"
 	"strconv"
 
-	"opencsg.com/csghub-server/component/reporter"
-	runnerTypes "opencsg.com/csghub-server/runner/types"
+	"github.com/taylorelley/modelhub-server/component/reporter"
+	runnerTypes "github.com/taylorelley/modelhub-server/runner/types"
 
 	"github.com/bwmarrin/snowflake"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/deploy/imagebuilder"
+	"github.com/taylorelley/modelhub-server/builder/deploy/imagerunner"
+	"github.com/taylorelley/modelhub-server/builder/event"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component/reporter/sender"
 	"k8s.io/apimachinery/pkg/api/resource"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/deploy/imagebuilder"
-	"opencsg.com/csghub-server/builder/deploy/imagerunner"
-	"opencsg.com/csghub-server/builder/event"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component/reporter/sender"
 )
 
 type deployer struct {

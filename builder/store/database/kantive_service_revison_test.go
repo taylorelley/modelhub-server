@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/testutil"
 )
 
 func TestAddRevision(t *testing.T) {

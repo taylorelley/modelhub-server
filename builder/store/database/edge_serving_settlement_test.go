@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"opencsg.com/csghub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/testutil"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestEdgeSettlementStore_BusinessFlowAndAggregateMapping verifies business decisions and ordered SQL calls without PostgreSQL.

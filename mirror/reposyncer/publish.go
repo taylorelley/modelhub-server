@@ -4,12 +4,12 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/api/workflow"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver/gitaly"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
 	"go.temporal.io/sdk/client"
-	"opencsg.com/csghub-server/api/workflow"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/git/gitserver/gitaly"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/temporal"
 )
 
 // PublishCommitAndTriggerCallback points HEAD to the synced commit and starts

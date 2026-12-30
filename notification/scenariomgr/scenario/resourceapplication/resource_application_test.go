@@ -6,12 +6,12 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	mockrpc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/notifychannel"
-	"opencsg.com/csghub-server/notification/tmplmgr"
-	"opencsg.com/csghub-server/notification/utils"
+	mockrpc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/notifychannel"
+	"github.com/taylorelley/modelhub-server/notification/tmplmgr"
+	"github.com/taylorelley/modelhub-server/notification/utils"
 )
 
 func TestGetInternalMessageDataFuncSendsToAdmins(t *testing.T) {
@@ -103,7 +103,7 @@ func TestGetEmailDataFuncSendsToAdminEmails(t *testing.T) {
 	userSvc := mockrpc.NewMockUserSvcClient(t)
 	adminEmails := []string{"admin1@example.com", "admin2@example.com"}
 	conf := &config.Config{}
-	conf.Frontend.URL = "https://portal-stg.opencsg.com"
+	conf.Frontend.URL = "https://portal-stg.modelhub.com"
 
 	userSvc.EXPECT().GetAdminEmails(ctx).Return(adminEmails, 2, nil)
 
@@ -126,7 +126,7 @@ func TestGetEmailDataFuncSendsToAdminEmails(t *testing.T) {
 	require.Equal(t, "alice", payload["user_name"])
 	require.Equal(t, "user-1", payload["user_uuid"])
 	require.Equal(t, "A100", payload["resource_sku"])
-	require.Equal(t, "https://portal-stg.opencsg.com", payload["portal_url"])
+	require.Equal(t, "https://portal-stg.modelhub.com", payload["portal_url"])
 	require.Equal(t, true, payload["is_staging"])
 
 	formatted, err := tmplmgr.NewTemplateManager().Format(
@@ -140,7 +140,7 @@ func TestGetEmailDataFuncSendsToAdminEmails(t *testing.T) {
 	require.Contains(t, formatted.Content, "alice")
 	require.Contains(t, formatted.Content, "user-1")
 	require.Contains(t, formatted.Content, "A100")
-	require.Contains(t, formatted.Content, "https://portal-stg.opencsg.com")
+	require.Contains(t, formatted.Content, "https://portal-stg.modelhub.com")
 }
 
 func TestGetEmailDataFuncRequiresAdminEmails(t *testing.T) {

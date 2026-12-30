@@ -2,9 +2,9 @@ package handler
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/handler/decisions"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	_ "opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/decisions"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	_ "github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // DecisionsHandlerImpl extends OpenAIHandlerImpl to serve OpenAI Decisions

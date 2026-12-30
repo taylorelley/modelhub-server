@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
 )
 
 func TestSpeechAudioResponseWriterCapturesDurationHeader(t *testing.T) {

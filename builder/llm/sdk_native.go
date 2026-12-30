@@ -9,7 +9,7 @@ import (
 	"net/url"
 	"strings"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // errInvalidSummary is returned when an upstream response carries no usable

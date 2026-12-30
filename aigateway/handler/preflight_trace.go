@@ -5,14 +5,14 @@ import (
 	"strings"
 	"sync"
 
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	otelcodes "go.opentelemetry.io/otel/codes"
 	oteltrace "go.opentelemetry.io/otel/trace"
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
 )
 
-const requestPreflightTracerName = "opencsg.com/csghub-server/aigateway/preflight"
+const requestPreflightTracerName = "github.com/taylorelley/modelhub-server/aigateway/preflight"
 
 type preflightTraceStart struct {
 	API       string

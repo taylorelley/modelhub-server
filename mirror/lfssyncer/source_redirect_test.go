@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 func TestLFSRedirectRevalidatesDestinationDNS(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
@@ -33,7 +33,7 @@ func (a *LongCatAdapter) Name() string {
 }
 
 func (a *LongCatAdapter) CanHandle(model *types.Model) bool {
-	if model == nil || strings.TrimSpace(model.CSGHubModelID) == "" {
+	if model == nil || strings.TrimSpace(model.ModelHubModelID) == "" {
 		return false
 	}
 	switch commonTypes.PipelineTask(model.Task) {
@@ -49,7 +49,7 @@ func (a *LongCatAdapter) CanHandle(model *types.Model) bool {
 	if framework != frameworkLongCat && framework != frameworkAMDLongCat {
 		return false
 	}
-	parts := strings.Split(strings.TrimSpace(model.CSGHubModelID), "/")
+	parts := strings.Split(strings.TrimSpace(model.ModelHubModelID), "/")
 	modelName := parts[len(parts)-1]
 	return strings.EqualFold(modelName, longCatModelNameV1) ||
 		strings.EqualFold(modelName, longCatModelNameV15)

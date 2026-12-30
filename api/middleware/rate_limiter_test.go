@@ -10,9 +10,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	mock_cache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/config"
+	mock_cache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 type mockLimiterAlgorithm struct {
@@ -30,9 +30,9 @@ func TestRateLimiter_Enabled_Allowed(t *testing.T) {
 
 	cfg := &config.Config{
 		APIRateLimiter: struct {
-			Enable bool  `env:"STARHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
-			Limit  int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
-			Window int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
+			Enable bool  `env:"MODELHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
+			Limit  int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
+			Window int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
 		}{
 			Enable: true,
 			Limit:  10,
@@ -67,9 +67,9 @@ func TestRateLimiter_Enabled_Exceeded(t *testing.T) {
 
 	cfg := &config.Config{
 		APIRateLimiter: struct {
-			Enable bool  `env:"STARHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
-			Limit  int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
-			Window int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
+			Enable bool  `env:"MODELHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
+			Limit  int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
+			Window int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
 		}{
 			Enable: true,
 			Limit:  10,
@@ -103,9 +103,9 @@ func TestRateLimiter_Disabled(t *testing.T) {
 
 	cfg := &config.Config{
 		APIRateLimiter: struct {
-			Enable bool  `env:"STARHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
-			Limit  int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
-			Window int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
+			Enable bool  `env:"MODELHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
+			Limit  int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
+			Window int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
 		}{
 			Enable: false,
 			Limit:  10,
@@ -134,9 +134,9 @@ func TestRateLimiter_FailSafe(t *testing.T) {
 
 	cfg := &config.Config{
 		APIRateLimiter: struct {
-			Enable bool  `env:"STARHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
-			Limit  int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
-			Window int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
+			Enable bool  `env:"MODELHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
+			Limit  int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
+			Window int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
 		}{
 			Enable: true,
 			Limit:  10,
@@ -166,9 +166,9 @@ func TestRateLimiter_IPCheck(t *testing.T) {
 
 	cfg := &config.Config{
 		APIRateLimiter: struct {
-			Enable bool  `env:"STARHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
-			Limit  int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
-			Window int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
+			Enable bool  `env:"MODELHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
+			Limit  int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
+			Window int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
 		}{
 			Enable: true,
 			Limit:  10,
@@ -295,9 +295,9 @@ func TestRateLimiter_Exceeded_AbortCustomCallback(t *testing.T) {
 
 	cfg := &config.Config{
 		APIRateLimiter: struct {
-			Enable bool  `env:"STARHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
-			Limit  int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
-			Window int64 `env:"STARHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
+			Enable bool  `env:"MODELHUB_SERVER_API_RATE_LIMITER_ENABLE" default:"false"`
+			Limit  int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_LIMIT" default:"10"`
+			Window int64 `env:"MODELHUB_SERVER_API_RATE_LIMITER_WINDOW" default:"60"`
 		}{
 			Enable: true,
 			Limit:  10,

@@ -8,15 +8,15 @@ import (
 	"strings"
 	"testing"
 
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
 
-	"opencsg.com/csghub-server/aigateway/component/router"
+	"github.com/taylorelley/modelhub-server/aigateway/component/router"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestResolveModelTarget_ExternalModel(t *testing.T) {
@@ -291,17 +291,17 @@ func TestResolveModelTarget_DatabaseTimeout(t *testing.T) {
 	require.Equal(t, types.ErrCodeModelUnavailable, targetErr.APIError.Code)
 }
 
-func TestResolveModelTarget_CSGHubModel(t *testing.T) {
+func TestResolveModelTarget_ModelHubModel(t *testing.T) {
 	tester, _, _ := setupTest(t)
 	model := &types.Model{
 		BaseModel: types.BaseModel{
 			ID: "raw-model-id",
 		},
 		InternalModelInfo: types.InternalModelInfo{
-			CSGHubModelID: "namespace/model",
-			ClusterID:     "cluster-1",
-			SvcName:       "svc-model",
-			Host:          "model.internal",
+			ModelHubModelID: "namespace/model",
+			ClusterID:       "cluster-1",
+			SvcName:         "svc-model",
+			Host:            "model.internal",
 		},
 		Endpoint: "https://model.internal/v1/chat/completions",
 	}
@@ -316,16 +316,16 @@ func TestResolveModelTarget_CSGHubModel(t *testing.T) {
 	require.Empty(t, resolved.AttemptTargets)
 }
 
-func TestResolveCSGHubModelTarget_StableAcrossCalls(t *testing.T) {
+func TestResolveModelHubModelTarget_StableAcrossCalls(t *testing.T) {
 	tester, _, _ := setupTest(t)
 	model := &types.Model{
 		BaseModel: types.BaseModel{
 			ID: "raw-model-id",
 		},
 		InternalModelInfo: types.InternalModelInfo{
-			CSGHubModelID: "namespace/model",
-			ClusterID:     "cluster-1",
-			Host:          "origin.internal",
+			ModelHubModelID: "namespace/model",
+			ClusterID:       "cluster-1",
+			Host:            "origin.internal",
 		},
 		Endpoint: "https://origin.internal/v1/chat/completions",
 	}
@@ -339,7 +339,7 @@ func TestResolveCSGHubModelTarget_StableAcrossCalls(t *testing.T) {
 	var firstHost string
 	var firstModelName string
 	for i := range 5 {
-		target, host, modelName, err := tester.handler.resolveCSGHubModelTarget(context.Background(), model, targetReq)
+		target, host, modelName, err := tester.handler.resolveModelHubModelTarget(context.Background(), model, targetReq)
 		require.NoError(t, err)
 		if i == 0 {
 			firstTarget = target
@@ -354,16 +354,16 @@ func TestResolveCSGHubModelTarget_StableAcrossCalls(t *testing.T) {
 	require.Equal(t, "namespace/model", firstModelName)
 }
 
-func TestResolveCSGHubModelTarget_ReturnsMetadataDirectly(t *testing.T) {
+func TestResolveModelHubModelTarget_ReturnsMetadataDirectly(t *testing.T) {
 	tester, _, _ := setupTest(t)
 	model := &types.Model{
 		BaseModel: types.BaseModel{
 			ID: "ns/model:svc1",
 		},
 		InternalModelInfo: types.InternalModelInfo{
-			CSGHubModelID: "ns/model",
-			ClusterID:     "cluster-1",
-			Host:          "fty8n9msz6kg.default.svc.cluster.local",
+			ModelHubModelID: "ns/model",
+			ClusterID:       "cluster-1",
+			Host:            "fty8n9msz6kg.default.svc.cluster.local",
 		},
 		Endpoint: "http://127.0.0.1:9099/v1",
 	}
@@ -373,7 +373,7 @@ func TestResolveCSGHubModelTarget_ReturnsMetadataDirectly(t *testing.T) {
 	}
 
 	// No cluster query should happen — all data comes from the model metadata.
-	target, host, modelName, err := tester.handler.resolveCSGHubModelTarget(context.Background(), model, targetReq)
+	target, host, modelName, err := tester.handler.resolveModelHubModelTarget(context.Background(), model, targetReq)
 	require.NoError(t, err)
 	require.Equal(t, "http://127.0.0.1:9099/v1", target)
 	require.Equal(t, "fty8n9msz6kg.default.svc.cluster.local", host)
@@ -476,9 +476,9 @@ func TestResolveModelTarget_InferenceWithoutPricingFlag(t *testing.T) {
 			},
 		},
 		InternalModelInfo: types.InternalModelInfo{
-			CSGHubModelID: "namespace/model",
-			ClusterID:     "cluster-1",
-			SvcName:       "svc-model",
+			ModelHubModelID: "namespace/model",
+			ClusterID:       "cluster-1",
+			SvcName:         "svc-model",
 		},
 		Endpoint: "https://model.internal/v1/chat/completions",
 	}

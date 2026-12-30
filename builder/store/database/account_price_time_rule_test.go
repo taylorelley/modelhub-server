@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func newNightRule(name string) database.AccountPriceTimeRule {
@@ -32,7 +32,7 @@ func TestAccountPriceStore_Create_TimeRulePriceCoexistsWithBase(t *testing.T) {
 	store := database.NewAccountPriceStoreWithDB(db)
 
 	base, err := store.Create(ctx, database.AccountPrice{
-		SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+		SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: types.UnitToken, SkuDesc: "base", SkuPrice: 10, SkuUnit: 1, SkuStatus: types.SkuStatusEnabled,
 	})
 	require.Nil(t, err)
@@ -40,7 +40,7 @@ func TestAccountPriceStore_Create_TimeRulePriceCoexistsWithBase(t *testing.T) {
 	require.Equal(t, int64(0), base.TimeRuleID)
 
 	offPeak, err := store.Create(ctx, database.AccountPrice{
-		SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+		SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: types.UnitToken, SkuDesc: "off-peak", SkuPrice: 5, SkuUnit: 1, SkuStatus: types.SkuStatusEnabled,
 		TimeRuleID: 7,
 	})
@@ -57,21 +57,21 @@ func TestAccountPriceStore_BaseLookupsIgnoreTimeRulePrices(t *testing.T) {
 	store := database.NewAccountPriceStoreWithDB(db)
 
 	latest, err := store.GetLatestByTime(ctx, types.AcctPriceQueryReq{
-		SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+		SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: []string{string(types.UnitToken)}, PriceTime: time.Now(),
 	})
 	require.Nil(t, err)
 	require.Equal(t, "base", latest.SkuDesc)
 
 	byKinds, err := store.ListBySkuTypeAndKinds(ctx, types.AcctPriceListByKindsReq{
-		SkuType: types.SKUCSGHub, SkuKinds: []types.SKUKind{types.SKUPromptToken}, ResourceID: "r",
+		SkuType: types.SKUModelHub, SkuKinds: []types.SKUKind{types.SKUPromptToken}, ResourceID: "r",
 	})
 	require.Nil(t, err)
 	require.Len(t, byKinds, 1)
 	require.Equal(t, int64(0), byKinds[0].TimeRuleID)
 
 	byGroup, err := store.ListPricesByGroupKey(ctx, types.AcctPriceGroupKeyReq{
-		SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r", SkuStatus: types.SkuStatusEnabled,
+		SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r", SkuStatus: types.SkuStatusEnabled,
 	})
 	require.Nil(t, err)
 	require.Len(t, byGroup, 1)
@@ -89,7 +89,7 @@ func TestAccountPriceStore_ListEnabledWithTimeRules(t *testing.T) {
 	store := database.NewAccountPriceStoreWithDB(db)
 
 	got, err := store.ListEnabledWithTimeRules(ctx, types.AcctPriceListByKindsReq{
-		SkuType:    types.SKUCSGHub,
+		SkuType:    types.SKUModelHub,
 		SkuKinds:   []types.SKUKind{types.SKUPromptToken, types.SKUCompletionToken},
 		ResourceID: "r",
 	})
@@ -102,7 +102,7 @@ func TestAccountPriceStore_ListEnabledWithTimeRules(t *testing.T) {
 	require.Equal(t, int64(1), got[1].TimeRuleID)
 
 	// no kinds or no resource: no query
-	empty, err := store.ListEnabledWithTimeRules(ctx, types.AcctPriceListByKindsReq{SkuType: types.SKUCSGHub, ResourceID: "r"})
+	empty, err := store.ListEnabledWithTimeRules(ctx, types.AcctPriceListByKindsReq{SkuType: types.SKUModelHub, ResourceID: "r"})
 	require.Nil(t, err)
 	require.Empty(t, empty)
 }
@@ -174,7 +174,7 @@ func TestAccountPriceTimeRuleStore_DeleteRejectsRuleInUse(t *testing.T) {
 	require.Nil(t, err)
 
 	price, err := priceStore.Create(ctx, database.AccountPrice{
-		SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+		SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: types.UnitToken, SkuDesc: "off-peak", SkuPrice: 5, SkuUnit: 1,
 		SkuStatus: types.SkuStatusEnabled, TimeRuleID: rule.ID,
 	})
@@ -206,7 +206,7 @@ func TestAccountPriceStore_TimeRuleMultiModalTiersVersionPerTier(t *testing.T) {
 		price, id        int64
 	}{{"1024", "1K", 30, 21}, {"2048", "2K", 60, 22}} {
 		created, err := store.Create(ctx, database.AccountPrice{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUCompletionMultiModal, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUCompletionMultiModal, ResourceID: "r",
 			SkuUnitType: types.UnitCount, SkuDesc: tier.desc, SkuPrice: tier.price, SkuUnit: 1,
 			Resolution: tier.resolution, SkuStatus: types.SkuStatusEnabled, TimeRuleID: 7,
 		})
@@ -222,7 +222,7 @@ func TestAccountPriceStore_CreateFailsWhenTimeRuleMissing(t *testing.T) {
 	store := database.NewAccountPriceStoreWithDB(db)
 
 	_, err := store.Create(context.TODO(), database.AccountPrice{
-		SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+		SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: types.UnitToken, SkuPrice: 5, SkuUnit: 1, SkuStatus: types.SkuStatusEnabled, TimeRuleID: 7,
 	})
 	require.True(t, errors.Is(err, errorx.ErrInvalidPriceTimeRule))
@@ -235,7 +235,7 @@ func TestAccountPriceStore_BatchCreateLocksEveryRule(t *testing.T) {
 	store := database.NewAccountPriceStoreWithDB(db)
 	price := func(ruleID int64) database.AccountPrice {
 		return database.AccountPrice{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 			SkuUnitType: types.UnitToken, SkuPrice: 5, SkuUnit: 1, SkuStatus: types.SkuStatusEnabled, TimeRuleID: ruleID,
 		}
 	}
@@ -251,7 +251,7 @@ func TestAccountPriceStore_UpdateEnabledTimeRulePriceLocksRule(t *testing.T) {
 	ctx := context.TODO()
 	store := database.NewAccountPriceStoreWithDB(db)
 	price := database.AccountPrice{
-		ID: 11, SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+		ID: 11, SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: types.UnitToken, SkuDesc: "off-peak", SkuPrice: 5, SkuUnit: 1,
 		SkuStatus: types.SkuStatusEnabled, TimeRuleID: 3,
 	}
@@ -269,7 +269,7 @@ func TestAccountPriceStore_UpdateBaseAndRetireTimeRulePrices(t *testing.T) {
 	db := newFixtureStoreDB(t, sqlFixturesAccountPriceTimeRule)
 	store := database.NewAccountPriceStoreWithDB(db)
 	previous := database.AccountPrice{
-		ID: 10, SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+		ID: 10, SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: types.UnitToken, SkuUnit: 1000000, SkuDesc: "base", SkuPrice: 100,
 		SkuPriceCurrency: "USD", SkuStatus: types.SkuStatusEnabled,
 	}
@@ -288,7 +288,7 @@ func TestAccountPriceStore_DeleteBaseAndRetireTimeRulePrices(t *testing.T) {
 	store := database.NewAccountPriceStoreWithDB(db)
 
 	err := store.DeleteBaseAndRetireTimeRulePrices(context.TODO(), database.AccountPrice{
-		ID: 10, SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
+		ID: 10, SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, ResourceID: "r",
 		SkuUnitType: types.UnitToken, SkuStatus: types.SkuStatusEnabled,
 	})
 	require.Nil(t, err)

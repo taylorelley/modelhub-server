@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 func TestAccountingClientDoRequestParsesRemoteErrorCode(t *testing.T) {

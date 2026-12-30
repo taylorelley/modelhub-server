@@ -11,8 +11,8 @@ import (
 
 	"github.com/gorilla/websocket"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 func TestRealtimeChecksEveryClientMessageAndDrainsUpstreamOutput(t *testing.T) {

@@ -3,7 +3,7 @@ package router
 import (
 	"strings"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func NormalizeUpstreamCatalog(apiEndpoint string, upstreams []commontypes.UpstreamConfig) []commontypes.UpstreamConfig {

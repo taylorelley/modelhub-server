@@ -6,11 +6,11 @@ import (
 	"net/url"
 
 	"github.com/gin-gonic/gin"
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
-	"opencsg.com/csghub-server/aigateway/handler/jev"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/proxy"
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/jev"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
 )
 
 // jevHandlerBridge adapts OpenAIHandlerImpl to the jev.Handler dependency

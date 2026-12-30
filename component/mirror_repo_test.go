@@ -10,14 +10,14 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	mockcache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/mirror/cache"
-	"opencsg.com/csghub-server/builder/multisync"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/workhub"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	mockcache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/mirror/cache"
+	"github.com/taylorelley/modelhub-server/builder/multisync"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/workhub"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // fakeMirrorRepoStore records transactional mirror repo creation input for tests.
@@ -1520,7 +1520,7 @@ func TestMirrorComponent_CreateMirrorRepoCreatesAllMirrorRepoTypes(t *testing.T)
 	}
 }
 
-// TestMirrorComponent_CreateMirrorRepoFetchesMCPMetadata verifies OpenCSG MCP mirrors import metadata before transactional creation.
+// TestMirrorComponent_CreateMirrorRepoFetchesMCPMetadata verifies ModelHub MCP mirrors import metadata before transactional creation.
 func TestMirrorComponent_CreateMirrorRepoFetchesMCPMetadata(t *testing.T) {
 	ctx := context.TODO()
 	mc := newPublicMirrorTestComponent(ctx, t)
@@ -1666,7 +1666,7 @@ func TestMirrorComponent_CreateMirrorRepoFetchesSkillMetadata(t *testing.T) {
 }
 
 // TestMirrorComponent_CreateMirrorRepoSkipsMetadataForUnsupportedHosts verifies that a source
-// host which is neither OpenCSG SaaS nor backed by a configured mirror source skips metadata
+// host which is neither ModelHub SaaS nor backed by a configured mirror source skips metadata
 // fetching and still creates the mirror repository with empty metadata fields.
 func TestMirrorComponent_CreateMirrorRepoSkipsMetadataForUnsupportedHosts(t *testing.T) {
 	tests := []struct {
@@ -1818,7 +1818,7 @@ func TestMirrorComponent_CreateMirrorRepoRejectsInvalidMirrorSourceConfig(t *tes
 	}
 }
 
-// TestMirrorComponent_CreateMirrorRepoReturnsMetadataError verifies identified OpenCSG metadata failures abort creation before database writes.
+// TestMirrorComponent_CreateMirrorRepoReturnsMetadataError verifies identified ModelHub metadata failures abort creation before database writes.
 func TestMirrorComponent_CreateMirrorRepoReturnsMetadataError(t *testing.T) {
 	ctx := context.TODO()
 	mc := newPublicMirrorTestComponent(ctx, t)

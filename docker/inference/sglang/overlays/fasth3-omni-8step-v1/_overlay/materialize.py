@@ -104,7 +104,7 @@ def _read_contract(source_dir: str) -> dict:
 
 def _link_upstream_components(contract: dict, output_dir: str) -> None:
     """Link the Ref2VA conditioner and VAEs at the contract's pinned revision."""
-    # CSGHub change: the base repo comes from the CSGHub hub, downloaded by
+    # ModelHub change: the base repo comes from the ModelHub hub, downloaded by
     # diffusion.sh, because engines run with HF_HUB_OFFLINE=1. Hub commits differ
     # from Hugging Face, so the contract's base_model_revision is not enforced.
     snapshot = os.environ["FASTH3_OMNI_BASE_DIR"]

@@ -9,7 +9,7 @@ import (
 	"net/http"
 
 	"github.com/openai/openai-go/v3"
-	"opencsg.com/csghub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
 )
 
 // ResponseWriterWrapperRerank captures the rerank response body to extract

@@ -12,10 +12,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/compress"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/compress"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestValidateResponsesAdapterRequestStoreFalseSucceeds(t *testing.T) {
@@ -1205,7 +1205,7 @@ func TestResponsesAdapterNonStreamWriterRestoresNamespaceToolCall(t *testing.T) 
 	w := httptest.NewRecorder()
 	ctx, _ := gin.CreateTestContext(w)
 	writer := newResponsesAdapterNonStreamWriter(ctx.Writer, "public-model", nil, nil, "")
-	writer.toolAliases = responsesToolAliasesForNamespacesTest(t, map[string]string{"get_top_download_models": "mcp__csghub_production"})
+	writer.toolAliases = responsesToolAliasesForNamespacesTest(t, map[string]string{"get_top_download_models": "mcp__modelhub_production"})
 	writer.WriteHeader(http.StatusOK)
 	_, err := writer.Write([]byte(`{
 		"id":"chatcmpl_1",
@@ -1233,7 +1233,7 @@ func TestResponsesAdapterNonStreamWriterRestoresNamespaceToolCall(t *testing.T) 
 		"status": "completed",
 		"call_id": "call_1",
 		"name": "get_top_download_models",
-		"namespace": "mcp__csghub_production",
+		"namespace": "mcp__modelhub_production",
 		"arguments": "{\"num\":20}"
 	}`, string(extractResponsesOutputItem(t, w.Body.Bytes(), 0)))
 }
@@ -1666,7 +1666,7 @@ func TestResponsesAdapterStreamWriterRestoresNamespaceToolCall(t *testing.T) {
 	w := httptest.NewRecorder()
 	ctx, _ := gin.CreateTestContext(w)
 	writer := newResponsesAdapterStreamWriter(ctx.Writer, "public-model", nil, nil, "")
-	writer.toolAliases = responsesToolAliasesForNamespacesTest(t, map[string]string{"get_top_download_models": "mcp__csghub_production"})
+	writer.toolAliases = responsesToolAliasesForNamespacesTest(t, map[string]string{"get_top_download_models": "mcp__modelhub_production"})
 	writer.WriteHeader(200)
 
 	_, err := writer.Write([]byte(`data: {"id":"chatcmpl_1","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"name":"get_top_download_models","arguments":"{\"num\":20}"}}]}}]}` + "\n\n"))
@@ -1679,7 +1679,7 @@ func TestResponsesAdapterStreamWriterRestoresNamespaceToolCall(t *testing.T) {
 	body := w.Body.String()
 	require.Contains(t, body, `"type":"function_call"`)
 	require.Contains(t, body, `"name":"get_top_download_models"`)
-	require.Contains(t, body, `"namespace":"mcp__csghub_production"`)
+	require.Contains(t, body, `"namespace":"mcp__modelhub_production"`)
 	require.Contains(t, body, `"call_id":"call_1"`)
 	require.Contains(t, body, "event: response.output_item.added")
 	require.Contains(t, body, "event: response.output_item.done")
@@ -1691,7 +1691,7 @@ func TestResponsesAdapterStreamWriterRestoresNamespaceWhenToolNameArrivesLate(t 
 	w := httptest.NewRecorder()
 	ctx, _ := gin.CreateTestContext(w)
 	writer := newResponsesAdapterStreamWriter(ctx.Writer, "public-model", nil, nil, "")
-	writer.toolAliases = responsesToolAliasesForNamespacesTest(t, map[string]string{"get_top_download_models": "mcp__csghub_production"})
+	writer.toolAliases = responsesToolAliasesForNamespacesTest(t, map[string]string{"get_top_download_models": "mcp__modelhub_production"})
 	writer.WriteHeader(200)
 
 	_, err := writer.Write([]byte(`data: {"id":"chatcmpl_1","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{}}]}}]}` + "\n\n"))
@@ -1713,7 +1713,7 @@ func TestResponsesAdapterStreamWriterRestoresNamespaceWhenToolNameArrivesLate(t 
 	addedEnd := strings.Index(body[added:], "\n\n")
 	require.NotEqual(t, -1, addedEnd)
 	require.Contains(t, body[added:added+addedEnd], `"name":"get_top_download_models"`)
-	require.Contains(t, body[added:added+addedEnd], `"namespace":"mcp__csghub_production"`)
+	require.Contains(t, body[added:added+addedEnd], `"namespace":"mcp__modelhub_production"`)
 }
 
 func TestResponsesAdapterStreamWriterBuffersArgumentsUntilToolNameArrives(t *testing.T) {
@@ -1721,7 +1721,7 @@ func TestResponsesAdapterStreamWriterBuffersArgumentsUntilToolNameArrives(t *tes
 	w := httptest.NewRecorder()
 	ctx, _ := gin.CreateTestContext(w)
 	writer := newResponsesAdapterStreamWriter(ctx.Writer, "public-model", nil, nil, "")
-	writer.toolAliases = responsesToolAliasesForNamespacesTest(t, map[string]string{"get_top_download_models": "mcp__csghub_production"})
+	writer.toolAliases = responsesToolAliasesForNamespacesTest(t, map[string]string{"get_top_download_models": "mcp__modelhub_production"})
 	writer.WriteHeader(200)
 
 	_, err := writer.Write([]byte(`data: {"id":"chatcmpl_1","choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_1","type":"function","function":{"arguments":"{\"num\":"}}]}}]}` + "\n\n"))
@@ -1745,7 +1745,7 @@ func TestResponsesAdapterStreamWriterBuffersArgumentsUntilToolNameArrives(t *tes
 	addedEnd := strings.Index(body[added:], "\n\n")
 	require.NotEqual(t, -1, addedEnd)
 	require.Contains(t, body[added:added+addedEnd], `"name":"get_top_download_models"`)
-	require.Contains(t, body[added:added+addedEnd], `"namespace":"mcp__csghub_production"`)
+	require.Contains(t, body[added:added+addedEnd], `"namespace":"mcp__modelhub_production"`)
 	require.Contains(t, body, `"delta":"{\"num\":"`)
 	require.Contains(t, body, `"arguments":"{\"num\":20}"`)
 	require.Contains(t, body, `"name":"get_top_download_models"`)
@@ -1918,7 +1918,7 @@ func TestResponsesToChatRequestFlattensNamespaceFunctionTools(t *testing.T) {
 			{
 				"type": "namespace",
 				"name": "mcp",
-				"description": "CSGHub production MCP server",
+				"description": "ModelHub production MCP server",
 				"tools": [
 					{
 						"type": "function",

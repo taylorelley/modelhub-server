@@ -5,14 +5,14 @@ package activity
 import (
 	"log/slog"
 
-	aigatewaytask "opencsg.com/csghub-server/aigateway/task"
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/component/callback"
+	aigatewaytask "github.com/taylorelley/modelhub-server/aigateway/task"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/component/callback"
 )
 
 type stores struct {

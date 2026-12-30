@@ -28,25 +28,25 @@ import (
 	"github.com/redis/go-redis/v9"
 	ignore "github.com/sabhiram/go-gitignore"
 	"github.com/spf13/cast"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver/gitaly"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	storecache "github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/common/commitsession"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/mq"
 	"golang.org/x/sync/singleflight"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"gopkg.in/yaml.v3"
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/git/gitserver/gitaly"
-	"opencsg.com/csghub-server/builder/loki"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/rpc"
-	storecache "opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/common/commitsession"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/mq"
 )
 
 const (
@@ -3641,8 +3641,8 @@ func (c *repoComponentImpl) checkChangePathDependencies(ctx context.Context, rep
 	}
 	blocker = checkOne(func() (bool, error) {
 		resourceIDs := []string{
-			fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeServerless, repo.Path),
-			fmt.Sprintf(types.CSGHubResourceFmt, types.ProviderTypeInference, repo.Path),
+			fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeServerless, repo.Path),
+			fmt.Sprintf(types.ModelHubResourceFmt, types.ProviderTypeInference, repo.Path),
 		}
 		cnt, err := c.accountPriceStore.CountByResourceIDs(ctx, resourceIDs)
 		return cnt > 0, err

@@ -7,7 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
 )
 
 func TestChatRouteMetadataRequiresAuthorizedOptIn(t *testing.T) {

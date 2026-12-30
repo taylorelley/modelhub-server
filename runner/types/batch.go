@@ -1,6 +1,6 @@
 package types
 
-import "opencsg.com/csghub-server/common/types"
+import "github.com/taylorelley/modelhub-server/common/types"
 
 // BatchStatusRequest is the request for the batch status API.
 type BatchStatusRequest struct {

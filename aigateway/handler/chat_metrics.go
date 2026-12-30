@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	prom "opencsg.com/csghub-server/builder/prometheus"
+	prom "github.com/taylorelley/modelhub-server/builder/prometheus"
 )
 
 func recordChatAttemptMetrics(p chatAttemptReportParams) {

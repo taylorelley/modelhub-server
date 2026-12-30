@@ -2,9 +2,9 @@ package router
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/handler"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/api/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // createAdminAcademyRoutes registers fixed operations for each academy submodule.
@@ -1469,7 +1469,7 @@ func createAdminAssetModelRoutes(apiGroup *gin.RouterGroup, middlewareCollection
 // @Param        tag_group query string false "filter by tag group"
 // @Param        need_op_weight query bool false "need op weight" default(false)
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        xnet_migration_status query string false "filter by xnet migration status" Enums(pending, running, completed, failed)
 // @Param        compliance_status query string false "filter by compliance status" Enums(compliant, pending_review, non_compliant)
 // @Param        per query int false "per" default(20)
@@ -1553,7 +1553,7 @@ func createAdminAssetDatasetRoutes(apiGroup *gin.RouterGroup, middlewareCollecti
 // @Param        license_tag query string false "filter by license tag"
 // @Param        language_tag query string false "filter by language tag"
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        xnet_migration_status query string false "filter by xnet migration status" Enums(pending, running, completed, failed)
 // @Param        compliance_status query string false "filter by compliance status" Enums(compliant, pending_review, non_compliant)
 // @Param        dataset_type query string false "filter by dataset type" Enums(commercial, normal)
@@ -1638,7 +1638,7 @@ func createAdminAssetCodeRoutes(apiGroup *gin.RouterGroup, middlewareCollection 
 // @Param        language_tag query string false "filter by language tag"
 // @Param        need_op_weight query bool false "need op weight" default(false)
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        per query int false "per" default(20)
 // @Param        page query int false "per page" default(1)
 // @Success 200 {object} types.Response{}
@@ -1716,7 +1716,7 @@ func createAdminAssetSpaceRoutes(apiGroup *gin.RouterGroup, middlewareCollection
 // @Param        license_tag query string false "filter by license tag"
 // @Param        language_tag query string false "filter by language tag"
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        sdk query string false "filter by space sdk"
 // @Param        status query string false "filter by space status" Enums(Building, BuildingFailed, Deploying, DeployFailed, Running, RuntimeError, Stopped, Sleeping, NoAppFile, NoNGINXConf)
 // @Param        per query int false "per" default(20)
@@ -1868,7 +1868,7 @@ func createAdminAssetSkillRoutes(apiGroup *gin.RouterGroup, middlewareCollection
 // @Produce json
 // @Param        search query string false "search text"
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        per query int false "per" default(20)
 // @Param        page query int false "per page" default(1)
 // @Success 200 {object} types.Response{}
@@ -2412,7 +2412,7 @@ func createAdminMarketingCodeRoute(apiGroup *gin.RouterGroup, middlewareCollecti
 // @Param        language_tag query string false "filter by language tag"
 // @Param        need_op_weight query bool false "need op weight" default(false)
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        per query int false "per" default(20)
 // @Param        page query int false "per page" default(1)
 // @Success 200 {object} types.Response{}

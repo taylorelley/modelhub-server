@@ -62,8 +62,8 @@ type AgentCredentialBinding struct {
 const (
 	// AgentCredentialAPIKey is the user's built-in AI Gateway API key.
 	AgentCredentialAPIKey = "api-key"
-	// AgentCredentialAccessToken is the user's CSGHub access token (a git-app
-	// token, as Sandbox V2 uses), accepted by the CSGHub server API.
+	// AgentCredentialAccessToken is the user's ModelHub access token (a git-app
+	// token, as Sandbox V2 uses), accepted by the ModelHub server API.
 	AgentCredentialAccessToken = "access-token"
 )
 

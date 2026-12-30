@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type Client struct {
@@ -168,7 +168,7 @@ func (c *Client) SearchMemories(ctx context.Context, req *types.SearchMemoriesRe
 func (c *Client) ListMemories(ctx context.Context, req *types.ListMemoriesRequest) (*types.ListMemoriesResponse, error) {
 	mappedReq := mapListRequest(req)
 	if mappedReq != nil && mappedReq.PageNum > 0 {
-		// MemMachine expects zero-based page_num; csghub API uses one-based paging.
+		// MemMachine expects zero-based page_num; modelhub API uses one-based paging.
 		copied := *mappedReq
 		copied.PageNum--
 		mappedReq = &copied

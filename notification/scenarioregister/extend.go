@@ -3,7 +3,7 @@
 package scenarioregister
 
 import (
-	"opencsg.com/csghub-server/notification/scenariomgr"
+	"github.com/taylorelley/modelhub-server/notification/scenariomgr"
 )
 
 func extend(_ *scenariomgr.DataProvider) {

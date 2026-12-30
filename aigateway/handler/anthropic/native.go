@@ -10,8 +10,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/openai/openai-go/v3"
-	"opencsg.com/csghub-server/aigateway/handler/streamdecoder"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/streamdecoder"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // adaptNative prepares the request for native passthrough to an upstream

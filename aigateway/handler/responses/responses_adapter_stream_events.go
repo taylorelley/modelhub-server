@@ -3,7 +3,7 @@ package responses
 import (
 	"encoding/json"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 type StreamResponseEvent struct {

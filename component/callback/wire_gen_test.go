@@ -9,12 +9,12 @@ package callback
 import (
 	"context"
 	"github.com/stretchr/testify/mock"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	component2 "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component/callback"
-	"opencsg.com/csghub-server/common/tests"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	component2 "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component/callback"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 // Injectors from wire.go:

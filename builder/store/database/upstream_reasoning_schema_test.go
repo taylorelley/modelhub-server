@@ -6,9 +6,9 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/builder/store/database/migrations"
+	"github.com/taylorelley/modelhub-server/common/testutil"
 	"github.com/uptrace/bun/migrate"
-	"opencsg.com/csghub-server/builder/store/database/migrations"
-	"opencsg.com/csghub-server/common/testutil"
 )
 
 // TestUpstreamReasoningSchemaForwardRollback verifies the SQL emitted by both migration directions.

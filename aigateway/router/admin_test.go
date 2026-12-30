@@ -7,8 +7,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/handler"
-	"opencsg.com/csghub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/aigateway/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
 )
 
 // TestSubscriptionModelRoutesUnavailableOutsideSaaS keeps the edition boundary of token plan administration.

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type Client interface {

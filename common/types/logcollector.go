@@ -165,6 +165,6 @@ func (r ClientType) String() string {
 
 var (
 	ClientTypeRunner       ClientType = "runner"
-	ClientTypeCSGHUB       ClientType = "csghub"
+	ClientTypeMODELHUB     ClientType = "csghub"
 	ClientTypeLogCollector ClientType = "logcollector"
 )

@@ -10,16 +10,16 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockbldmq "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/mq"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	deployStatus "opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/event"
-	"opencsg.com/csghub-server/builder/loki"
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mockbldmq "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/mq"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	deployStatus "github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/event"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 var errTestDeployer = errors.New("deployer error")
@@ -38,7 +38,7 @@ func TestRepoComponent_DeleteDeploy_ServerlessModuleGrant(t *testing.T) {
 	c.mocks.deployer.EXPECT().Exist(ctx, dr).Return(false, nil)
 	c.mocks.stores.DeployTaskMock().EXPECT().DeleteDeployNow(ctx, int64(42)).Return(nil)
 	c.mocks.components.accounting.EXPECT().OffLinePrice(ctx, types.AcctPriceOffLineReq{
-		SkuType: types.SKUCSGHub, ResourceID: "csghub://serverless/ns/model",
+		SkuType: types.SKUModelHub, ResourceID: "csghub://serverless/ns/model",
 	}).Return(nil, nil)
 	err := c.DeleteDeploy(ctx, types.DeployActReq{
 		RepoType: types.ModelRepo, Namespace: "ns", Name: "model", CurrentUser: "operator", DeployType: types.ServerlessType,
@@ -462,7 +462,7 @@ func TestCheckDeployPermissionForUser_PublicEndpoint_OwnerAllowed(t *testing.T) 
 }
 
 func TestCheckDeployPermissionForUser_PublicEndpoint_AdminForbidden(t *testing.T) {
-	// issue csghub-portal#3416: system administrators have no implicit access
+	// issue modelhub-portal#3416: system administrators have no implicit access
 	// to other users' dedicated instances
 	ctx := context.TODO()
 	repo := initializeTestRepoComponent(ctx, t)
@@ -493,7 +493,7 @@ func TestCheckDeployPermissionForUser_PublicEndpoint_AdminForbidden(t *testing.T
 
 // TestCheckDeployPermissionForUser_PublicEndpoint_OwnerNamespaceReadMemberAllowed checks the expected user query options.
 func TestCheckDeployPermissionForUser_PublicEndpoint_OwnerNamespaceReadMemberAllowed(t *testing.T) {
-	// issue csghub-portal#3416: org members of the owner namespace can view the instance
+	// issue modelhub-portal#3416: org members of the owner namespace can view the instance
 	ctx := context.TODO()
 	repo := initializeTestRepoComponent(ctx, t)
 
@@ -852,7 +852,7 @@ func TestPublishUpstreamSyncAfterUpdate(t *testing.T) {
 }
 
 // TestRepoComponent_DeployDetail_ResolvesLLMConfigID verifies that DeployDetail
-// attaches the llm_config resolved from the deploy's csghub upstream.
+// attaches the llm_config resolved from the deploy's modelhub upstream.
 func TestRepoComponent_DeployDetail_ResolvesLLMConfigID(t *testing.T) {
 	ctx := context.TODO()
 	repo := initializeTestRepoComponent(ctx, t)
@@ -880,7 +880,7 @@ func TestRepoComponent_DeployDetail_ResolvesLLMConfigID(t *testing.T) {
 	repo.mocks.stores.ClusterInfoMock().EXPECT().ByClusterID(ctx, "cluster-1").Return(database.ClusterInfo{}, nil)
 	repo.mocks.deployer.EXPECT().CheckClusterHealthy(ctx, "cluster-1").Return(false, nil)
 	repo.mocks.stores.UpstreamMock().EXPECT().
-		GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, int64(1)).
+		GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, int64(1)).
 		Return(int64(76), nil)
 
 	result, err := repo.DeployDetail(ctx, req)
@@ -918,7 +918,7 @@ func TestRepoComponent_DeployDetail_LLMConfigID_NoUpstream(t *testing.T) {
 	repo.mocks.stores.ClusterInfoMock().EXPECT().ByClusterID(ctx, "cluster-2").Return(database.ClusterInfo{}, nil)
 	repo.mocks.deployer.EXPECT().CheckClusterHealthy(ctx, "cluster-2").Return(false, nil)
 	repo.mocks.stores.UpstreamMock().EXPECT().
-		GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, int64(2)).
+		GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, int64(2)).
 		Return(int64(0), nil)
 
 	result, err := repo.DeployDetail(ctx, req)
@@ -956,7 +956,7 @@ func TestRepoComponent_DeployDetail_LLMConfigID_LookupErrorDegrades(t *testing.T
 	repo.mocks.stores.ClusterInfoMock().EXPECT().ByClusterID(ctx, "cluster-3").Return(database.ClusterInfo{}, nil)
 	repo.mocks.deployer.EXPECT().CheckClusterHealthy(ctx, "cluster-3").Return(false, nil)
 	repo.mocks.stores.UpstreamMock().EXPECT().
-		GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, int64(3)).
+		GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, int64(3)).
 		Return(int64(0), errTestDeployer)
 
 	result, err := repo.DeployDetail(ctx, req)
@@ -974,7 +974,7 @@ func TestRepoComponent_AttachUpstreamLLMConfigID(t *testing.T) {
 	t.Run("serverless type with upstream hit fills LLMConfigID", func(t *testing.T) {
 		repo := initializeTestRepoComponent(ctx, t)
 		repo.mocks.stores.UpstreamMock().EXPECT().
-			GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, int64(9)).
+			GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, int64(9)).
 			Return(int64(76), nil)
 		res := types.DeployRequest{DeployID: 9}
 		repo.attachUpstreamLLMConfigID(ctx, types.ServerlessType, &res)
@@ -992,7 +992,7 @@ func TestRepoComponent_AttachUpstreamLLMConfigID(t *testing.T) {
 	t.Run("lookup error degrades without raising", func(t *testing.T) {
 		repo := initializeTestRepoComponent(ctx, t)
 		repo.mocks.stores.UpstreamMock().EXPECT().
-			GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, int64(9)).
+			GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, int64(9)).
 			Return(int64(0), errTestDeployer)
 		res := types.DeployRequest{DeployID: 9}
 		repo.attachUpstreamLLMConfigID(ctx, types.InferenceType, &res)
@@ -1002,7 +1002,7 @@ func TestRepoComponent_AttachUpstreamLLMConfigID(t *testing.T) {
 	t.Run("zero id (deleted config) is not attached", func(t *testing.T) {
 		repo := initializeTestRepoComponent(ctx, t)
 		repo.mocks.stores.UpstreamMock().EXPECT().
-			GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceCSGHubDeploy, int64(9)).
+			GetLLMConfigIDBySourceID(ctx, types.UpstreamSourceModelHubDeploy, int64(9)).
 			Return(int64(0), nil)
 		res := types.DeployRequest{DeployID: 9}
 		repo.attachUpstreamLLMConfigID(ctx, types.InferenceType, &res)
@@ -1066,7 +1066,7 @@ func TestRepoComponent_CheckDeployPermissionForUser_SecureLevel(t *testing.T) {
 	})
 }
 
-// Issue csghub-portal#3416: read access (view detail/logs/status) vs operate
+// Issue modelhub-portal#3416: read access (view detail/logs/status) vs operate
 // access (start/stop/delete/public switch) on dedicated instances.
 func TestRepoComponent_DeployAccessOrgInstance(t *testing.T) {
 	ctx := context.TODO()
@@ -1207,7 +1207,7 @@ func TestRepoComponent_DeleteDeploy_OrgMemberOperator(t *testing.T) {
 	require.NoError(t, err)
 }
 
-// Issue csghub-portal#3416: switching the endpoint visibility operates the
+// Issue modelhub-portal#3416: switching the endpoint visibility operates the
 // instance, so it is rejected while the deploy is running and allowed when it
 // is stopped.
 func TestRepoComponent_DeployUpdateSecureLevel(t *testing.T) {

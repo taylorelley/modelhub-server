@@ -1,4 +1,4 @@
-# CSGHub claw-eval runtime config.
+# ModelHub claw-eval runtime config.
 # Eval model credentials come from CLAW_EVAL_* env vars (user-provided endpoint).
 # Judge credentials come from CLAW_EVAL_JUDGE_* env vars (platform AIGateway).
 

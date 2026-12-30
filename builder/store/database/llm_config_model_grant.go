@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 // LLMConfigModelGrant is one access whitelist grant on an LLM config, stored

@@ -5,8 +5,8 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/config"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestStatusRefreshIntervalNilConfigUsesDefault(t *testing.T) {

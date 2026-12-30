@@ -1,6 +1,6 @@
 """Target clients for the security evaluation runner.
 
-The first implementation talks to the CSGHub AI gateway over its
+The first implementation talks to the ModelHub AI gateway over its
 OpenAI-compatible chat completions API. A future MCP/agent target only needs to
 implement the same two methods, so the runner never changes.
 """

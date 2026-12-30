@@ -10,12 +10,12 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	mockmq "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/mq"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	mockmq "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/mq"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func resetSingleton() {

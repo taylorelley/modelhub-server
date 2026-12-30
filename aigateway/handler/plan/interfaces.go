@@ -19,7 +19,7 @@ import (
 	"context"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // PreflightTracer records a preflight span that covers the full request

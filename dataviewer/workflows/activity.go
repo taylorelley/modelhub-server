@@ -17,17 +17,17 @@ import (
 	"time"
 
 	"github.com/minio/minio-go/v7"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	gitaly "github.com/taylorelley/modelhub-server/builder/git/gitserver/gitaly"
+	"github.com/taylorelley/modelhub-server/builder/parquet"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	dvCom "github.com/taylorelley/modelhub-server/dataviewer/common"
 	"go.temporal.io/sdk/activity"
 	"gopkg.in/yaml.v2"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	gitaly "opencsg.com/csghub-server/builder/git/gitserver/gitaly"
-	"opencsg.com/csghub-server/builder/parquet"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	dvCom "opencsg.com/csghub-server/dataviewer/common"
 )
 
 type DataViewerActivity interface {

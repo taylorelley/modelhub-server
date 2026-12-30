@@ -12,10 +12,10 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/common/commitsession"
 	"gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
 	"gitlab.com/gitlab-org/gitaly/v16/streamio"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/common/commitsession"
 )
 
 // Unlike UpdateReferences, receive-pack runs the repository's pre- and post-receive hooks.

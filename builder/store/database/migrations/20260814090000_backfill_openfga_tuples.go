@@ -7,10 +7,10 @@ import (
 	"strings"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	openfgaprovider "github.com/taylorelley/modelhub-server/builder/rebac/openfga"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/builder/rebac"
-	openfgaprovider "opencsg.com/csghub-server/builder/rebac/openfga"
-	"opencsg.com/csghub-server/common/types"
 )
 
 const (

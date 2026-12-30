@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/errorx"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
 )
 
 // RepositoryStatistics represents the repository_statistics table

@@ -1,9 +1,9 @@
 package token
 
 import (
-	"opencsg.com/csghub-server/aigateway/httparchive"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/llm"
+	"github.com/taylorelley/modelhub-server/aigateway/httparchive"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/llm"
 )
 
 type sglangTokenizerImpl struct {

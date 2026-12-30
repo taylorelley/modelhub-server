@@ -7,7 +7,7 @@ import (
 	dto "github.com/prometheus/client_model/go"
 	"github.com/stretchr/testify/require"
 
-	prom "opencsg.com/csghub-server/builder/prometheus"
+	prom "github.com/taylorelley/modelhub-server/builder/prometheus"
 )
 
 func TestRecordChatAttemptMetrics(t *testing.T) {

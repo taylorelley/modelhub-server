@@ -10,8 +10,8 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/cache"
-	storecache "opencsg.com/csghub-server/builder/store/cache"
+	mockcache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/cache"
+	storecache "github.com/taylorelley/modelhub-server/builder/store/cache"
 )
 
 func Test_lfsProgressCacheKey(t *testing.T) {

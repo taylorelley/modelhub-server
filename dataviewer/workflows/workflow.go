@@ -5,12 +5,12 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	dvCom "github.com/taylorelley/modelhub-server/dataviewer/common"
 	sdktemporal "go.temporal.io/sdk/temporal"
 	"go.temporal.io/sdk/worker"
 	"go.temporal.io/sdk/workflow"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	dvCom "opencsg.com/csghub-server/dataviewer/common"
 )
 
 func BuildDataViewerRunWorker(tc temporal.Client, cfg *config.Config, act DataViewerActivity) error {

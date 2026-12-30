@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"log/slog"
 
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
-// deploy access control for dedicated instances (issue csghub-portal#3416):
+// deploy access control for dedicated instances (issue modelhub-portal#3416):
 //   - personal instance: only the owner may view or operate it
 //   - organization instance: every member may view it; only members with the
 //     write permission (write or admin) may start/stop/delete or switch its

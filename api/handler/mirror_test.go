@@ -16,13 +16,13 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type MirrorTester struct {
@@ -372,7 +372,7 @@ func TestMirrorHandler_CreateMirrorRepoBadRequest(t *testing.T) {
 	})
 }
 
-// TestMirrorHandler_CreateMirrorRepoUnsupportedMetadataSource verifies an unconfigured non-OpenCSG source returns HTTP 400.
+// TestMirrorHandler_CreateMirrorRepoUnsupportedMetadataSource verifies an unconfigured non-ModelHub source returns HTTP 400.
 func TestMirrorHandler_CreateMirrorRepoUnsupportedMetadataSource(t *testing.T) {
 	tester := NewMirrorTester(t).WithHandleFunc(func(h *MirrorHandler) gin.HandlerFunc {
 		return h.CreateMirrorRepo
@@ -386,7 +386,7 @@ func TestMirrorHandler_CreateMirrorRepoUnsupportedMetadataSource(t *testing.T) {
 		ForkName:          "reviewer",
 	})
 	sourceURLErr := errorx.MirrorSourceURLInvalid(
-		errors.New(`source host "github.com" is neither a configured mirror source nor OpenCSG SaaS`),
+		errors.New(`source host "github.com" is neither a configured mirror source nor ModelHub SaaS`),
 		errorx.Ctx(),
 	)
 	tester.mocks.mirror.EXPECT().CreateMirrorRepo(tester.Ctx(), mock.Anything).Return(nil, sourceURLErr)
@@ -395,7 +395,7 @@ func TestMirrorHandler_CreateMirrorRepoUnsupportedMetadataSource(t *testing.T) {
 
 	tester.ResponseEqSimple(t, 400, gin.H{
 		"code": "MIRROR-ERR-8",
-		"msg":  `MIRROR-ERR-8: source host "github.com" is neither a configured mirror source nor OpenCSG SaaS`,
+		"msg":  `MIRROR-ERR-8: source host "github.com" is neither a configured mirror source nor ModelHub SaaS`,
 	})
 }
 

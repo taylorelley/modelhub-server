@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"opencsg.com/csghub-server/common/utils/cryptox"
+	"github.com/taylorelley/modelhub-server/common/utils/cryptox"
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/alicebob/miniredis/v2"
@@ -22,14 +22,14 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/tests"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	mockcache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // storeFixtureOptions supplies deterministic IDs and a tuple producer to test-data helpers.
@@ -11242,11 +11242,11 @@ func TestSQLFixtures_EncryptedArgumentsValidateValueAndScope(t *testing.T) {
 func TestSQLFixtures_CredentialKeyIsolation(t *testing.T) {
 	command := exec.CommandContext(t.Context(), os.Args[0], "-test.run=^TestCredentialExplicitTokenWrites$", "-test.count=1", "-test.timeout=30s")
 	for _, entry := range os.Environ() {
-		if !strings.HasPrefix(entry, "OPENCSG_CREDENTIAL_MASTER_KEY_BASE64=") {
+		if !strings.HasPrefix(entry, "MODELHUB_CREDENTIAL_MASTER_KEY_BASE64=") {
 			command.Env = append(command.Env, entry)
 		}
 	}
-	command.Env = append(command.Env, "OPENCSG_CREDENTIAL_MASTER_KEY_BASE64="+base64.StdEncoding.EncodeToString([]byte(strings.Repeat("x", 32))))
+	command.Env = append(command.Env, "MODELHUB_CREDENTIAL_MASTER_KEY_BASE64="+base64.StdEncoding.EncodeToString([]byte(strings.Repeat("x", 32))))
 	output, err := command.CombinedOutput()
 	require.NoError(t, err, "%s", output)
 }

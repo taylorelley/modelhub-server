@@ -7,7 +7,7 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 // TestAccountAccessTokenRateStore_Create checks inserted rate values and generated ID mapping.

@@ -6,10 +6,10 @@ import (
 	"time"
 
 	"github.com/riverqueue/river"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/workhub"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/workhub"
 )
 
 type repositoryDeletionGit interface {

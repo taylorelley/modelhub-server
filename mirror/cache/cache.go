@@ -6,8 +6,8 @@ import (
 	"strconv"
 
 	"github.com/redis/go-redis/v9"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 const (

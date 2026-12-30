@@ -3,8 +3,8 @@ package worker
 import (
 	"log/slog"
 
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 // WorkerCreator defines the function signature for creating a Temporal worker.

@@ -13,9 +13,9 @@ if [ "x${REPO_ID}" != "x" ]; then
 
     sed -i "s#model_name = gr.Dropdown(choices=available_models, value=None, scale=2)#model_name = gr.Dropdown(choices=available_models,value=\"${MODEL_NAME}\", interactive=False, scale=2)#" /app/src/llamafactory/webui/components/top.py
     sed -i "s#model_path = gr.Textbox(scale=2)#model_path = gr.Textbox(value=\"${REPO_ID}\",scale=2)#" /app/src/llamafactory/webui/components/top.py
-    sed -i "s#Hugging Face hub#CSGHub#g" /app/src/llamafactory/webui/locales.py
-    sed -i "s#Hugging Face Hub#CSGHub#g" /app/src/llamafactory/webui/locales.py
-    sed -i "s#HF Hub#CSGHub#g" /app/src/llamafactory/webui/locales.py
+    sed -i "s#Hugging Face hub#ModelHub#g" /app/src/llamafactory/webui/locales.py
+    sed -i "s#Hugging Face Hub#ModelHub#g" /app/src/llamafactory/webui/locales.py
+    sed -i "s#HF Hub#ModelHub#g" /app/src/llamafactory/webui/locales.py
 fi
 if [ ! -f "/workspace/.csghub_init" ]; then
     if [ ! -d "/workspace/data" ]; then

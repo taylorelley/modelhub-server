@@ -3,14 +3,14 @@ package activity
 import (
 	"context"
 	"fmt"
+	"github.com/taylorelley/modelhub-server/builder/dataviewer"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	dvCom "github.com/taylorelley/modelhub-server/dataviewer/common"
 	"log/slog"
-	"opencsg.com/csghub-server/builder/dataviewer"
-	"opencsg.com/csghub-server/builder/rpc"
-	dvCom "opencsg.com/csghub-server/dataviewer/common"
 	"strings"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"go.temporal.io/sdk/activity"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // PublishedPushHeader leaves the file list in Git. Only a receipt and bounded

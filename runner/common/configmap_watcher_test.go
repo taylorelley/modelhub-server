@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

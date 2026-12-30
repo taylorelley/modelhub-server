@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 // cleanRepositoryAuthorizations removes database grants after their tuples were queued.

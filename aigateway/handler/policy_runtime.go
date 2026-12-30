@@ -3,8 +3,8 @@ package handler
 import (
 	"context"
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/component"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/aigateway/component"
+	"github.com/taylorelley/modelhub-server/common/config"
 	"sync/atomic"
 )
 

@@ -9,11 +9,11 @@ import (
 
 	"github.com/grafana/sigil-sdk/go/sigil"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/codes"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
-	"opencsg.com/csghub-server/aigateway/types"
 )
 
 func TestSigilTracerRecordsGenerationSpan(t *testing.T) {

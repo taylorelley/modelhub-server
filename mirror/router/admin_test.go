@@ -3,10 +3,10 @@ package router
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/mirror/handler"
 	"net/http"
 	"net/http/httptest"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/mirror/handler"
 	"testing"
 )
 

@@ -14,10 +14,10 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 // ModelScopeHandler adapts the ModelScope model API to existing repository operations.
@@ -55,7 +55,7 @@ type modelScopeCreateRequest struct {
 	ProtectedMode int    `json:"ProtectedMode"`
 }
 
-// Create translates legacy ModelScope payloads to the existing CSGHub handlers.
+// Create translates legacy ModelScope payloads to the existing ModelHub handlers.
 func (h *ModelScopeHandler) Create(c *gin.Context) {
 	var req modelScopeCreateRequest
 	dataset := strings.HasSuffix(c.FullPath(), "/datasets")

@@ -6,7 +6,7 @@ import (
 	"context"
 	"time"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // invalidateLicenseCaches clears the cached license status after a license

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/errorx"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
 )
 
 // canonicalNamespaceLockOrder returns a stable namespace row-lock order shared

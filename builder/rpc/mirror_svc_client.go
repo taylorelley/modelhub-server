@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"opencsg.com/csghub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
 )
 
 type MirrorSvcClient interface {

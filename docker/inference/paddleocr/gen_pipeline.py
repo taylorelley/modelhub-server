@@ -1,6 +1,6 @@
 """Patch PaddleX OCR pipeline configs for downloaded model repositories.
 
-The CSGHub repo is a single recognition model (e.g. PP-OCRv6_small_rec):
+The ModelHub repo is a single recognition model (e.g. PP-OCRv6_small_rec):
 TextRecognition is pointed at the local weights and TextDetection is switched
 to the matching-tier det model name (still resolved from the model sources).
 Language-prefixed rec repos (latin_/korean_/eslav_) map to the unprefixed det.

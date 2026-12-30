@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	commontypes "opencsg.com/csghub-server/common/types"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // UpstreamSyncConsumer subscribes to deploy lifecycle MQ events and

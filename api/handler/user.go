@@ -9,14 +9,14 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 func NewUserHandler(config *config.Config) (*UserHandler, error) {
@@ -919,7 +919,7 @@ func (h *UserHandler) CreateUserResource(ctx *gin.Context) {
 		return
 	}
 	for i := range req.OrderDetails {
-		req.OrderDetails[i].SkuType = types.SKUCSGHub
+		req.OrderDetails[i].SkuType = types.SKUModelHub
 	}
 	req.Username = ctx.Param("username")
 	err := h.user.CreateUserResource(ctx.Request.Context(), req)

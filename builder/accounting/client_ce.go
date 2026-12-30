@@ -5,7 +5,7 @@ package accounting
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func (ac *accountingClientImpl) QueryAllUsersBalance(per, page int) (any, error) {

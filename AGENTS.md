@@ -57,7 +57,7 @@ about edition scope takes precedence over labels.
 
 ## Architecture
 
-CSGHub Server is a Go project organized as a set of microservices. Most request
+ModelHub Server is a Go project organized as a set of microservices. Most request
 paths use the following layered architecture:
 
 `handler -> component -> builder`
@@ -182,7 +182,7 @@ this step hides the problem.
 
 Do not use types declared in the mocked package itself in its interface
 signatures; put such DTOs in `common/types`. Mocks import the types they
-reference, and `_mocks/opencsg.com/csghub-server/component` is imported back by
+reference, and `_mocks/github.com/taylorelley/modelhub-server/component` is imported back by
 `component/wireset.go`, so a same-package type creates an import cycle.
 
 When Wire output must be refreshed, use `make mock_wire` rather than editing its
@@ -204,8 +204,8 @@ change. CI/CD is responsible for generating the complete Swagger documentation.
 Never create migration files manually. Generate them with the repository CLI:
 
 ```sh
-go run cmd/csghub-server/main.go migration create_go <name>
-go run cmd/csghub-server/main.go migration create_sql <name>
+go run cmd/modelhub-server/main.go migration create_go <name>
+go run cmd/modelhub-server/main.go migration create_sql <name>
 ```
 
 Use `builder/store/database/migrations/20240201061926_create_spaces.go` as a

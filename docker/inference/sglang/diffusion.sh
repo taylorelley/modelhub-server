@@ -44,7 +44,7 @@ ENGINE_ARGS=$DIFFUSION_ARGS
 MODEL_DIR=/workspace/$REPO_ID
 ENGINE_ARGS="$ENGINE_ARGS --host 0.0.0.0 --port 8000 --model-path $MODEL_DIR --num-gpus $GPU_NUM"
 # SGLang recognizes MiniMax-H3 releases only by their Hugging Face repo names,
-# which CSGHub repo names need not follow, so select them from repo metadata.
+# which ModelHub repo names need not follow, so select them from repo metadata.
 if grep -Eq '"model_id": *"FastVideo/FastVideo-FastH3-8-Step-V2"' "$MODEL_DIR/fastvideo_inference.json" 2>/dev/null; then
     # FastH3 ships flat Diffusers weights that SGLang materializes into the H3
     # layout with an overlay it would fetch from Hugging Face. Use the bundled

@@ -9,7 +9,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
 )
 
 func TestHandleResponsesSensitiveResponseStream(t *testing.T) {

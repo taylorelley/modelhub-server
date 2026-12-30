@@ -2,6 +2,6 @@
 
 package component
 
-import "opencsg.com/csghub-server/builder/store/database"
+import "github.com/taylorelley/modelhub-server/builder/store/database"
 
 func (*userComponentImpl) captureSignupSuccess(*database.User) {}

@@ -2,8 +2,8 @@ package handler
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/version"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/version"
 )
 
 type VersionHandler struct {
@@ -15,7 +15,7 @@ func NewVersionHandler() *VersionHandler {
 
 func (h *VersionHandler) Version(ctx *gin.Context) {
 	httpbase.OK(ctx, gin.H{
-		"version": version.StarhubAPIVersion,
+		"version": version.ModelhubAPIVersion,
 		"commit":  version.GitRevision,
 	})
 }

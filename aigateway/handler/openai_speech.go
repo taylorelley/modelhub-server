@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
@@ -54,7 +54,7 @@ func supportsSpeechTask(task string) bool {
 
 // speechBatchProxyPath derives the upstream path for batch speech requests.
 // External model endpoints are configured with the single speech API path
-// (e.g. https://host/v1/audio/speech), so "/batch" is appended. CSGHub
+// (e.g. https://host/v1/audio/speech), so "/batch" is appended. ModelHub
 // serverless endpoints have no path and pass the incoming request path
 // (/v1/audio/speech/batch) through unchanged.
 func speechBatchProxyPath(ctx context.Context, endpoint string) string {

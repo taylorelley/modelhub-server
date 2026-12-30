@@ -11,11 +11,11 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockio "opencsg.com/csghub-server/_mocks/io"
-	mocksens "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types/sensitive"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	mocksens "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/common/types/sensitive"
+	mockio "github.com/taylorelley/modelhub-server/_mocks/io"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 // TestUnkownFileChecker_Run covers how the 512-byte content-type probe treats

@@ -7,10 +7,10 @@ import (
 	"log/slog"
 	"strconv"
 
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
 	gitalyclient "gitlab.com/gitlab-org/gitaly/v16/client"
 	gitalypb "gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
 	"gitlab.com/gitlab-org/gitaly/v16/streamio"
-	"opencsg.com/csghub-server/builder/git/gitserver"
 )
 
 // var (

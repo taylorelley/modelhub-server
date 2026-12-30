@@ -9,11 +9,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"opencsg.com/csghub-server/aigateway/handler/protocol"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/errorx"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/protocol"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // plannerImpl is the protocol-agnostic request planner.  It is shared across
@@ -454,7 +454,7 @@ func applyProtocolRouting(pl *types.RequestPlan, meta *types.RequestMetadata, mt
 	decision, err := protocol.ResolveRouting(types.Protocol(meta.Protocol), protocol.RoutingTarget{
 		ModelID:            mt.Model.ID,
 		Target:             mt.Target,
-		CSGHubHosted:       mt.Model.SvcName != "",
+		ModelHubHosted:     mt.Model.SvcName != "",
 		RuntimeFramework:   mt.Model.RuntimeFramework,
 		ImageID:            mt.Model.ImageID,
 		ProtocolOverride:   mt.Upstream.MetadataProtocol(),
@@ -513,7 +513,7 @@ func (p *plannerImpl) applyAutoModel(c *gin.Context, meta *types.RequestMetadata
 	input := meta.AutoRouteContext()
 	input.RequestedProfile = requestedProfile
 	input.ResolveUpstreamProtocol = func(model types.Model, upstream commontypes.UpstreamConfig) (string, bool) {
-		route, err := protocol.ResolveRouting(types.Protocol(meta.Protocol), protocol.RoutingTarget{ModelID: model.ID, Target: upstream.URL, CSGHubHosted: model.SvcName != "", RuntimeFramework: model.RuntimeFramework, ImageID: model.ImageID, ProtocolOverride: upstream.MetadataProtocol(), SupportedEndpoints: upstream.SupportedEndpoints, IsFullURL: upstream.IsFullURL})
+		route, err := protocol.ResolveRouting(types.Protocol(meta.Protocol), protocol.RoutingTarget{ModelID: model.ID, Target: upstream.URL, ModelHubHosted: model.SvcName != "", RuntimeFramework: model.RuntimeFramework, ImageID: model.ImageID, ProtocolOverride: upstream.MetadataProtocol(), SupportedEndpoints: upstream.SupportedEndpoints, IsFullURL: upstream.IsFullURL})
 		return string(route.WireProtocol()), err == nil && route.Mode != protocol.ModeDisabled
 	}
 	decision, err := p.autoModelSelector.ResolveAutoModel(ctx, types.AutoRouteRequest{

@@ -8,6 +8,12 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/api/workflow/activity"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	v1 "go.temporal.io/api/common/v1"
 	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/api/workflow/v1"
@@ -15,20 +21,14 @@ import (
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/testsuite"
 	"go.temporal.io/sdk/worker"
-	"opencsg.com/csghub-server/api/workflow/activity"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 
-	mockclient "opencsg.com/csghub-server/_mocks/go.temporal.io/sdk/client"
-	mockbuilder "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/deploy/imagebuilder"
-	mockrunner "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/deploy/imagerunner"
-	mock_git "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/git/gitserver"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	mocktemporal "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/temporal"
-	mockReporter "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component/reporter"
+	mockbuilder "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/deploy/imagebuilder"
+	mockrunner "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/deploy/imagerunner"
+	mock_git "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	mocktemporal "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/temporal"
+	mockReporter "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component/reporter"
+	mockclient "github.com/taylorelley/modelhub-server/_mocks/go.temporal.io/sdk/client"
 )
 
 // TestStartNewDeployTaskWithCancelOld_PreservesWorkflowReplacementPolicy checks ID reuse and conflict handling.
@@ -143,7 +143,7 @@ func TestDeployWorkflowSuccess(t *testing.T) {
 		ImageID:     "7edc3aad62f8a9c085a2fa1bcd25f88e1aec7cf9",
 		UserID:      0, // Assuming user ID from hub-deploy-user
 		SvcName:     "u-leida-rb-saas-test-5",
-		Endpoint:    "http://u-leida-rb-saas-test-5.spaces-stg.opencsg.com",
+		Endpoint:    "http://u-leida-rb-saas-test-5.spaces-stg.modelhub.com",
 		ClusterID:   "bd48840c-88df-4c39-8cdc-fb19055446ad",
 		SecureLevel: 0,
 		Type:        0, // Type 2 as indicated in the data

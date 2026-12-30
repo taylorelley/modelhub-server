@@ -4,8 +4,8 @@ import (
 	"context"
 	"log/slog"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"golang.org/x/sync/errgroup"
-	"opencsg.com/csghub-server/common/types"
 )
 
 const aigatewayAsyncGenerationConcurrency = 20

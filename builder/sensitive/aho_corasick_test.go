@@ -5,10 +5,10 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"opencsg.com/csghub-server/builder/sensitive"
-	"opencsg.com/csghub-server/builder/sensitive/internal"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/sensitive/internal"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 func initTestACAutomaton() ss_type.SensitiveChecker {

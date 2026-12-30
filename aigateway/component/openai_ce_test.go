@@ -10,10 +10,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/database"
-	commontypes "opencsg.com/csghub-server/common/types"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestOpenAIComponent_GetAvailableModels_ExternalModel(t *testing.T) {
@@ -61,7 +61,7 @@ func TestOpenAIComponent_GetAvailableModels_ServerlessVisibleToAll(t *testing.T)
 	}
 
 	internalInfo := &commontypes.InternalModelInfo{
-		CSGHubModelID:    "ns/serverless-model",
+		ModelHubModelID:  "ns/serverless-model",
 		HFPath:           "ns/serverless-model",
 		LegacyModelID:    "ns/serverless-model",
 		OwnerUUID:        "owner-uuid",
@@ -80,7 +80,7 @@ func TestOpenAIComponent_GetAvailableModels_ServerlessVisibleToAll(t *testing.T)
 				Upstreams: []database.Upstream{
 					{
 						ID:        1,
-						Source:    commontypes.UpstreamSourceCSGHubDeploy,
+						Source:    commontypes.UpstreamSourceModelHubDeploy,
 						URL:       "http://serverless-endpoint/v1",
 						Enabled:   true,
 						ModelName: "ns/serverless-model",
@@ -97,7 +97,7 @@ func TestOpenAIComponent_GetAvailableModels_ServerlessVisibleToAll(t *testing.T)
 	require.NoError(t, err)
 	require.Len(t, models, 1)
 	assert.Equal(t, "ns/serverless-model", models[0].ID)
-	assert.Equal(t, "OpenCSG", models[0].OwnedBy)
+	assert.Equal(t, "ModelHub", models[0].OwnedBy)
 	assert.Equal(t, commontypes.ProviderTypeServerless, models[0].Metadata[types.MetaKeyLLMType])
 	assert.Equal(t, "ns/serverless-model", models[0].Metadata[types.MetaKeyRepoPath])
 	assert.Equal(t, "owner-uuid", models[0].OwnerUUID)
@@ -110,14 +110,14 @@ func TestOpenAIComponent_GetAvailableModels_InferenceOnlyVisibleToOwner(t *testi
 	}
 
 	internalInfo := &commontypes.InternalModelInfo{
-		CSGHubModelID:  "ns/inference-model",
-		LegacyModelID:  "ns/inference-model:2",
-		RepoName:       "ns/inference-model",
-		OwnerUUID:      "owner-uuid",
-		OwnerUsername:  "owner",
-		SvcType:        commontypes.InferenceType,
-		SvcName:        "svc2",
-		SourceDeployID: 2,
+		ModelHubModelID: "ns/inference-model",
+		LegacyModelID:   "ns/inference-model:2",
+		RepoName:        "ns/inference-model",
+		OwnerUUID:       "owner-uuid",
+		OwnerUsername:   "owner",
+		SvcType:         commontypes.InferenceType,
+		SvcName:         "svc2",
+		SourceDeployID:  2,
 	}
 	mockLLMConfigStore.EXPECT().IndexWithRepoForCaller(mock.Anything, 50, 1, mock.Anything, mock.Anything).
 		Return([]*database.LLMConfig{
@@ -128,7 +128,7 @@ func TestOpenAIComponent_GetAvailableModels_InferenceOnlyVisibleToOwner(t *testi
 				Upstreams: []database.Upstream{
 					{
 						ID:        1,
-						Source:    commontypes.UpstreamSourceCSGHubDeploy,
+						Source:    commontypes.UpstreamSourceModelHubDeploy,
 						URL:       "http://inference-endpoint/v1",
 						Enabled:   true,
 						ModelName: "ns/inference-model",
@@ -153,14 +153,14 @@ func TestOpenAIComponent_GetAvailableModels_InferenceVisibleToOwner(t *testing.T
 	}
 
 	internalInfo := &commontypes.InternalModelInfo{
-		CSGHubModelID:  "ns/inference-model",
-		LegacyModelID:  "ns/inference-model:2",
-		RepoName:       "ns/inference-model",
-		OwnerUUID:      "owner-uuid",
-		OwnerUsername:  "owner",
-		SvcType:        commontypes.InferenceType,
-		SvcName:        "svc2",
-		SourceDeployID: 2,
+		ModelHubModelID: "ns/inference-model",
+		LegacyModelID:   "ns/inference-model:2",
+		RepoName:        "ns/inference-model",
+		OwnerUUID:       "owner-uuid",
+		OwnerUsername:   "owner",
+		SvcType:         commontypes.InferenceType,
+		SvcName:         "svc2",
+		SourceDeployID:  2,
 	}
 	mockLLMConfigStore.EXPECT().IndexWithRepoForCaller(mock.Anything, 50, 1, mock.Anything, mock.Anything).
 		Return([]*database.LLMConfig{
@@ -171,7 +171,7 @@ func TestOpenAIComponent_GetAvailableModels_InferenceVisibleToOwner(t *testing.T
 				Upstreams: []database.Upstream{
 					{
 						ID:        1,
-						Source:    commontypes.UpstreamSourceCSGHubDeploy,
+						Source:    commontypes.UpstreamSourceModelHubDeploy,
 						URL:       "http://inference-endpoint/v1",
 						Enabled:   true,
 						ModelName: "ns/inference-model",
@@ -319,7 +319,7 @@ func TestOpenAIComponent_GetAvailableModels_EmptyResult(t *testing.T) {
 	assert.Empty(t, models)
 }
 
-func TestOpenAIComponent_GetAvailableModels_SkipsCSGHubWithoutInternalInfo(t *testing.T) {
+func TestOpenAIComponent_GetAvailableModels_SkipsModelHubWithoutInternalInfo(t *testing.T) {
 	mockLLMConfigStore := mockdb.NewMockLLMConfigStore(t)
 	comp := &openaiComponentImpl{
 		extllmStore: mockLLMConfigStore,
@@ -334,7 +334,7 @@ func TestOpenAIComponent_GetAvailableModels_SkipsCSGHubWithoutInternalInfo(t *te
 				Upstreams: []database.Upstream{
 					{
 						ID:        1,
-						Source:    commontypes.UpstreamSourceCSGHubDeploy,
+						Source:    commontypes.UpstreamSourceModelHubDeploy,
 						URL:       "http://broken/v1",
 						Enabled:   true,
 						ModelName: "broken-model",
@@ -356,14 +356,14 @@ func TestOpenAIComponent_GetAvailableModels_MixedInternalAndExternal(t *testing.
 	}
 
 	internalInfo := &commontypes.InternalModelInfo{
-		CSGHubModelID:  "ns/internal-model",
-		RepoName:       "ns/internal-model",
-		LegacyModelID:  "ns/internal-model:1",
-		OwnerUUID:      "owner-uuid",
-		OwnerUsername:  "owner",
-		SvcType:        commontypes.InferenceType,
-		SvcName:        "svc1",
-		SourceDeployID: 1,
+		ModelHubModelID: "ns/internal-model",
+		RepoName:        "ns/internal-model",
+		LegacyModelID:   "ns/internal-model:1",
+		OwnerUUID:       "owner-uuid",
+		OwnerUsername:   "owner",
+		SvcType:         commontypes.InferenceType,
+		SvcName:         "svc1",
+		SourceDeployID:  1,
 	}
 	mockLLMConfigStore.EXPECT().IndexWithRepoForCaller(mock.Anything, 50, 1, mock.Anything, mock.Anything).
 		Return([]*database.LLMConfig{
@@ -374,7 +374,7 @@ func TestOpenAIComponent_GetAvailableModels_MixedInternalAndExternal(t *testing.
 				Upstreams: []database.Upstream{
 					{
 						ID:        1,
-						Source:    commontypes.UpstreamSourceCSGHubDeploy,
+						Source:    commontypes.UpstreamSourceModelHubDeploy,
 						URL:       "http://internal/v1",
 						Enabled:   true,
 						ModelName: "ns/internal-model",
@@ -455,14 +455,14 @@ func TestOpenAIComponent_GetModelByID_InternalModel(t *testing.T) {
 	}
 
 	internalInfo := &commontypes.InternalModelInfo{
-		CSGHubModelID:  "ns/internal-model",
-		RepoName:       "ns/internal-model",
-		LegacyModelID:  "ns/internal-model:a",
-		OwnerUUID:      "owner-uuid",
-		OwnerUsername:  "owner",
-		SvcType:        commontypes.InferenceType,
-		SvcName:        "svc1",
-		SourceDeployID: 10,
+		ModelHubModelID: "ns/internal-model",
+		RepoName:        "ns/internal-model",
+		LegacyModelID:   "ns/internal-model:a",
+		OwnerUUID:       "owner-uuid",
+		OwnerUsername:   "owner",
+		SvcType:         commontypes.InferenceType,
+		SvcName:         "svc1",
+		SourceDeployID:  10,
 	}
 	mockLLMConfigStore.EXPECT().GetByModelNameForCaller(mock.Anything, "ns/internal-model:a", mock.Anything).
 		Return(&database.LLMConfig{
@@ -472,7 +472,7 @@ func TestOpenAIComponent_GetModelByID_InternalModel(t *testing.T) {
 			Upstreams: []database.Upstream{
 				{
 					ID:        1,
-					Source:    commontypes.UpstreamSourceCSGHubDeploy,
+					Source:    commontypes.UpstreamSourceModelHubDeploy,
 					URL:       "http://internal-endpoint/v1",
 					Enabled:   true,
 					ModelName: "ns/internal-model",
@@ -501,14 +501,14 @@ func TestOpenAIComponent_GetModelByID_PrivateModel_OwnerCanAccess(t *testing.T) 
 	}
 
 	internalInfo := &commontypes.InternalModelInfo{
-		CSGHubModelID:  "ns/private-model",
-		RepoName:       "ns/private-model",
-		LegacyModelID:  "ns/private-model:a",
-		OwnerUUID:      "owner-uuid",
-		OwnerUsername:  "owner",
-		SvcType:        commontypes.InferenceType,
-		SvcName:        "svc1",
-		SourceDeployID: 10,
+		ModelHubModelID: "ns/private-model",
+		RepoName:        "ns/private-model",
+		LegacyModelID:   "ns/private-model:a",
+		OwnerUUID:       "owner-uuid",
+		OwnerUsername:   "owner",
+		SvcType:         commontypes.InferenceType,
+		SvcName:         "svc1",
+		SourceDeployID:  10,
 	}
 	mockLLMConfigStore.EXPECT().GetByModelNameForCaller(mock.Anything, "ns/private-model:a", mock.Anything).
 		Return(&database.LLMConfig{
@@ -518,7 +518,7 @@ func TestOpenAIComponent_GetModelByID_PrivateModel_OwnerCanAccess(t *testing.T) 
 			Upstreams: []database.Upstream{
 				{
 					ID:        1,
-					Source:    commontypes.UpstreamSourceCSGHubDeploy,
+					Source:    commontypes.UpstreamSourceModelHubDeploy,
 					URL:       "http://internal-endpoint/v1",
 					Enabled:   true,
 					ModelName: "ns/private-model",
@@ -542,14 +542,14 @@ func TestOpenAIComponent_GetModelByID_PrivateModel_NonOwnerDenied(t *testing.T) 
 	}
 
 	internalInfo := &commontypes.InternalModelInfo{
-		CSGHubModelID:  "ns/private-model",
-		RepoName:       "ns/private-model",
-		LegacyModelID:  "ns/private-model:a",
-		OwnerUUID:      "owner-uuid",
-		OwnerUsername:  "owner",
-		SvcType:        commontypes.InferenceType,
-		SvcName:        "svc1",
-		SourceDeployID: 10,
+		ModelHubModelID: "ns/private-model",
+		RepoName:        "ns/private-model",
+		LegacyModelID:   "ns/private-model:a",
+		OwnerUUID:       "owner-uuid",
+		OwnerUsername:   "owner",
+		SvcType:         commontypes.InferenceType,
+		SvcName:         "svc1",
+		SourceDeployID:  10,
 	}
 	mockLLMConfigStore.EXPECT().GetByModelNameForCaller(mock.Anything, "ns/private-model:a", mock.Anything).
 		Return(&database.LLMConfig{
@@ -559,7 +559,7 @@ func TestOpenAIComponent_GetModelByID_PrivateModel_NonOwnerDenied(t *testing.T) 
 			Upstreams: []database.Upstream{
 				{
 					ID:        1,
-					Source:    commontypes.UpstreamSourceCSGHubDeploy,
+					Source:    commontypes.UpstreamSourceModelHubDeploy,
 					URL:       "http://internal-endpoint/v1",
 					Enabled:   true,
 					ModelName: "ns/private-model",
@@ -582,14 +582,14 @@ func TestOpenAIComponent_GetModelByID_ServerlessModel_AnyUserCanAccess(t *testin
 	}
 
 	internalInfo := &commontypes.InternalModelInfo{
-		CSGHubModelID:  "ns/serverless-model",
-		HFPath:         "ns/serverless-model",
-		LegacyModelID:  "ns/serverless-model",
-		OwnerUUID:      "owner-uuid",
-		OwnerUsername:  "owner",
-		SvcType:        commontypes.ServerlessType,
-		SvcName:        "svc1",
-		SourceDeployID: 10,
+		ModelHubModelID: "ns/serverless-model",
+		HFPath:          "ns/serverless-model",
+		LegacyModelID:   "ns/serverless-model",
+		OwnerUUID:       "owner-uuid",
+		OwnerUsername:   "owner",
+		SvcType:         commontypes.ServerlessType,
+		SvcName:         "svc1",
+		SourceDeployID:  10,
 	}
 	mockLLMConfigStore.EXPECT().GetByModelNameForCaller(mock.Anything, "ns/serverless-model", mock.Anything).
 		Return(&database.LLMConfig{
@@ -599,7 +599,7 @@ func TestOpenAIComponent_GetModelByID_ServerlessModel_AnyUserCanAccess(t *testin
 			Upstreams: []database.Upstream{
 				{
 					ID:        1,
-					Source:    commontypes.UpstreamSourceCSGHubDeploy,
+					Source:    commontypes.UpstreamSourceModelHubDeploy,
 					URL:       "http://serverless-endpoint/v1",
 					Enabled:   true,
 					ModelName: "ns/serverless-model",
@@ -662,17 +662,17 @@ func TestOpenAIComponent_GetModelByID_DisabledConfigReturnsNil(t *testing.T) {
 			Upstreams: []database.Upstream{
 				{
 					ID:      1,
-					Source:  commontypes.UpstreamSourceCSGHubDeploy,
+					Source:  commontypes.UpstreamSourceModelHubDeploy,
 					URL:     "http://internal-endpoint/v1",
 					Enabled: true,
 					Metadata: &commontypes.UpstreamMetadata{
 						InternalModelInfo: &commontypes.InternalModelInfo{
-							CSGHubModelID:  "ns/disabled-model",
-							RepoName:       "ns/disabled-model",
-							LegacyModelID:  "ns/disabled-model:a",
-							OwnerUUID:      "owner-uuid",
-							SvcType:        commontypes.InferenceType,
-							SourceDeployID: 10,
+							ModelHubModelID: "ns/disabled-model",
+							RepoName:        "ns/disabled-model",
+							LegacyModelID:   "ns/disabled-model:a",
+							OwnerUUID:       "owner-uuid",
+							SvcType:         commontypes.InferenceType,
+							SourceDeployID:  10,
 						},
 					},
 				},
@@ -691,7 +691,7 @@ func TestOpenAIComponent_GetModelByID_SetsSupportFunctionCallFromEngineArgs(t *t
 	}
 
 	internalInfoWithToolCall := &commontypes.InternalModelInfo{
-		CSGHubModelID:    "ns/tool-model",
+		ModelHubModelID:  "ns/tool-model",
 		RepoName:         "ns/tool-model",
 		LegacyModelID:    "ns/tool-model:1",
 		OwnerUUID:        "owner-uuid",
@@ -710,7 +710,7 @@ func TestOpenAIComponent_GetModelByID_SetsSupportFunctionCallFromEngineArgs(t *t
 			Upstreams: []database.Upstream{
 				{
 					ID:      1,
-					Source:  commontypes.UpstreamSourceCSGHubDeploy,
+					Source:  commontypes.UpstreamSourceModelHubDeploy,
 					URL:     "http://tool-endpoint/v1",
 					Enabled: true,
 					Metadata: &commontypes.UpstreamMetadata{

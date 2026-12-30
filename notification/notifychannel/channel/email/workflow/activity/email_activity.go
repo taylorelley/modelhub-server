@@ -4,11 +4,11 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
+	emailclient "github.com/taylorelley/modelhub-server/notification/notifychannel/channel/email/client"
 	"go.temporal.io/sdk/activity"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
-	emailclient "opencsg.com/csghub-server/notification/notifychannel/channel/email/client"
 )
 
 type BatchSendEmail struct {

@@ -5,8 +5,8 @@ import (
 	"database/sql"
 	"errors"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 var ErrPolicyConflict = errors.New("moderation policy was updated by another administrator")

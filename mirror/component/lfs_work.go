@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"github.com/riverqueue/river"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/workhub"
-	"opencsg.com/csghub-server/common/types"
-	sharedcomponent "opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/workhub"
+	"github.com/taylorelley/modelhub-server/common/types"
+	sharedcomponent "github.com/taylorelley/modelhub-server/component"
 )
 
 // lfsWorker handles Git LFS mirror jobs registered on the mirror LFS queue.

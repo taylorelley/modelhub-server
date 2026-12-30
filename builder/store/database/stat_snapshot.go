@@ -3,7 +3,7 @@ package database
 import (
 	"context"
 	"fmt"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"time"
 )
 

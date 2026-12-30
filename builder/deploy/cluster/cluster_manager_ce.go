@@ -3,9 +3,9 @@
 package cluster
 
 import (
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	v1 "k8s.io/api/core/v1"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func collectNodeVXPU(node v1.Node, config *config.Config) []types.VXPU {

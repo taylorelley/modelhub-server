@@ -15,12 +15,12 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mocktoken "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/token"
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
-	"opencsg.com/csghub-server/aigateway/token"
-	commontypes "opencsg.com/csghub-server/common/types"
+	mocktoken "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/token"
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 type testCommonResponseWriter struct {

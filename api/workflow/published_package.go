@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	enumspb "go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/temporal"
 	"go.temporal.io/sdk/workflow"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // EnqueuePublication is called by both post-receive and finalize, including receipt retries.

@@ -8,7 +8,7 @@ import (
 	"log/slog"
 	"time"
 
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 func (c *repoComponentImpl) DeletePendingDeletion(ctx context.Context) error {

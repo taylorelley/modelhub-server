@@ -4,7 +4,7 @@ groups:
   - alert: ClusterHeartbeatMissing
     # Assuming a heartbeat interval of 60 seconds, trigger an alarm if no heartbeat is received for more than 3 intervals (3 * 60s = 180s).
     # Use: time() - last_heartbeat_timestamp > 180s
-    expr: time() - csghub_cluster_heartbeat_last_timestamp_seconds > 180
+    expr: time() - modelhub_cluster_heartbeat_last_timestamp_seconds > 180
     for: 1m
     labels:
       severity: critical

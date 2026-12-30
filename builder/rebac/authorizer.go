@@ -13,7 +13,7 @@ import (
 )
 
 // authorizerInstrumentationName identifies spans emitted by the ReBAC facade.
-const authorizerInstrumentationName = "opencsg.com/csghub-server/builder/rebac"
+const authorizerInstrumentationName = "github.com/taylorelley/modelhub-server/builder/rebac"
 
 // Authorizer is the stable application-facing ReBAC facade.
 type Authorizer interface {

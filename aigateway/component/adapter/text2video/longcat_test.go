@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestLongCatAdapter_CanHandle(t *testing.T) {
@@ -20,7 +20,7 @@ func TestLongCatAdapter_CanHandle(t *testing.T) {
 	require.True(t, adapter.CanHandle(longCatTestModel(string(commonTypes.AudioImageText2Video))))
 	require.True(t, adapter.CanHandle(longCatTestModel(string(commonTypes.AudioDrivenVideoContinuation))))
 	v1Model := longCatTestModel(string(commonTypes.Image2Video))
-	v1Model.CSGHubModelID = "meituan-longcat/LongCat-Video-Avatar"
+	v1Model.ModelHubModelID = "meituan-longcat/LongCat-Video-Avatar"
 	require.True(t, adapter.CanHandle(v1Model))
 	amdModel := longCatTestModel(string(commonTypes.Image2Video))
 	amdModel.RuntimeFramework = frameworkAMDLongCat
@@ -31,7 +31,7 @@ func TestLongCatAdapter_CanHandle(t *testing.T) {
 	require.False(t, adapter.CanHandle(model))
 
 	model = longCatTestModel(string(commonTypes.Text2Video))
-	model.CSGHubModelID = "other/model"
+	model.ModelHubModelID = "other/model"
 	require.False(t, adapter.CanHandle(model))
 }
 
@@ -155,7 +155,7 @@ func longCatTestModel(task string) *types.Model {
 		BaseModel: types.BaseModel{Task: task},
 		InternalModelInfo: types.InternalModelInfo{
 			RuntimeFramework: frameworkLongCat,
-			CSGHubModelID:    "meituan-longcat/LongCat-Video-Avatar-1.5",
+			ModelHubModelID:  "meituan-longcat/LongCat-Video-Avatar-1.5",
 		},
 	}
 }

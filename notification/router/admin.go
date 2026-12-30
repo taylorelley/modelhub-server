@@ -2,8 +2,8 @@ package router
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/handler"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/handler"
 )
 
 // adminNotificationHandler documents independently authorized notification operations.

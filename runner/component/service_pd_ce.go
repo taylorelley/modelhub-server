@@ -6,9 +6,9 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/builder/deploy/cluster"
+	"github.com/taylorelley/modelhub-server/common/types"
 	v1 "knative.dev/serving/pkg/apis/serving/v1"
-	"opencsg.com/csghub-server/builder/deploy/cluster"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func (s *serviceComponentImpl) runServicePD(ctx context.Context, req types.SVCRequest) error {

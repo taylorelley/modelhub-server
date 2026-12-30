@@ -8,9 +8,9 @@ import (
 	"log/slog"
 	"strings"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type lLMConfigStoreImpl struct {
@@ -618,19 +618,19 @@ func buildSearchLLMConfigQuery(
 		}
 	}
 	// Filter by upstream source, mirroring the portal's source column: a
-	// blank upstream source counts as external, a config is csghub only when
-	// it has upstreams and every one of them is a CSGHub deploy, and
+	// blank upstream source counts as external, a config is modelhub only when
+	// it has upstreams and every one of them is a ModelHub deploy, and
 	// mixed-source configs match neither value.
 	switch search.Source {
-	case string(types.UpstreamSourceCSGHubDeploy):
+	case string(types.UpstreamSourceModelHubDeploy):
 		q.Where(
 			"EXISTS (SELECT 1 FROM ai_gateway_upstreams u WHERE u.llm_config_id = llm_config.id AND COALESCE(NULLIF(u.source, ''), 'external') = ?) "+
 				"AND NOT EXISTS (SELECT 1 FROM ai_gateway_upstreams u WHERE u.llm_config_id = llm_config.id AND COALESCE(NULLIF(u.source, ''), 'external') <> ?)",
-			types.UpstreamSourceCSGHubDeploy, types.UpstreamSourceCSGHubDeploy)
+			types.UpstreamSourceModelHubDeploy, types.UpstreamSourceModelHubDeploy)
 	case string(types.UpstreamSourceExternal):
 		q.Where(
 			"NOT EXISTS (SELECT 1 FROM ai_gateway_upstreams u WHERE u.llm_config_id = llm_config.id AND COALESCE(NULLIF(u.source, ''), 'external') = ?)",
-			types.UpstreamSourceCSGHubDeploy)
+			types.UpstreamSourceModelHubDeploy)
 	}
 	applyLLMConfigSort(q, search.SortBy, search.SortOrder, search.AvailableFirst)
 }
@@ -722,7 +722,7 @@ UNION ALL
 // version-controlled in one place.
 //
 // Classification mirrors llmConfigToModel in aigateway/component: the first
-// (lowest-id) csghub-sourced upstream decides; a config whose first csghub
+// (lowest-id) modelhub-sourced upstream decides; a config whose first modelhub
 // upstream carries no internal model info produces no model at all and is
 // filtered out here (is_convertible), as are disabled configs.
 //
@@ -730,7 +730,7 @@ UNION ALL
 //
 //	provider_type   external_llm | serverless | inference
 //	public_model_id the public model id (keyword search target)
-//	csghub_model_id the linked csghub repo path (association)
+//	csghub_model_id the linked modelhub repo path (association)
 //	tasks           comma-joined pipeline task string (task filter);
 //	                internal models prefer the expanded internal task labels
 //	                (mirrors InternalModelInfo.TaskLabels), falling back to
@@ -930,7 +930,7 @@ func applyGatewayModelListQuery(q *bun.SelectQuery, query *types.GatewayModelLis
 			q.Where("NOT " + associated)
 		}
 	}
-	// Visibility: internal (csghub-sourced) models are public when serverless
+	// Visibility: internal (modelhub-sourced) models are public when serverless
 	// or explicitly public; other internal models are owner-only. External
 	// models are always visible. Caller-dependent, so it cannot live in the
 	// catalogue view.

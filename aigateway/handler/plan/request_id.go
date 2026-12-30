@@ -7,9 +7,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"opencsg.com/csghub-server/api/httpbase"
-	commontypes "opencsg.com/csghub-server/common/types"
-	commontrace "opencsg.com/csghub-server/common/utils/trace"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
+	commontrace "github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 const (

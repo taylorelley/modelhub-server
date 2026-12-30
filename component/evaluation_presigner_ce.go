@@ -2,7 +2,7 @@
 
 package component
 
-import "opencsg.com/csghub-server/common/config"
+import "github.com/taylorelley/modelhub-server/common/config"
 
 // initPresigner returns nil in CE build (no StorageGatewayComponent available).
 func initPresigner(config *config.Config) presignURLer {

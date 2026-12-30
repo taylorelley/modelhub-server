@@ -5,7 +5,7 @@ import (
 	"log/slog"
 	"sync"
 
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 type MessageQueue interface {

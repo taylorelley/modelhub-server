@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 // GatewayMCPServerCapability represents cached Inspect results with TTL

@@ -10,6 +10,8 @@ import (
 	"time"
 
 	slogmulti "github.com/samber/slog-multi"
+	"github.com/taylorelley/modelhub-server/common/config"
+	commonlog "github.com/taylorelley/modelhub-server/common/log"
 	"go.opentelemetry.io/contrib/bridges/otelslog"
 	"go.opentelemetry.io/contrib/instrumentation/runtime"
 	"go.opentelemetry.io/otel"
@@ -24,8 +26,6 @@ import (
 	"go.opentelemetry.io/otel/sdk/resource"
 	"go.opentelemetry.io/otel/sdk/trace"
 	semconv "go.opentelemetry.io/otel/semconv/v1.26.0"
-	"opencsg.com/csghub-server/common/config"
-	commonlog "opencsg.com/csghub-server/common/log"
 )
 
 func convEndpoint(s string) (string, error) {
@@ -165,7 +165,7 @@ func SetupOTelSDK(ctx context.Context, config *config.Config, serviceName string
 		)
 		handlers := []slog.Handler{
 			slog.Default().Handler(),
-			otelslog.NewHandler("csghub-server"),
+			otelslog.NewHandler("modelhub-server"),
 		}
 		slog.SetDefault(slog.New(commonlog.NewRedactingHandler(slogmulti.Fanout(handlers...))))
 

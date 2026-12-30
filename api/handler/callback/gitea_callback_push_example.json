@@ -10,12 +10,12 @@
       "url": "http://localhost:3000/datasets_leida/test-dataset-leida/commit/8d82111f5e6e04bc172576e0acf9dcb4ac8c814e",
       "author": {
         "name": "root",
-        "email": "root@opencsg.com",
+        "email": "root@example.com",
         "username": "root"
       },
       "committer": {
         "name": "root",
-        "email": "root@opencsg.com",
+        "email": "root@example.com",
         "username": "root"
       },
       "verification": null,
@@ -36,12 +36,12 @@
     "url": "http://localhost:3000/datasets_leida/test-dataset-leida/commit/8d82111f5e6e04bc172576e0acf9dcb4ac8c814e",
     "author": {
       "name": "root",
-      "email": "root@opencsg.com",
+      "email": "root@example.com",
       "username": "root"
     },
     "committer": {
       "name": "root",
-      "email": "root@opencsg.com",
+      "email": "root@example.com",
       "username": "root"
     },
     "verification": null,

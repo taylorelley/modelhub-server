@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // RiskRuleStore reads enabled contact risk rules from the database.

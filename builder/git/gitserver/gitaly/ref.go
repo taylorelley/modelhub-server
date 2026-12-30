@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
 	"gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
-	"opencsg.com/csghub-server/builder/git/gitserver"
 )
 
 // UpdateRef atomically updates one repository reference in Gitaly and preserves stream errors for cancellation classification.

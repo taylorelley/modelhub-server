@@ -6,9 +6,9 @@ import (
 
 	parser "github.com/openfga/language/pkg/go/transformer"
 	"github.com/openfga/openfga/pkg/storage/sqlcommon"
+	modelopenfga "github.com/taylorelley/modelhub-server/builder/store/database/openfga"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	modelopenfga "opencsg.com/csghub-server/builder/store/database/openfga"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // init registers the OpenFGA store and authorization model migration.

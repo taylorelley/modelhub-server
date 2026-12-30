@@ -8,16 +8,16 @@ import (
 	"sync"
 	"time"
 
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/watch"
 	"k8s.io/client-go/kubernetes"
 
-	"opencsg.com/csghub-server/common/types"
-	ltypes "opencsg.com/csghub-server/logcollector/types"
-	rtypes "opencsg.com/csghub-server/runner/types"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ltypes "github.com/taylorelley/modelhub-server/logcollector/types"
+	rtypes "github.com/taylorelley/modelhub-server/runner/types"
 )
 
 // PodMonitor monitors pods in specified namespaces and manages log streams

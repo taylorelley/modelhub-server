@@ -7,15 +7,15 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/component/upstream"
-	"opencsg.com/csghub-server/aigateway/types"
-	deploybuilder "opencsg.com/csghub-server/builder/deploy"
-	deploycommon "opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/tests"
-	"opencsg.com/csghub-server/common/testutil"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/component/upstream"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	deploybuilder "github.com/taylorelley/modelhub-server/builder/deploy"
+	deploycommon "github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // e2eTestEnv wires real Stores to SQL mocks for upstream read/write contracts.
@@ -197,7 +197,7 @@ func TestE2E_DeploySync_RunningCreatesUpstream(t *testing.T) {
 	deploy := createTestDeploy(ctx, t, env, user, repo, commontypes.InferenceType, "svc-e2e-running")
 
 	// Before sync: no upstream should exist for this deploy.
-	existing, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	existing, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.Nil(t, existing)
 
@@ -206,17 +206,17 @@ func TestE2E_DeploySync_RunningCreatesUpstream(t *testing.T) {
 	require.NoError(t, err)
 
 	// Verify the upstream was created in the DB.
-	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, upstream)
 	assert.True(t, upstream.Enabled, "upstream should be enabled for a running deploy")
-	assert.Equal(t, commontypes.UpstreamSourceCSGHubDeploy, upstream.Source)
+	assert.Equal(t, commontypes.UpstreamSourceModelHubDeploy, upstream.Source)
 	assert.Equal(t, deploy.ID, upstream.SourceID)
 	assert.Equal(t, repo.Path, upstream.ModelName)
 	assert.Equal(t, "http://svc-e2e-running.svc.cluster.local:8080/v1", upstream.URL)
 	assert.NotNil(t, upstream.Metadata)
 	require.NotNil(t, upstream.Metadata.InternalModelInfo)
-	assert.Equal(t, repo.Path, upstream.Metadata.InternalModelInfo.CSGHubModelID)
+	assert.Equal(t, repo.Path, upstream.Metadata.InternalModelInfo.ModelHubModelID)
 	assert.Equal(t, user.UUID, upstream.Metadata.InternalModelInfo.OwnerUUID)
 	assert.Equal(t, user.Username, upstream.Metadata.InternalModelInfo.OwnerUsername)
 	assert.Equal(t, deploy.SvcName, upstream.Metadata.InternalModelInfo.SvcName)
@@ -251,7 +251,7 @@ func TestE2E_DeploySync_StopDisablesUpstream(t *testing.T) {
 	_, err := syncDeployByID(ctx, t, env, deploy.ID)
 	require.NoError(t, err)
 
-	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, upstream)
 	require.True(t, upstream.Enabled)
@@ -261,7 +261,7 @@ func TestE2E_DeploySync_StopDisablesUpstream(t *testing.T) {
 	require.NoError(t, err)
 
 	// Verify the upstream is now disabled.
-	disabled, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	disabled, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, disabled)
 	assert.False(t, disabled.Enabled, "upstream should be disabled after stop event")
@@ -280,7 +280,7 @@ func TestE2E_DeploySync_DeleteRemovesUpstream(t *testing.T) {
 	info, err := syncDeployByID(ctx, t, env, deploy.ID)
 	require.NoError(t, err)
 
-	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, upstream)
 	require.NotZero(t, upstream.LLMConfigID)
@@ -290,7 +290,7 @@ func TestE2E_DeploySync_DeleteRemovesUpstream(t *testing.T) {
 	require.NoError(t, err)
 
 	// Verify the upstream is gone.
-	deleted, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	deleted, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.Nil(t, deleted)
 
@@ -312,7 +312,7 @@ func TestE2E_DeploySync_ReSyncUpdatesUpstream(t *testing.T) {
 	_, err := syncDeployByID(ctx, t, env, deploy.ID)
 	require.NoError(t, err)
 
-	upstream1, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upstream1, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, upstream1)
 
@@ -325,7 +325,7 @@ func TestE2E_DeploySync_ReSyncUpdatesUpstream(t *testing.T) {
 	require.NoError(t, err)
 
 	// Verify the upstream was updated (same row, new URL).
-	upstream2, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upstream2, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, upstream2)
 	assert.Equal(t, upstream1.ID, upstream2.ID, "should be the same upstream row after re-sync")
@@ -343,7 +343,7 @@ func TestE2E_DeploySync_ServerlessDeploy(t *testing.T) {
 	_, err := syncDeployByID(ctx, t, env, deploy.ID)
 	require.NoError(t, err)
 
-	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, upstream)
 	assert.True(t, upstream.Enabled)
@@ -437,7 +437,7 @@ func TestE2E_ModelRead_PublicInternalModelVisibleToAll(t *testing.T) {
 	legacyModelID := info.LegacyModelID
 
 	// The secure level must be persisted on the upstream metadata.
-	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, upstream)
 	require.NotNil(t, upstream.Metadata)
@@ -478,7 +478,7 @@ func TestE2E_ModelRead_PrivateInternalModelOwnerOnly(t *testing.T) {
 	require.NoError(t, err)
 	legacyModelID := info.LegacyModelID
 
-	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upstream, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.NotNil(t, upstream)
 	require.NotNil(t, upstream.Metadata)
@@ -518,7 +518,7 @@ func TestE2E_ModelRead_ServerlessModelVisibleToAll(t *testing.T) {
 	var found bool
 	for _, m := range models {
 		if m.Metadata != nil && m.Metadata[types.MetaKeyLLMType] == commontypes.ProviderTypeServerless {
-			assert.Equal(t, "OpenCSG", m.OwnedBy, "serverless model should be owned by OpenCSG")
+			assert.Equal(t, "ModelHub", m.OwnedBy, "serverless model should be owned by ModelHub")
 			found = true
 			break
 		}
@@ -689,10 +689,10 @@ func TestE2E_DeploySync_ReconcileDisablesGhostUpstreams(t *testing.T) {
 	require.NoError(t, err)
 
 	// Both upstreams should be enabled.
-	up1, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy1.ID)
+	up1, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy1.ID)
 	require.NoError(t, err)
 	require.True(t, up1.Enabled)
-	up2, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy2.ID)
+	up2, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy2.ID)
 	require.NoError(t, err)
 	require.True(t, up2.Enabled)
 
@@ -706,12 +706,12 @@ func TestE2E_DeploySync_ReconcileDisablesGhostUpstreams(t *testing.T) {
 	require.NoError(t, err)
 
 	// deploy1's upstream should still be enabled.
-	up1After, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy1.ID)
+	up1After, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy1.ID)
 	require.NoError(t, err)
 	assert.True(t, up1After.Enabled, "deploy1 upstream should remain enabled")
 
 	// deploy2's upstream should be disabled (ghost).
-	up2After, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy2.ID)
+	up2After, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy2.ID)
 	require.NoError(t, err)
 	assert.False(t, up2After.Enabled, "deploy2 upstream should be disabled as ghost")
 }
@@ -728,7 +728,7 @@ func TestE2E_DeploySync_SleepingDeployTreatedAsRunning(t *testing.T) {
 	_, err := syncDeployByID(ctx, t, env, deploy.ID)
 	require.NoError(t, err)
 
-	up, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	up, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	require.True(t, up.Enabled)
 
@@ -741,7 +741,7 @@ func TestE2E_DeploySync_SleepingDeployTreatedAsRunning(t *testing.T) {
 	err = env.syncComp.ReconcileUpstreams(ctx)
 	require.NoError(t, err)
 
-	upAfter, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy.ID)
+	upAfter, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy.ID)
 	require.NoError(t, err)
 	assert.True(t, upAfter.Enabled, "sleeping deploy upstream should remain enabled after reconcile")
 }
@@ -764,12 +764,12 @@ func TestE2E_DeploySync_MultipleDeploysForSameModel(t *testing.T) {
 	require.NoError(t, err)
 
 	// Each deploy should have its own upstream.
-	up1, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy1.ID)
+	up1, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy1.ID)
 	require.NoError(t, err)
 	require.NotNil(t, up1)
 	assert.Equal(t, "svc-multi-1", up1.Metadata.InternalModelInfo.SvcName)
 
-	up2, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy2.ID)
+	up2, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy2.ID)
 	require.NoError(t, err)
 	require.NotNil(t, up2)
 	assert.Equal(t, "svc-multi-2", up2.Metadata.InternalModelInfo.SvcName)
@@ -790,11 +790,11 @@ func TestE2E_DeploySync_MultipleDeploysForSameModel(t *testing.T) {
 	// Stop one deploy — the other should remain active.
 	require.NoError(t, env.syncComp.DisableDeployTarget(ctx, deploy1.ID))
 
-	up1After, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy1.ID)
+	up1After, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy1.ID)
 	require.NoError(t, err)
 	assert.False(t, up1After.Enabled)
 
-	up2After, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deploy2.ID)
+	up2After, err := env.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deploy2.ID)
 	require.NoError(t, err)
 	assert.True(t, up2After.Enabled, "deploy2 upstream should still be enabled")
 }

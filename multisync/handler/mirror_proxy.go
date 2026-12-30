@@ -6,11 +6,11 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/proxy"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/multisync/component"
-	"opencsg.com/csghub-server/multisync/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/multisync/component"
+	"github.com/taylorelley/modelhub-server/multisync/types"
 )
 
 const MirrorTokenHeaderKey = "X-OPENCSG-Sync-Token"

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 
 	"github.com/stretchr/testify/require"
 	"go.temporal.io/sdk/client"

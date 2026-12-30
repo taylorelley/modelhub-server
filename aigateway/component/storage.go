@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/minio/minio-go/v7"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 const defaultPresignExpiry = 1 * time.Hour

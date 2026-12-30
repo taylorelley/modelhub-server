@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 // Security-evaluation run knobs and their accepted ranges. The image applies the

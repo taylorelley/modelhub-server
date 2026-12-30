@@ -6,8 +6,8 @@ import (
 	"reflect"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/i18n"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/i18n"
 )
 
 // normalizeEmptySlice converts nil slices to empty slices to ensure JSON serialization returns [] instead of null

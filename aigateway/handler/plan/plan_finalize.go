@@ -2,7 +2,7 @@ package plan
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // finalizePlan runs the post-Plan housekeeping shared by every Plan outcome

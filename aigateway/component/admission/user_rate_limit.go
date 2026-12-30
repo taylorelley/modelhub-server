@@ -3,7 +3,7 @@ package admission
 import (
 	"context"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // UserRateLimitComponent is the handler-facing subset of the per-user rate

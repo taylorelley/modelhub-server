@@ -235,7 +235,7 @@ type UpdateMirrorSourceReq struct {
 type CreateMirrorRepoReq struct {
 	SourceNamespace string `json:"source_namespace" binding:"required"`
 	SourceName      string `json:"source_name" binding:"required"`
-	// MirrorSourceID selects a configured source and is required for non-OpenCSG MCP and skill metadata APIs.
+	// MirrorSourceID selects a configured source and is required for non-ModelHub MCP and skill metadata APIs.
 	MirrorSourceID int64 `json:"mirror_source_id"`
 
 	// ResolveMirrorSource identifies the registered importer whose source row is resolved in the batch transaction.
@@ -371,7 +371,7 @@ type Mapping string
 const (
 	AutoMapping       Mapping = "auto"
 	HFMapping         Mapping = "hf"
-	CSGHubMapping     Mapping = "csghub"
+	ModelHubMapping   Mapping = "csghub"
 	ModelScopeMapping Mapping = "ms"
 )
 

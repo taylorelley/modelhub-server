@@ -5,8 +5,8 @@ package component
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // LicensePolicyComponent in CE is a no-op: there is no license gating, so

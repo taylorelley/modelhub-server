@@ -3,16 +3,16 @@ package router
 import (
 	"fmt"
 
-	"opencsg.com/csghub-server/builder/instrumentation"
+	"github.com/taylorelley/modelhub-server/builder/instrumentation"
 
 	"github.com/gin-contrib/pprof"
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
 	"github.com/go-playground/validator/v10"
-	"opencsg.com/csghub-server/accounting/handler"
-	"opencsg.com/csghub-server/api/middleware"
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/accounting/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 func NewAccountRouter(config *config.Config, mqFactory bldmq.MessageQueueFactory) (*gin.Engine, error) {

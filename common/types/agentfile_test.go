@@ -26,7 +26,7 @@ description = 'GitLab personal access token'
 [[image.env]]
 name = 'GITLAB_BASE_URL'
 required = true
-default = 'https://git-devops.opencsg.com'
+default = 'https://git-devops.modelhub.com'
 `
 
 func TestParseAgentFile(t *testing.T) {
@@ -42,7 +42,7 @@ func TestParseAgentFile(t *testing.T) {
 	require.Equal(t, "GITLAB_TOKEN", agentFile.Image.Env[0].Name)
 	require.True(t, agentFile.Image.Env[0].Required)
 	require.True(t, agentFile.Image.Env[0].Secret)
-	require.Equal(t, "https://git-devops.opencsg.com", agentFile.Image.Env[1].Default)
+	require.Equal(t, "https://git-devops.modelhub.com", agentFile.Image.Env[1].Default)
 }
 
 func TestParseAgentFile_Invalid(t *testing.T) {

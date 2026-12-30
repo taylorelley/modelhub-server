@@ -5,8 +5,8 @@ package component
 import (
 	"context"
 
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // CE stubs for the capacity admission methods on OpenAIComponent. Capacity

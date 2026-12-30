@@ -19,14 +19,14 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockrpc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/tests"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	mockrpc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // expectedPlatformAdminGlobalOnly fixes the CE contract independently of production configuration.
@@ -201,7 +201,7 @@ func TestAccountStatusCECompatibility(t *testing.T) {
 	user := &database.User{UUID: "owner-uuid", Username: "owner", AccountStatus: types.AccountStatusBanned}
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, types.JWTClaims{
 		UUID: user.UUID, CurrentUser: user.Username,
-		RegisteredClaims: jwt.RegisteredClaims{Issuer: "OpenCSG", ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))},
+		RegisteredClaims: jwt.RegisteredClaims{Issuer: "ModelHub", ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))},
 	}).SignedString([]byte(cfg.JWT.SigningKey))
 	require.NoError(t, err)
 	for _, mode := range []string{"jwt-query", "session", "browser", "bearer"} {

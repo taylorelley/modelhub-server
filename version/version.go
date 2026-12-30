@@ -5,7 +5,7 @@ var (
 	// Injected during build.
 	GitRevision = "0000000"
 
-	//StarhubAPIVersion is the version of StarhubAPI.
+	//ModelhubAPIVersion is the version of ModelhubAPI.
 	// Injected during build.
-	StarhubAPIVersion = "v1.0"
+	ModelhubAPIVersion = "v1.0"
 )

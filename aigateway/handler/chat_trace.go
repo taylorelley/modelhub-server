@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (

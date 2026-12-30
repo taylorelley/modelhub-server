@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"strings"
 
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // Both LFS Batch URLs and download actions are controlled by the remote source.

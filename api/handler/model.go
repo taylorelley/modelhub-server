@@ -10,11 +10,11 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // GetVisiableModels godoc
@@ -35,7 +35,7 @@ import (
 // @Param        tag_group query string false "filter by tag group"
 // @Param        need_op_weight query bool false "need op weight" default(false)
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        xnet_migration_status query string false "filter by xnet migration status" Enums(pending, running, completed, failed)
 // @Param        compliance_status query string false "filter by compliance status" Enums(compliant, pending_review, non_compliant)
 // @Param        per query int false "per" default(20)
@@ -133,7 +133,7 @@ func (h *ModelHandler) Index(ctx *gin.Context) {
 // @Param        tag_name query string false "filter by tag name"
 // @Param        tag_group query string false "filter by tag group"
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        xnet_migration_status query string false "filter by xnet migration status"
 // @Param        compliance_status query string false "filter by compliance status" Enums(compliant, pending_review, non_compliant)
 // @Param        per query int false "per" default(20)
@@ -750,7 +750,7 @@ func (h *ModelHandler) DeployDedicated(ctx *gin.Context) {
 		httpbase.BadRequestWithExt(ctx, errorx.ReqBodyFormat(err, ext))
 		return
 	}
-	// issue csghub-portal#3416: secure_level must be a known endpoint visibility
+	// issue modelhub-portal#3416: secure_level must be a known endpoint visibility
 	if req.SecureLevel != types.EndpointPublic && req.SecureLevel != types.EndpointPrivate {
 		ext := errorx.Ctx().Set("body", "secure_level")
 		httpbase.BadRequestWithExt(ctx, errorx.ReqBodyFormat(errors.New("secure_level must be 1 (public) or 2 (private)"), ext))

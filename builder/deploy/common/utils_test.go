@@ -3,17 +3,17 @@ package common
 import (
 	"testing"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 
 	"github.com/stretchr/testify/require"
 )
 
 func Test_GetNamespaceAndNameFromGitPath(t *testing.T) {
-	testPath := "models_OpenCSG/wukong"
+	testPath := "models_ModelHub/wukong"
 	ns, name, err := GetNamespaceAndNameFromGitPath(testPath)
 
 	require.Nil(t, err)
-	require.Equal(t, "OpenCSG", ns)
+	require.Equal(t, "ModelHub", ns)
 	require.Equal(t, "wukong", name)
 }
 

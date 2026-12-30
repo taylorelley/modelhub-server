@@ -3,7 +3,7 @@
 package handler
 
 import (
-	"opencsg.com/csghub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
 )
 
 // CE has no capacity admission: the planner wires a nil AdmissionChecker

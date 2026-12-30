@@ -8,9 +8,9 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestExecuteNativeResponses_ProxiesBackendURLPathToUpstream pins the

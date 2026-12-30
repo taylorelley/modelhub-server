@@ -3,7 +3,7 @@
 package handler
 
 import (
-	"opencsg.com/csghub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
 )
 
 // newTokenPlanQuotaChecker returns no checker outside the saas edition: token

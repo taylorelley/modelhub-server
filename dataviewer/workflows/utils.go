@@ -14,9 +14,9 @@ import (
 	"time"
 
 	"github.com/bmatcuk/doublestar/v4"
+	"github.com/taylorelley/modelhub-server/common/types"
+	dvCom "github.com/taylorelley/modelhub-server/dataviewer/common"
 	"go.temporal.io/sdk/activity"
-	"opencsg.com/csghub-server/common/types"
-	dvCom "opencsg.com/csghub-server/dataviewer/common"
 )
 
 func TransferFileObject(file *dvCom.RepoFile, subsetName, splitName string) dvCom.FileObject {

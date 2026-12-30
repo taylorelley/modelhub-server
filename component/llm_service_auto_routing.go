@@ -2,7 +2,7 @@ package component
 
 import (
 	"fmt"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func validateAutoRoutingConfigTransition(oldName string, oldMetadata map[string]any, name string, metadata map[string]any, upstreamCount int) error {

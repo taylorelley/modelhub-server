@@ -17,10 +17,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/gorilla/websocket"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
@@ -257,7 +257,7 @@ func (h *Handler) upgradeClient(c *gin.Context) (*websocket.Conn, error) {
 
 // dialUpstream opens the upstream WebSocket with the SELECTED upstream's auth
 // configuration.  Client headers are deliberately NOT forwarded: the client's
-// Authorization header carries the CSGHub API key, which must never reach the
+// Authorization header carries the ModelHub API key, which must never reach the
 // upstream.  The model-level AuthHead is also NOT used: it can hold a stale
 // value from an earlier upstream configuration, and sending old credentials
 // to the wrong upstream would leak them — an empty upstream auth config

@@ -6,8 +6,8 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 func NewFinetuneHandler(config *config.Config) (*FinetuneHandler, error) {

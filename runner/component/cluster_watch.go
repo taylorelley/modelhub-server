@@ -6,14 +6,14 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/builder/deploy/cluster"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	rcommon "github.com/taylorelley/modelhub-server/runner/common"
+	rtypes "github.com/taylorelley/modelhub-server/runner/types"
+	"github.com/taylorelley/modelhub-server/runner/utils"
 	v1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"opencsg.com/csghub-server/builder/deploy/cluster"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	rcommon "opencsg.com/csghub-server/runner/common"
-	rtypes "opencsg.com/csghub-server/runner/types"
-	"opencsg.com/csghub-server/runner/utils"
 )
 
 type ClusterWatcher interface {

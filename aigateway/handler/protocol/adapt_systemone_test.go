@@ -5,15 +5,15 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // systemoneRoutingTarget builds a RoutingTarget for a Jev/System One model.
-func systemoneRoutingTarget(targetURL, protocolOverride string, csgHubHosted bool) RoutingTarget {
+func systemoneRoutingTarget(targetURL, protocolOverride string, modelHubHosted bool) RoutingTarget {
 	return RoutingTarget{
 		ModelID:          "jev-1.13",
 		Target:           targetURL,
-		CSGHubHosted:     csgHubHosted,
+		ModelHubHosted:   modelHubHosted,
 		ProtocolOverride: protocolOverride,
 	}
 }
@@ -48,8 +48,8 @@ func TestResolveRouting_SystemOneClient_UnknownURL_NativeFallback(t *testing.T) 
 	assert.Equal(t, types.ProtocolSystemOne, decision.UpstreamProtocol)
 }
 
-func TestResolveRouting_SystemOneClient_CSGHubHosted_AppendsPath(t *testing.T) {
-	// A CSGHub-hosted deployment speaks Chat by default (vLLM/SGLang), so a
+func TestResolveRouting_SystemOneClient_ModelHubHosted_AppendsPath(t *testing.T) {
+	// A ModelHub-hosted deployment speaks Chat by default (vLLM/SGLang), so a
 	// systemone request is rejected unless the upstream explicitly declares
 	// the System One protocol via metadata.
 	decision, err := ResolveRouting(types.ProtocolSystemOne,

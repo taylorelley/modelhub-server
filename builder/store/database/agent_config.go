@@ -6,7 +6,7 @@ import (
 	"errors"
 	"fmt"
 
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 type agentConfigStoreImpl struct {

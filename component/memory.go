@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"time"
 
-	"opencsg.com/csghub-server/builder/memory"
-	_ "opencsg.com/csghub-server/builder/memory/memmachine"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/memory"
+	_ "github.com/taylorelley/modelhub-server/builder/memory/memmachine"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type MemoryComponent interface {

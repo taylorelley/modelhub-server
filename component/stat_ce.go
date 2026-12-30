@@ -4,7 +4,7 @@ package component
 
 import (
 	"context"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func (sc *statComponentImpl) GetStatSnap(ctx context.Context, req types.StatSnapshotReq) (*types.StatSnapshotResp, error) {

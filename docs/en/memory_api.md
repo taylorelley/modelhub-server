@@ -1,6 +1,6 @@
-# CSGHub Memory REST API
+# ModelHub Memory REST API
 
-This document defines the CSGHub Memory REST API used by `csghub-server`.
+This document defines the ModelHub Memory REST API used by `modelhub-server`.
 
 ## Conventions
 

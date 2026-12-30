@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"net/http"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/multisync/accounting"
-	"opencsg.com/csghub-server/multisync/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/multisync/accounting"
+	"github.com/taylorelley/modelhub-server/multisync/types"
 )
 
 type MirrorProxyComponent struct {

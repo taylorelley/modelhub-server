@@ -3,8 +3,8 @@
 package handler
 
 import (
-	"opencsg.com/csghub-server/aigateway/component/pii"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/aigateway/component/pii"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 // newPIIMasker returns the inert CE masker: PII masking ships in the

@@ -5,12 +5,12 @@ import (
 	"strings"
 	"testing"
 
-	"opencsg.com/csghub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/testutil"
 
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/builder/store/database/migrations"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/migrate"
-	"opencsg.com/csghub-server/builder/store/database/migrations"
 )
 
 func xnetDispatchMigration(t *testing.T) migrate.Migration {

@@ -14,15 +14,15 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/aigateway/component/router"
-	"opencsg.com/csghub-server/aigateway/component/upstream"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/event"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/component/router"
+	"github.com/taylorelley/modelhub-server/aigateway/component/upstream"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/event"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 var apiKeyJSONFieldRegex = regexp.MustCompile(`"api_key"\s*:\s*"[^"]*"`)
@@ -164,7 +164,7 @@ func (m *openaiComponentImpl) resolveNamespaceSelection(ctx context.Context, cal
 }
 
 // GetAvailableModels returns all enabled models from the llm_config table.
-// Both internal (csghub deploy) and external models are served uniformly from
+// Both internal (modelhub deploy) and external models are served uniformly from
 // llm_config, which loads its upstreams as a relation. Visibility filtering
 // is applied per-model: internal non-serverless models are only visible to the
 // deploy owner; serverless and external models are visible to all users.
@@ -643,7 +643,7 @@ func filterAndPaginateModels(models []types.Model, req types.ListModelsReq) type
 	}
 }
 
-// buildInternalModel converts a csghub-sourced llm_config into a types.Model.
+// buildInternalModel converts a modelhub-sourced llm_config into a types.Model.
 func (m *openaiComponentImpl) buildInternalModel(cfg *database.LLMConfig, info *commontypes.InternalModelInfo, upstreams []commontypes.UpstreamConfig) types.Model {
 	modelID := info.LegacyModelID
 
@@ -660,11 +660,11 @@ func (m *openaiComponentImpl) buildInternalModel(cfg *database.LLMConfig, info *
 			Task: strings.Join(info.TaskLabels(), ","),
 			Metadata: map[string]any{
 				types.MetaKeyLLMType:  commontypes.ProviderTypeFromDeployType(info.SvcType),
-				types.MetaKeyRepoPath: info.CSGHubModelID,
+				types.MetaKeyRepoPath: info.ModelHubModelID,
 			},
 		},
 		InternalModelInfo: types.InternalModelInfo{
-			CSGHubModelID:    info.CSGHubModelID,
+			ModelHubModelID:  info.ModelHubModelID,
 			LegacyModelID:    info.LegacyModelID,
 			OwnerUUID:        info.OwnerUUID,
 			OwnerUsername:    info.OwnerUsername,
@@ -746,7 +746,7 @@ func (m *openaiComponentImpl) buildExternalModel(ctx context.Context, cfg *datab
 // field, not by the presence of InternalModelInfo.
 //
 // Returns (model, true) for a valid model, or (zero, false) to skip:
-//   - A csghub upstream without InternalModelInfo is skipped (with a warning).
+//   - A modelhub upstream without InternalModelInfo is skipped (with a warning).
 //   - When applyVisibility is true, internal non-serverless models that are
 //     not public (SecureLevel != EndpointPublic) and whose OwnerUUID does
 //     not match callerUUID are skipped.
@@ -757,12 +757,12 @@ func (m *openaiComponentImpl) llmConfigToModel(ctx context.Context, cfg *databas
 	upstreams := dbUpstreamsToConfigs(cfg.Upstreams, m.capacityPolicyDefaults)
 
 	for _, u := range cfg.Upstreams {
-		if u.Source != commontypes.UpstreamSourceCSGHubDeploy {
+		if u.Source != commontypes.UpstreamSourceModelHubDeploy {
 			continue
 		}
-		// Internal (csghub deploy) model.
+		// Internal (modelhub deploy) model.
 		if u.Metadata == nil || u.Metadata.InternalModelInfo == nil {
-			slog.WarnContext(ctx, "skip csghub upstream without internal model info", "upstream_id", u.ID)
+			slog.WarnContext(ctx, "skip modelhub upstream without internal model info", "upstream_id", u.ID)
 			return types.Model{}, false
 		}
 		info := u.Metadata.InternalModelInfo
@@ -778,16 +778,16 @@ func (m *openaiComponentImpl) llmConfigToModel(ctx context.Context, cfg *databas
 		return m.buildInternalModel(cfg, info, upstreams), true
 	}
 
-	// No csghub upstream found — external model.
+	// No modelhub upstream found — external model.
 	return m.buildExternalModel(ctx, cfg, upstreams), true
 }
 
 // getModelsFromLLMConfig reads all enabled llm_configs from the database
 // and converts them to types.Model. This is the unified read path — both
-// internal (csghub deploy) and external models are stored in llm_config
+// internal (modelhub deploy) and external models are stored in llm_config
 // with their upstreams as a relation.
 //
-// Visibility rules for internal (csghub-sourced) models:
+// Visibility rules for internal (modelhub-sourced) models:
 //   - Serverless deploys (SvcType == ServerlessType) are visible to all users.
 //   - Non-serverless deploys with a public secure level
 //     (SecureLevel == EndpointPublic) are visible to all users.
@@ -904,10 +904,10 @@ func resourceIDForMeteringModel(m *types.Model) (string, error) {
 	case commontypes.ProviderTypeExternalLLM:
 		return fmt.Sprintf(commontypes.ExternalLLMResourceFmt, m.ID), nil
 	case commontypes.ProviderTypeServerless, commontypes.ProviderTypeInference:
-		if m.CSGHubModelID == "" {
-			return "", fmt.Errorf("model metadata %s=%s requires csghub model id", types.MetaKeyLLMType, llmType)
+		if m.ModelHubModelID == "" {
+			return "", fmt.Errorf("model metadata %s=%s requires modelhub model id", types.MetaKeyLLMType, llmType)
 		}
-		return fmt.Sprintf(commontypes.CSGHubResourceFmt, llmType, m.CSGHubModelID), nil
+		return fmt.Sprintf(commontypes.ModelHubResourceFmt, llmType, m.ModelHubModelID), nil
 	default:
 		return "", fmt.Errorf("model metadata %s has unsupported value %s", types.MetaKeyLLMType, llmType)
 	}
@@ -943,7 +943,7 @@ func (m *openaiComponentImpl) resolveUsageMeteringInfo(c context.Context, nsUUID
 			}
 			meteringInfo.OwnerType = ownerType
 		} else {
-			meteringInfo.OwnerType = commontypes.CSGHubServerlessInference
+			meteringInfo.OwnerType = commontypes.ModelHubServerlessInference
 		}
 		return meteringInfo, nil
 	case commontypes.ProviderTypeExternalLLM:
@@ -984,16 +984,16 @@ func (m *openaiComponentImpl) CanManageModel(ctx context.Context, username, nsUU
 
 func (m *openaiComponentImpl) resolveUsageOwnerType(c context.Context, nsUUID string, model *types.Model) (commontypes.TokenUsageType, error) {
 	if model.OwnerUUID == nsUUID {
-		return commontypes.CSGHubUserDeployedInference, nil
+		return commontypes.ModelHubUserDeployedInference, nil
 	}
 	belong, err := m.checkOrganization(c, nsUUID, model.OwnerUUID)
 	if err != nil {
 		return "", fmt.Errorf("failed to check organization: %w", err)
 	}
 	if belong {
-		return commontypes.CSGHubOrganFellowDeployedInference, nil
+		return commontypes.ModelHubOrganFellowDeployedInference, nil
 	}
-	return commontypes.CSGHubOtherDeployedInference, nil
+	return commontypes.ModelHubOtherDeployedInference, nil
 }
 
 // usageMeteringExtra is serialized into MeteringEvent.Extra for usage billing breakdown.

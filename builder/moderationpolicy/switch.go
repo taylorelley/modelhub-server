@@ -2,7 +2,7 @@ package moderationpolicy
 
 import (
 	"context"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 	"sync/atomic"
 )
 

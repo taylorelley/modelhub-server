@@ -3,8 +3,8 @@ package task
 import (
 	"strings"
 
-	taskprocessor "opencsg.com/csghub-server/aigateway/task/processor"
-	"opencsg.com/csghub-server/builder/store/database"
+	taskprocessor "github.com/taylorelley/modelhub-server/aigateway/task/processor"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 func buildProcessorMap(processors []taskprocessor.ResourceProcessor) map[string]taskprocessor.ResourceProcessor {

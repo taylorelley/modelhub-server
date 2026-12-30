@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/looplab/fsm"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // ErrMirrorTaskActive means automatic scheduling must wait for current work to finish.

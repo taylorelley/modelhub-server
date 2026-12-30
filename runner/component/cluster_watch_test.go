@@ -11,12 +11,12 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/builder/deploy/cluster"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	rtypes "github.com/taylorelley/modelhub-server/runner/types"
 	v1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-	"opencsg.com/csghub-server/builder/deploy/cluster"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	rtypes "opencsg.com/csghub-server/runner/types"
 )
 
 // Mock for rtypes.SubscribeKeyWithEventPush
@@ -75,7 +75,7 @@ func TestClusterWatcher_WatchCallback(t *testing.T) {
 		{
 			name: "should clear endpoint when configmap value is empty",
 			configMapData: map[string]string{
-				"STARHUB_SERVER_RUNNER_WATCH_CONFIGMAP_KEY": "",
+				"MODELHUB_SERVER_RUNNER_WATCH_CONFIGMAP_KEY": "",
 			},
 			initialEndpoint:  server.URL,
 			expectError:      false,

@@ -3,8 +3,8 @@
 package database
 
 import (
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func applyAgentSkillCuration(q *bun.SelectQuery, _ string) *bun.SelectQuery { return q }

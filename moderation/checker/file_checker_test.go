@@ -10,9 +10,9 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/mock"
-	mocksens "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types/sensitive"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	mocksens "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 func TestGetFileChecker(t *testing.T) {

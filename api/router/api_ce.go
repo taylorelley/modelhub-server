@@ -4,10 +4,10 @@ package router
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/handler"
-	"opencsg.com/csghub-server/api/middleware"
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/api/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 // registerEditionDeprecatedRoutes leaves the shared retirement list unchanged in CE.

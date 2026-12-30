@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func normalizeResponsesInputMessages(req *types.ResponsesRequest) ([]commontypes.LLMLogMessage, error) {

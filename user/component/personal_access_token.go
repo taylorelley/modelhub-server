@@ -8,8 +8,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // PersonalAccessTokenComponent manages Git access tokens owned by the signed-in user.

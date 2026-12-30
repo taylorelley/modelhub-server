@@ -6,8 +6,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"opencsg.com/csghub-server/aigateway/component/securityevents"
-	"opencsg.com/csghub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/aigateway/component/securityevents"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
 )
 
 type recordingSecurityEventWriter struct {

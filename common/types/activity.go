@@ -59,9 +59,9 @@ var InviterCredit = ActivityReq{
 	ParticipantUUID: "", // fill in invitee UUID
 }
 
-var CSGHubNewUser = ActivityReq{
+var ModelHubNewUser = ActivityReq{
 	ID:     1005,
 	Value:  0,  // 0 credit
 	OpUID:  "", // fill in user name
-	OpDesc: "register csghub new user and fill in phone and email",
+	OpDesc: "register modelhub new user and fill in phone and email",
 }

@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestSubscriptionCharge(t *testing.T) {
@@ -19,7 +19,7 @@ func TestSubscriptionCharge(t *testing.T) {
 		{"csglite rounds half fen up", types.SKUCSGLite, 0.5, 1951},
 		{"csglite full price", types.SKUCSGLite, 1, 3901},
 		{"csglite unspecified discount", types.SKUCSGLite, 0, 3901},
-		{"csghub usage discount does not reduce subscription price", types.SKUCSGHub, 0.8, 3901},
+		{"modelhub usage discount does not reduce subscription price", types.SKUModelHub, 0.8, 3901},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			require.Equal(t, tc.want, subscriptionCharge(&AccountPrice{SkuType: tc.skuType, SkuPrice: 3901, Discount: tc.discount}))
@@ -38,7 +38,7 @@ func TestSubscriptionFeeGapUsesProductPricing(t *testing.T) {
 		want float64
 	}{
 		{"csglite uses discounted prices", types.SKUCSGLite, 600},
-		{"csghub retains list prices", types.SKUCSGHub, 1000},
+		{"modelhub retains list prices", types.SKUModelHub, 1000},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			pre := AccountPrice{SkuType: tc.sku, SkuPrice: 1000, Discount: 0.8}

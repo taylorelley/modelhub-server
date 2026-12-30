@@ -5,8 +5,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
-	"opencsg.com/csghub-server/aigateway/types"
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // modalPromptCheckInput carries the per-protocol inputs of the shared media

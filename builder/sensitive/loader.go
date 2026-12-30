@@ -1,8 +1,8 @@
 package sensitive
 
 import (
-	"opencsg.com/csghub-server/builder/sensitive/internal"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/builder/sensitive/internal"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 func LoadFromDB() internal.Loader {

@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestRegistry_SelectsProviderAdapterByVideoAPIType(t *testing.T) {
@@ -44,7 +44,7 @@ func TestRegistry_SelectsLightX2VAdapter(t *testing.T) {
 			Task: string(commonTypes.Text2Video),
 		},
 		InternalModelInfo: types.InternalModelInfo{
-			CSGHubModelID:    "Wan-AI/Wan2.2-T2V-A14B",
+			ModelHubModelID:  "Wan-AI/Wan2.2-T2V-A14B",
 			RuntimeFramework: "lightx2v",
 		},
 	})

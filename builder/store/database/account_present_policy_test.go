@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestNewUserPresentSubscriptionActionFor pins the registration present's
@@ -94,10 +94,10 @@ func TestResolveNewUserPresentSubscriptionMonths(t *testing.T) {
 		want int
 	}{
 		{name: "missing activity grants nothing", act: nil, want: 0},
-		{name: "1005 with zero months grants nothing", act: &AccountActivity{ActID: types.CSGHubNewUser.ID, CsgliteMonth: 0}, want: 0},
-		{name: "1005 with negative months grants nothing", act: &AccountActivity{ActID: types.CSGHubNewUser.ID, CsgliteMonth: -1}, want: 0},
-		{name: "1005 with one month grants one", act: &AccountActivity{ActID: types.CSGHubNewUser.ID, CsgliteMonth: 1}, want: 1},
-		{name: "1005 with multiple months grants them", act: &AccountActivity{ActID: types.CSGHubNewUser.ID, CsgliteMonth: 3}, want: 3},
+		{name: "1005 with zero months grants nothing", act: &AccountActivity{ActID: types.ModelHubNewUser.ID, CsgliteMonth: 0}, want: 0},
+		{name: "1005 with negative months grants nothing", act: &AccountActivity{ActID: types.ModelHubNewUser.ID, CsgliteMonth: -1}, want: 0},
+		{name: "1005 with one month grants one", act: &AccountActivity{ActID: types.ModelHubNewUser.ID, CsgliteMonth: 1}, want: 1},
+		{name: "1005 with multiple months grants them", act: &AccountActivity{ActID: types.ModelHubNewUser.ID, CsgliteMonth: 3}, want: 3},
 		{name: "other activity with zero months grants nothing", act: &AccountActivity{ActID: 9101, CsgliteMonth: 0}, want: 0},
 		{name: "other activity honours a configured value", act: &AccountActivity{ActID: 9101, CsgliteMonth: 2}, want: 2},
 	}

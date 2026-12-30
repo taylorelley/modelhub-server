@@ -2,8 +2,8 @@ package kube_scheduler
 
 import (
 	"github.com/argoproj/argo-workflows/v3/pkg/apis/workflow/v1alpha1"
+	"github.com/taylorelley/modelhub-server/common/types"
 	v1 "knative.dev/serving/pkg/apis/serving/v1"
-	"opencsg.com/csghub-server/common/types"
 	lwsv1 "sigs.k8s.io/lws/api/leaderworkerset/v1"
 )
 

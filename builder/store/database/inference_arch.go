@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // InferenceArch represents the allowed inference architectures configuration in database

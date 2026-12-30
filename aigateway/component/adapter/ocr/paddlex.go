@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
@@ -39,7 +39,7 @@ func (a *PaddleXAdapter) CanHandle(model *types.Model) bool {
 	if isValue(model.RuntimeFramework, RuntimeFrameworkPaddleOCR) {
 		return true
 	}
-	if isValue(model.Provider, "opencsg") {
+	if isValue(model.Provider, "modelhub") || isValue(model.Provider, "opencsg") {
 		return true
 	}
 	for _, task := range strings.Split(model.Task, ",") {

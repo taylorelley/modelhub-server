@@ -7,9 +7,9 @@ import (
 	"github.com/openai/openai-go/v3"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/rpc"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestImagePipelineHandler_ExecuteSensitiveGate verifies that the image

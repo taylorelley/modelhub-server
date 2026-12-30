@@ -5,14 +5,14 @@ import (
 	"log/slog"
 	"time"
 
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	"opencsg.com/csghub-server/common/config"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 var (
-	CSGHubServerDurableConsumerName string = "NoBalanceConsumerForCSGHubServer"
-	CSGHubOrderExpiredConsumerName  string = "OrderExpiredConsumerForCSGHubServer"
-	DefaultEventPublisher           EventPublisher
+	ModelHubServerDurableConsumerName string = "NoBalanceConsumerForCSGHubServer"
+	ModelHubOrderExpiredConsumerName  string = "OrderExpiredConsumerForCSGHubServer"
+	DefaultEventPublisher             EventPublisher
 )
 
 type EventPublisher struct {
@@ -40,7 +40,7 @@ func InitEventPublisher(cfg *config.Config) error {
 
 // Todo: update order code logic later
 // func (ec *EventPublisher) CreateOrderExpiredConsumer() (jetstream.Consumer, error) {
-// 	return ec.Connector.BuildOrderConsumerWithName(CSGHubOrderExpiredConsumerName)
+// 	return ec.Connector.BuildOrderConsumerWithName(ModelHubOrderExpiredConsumerName)
 // }
 
 // Publish a message to the specified subject

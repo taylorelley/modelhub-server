@@ -3,7 +3,7 @@ package component
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // UserIdentityResolver resolves a sandbox owner identifier (username or

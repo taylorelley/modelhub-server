@@ -3,7 +3,7 @@ package component
 import (
 	"context"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // AutoModelRouter backs the virtual "auto" model in EE and SaaS.

@@ -7,8 +7,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func boolPtr(b bool) *bool { return &b }
@@ -46,6 +46,13 @@ func TestPaddleXAdapter_CanHandle(t *testing.T) {
 			name: "by opencsg provider",
 			model: &types.Model{
 				ExternalModelInfo: types.ExternalModelInfo{Provider: " OpenCSG "},
+			},
+			want: true,
+		},
+		{
+			name: "by modelhub provider",
+			model: &types.Model{
+				ExternalModelInfo: types.ExternalModelInfo{Provider: " ModelHub "},
 			},
 			want: true,
 		},

@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestAccountSubscriptionStore_CreateOrUpdate checks the subscription lifecycle under a fixed clock.
@@ -212,7 +212,7 @@ func TestAccountSubscriptionStore_CURD(t *testing.T) {
 
 	ctx := context.TODO()
 
-	reqSkuType := types.SKUCSGHub
+	reqSkuType := types.SKUModelHub
 	reqSkuUnitType := types.UnitMonth
 	userName := "user1"
 	resourceID1 := "resource1"
@@ -296,7 +296,7 @@ func TestAccountSubscriptionStore_Renew(t *testing.T) {
 
 	ctx := context.TODO()
 
-	reqSkuType := types.SKUCSGHub
+	reqSkuType := types.SKUModelHub
 	reqSkuUnitType := types.UnitMonth
 	userName := "user1"
 	resourceID1 := "resource1"

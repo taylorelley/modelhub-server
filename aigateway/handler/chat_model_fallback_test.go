@@ -13,9 +13,9 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/common/errorx"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 type recordingTokenPlanQuotaChecker struct {

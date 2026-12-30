@@ -14,19 +14,19 @@ import (
 	"time"
 
 	"github.com/goccy/go-yaml"
+	"github.com/taylorelley/modelhub-server/builder/git"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/mirror/hook"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	"opencsg.com/csghub-server/builder/git"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/mirror/hook"
 )
 
 var MirrorStatusToMessageTypeMapping = map[types.MirrorTaskStatus]string{
@@ -355,11 +355,11 @@ func (w *RepoSyncWorker) ensureSkillMetadataFile(ctx context.Context, req skillM
 
 	username := repository.User.Username
 	if username == "" {
-		username = "opencsg"
+		username = "modelhub"
 	}
 	email := repository.User.Email
 	if email == "" {
-		email = fmt.Sprintf("%s@users.noreply.csghub.com", username)
+		email = fmt.Sprintf("%s@users.noreply.modelhub.invalid", username)
 	}
 	skillName := repository.Name
 	if skillName == "" {

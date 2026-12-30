@@ -2,6 +2,6 @@
 
 package handler
 
-import "opencsg.com/csghub-server/common/config"
+import "github.com/taylorelley/modelhub-server/common/config"
 
 func (h *OpenAIHandlerImpl) configureUpstreamLoadRouter(_ *config.Config) {}

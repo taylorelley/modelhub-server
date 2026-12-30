@@ -2,8 +2,8 @@ package router
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/mirror/handler"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/mirror/handler"
 )
 
 // adminCancelHandler documents the shared cancellation operation for each administrator submodule.

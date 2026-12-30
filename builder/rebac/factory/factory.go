@@ -2,8 +2,8 @@
 package factory
 
 import (
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/rebac/openfga"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/rebac/openfga"
 )
 
 // NewAuthorizer creates the ReBAC Authorizer backed by an in-process OpenFGA server.

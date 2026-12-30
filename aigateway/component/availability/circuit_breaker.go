@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	prom "opencsg.com/csghub-server/builder/prometheus"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	prom "github.com/taylorelley/modelhub-server/builder/prometheus"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 // Circuit breaker timing constants

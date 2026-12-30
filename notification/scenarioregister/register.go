@@ -1,11 +1,11 @@
 package scenarioregister
 
 import (
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/scenariomgr"
-	"opencsg.com/csghub-server/notification/scenariomgr/scenario/emailverifycode"
-	"opencsg.com/csghub-server/notification/scenariomgr/scenario/internalnotification"
-	"opencsg.com/csghub-server/notification/scenariomgr/scenario/resourceapplication"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/scenariomgr"
+	"github.com/taylorelley/modelhub-server/notification/scenariomgr/scenario/emailverifycode"
+	"github.com/taylorelley/modelhub-server/notification/scenariomgr/scenario/internalnotification"
+	"github.com/taylorelley/modelhub-server/notification/scenariomgr/scenario/resourceapplication"
 )
 
 func Register(d *scenariomgr.DataProvider) {

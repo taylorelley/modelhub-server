@@ -1,17 +1,17 @@
 FROM golang:1.27.4-bookworm AS build-env
 ENV GOTOOLCHAIN=local
-WORKDIR /starhub
+WORKDIR /modelhub-server
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 
-ARG CSGHUB_TAGS
+ARG MODELHUB_TAGS
 ARG CI_COMMIT_SHORT_SHA
 ARG IMAGE_TAG
 RUN CGO_ENABLED=1 GOOS=linux go build \
-      -tags="$CSGHUB_TAGS" \
-      -ldflags "-X opencsg.com/csghub-server/version.GitRevision=${CI_COMMIT_SHORT_SHA} -X opencsg.com/csghub-server/version.StarhubAPIVersion=${IMAGE_TAG}" \
-      -o /go/bin/starhub ./cmd/csghub-server
+      -tags="$MODELHUB_TAGS" \
+      -ldflags "-X github.com/taylorelley/modelhub-server/version.GitRevision=${CI_COMMIT_SHORT_SHA} -X github.com/taylorelley/modelhub-server/version.ModelhubAPIVersion=${IMAGE_TAG}" \
+      -o /go/bin/modelhub-server ./cmd/modelhub-server
 
 FROM debian:bookworm-slim
 RUN apt-get update && \
@@ -26,12 +26,12 @@ RUN set -e; dir=/root/.duckdb/extensions/v0.9.2/linux_${TARGETARCH}; mkdir -p "$
         gunzip -c /tmp/ext.gz > "$dir/${ext}.duckdb_extension"; rm /tmp/ext.gz; \
     done; chmod 755 "$dir"/*
 
-WORKDIR /starhub-bin
+WORKDIR /modelhub-bin
 ENV GIN_MODE=release
-COPY --from=build-env /go/bin/starhub .
-COPY docker/spaces/templates/ /starhub-bin/docker/spaces/templates/
-COPY configs/ /starhub-bin/configs/
-COPY common/config/config.toml.example /starhub-bin/config/config.toml
+COPY --from=build-env /go/bin/modelhub-server .
+COPY docker/spaces/templates/ /modelhub-bin/docker/spaces/templates/
+COPY configs/ /modelhub-bin/configs/
+COPY common/config/config.toml.example /modelhub-bin/config/config.toml
 
 EXPOSE 8080
-CMD ["/starhub-bin/starhub", "start", "server", "--config=/starhub-bin/config/config.toml"]
+CMD ["/modelhub-bin/modelhub-server", "start", "server", "--config=/modelhub-bin/config/config.toml"]

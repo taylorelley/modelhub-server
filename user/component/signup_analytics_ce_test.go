@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/analytics"
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/analytics"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 type ceSignupRecordingPublisher struct {

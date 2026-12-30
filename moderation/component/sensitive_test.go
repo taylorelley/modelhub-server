@@ -6,11 +6,11 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	mock_sensitive "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types/sensitive"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
-	"opencsg.com/csghub-server/moderation/checker"
+	mock_sensitive "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/moderation/checker"
 )
 
 func TestSensitiveComponentImpl_PassTextCheck(t *testing.T) {

@@ -3,7 +3,7 @@ package gitserver
 import (
 	"net/http"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type CreateUserRequest struct {

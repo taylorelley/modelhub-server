@@ -2,8 +2,8 @@ package handler
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/handler/openaiplanerr"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/openaiplanerr"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // handleOpenAIPlanError renders Plan-phase errors in the standard OpenAI

@@ -14,33 +14,33 @@ import (
 	"sync"
 	"time"
 
-	"opencsg.com/csghub-server/aigateway/component/pii"
-	"opencsg.com/csghub-server/aigateway/component/router"
+	"github.com/taylorelley/modelhub-server/aigateway/component/pii"
+	"github.com/taylorelley/modelhub-server/aigateway/component/router"
 
 	"github.com/gin-gonic/gin"
 	"github.com/openai/openai-go/v3"
-	"opencsg.com/csghub-server/aigateway/component"
-	audioadapter "opencsg.com/csghub-server/aigateway/component/adapter/audio"
-	ocradapter "opencsg.com/csghub-server/aigateway/component/adapter/ocr"
-	"opencsg.com/csghub-server/aigateway/component/adapter/text2image"
-	"opencsg.com/csghub-server/aigateway/component/adapter/text2video"
-	"opencsg.com/csghub-server/aigateway/component/availability"
-	"opencsg.com/csghub-server/aigateway/component/securityevents"
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/handler/protocol"
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/proxy"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	commonType "opencsg.com/csghub-server/common/types"
-	apicomp "opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/aigateway/component"
+	audioadapter "github.com/taylorelley/modelhub-server/aigateway/component/adapter/audio"
+	ocradapter "github.com/taylorelley/modelhub-server/aigateway/component/adapter/ocr"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/text2image"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/text2video"
+	"github.com/taylorelley/modelhub-server/aigateway/component/availability"
+	"github.com/taylorelley/modelhub-server/aigateway/component/securityevents"
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/protocol"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commonType "github.com/taylorelley/modelhub-server/common/types"
+	apicomp "github.com/taylorelley/modelhub-server/component"
 )
 
 // OpenAIHandler defines the interface for handling OpenAI compatible APIs
@@ -319,14 +319,14 @@ type OpenAIHandlerImpl struct {
 
 // ListModels godoc
 // @Summary      List available models
-// @Description  Returns a list of available models, supports fuzzy search by model_id query parameter and filtering by llm_types, task, and associated CSGHub model repository
+// @Description  Returns a list of available models, supports fuzzy search by model_id query parameter and filtering by llm_types, task, and associated ModelHub model repository
 // @Tags         AIGateway
 // @Accept       json
 // @Produce      json
 // @Param        model_id query string false "Model ID for fuzzy search"
 // @Param        llm_types query []string false "Filter by LLM types" Enums(external_llm, serverless, inference)
 // @Param        task query string false "Filter by task (e.g., text-generation, text-to-image, image-to-image)"
-// @Param        has_associated_model query bool false "Filter by whether models are linked to a CSGHub model repository"
+// @Param        has_associated_model query bool false "Filter by whether models are linked to a ModelHub model repository"
 // @Param        namespace_type query string false "Namespace kind picked by a JWT/token caller" Enums(user, organization)
 // @Param        namespace_uuid query string false "Organization namespace uuid picked by the caller; validated against the caller's memberships"
 // @Param        per query int false "Models per page, must be provided with page (max 100)"
@@ -973,7 +973,7 @@ func chatAlternateBackendURL(alternate *resolvedModelTarget, clientProtocol type
 	decision, err := protocol.ResolveRouting(clientProtocol, protocol.RoutingTarget{
 		ModelID:            alternate.Model.ID,
 		Target:             alternate.Target,
-		CSGHubHosted:       alternate.Model.SvcName != "",
+		ModelHubHosted:     alternate.Model.SvcName != "",
 		RuntimeFramework:   alternate.Model.RuntimeFramework,
 		ImageID:            alternate.Model.ImageID,
 		ProtocolOverride:   alternate.Upstream.MetadataProtocol(),

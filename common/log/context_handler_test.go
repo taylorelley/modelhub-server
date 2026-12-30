@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
+	csgtrace "github.com/taylorelley/modelhub-server/common/utils/trace"
 	"go.opentelemetry.io/otel/trace"
-	csgtrace "opencsg.com/csghub-server/common/utils/trace"
 )
 
 func TestContextHandler_Handle(t *testing.T) {

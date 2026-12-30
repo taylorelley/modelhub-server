@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"github.com/riverqueue/river"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/workhub"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/workhub"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // RebacTupleWorker applies permission events without producing child jobs.

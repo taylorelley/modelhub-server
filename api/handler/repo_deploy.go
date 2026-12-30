@@ -9,10 +9,10 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // RuntimeFramework godoc
@@ -726,7 +726,7 @@ func (h *RepoHandler) DeployUpdate(ctx *gin.Context) {
 		}
 	}
 
-	// issue csghub-portal#3416: secure_level must be a known endpoint visibility
+	// issue modelhub-portal#3416: secure_level must be a known endpoint visibility
 	if req.SecureLevel != nil && *req.SecureLevel != types.EndpointPublic && *req.SecureLevel != types.EndpointPrivate {
 		httpbase.BadRequest(ctx, "secure_level must be 1 (public) or 2 (private)")
 		return

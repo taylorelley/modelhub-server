@@ -3,10 +3,10 @@ package component
 import (
 	"context"
 
-	dcommon "opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	dcommon "github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 func (c *modelComponentImpl) CreateInferenceVersion(ctx context.Context, req types.CreateInferenceVersionReq) error {

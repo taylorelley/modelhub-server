@@ -1,4 +1,4 @@
-# CSGHUB Inference Images Building
+# ModelHub Inference Images Building
 
 ## Login Container Registry
 ```bash
@@ -294,14 +294,14 @@ docker run -d \
   -p 8000:8000
   ${MODELHUB_REGISTRY}/opencsghq/mindie:1.8-csg-1.0.RC2
 
-# Run FunASR CPU with a CSGHub model
+# Run FunASR CPU with a ModelHub model
 docker run --rm -it \
   --name funasr-cpu-test \
   -p 8000:8000 \
   -e REPO_ID="AIWizards/FunAudioLLM_Fun-ASR-Nano-2512" \
   -e REVISION="master" \
   -e ACCESS_TOKEN="xxx" \
-  -e HF_ENDPOINT="https://opencsg-stg.com" \
+  -e HF_ENDPOINT="https://modelhub.example.com" \
   ghcr.io/taylorelley/opencsghq/funasr-cpu:latest
 
 # Call FunASR OpenAI-compatible transcription API
@@ -320,7 +320,7 @@ curl --max-time 600 -X POST http://127.0.0.1:8000/v1/audio/translations \
   -F "model=local" \
   -F "response_format=text"
 
-# Run Laya typed-decision engine with a CSGHub model
+# Run Laya typed-decision engine with a ModelHub model
 docker run -d \
   --name laya-test \
   --gpus device=0 \
@@ -336,7 +336,7 @@ curl -X POST http://127.0.0.1:8000/v1/systemone \
   -H "Content-Type: application/json" \
   -d '{"model":"english","state":"Is water wet?","questions":{"answer":{"type":"noul","instructions":"Is water wet?"}}}'
 
-# Run the vision engine (Grounding DINO / OWLv2 / SAM) with a CSGHub model
+# Run the vision engine (Grounding DINO / OWLv2 / SAM) with a ModelHub model
 # HF_TASK is optional for SAM: its config.json architectures (SamModel) resolve
 # mask-generation, so an auto-segmentation run can omit HF_TASK entirely.
 docker run -d \
@@ -399,7 +399,7 @@ curl -X POST http://127.0.0.1:8000/ocr \
   -F "file=@/path/to/image.png" \
   -F "lang=ch_sim,en"
 
-# Run image editing with a CSGHub Diffusers model
+# Run image editing with a ModelHub Diffusers model
 docker run -d \
   --name diffusers-test \
   --gpus device=0 \
@@ -506,7 +506,7 @@ ROCm-specific limits:
 - Gemma 2 passes an attention softcap that the ROCm paged-attention implementation rejects during paged decoding. Treat Gemma 2 and Gemma 3 as source-routed candidates that require ROCm smoke testing rather than default-stable models.
 - The custom paged-attention fast path applies to FP16/BF16, head sizes 64 or 128, block sizes 16 or 32, GQA ratios 1 through 16, and contexts up to 131072 tokens; other shapes fall back to the bundled vLLM paged-attention kernel.
 - AITER kernels are prebuilt only for `gfx942`; MoE models need additional validation on `gfx90a` devices.
-- This CSGHub wrapper downloads safetensors weights only. Models available exclusively as PyTorch `.bin` files are not supported.
+- This ModelHub wrapper downloads safetensors weights only. Models available exclusively as PyTorch `.bin` files are not supported.
 
 ## inference image name, version and cuda version
 | Task| Image Name | Version | CUDA Version | Fix

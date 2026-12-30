@@ -6,13 +6,13 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	mock_temporal "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/temporal"
+	mock_activity "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/dataviewer/workflows"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	dvCom "github.com/taylorelley/modelhub-server/dataviewer/common"
 	"go.temporal.io/sdk/testsuite"
 	"go.temporal.io/sdk/worker"
-	mock_temporal "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/temporal"
-	mock_activity "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/dataviewer/workflows"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	dvCom "opencsg.com/csghub-server/dataviewer/common"
 )
 
 // workflowTestDeadlockDetectionTimeout relaxes the temporal test environment's

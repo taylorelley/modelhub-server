@@ -11,16 +11,16 @@ import (
 	"path"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/multisync"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/types/enum"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/builder/multisync"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types/enum"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
-// mirrorMetadataClientFactory creates an OpenCSG API client for one mirror source.
+// mirrorMetadataClientFactory creates an ModelHub API client for one mirror source.
 type mirrorMetadataClientFactory func(endpoint, accessToken string) multisync.Client
 
 // mirrorRepoMetadata contains type-specific metadata fetched before transactional mirror creation.

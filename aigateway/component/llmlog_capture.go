@@ -1,8 +1,8 @@
 package component
 
 import (
-	aitypes "opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	aitypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 type LLMLogRecorder interface {

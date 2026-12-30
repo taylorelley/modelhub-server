@@ -2,7 +2,7 @@
 
 package config
 
-import "opencsg.com/csghub-server/common/types"
+import "github.com/taylorelley/modelhub-server/common/types"
 
 // Edition identifies the product edition selected by the Go build tags.
 const Edition = "ce"

@@ -10,14 +10,14 @@ import (
 	"sort"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/git"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/s3"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/git"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/s3"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
@@ -549,7 +549,7 @@ func (c *clawHubComponent) commitSkillFiles(ctx context.Context, files map[strin
 			Revision:  types.MainBranch,
 			Files:     commitFiles,
 			Username:  username,
-			Email:     fmt.Sprintf("%s@users.noreply.csghub.com", username),
+			Email:     fmt.Sprintf("%s@users.noreply.modelhub.invalid", username),
 			Message:   message,
 		})
 		if commitErr == nil {

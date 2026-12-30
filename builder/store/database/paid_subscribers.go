@@ -3,7 +3,7 @@ package database
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // ListPaidSubscribers counts and paginates the same set of period-scoped subscriber totals.

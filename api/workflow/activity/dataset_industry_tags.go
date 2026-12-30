@@ -4,8 +4,8 @@ import (
 	"context"
 	"log/slog"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"go.temporal.io/sdk/activity"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func (a *Activities) ScanRepoIndustryTags(ctx context.Context, req types.ScanRepoIndustryTagsReq) error {

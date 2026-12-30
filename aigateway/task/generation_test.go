@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	taskprocessor "opencsg.com/csghub-server/aigateway/task/processor"
-	"opencsg.com/csghub-server/builder/store/database"
+	taskprocessor "github.com/taylorelley/modelhub-server/aigateway/task/processor"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 type fakeGenerationProcessor struct {

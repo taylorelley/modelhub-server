@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/dialect"
 	"github.com/uptrace/bun/schema"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // UserStore persists users and loads active roles in user queries.
@@ -336,7 +336,7 @@ type User struct {
 	// SessionIP    string `bun:"," json:"session_ip"`
 	// Nickname        string `bun:"," json:"nickname"`
 	// GitToken        string `bun:"," json:"git_token"`
-	// StarhubSynced   bool   `bun:"," json:"starhub_synced"`
+	// ModelhubSynced   bool   `bun:"," json:"starhub_synced"`
 	// GitTokenName string `bun:"," json:"git_token_name"`
 
 	VerifyStatus types.VerifyStatus `bun:",notnull,default:'none'" json:"verify_status"` // none, pending, approved, rejected

@@ -6,9 +6,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
-	commontypes "opencsg.com/csghub-server/common/types"
 )
 
 const AIGenerationResourceTypeVideo = "video"

@@ -117,7 +117,7 @@ def register_custom_datasets():
     dataset_id_list = [ds.strip() for ds in dataset_ids.split(',')]
     print(f"[DEBUG] Parsed dataset_id_list: {dataset_id_list}")
 
-    # Register datasets that need OpenCSG-specific metadata or schema adapters.
+    # Register datasets that need ModelHub-specific metadata or schema adapters.
     registered_count = 0
     for dataset_id in dataset_id_list:
         print(f"[DEBUG] Processing dataset_id: '{dataset_id}'")
@@ -172,9 +172,9 @@ def register_custom_datasets():
                 import traceback
                 traceback.print_exc()
         else:
-            print(f"[DEBUG] Skipping '{dataset_id}' (no OpenCSG-specific adapter)")
+            print(f"[DEBUG] Skipping '{dataset_id}' (no ModelHub-specific adapter)")
 
-    print(f"[INFO] Total OpenCSG-specific datasets registered: {registered_count}")
+    print(f"[INFO] Total ModelHub-specific datasets registered: {registered_count}")
 
 
 if __name__ == '__main__':

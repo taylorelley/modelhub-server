@@ -16,12 +16,12 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcom "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/i18n"
-	"opencsg.com/csghub-server/common/types"
+	mockcom "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/i18n"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // newAdminHandlerTestRouter registers the actual handler methods with a controlled authenticated operator.

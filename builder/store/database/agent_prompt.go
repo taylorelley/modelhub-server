@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // AgentPrompt represents a prompt with pin information for agent context

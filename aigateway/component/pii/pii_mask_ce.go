@@ -5,8 +5,8 @@ package pii
 import (
 	"context"
 
-	aitypes "opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/common/config"
+	aitypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 type piiMaskerImpl struct{}

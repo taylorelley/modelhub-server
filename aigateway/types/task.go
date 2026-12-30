@@ -1,7 +1,7 @@
 package types
 
 import (
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // IsAutoSpeechRecognition reports whether the pipeline tasks describe an

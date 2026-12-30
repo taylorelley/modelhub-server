@@ -4,8 +4,8 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/builder/instrumentation"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/builder/instrumentation"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 func SetInfraMiddleware(r *gin.Engine, config *config.Config, serviceName string) {

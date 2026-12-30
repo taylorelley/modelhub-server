@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 
 	"github.com/stretchr/testify/assert"
 	corev1 "k8s.io/api/core/v1"
@@ -16,9 +16,9 @@ import (
 	"k8s.io/client-go/kubernetes/scheme"
 	testcore "k8s.io/client-go/testing"
 
-	"opencsg.com/csghub-server/common/types"
-	ltypes "opencsg.com/csghub-server/logcollector/types"
-	rtypes "opencsg.com/csghub-server/runner/types"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ltypes "github.com/taylorelley/modelhub-server/logcollector/types"
+	rtypes "github.com/taylorelley/modelhub-server/runner/types"
 )
 
 func TestNewPodMonitor(t *testing.T) {

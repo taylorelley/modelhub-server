@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (

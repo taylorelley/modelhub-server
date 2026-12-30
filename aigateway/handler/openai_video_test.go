@@ -10,8 +10,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/component/adapter/text2video"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/text2video"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 func TestStreamVideoDownloadURL_Success(t *testing.T) {

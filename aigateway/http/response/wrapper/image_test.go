@@ -12,11 +12,11 @@ import (
 	"github.com/openai/openai-go/v3"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mock_component "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/component"
-	"opencsg.com/csghub-server/aigateway/component/adapter/text2image"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/rpc"
+	mock_component "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/component"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/text2image"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
 )
 
 func TestImageGeneration_Write_Finalize(t *testing.T) {

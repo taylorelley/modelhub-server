@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"opencsg.com/csghub-server/builder/loki"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // LogSender is the interface for sending logs to a backend

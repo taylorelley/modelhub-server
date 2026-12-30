@@ -6,11 +6,11 @@ import (
 	"log/slog"
 	"sync"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/workhub"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	mirrorcache "opencsg.com/csghub-server/mirror/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/workhub"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	mirrorcache "github.com/taylorelley/modelhub-server/mirror/cache"
 )
 
 type ManagerComponent interface {

@@ -8,14 +8,14 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/database"
-	commontypes "opencsg.com/csghub-server/common/types"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestBuildDeployUpstreamInfoWithDeploy(t *testing.T) {
 	repo := &database.Repository{
-		Path:   "OpenCSG/Qwen2.5-7B",
+		Path:   "ModelHub/Qwen2.5-7B",
 		Name:   "Qwen2.5-7B",
 		HFPath: "Qwen/Qwen2.5-7B",
 	}
@@ -45,7 +45,7 @@ func TestBuildDeployUpstreamInfoWithDeploy(t *testing.T) {
 
 	require.NotNil(t, info)
 	assert.Equal(t, int64(42), info.DeployID)
-	assert.Equal(t, "OpenCSG/Qwen2.5-7B", info.RepoPath)
+	assert.Equal(t, "ModelHub/Qwen2.5-7B", info.RepoPath)
 	assert.Equal(t, "Qwen2.5-7B", info.RepoName)
 	assert.Equal(t, "Qwen/Qwen2.5-7B", info.HFPath)
 	assert.Equal(t, commontypes.InferenceType, info.DeployType)

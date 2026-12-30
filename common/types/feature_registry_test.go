@@ -120,7 +120,7 @@ func TestCSGLiteCatalogMatchesEnforcedConstants(t *testing.T) {
 
 func TestFeatureDefinitionsForProduct(t *testing.T) {
 	require.Equal(t, []FeatureDefinition{FeatureSystemAuditLog, FeatureAssetMirror, FeatureComputeManagement},
-		FeatureDefinitionsForProduct(string(LicenseProductCSGHub)))
+		FeatureDefinitionsForProduct(string(LicenseProductModelHub)))
 	require.Len(t, FeatureDefinitionsForProduct(string(LicenseProductCSGLite)), 8)
 	require.Nil(t, FeatureDefinitionsForProduct("Unknown"))
 }

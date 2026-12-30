@@ -12,16 +12,16 @@ type requiredSecret struct {
 }
 
 var (
-	secretAPIToken      = requiredSecret{"STARHUB_SERVER_API_TOKEN", func(c *Config) string { return c.APIToken }}
-	secretDSN           = requiredSecret{"STARHUB_DATABASE_DSN", func(c *Config) string { return c.Database.DSN }}
-	secretJWT           = requiredSecret{"STARHUB_JWT_SIGNING_KEY", func(c *Config) string { return c.JWT.SigningKey }}
-	secretMasterKey     = requiredSecret{"OPENCSG_CREDENTIAL_MASTER_KEY_BASE64", func(c *Config) string { return c.Credential.MasterKeyBase64 }}
-	secretSession       = requiredSecret{"STARHUB_SERVER_SPACE_SESSION_SECRET_KEY", func(c *Config) string { return c.Space.SessionSecretKey }}
-	secretGitalyToken   = requiredSecret{"STARHUB_SERVER_GITALY_TOKEN", func(c *Config) string { return c.GitalyServer.Token }}
-	secretGitalyJWT     = requiredSecret{"STARHUB_SERVER_GITALY_JWT_SECRET", func(c *Config) string { return c.GitalyServer.JWTSecret }}
-	secretGitSignature  = requiredSecret{"STARHUB_SERVER_GIT_SIGNATURE_SECRET_KEY", func(c *Config) string { return c.Git.SignatureSecertKey }}
-	secretResponsesID   = requiredSecret{"OPENCSG_AIGATEWAY_RESPONSES_ID_SECRET", func(c *Config) string { return c.AIGateway.ResponsesIDSecret }}
-	secretCasdoorClient = requiredSecret{"STARHUB_SERVER_CASDOOR_CLIENT_SECRET", func(c *Config) string { return c.Casdoor.ClientSecret }}
+	secretAPIToken      = requiredSecret{"MODELHUB_SERVER_API_TOKEN", func(c *Config) string { return c.APIToken }}
+	secretDSN           = requiredSecret{"MODELHUB_DATABASE_DSN", func(c *Config) string { return c.Database.DSN }}
+	secretJWT           = requiredSecret{"MODELHUB_JWT_SIGNING_KEY", func(c *Config) string { return c.JWT.SigningKey }}
+	secretMasterKey     = requiredSecret{"MODELHUB_CREDENTIAL_MASTER_KEY_BASE64", func(c *Config) string { return c.Credential.MasterKeyBase64 }}
+	secretSession       = requiredSecret{"MODELHUB_SERVER_SPACE_SESSION_SECRET_KEY", func(c *Config) string { return c.Space.SessionSecretKey }}
+	secretGitalyToken   = requiredSecret{"MODELHUB_SERVER_GITALY_TOKEN", func(c *Config) string { return c.GitalyServer.Token }}
+	secretGitalyJWT     = requiredSecret{"MODELHUB_SERVER_GITALY_JWT_SECRET", func(c *Config) string { return c.GitalyServer.JWTSecret }}
+	secretGitSignature  = requiredSecret{"MODELHUB_SERVER_GIT_SIGNATURE_SECRET_KEY", func(c *Config) string { return c.Git.SignatureSecertKey }}
+	secretResponsesID   = requiredSecret{"MODELHUB_AIGATEWAY_RESPONSES_ID_SECRET", func(c *Config) string { return c.AIGateway.ResponsesIDSecret }}
+	secretCasdoorClient = requiredSecret{"MODELHUB_SERVER_CASDOOR_CLIENT_SECRET", func(c *Config) string { return c.Casdoor.ClientSecret }}
 )
 
 // serviceSecrets lists, by command path below the root command, the secrets each

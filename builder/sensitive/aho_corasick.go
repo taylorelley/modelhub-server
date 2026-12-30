@@ -6,10 +6,10 @@ import (
 	"log/slog"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/sensitive/internal"
-	"opencsg.com/csghub-server/builder/sensitive/internal/ahocorasick"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/sensitive/internal"
+	"github.com/taylorelley/modelhub-server/builder/sensitive/internal/ahocorasick"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 // TextModerationResponseData refer to aliyun green text moderation response item

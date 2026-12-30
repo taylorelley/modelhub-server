@@ -8,15 +8,15 @@ import (
 	"math"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/loki"
-	"opencsg.com/csghub-server/builder/rebac"
-	rebacfactory "opencsg.com/csghub-server/builder/rebac/factory"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	rebacfactory "github.com/taylorelley/modelhub-server/builder/rebac/factory"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type finetuneComponentImpl struct {
@@ -273,7 +273,7 @@ func (c *finetuneComponentImpl) OrgFinetuneInstances(ctx context.Context, req *t
 	}
 
 	priceData, err := c.accountingComponent.QueryPricesBySKUType("", types.AcctPriceListReq{
-		SkuType: types.SKUCSGHub,
+		SkuType: types.SKUModelHub,
 		Per:     int(math.MaxInt16),
 		Page:    1,
 	})
@@ -336,7 +336,7 @@ func (c *finetuneComponentImpl) OrgFinetuneJobs(ctx context.Context, req *types.
 	}
 
 	priceData, err := c.accountingComponent.QueryPricesBySKUType("", types.AcctPriceListReq{
-		SkuType: types.SKUCSGHub,
+		SkuType: types.SKUModelHub,
 		Per:     int(math.MaxInt16),
 		Page:    1,
 	})

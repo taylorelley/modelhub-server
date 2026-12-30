@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"opencsg.com/csghub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/testutil"
 )
 
 func TestMain(m *testing.M) {

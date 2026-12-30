@@ -6,7 +6,7 @@ import (
 	"context"
 	"errors"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // OAuthExchangeToken is not available in the CE edition.

@@ -6,10 +6,10 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mocktypes "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	mocktypes "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestSensitiveComponent_CheckText(t *testing.T) {

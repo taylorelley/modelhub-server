@@ -14,12 +14,12 @@ endpoint = os.environ["S3_ENDPOINT"]
 s3_ssl_enabled = json.loads(os.environ.get("S3_SSL_ENABLED", "false"))
 
 # Gateway upload configuration
-# When UPLOAD_VIA_GATEWAY=true, files are uploaded through the csghub-server
+# When UPLOAD_VIA_GATEWAY=true, files are uploaded through the modelhub-server
 # storageGateway proxy endpoint instead of direct S3 access.
-# GATEWAY_URL is read from STARHUB_SERVER_PUBLIC_DOMAIN (the csghub-server
+# GATEWAY_URL is read from MODELHUB_SERVER_PUBLIC_DOMAIN (the modelhub-server
 # public domain configured in config.go APIServer.PublicDomain).
 upload_via_gateway = os.environ.get("UPLOAD_VIA_GATEWAY", "false").lower() == "true"
-gateway_url = os.environ.get("STARHUB_SERVER_PUBLIC_DOMAIN", "").rstrip("/")
+gateway_url = os.environ.get("MODELHUB_SERVER_PUBLIC_DOMAIN", "").rstrip("/")
 access_token = os.environ.get("ACCESS_TOKEN", "")
 
 # Initialize S3 clients only when not using gateway mode.
@@ -68,7 +68,7 @@ def upload_direct(object_name, location_file):
 
 
 def upload_via_gateway_func(object_name, location_file):
-    """Upload file through the csghub-server storageGateway proxy.
+    """Upload file through the modelhub-server storageGateway proxy.
 
     Uses the proxy-mode PUT endpoint (PUT /api/v1/storage/{bucket}/{key}).
     Authentication is via the user's ACCESS_TOKEN (Bearer).

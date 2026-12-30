@@ -7,9 +7,9 @@ import (
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/cookie"
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/handler"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/api/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 func NewRProxyRouter(config *config.Config) (*gin.Engine, error) {
@@ -24,7 +24,7 @@ func NewRProxyRouter(config *config.Config) (*gin.Engine, error) {
 		Secure:   config.EnableHTTPS,
 		HttpOnly: true,
 	})
-	r.Use(sessions.Sessions("opencsg_jwt_session", store))
+	r.Use(sessions.Sessions("modelhub_jwt_session", store))
 	//to access space with jwt token in query string
 	r.Use(middleware.BuildJwtSession(config.JWT.SigningKey))
 	//to access model,fintune with any kind of tokens in auth header

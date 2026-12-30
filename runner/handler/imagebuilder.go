@@ -6,14 +6,14 @@ import (
 	"log/slog"
 	"net/http"
 
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/component/reporter"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/component/reporter"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/builder/deploy/cluster"
-	"opencsg.com/csghub-server/common/config"
-	ctypes "opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/runner/component"
+	"github.com/taylorelley/modelhub-server/builder/deploy/cluster"
+	"github.com/taylorelley/modelhub-server/common/config"
+	ctypes "github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/runner/component"
 )
 
 type ImagebuilderHandler struct {

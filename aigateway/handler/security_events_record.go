@@ -3,9 +3,9 @@ package handler
 import (
 	"context"
 
-	"opencsg.com/csghub-server/aigateway/component/securityevents"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/aigateway/component/securityevents"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
 )
 
 // securityEventMeta is the identity a gateway verdict is recorded under, plus

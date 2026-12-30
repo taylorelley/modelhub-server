@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // UpstreamCircuitStateSource provides the live circuit-breaker state of an

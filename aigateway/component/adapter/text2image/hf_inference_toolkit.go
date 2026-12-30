@@ -12,10 +12,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/openai/openai-go/v3"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/compress"
-	commonTypes "opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/compress"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 const (
@@ -23,7 +23,8 @@ const (
 	frameworkAMDHfInferenceToolkit = "amd-hf-inference-toolkit"
 )
 
-var hfProviders = []string{"opencsg"}
+// "opencsg" is the provider name stored by the upstream project.
+var hfProviders = []string{"modelhub", "opencsg"}
 
 type HFInferenceToolkitAdapter struct{}
 

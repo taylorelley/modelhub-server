@@ -16,6 +16,14 @@ import (
 	"github.com/argoproj/argo-workflows/v3/pkg/apis/workflow/v1alpha1"
 	"github.com/argoproj/argo-workflows/v3/pkg/client/informers/externalversions"
 	internalinterfaces "github.com/argoproj/argo-workflows/v3/pkg/client/informers/externalversions/internalinterfaces"
+	"github.com/taylorelley/modelhub-server/builder/deploy/cluster"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/runner/common"
+	sched "github.com/taylorelley/modelhub-server/runner/component/kube_scheduler"
+	rtypes "github.com/taylorelley/modelhub-server/runner/types"
+	"github.com/taylorelley/modelhub-server/runner/utils"
 	corev1 "k8s.io/api/core/v1"
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/resource"
@@ -24,14 +32,6 @@ import (
 	"k8s.io/client-go/informers"
 	"k8s.io/client-go/tools/cache"
 	"k8s.io/utils/ptr"
-	"opencsg.com/csghub-server/builder/deploy/cluster"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/runner/common"
-	sched "opencsg.com/csghub-server/runner/component/kube_scheduler"
-	rtypes "opencsg.com/csghub-server/runner/types"
-	"opencsg.com/csghub-server/runner/utils"
 )
 
 type DataflowComponent interface {
@@ -503,7 +503,7 @@ func (d *dataflowComponentImpl) runWorkflowInformer(stopCh <-chan struct{}, clus
 	}
 }
 
-// handleWorkflowEvent processes workflow events and reports to csghub
+// handleWorkflowEvent processes workflow events and reports to modelhub
 func (d *dataflowComponentImpl) handleWorkflowEvent(ctx context.Context, wf *v1alpha1.Workflow, eventType types.WebHookEventType) error {
 	annotations := wf.Annotations
 	if len(annotations) < 1 {
@@ -590,7 +590,7 @@ func (d *dataflowComponentImpl) handleWorkflowEvent(ctx context.Context, wf *v1a
 		}
 	}
 
-	// Report event to csghub
+	// Report event to modelhub
 	d.reportDataflowEvent(ctx, wfInfo.ClusterID, wfInfo, eventType)
 
 	return nil
@@ -664,7 +664,7 @@ func (d *dataflowComponentImpl) runPodInformer(stopCh <-chan struct{}, cluster *
 	}
 }
 
-// handlePodEvent processes pod events and reports to csghub
+// handlePodEvent processes pod events and reports to modelhub
 func (d *dataflowComponentImpl) handlePodEvent(ctx context.Context, pod *corev1.Pod, eventType types.WebHookEventType) error {
 	annotations := pod.Annotations
 	if len(annotations) < 1 {
@@ -709,12 +709,12 @@ func (d *dataflowComponentImpl) handlePodEvent(ctx context.Context, pod *corev1.
 
 	slog.InfoContext(ctx, "handling dataflow pod event", slog.Any("wfInfo", wfInfo))
 
-	// Report event to csghub
+	// Report event to modelhub
 	d.reportDataflowEvent(ctx, clusterID, wfInfo, eventType)
 	return nil
 }
 
-// reportDataflowEvent sends event to csghub API
+// reportDataflowEvent sends event to modelhub API
 func (d *dataflowComponentImpl) reportDataflowEvent(ctx context.Context, clusterID string, wf *database.ArgoWorkflow, eventType types.WebHookEventType) {
 	event := &types.WebHookSendEvent{
 		WebHookHeader: types.WebHookHeader{

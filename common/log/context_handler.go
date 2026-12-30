@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"opencsg.com/csghub-server/common/utils/trace"
+	"github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 // ContextHandler is a slog.Handler that adds trace ID and session ID to every log record.

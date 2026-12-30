@@ -181,7 +181,7 @@ func TestSafeURLRedactsCredentialPathsAndOAuthCallbacks(t *testing.T) {
 			require.Equal(t, original, parsed.String())
 		})
 	}
-	for _, raw := range []string{"/api/v1/token/csghub/my-key", "/models/alice/model?code=sample&state=ready"} {
+	for _, raw := range []string{"/api/v1/token/modelhub/my-key", "/models/alice/model?code=sample&state=ready"} {
 		require.Equal(t, raw, SafeURLString(raw))
 	}
 	require.Equal(t, redactedValue, SafeURLString("https://user:secret@host/%zz"))

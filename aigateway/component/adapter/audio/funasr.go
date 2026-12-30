@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 const (
@@ -25,7 +25,7 @@ func (a *FunASRAdapter) Name() string {
 }
 
 func (a *FunASRAdapter) CanHandle(model *types.Model) bool {
-	return model != nil && (isFunASRFramework(model.RuntimeFramework) || isValue(model.Provider, "opencsg"))
+	return model != nil && (isFunASRFramework(model.RuntimeFramework) || isValue(model.Provider, "modelhub") || isValue(model.Provider, "opencsg"))
 }
 
 func isFunASRFramework(runtimeFramework string) bool {

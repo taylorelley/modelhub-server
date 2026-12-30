@@ -13,10 +13,10 @@ import (
 	"sync"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/utils/cryptox"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/schema"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/utils/cryptox"
 )
 
 type times struct {
@@ -89,7 +89,7 @@ var storageKeys = sync.OnceValues(func() (*credentialKeySet, error) {
 		return nil, err
 	}
 	if cfg.Credential.MasterKeyBase64 == "" {
-		return nil, errors.New("credential master key is not set, set OPENCSG_CREDENTIAL_MASTER_KEY_BASE64")
+		return nil, errors.New("credential master key is not set, set MODELHUB_CREDENTIAL_MASTER_KEY_BASE64")
 	}
 	master, err := base64.StdEncoding.DecodeString(cfg.Credential.MasterKeyBase64)
 	if err != nil {

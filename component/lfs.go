@@ -3,7 +3,7 @@ package component
 import (
 	"context"
 
-	"opencsg.com/csghub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 )
 
 type LfsComponent interface {

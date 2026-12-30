@@ -3,7 +3,7 @@ package types
 import (
 	"encoding/json"
 	"fmt"
-	commonweights "opencsg.com/csghub-server/common/types"
+	commonweights "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // ResponsesRequest is the AIGateway-owned DTO for OpenAI-compatible

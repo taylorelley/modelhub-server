@@ -3,9 +3,9 @@ package workflow
 import (
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"go.temporal.io/sdk/temporal"
 	"go.temporal.io/sdk/workflow"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func ScanRepoIndustryTagsWorkflow(ctx workflow.Context, req types.ScanRepoIndustryTagsReq) error {

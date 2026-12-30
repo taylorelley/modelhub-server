@@ -5,8 +5,8 @@ import (
 
 	"github.com/uptrace/bun"
 
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // AccountPriceTimeRule is a reusable time window that model API prices can be

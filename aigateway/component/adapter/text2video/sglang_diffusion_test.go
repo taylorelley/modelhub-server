@@ -6,14 +6,14 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func newSGLangDiffusionModel() *types.Model {
 	return &types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Video)},
-		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "sglang", CSGHubModelID: "MiniMaxAI/MiniMax-H3"},
+		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "sglang", ModelHubModelID: "MiniMaxAI/MiniMax-H3"},
 	}
 }
 
@@ -27,15 +27,15 @@ func TestSGLangDiffusionAdapter_CanHandle(t *testing.T) {
 	}))
 	require.True(t, adapter.CanHandle(&types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Image2Video)},
-		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "sglang", CSGHubModelID: "MiniMaxAI/MiniMax-H3"},
+		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "sglang", ModelHubModelID: "MiniMaxAI/MiniMax-H3"},
 	}))
 	require.False(t, adapter.CanHandle(&types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Image)},
-		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "sglang", CSGHubModelID: "MiniMaxAI/MiniMax-H3"},
+		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "sglang", ModelHubModelID: "MiniMaxAI/MiniMax-H3"},
 	}))
 	require.False(t, adapter.CanHandle(&types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Video)},
-		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "vllm", CSGHubModelID: "MiniMaxAI/MiniMax-H3"},
+		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "vllm", ModelHubModelID: "MiniMaxAI/MiniMax-H3"},
 	}))
 }
 
@@ -95,7 +95,7 @@ func TestSGLangDiffusionAdapter_BuildCreateRequest_KeepsCallerTask(t *testing.T)
 func TestSGLangDiffusionAdapter_BuildCreateRequest_Conditions(t *testing.T) {
 	adapter := NewSGLangDiffusionAdapter()
 	omni := newSGLangDiffusionModel()
-	omni.CSGHubModelID = "FastVideo/FastVideo-FastH3-Omni-8-Step-V1"
+	omni.ModelHubModelID = "FastVideo/FastVideo-FastH3-Omni-8-Step-V1"
 	const conditions = `[{"type":"image","role":"reference","uri":"https://93.184.216.34/fox.png"}]`
 	build := func(model *types.Model, body string) (*ProviderRequest, error) {
 		var req types.VideoGenerationRequest

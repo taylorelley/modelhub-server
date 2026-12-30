@@ -32,7 +32,7 @@ run_user_local.sh
 run_aigateway_local.sh
 run_server_my_local.sh
 run_payment_local.sh
-cmd/csghub-server/__debug_*
+cmd/modelhub-server/__debug_*
 run_dataviewer_local.sh
 run_notification_local.sh
 run_temporal_worker.sh

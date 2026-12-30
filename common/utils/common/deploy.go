@@ -6,8 +6,8 @@ import (
 	"log/slog"
 	"net/url"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func ExtractDeployTargetAndHost(ctx context.Context, cluster *database.ClusterInfo, req types.EndpointReq) (string, string, error) {

@@ -6,12 +6,12 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/rpc"
-	commontrace "opencsg.com/csghub-server/common/utils/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	commontrace "github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 // ResponsesHandlerImpl extends OpenAIHandlerImpl to serve the /v1/responses
@@ -193,7 +193,7 @@ func (h *responsesPipelineHandler) Execute(c *gin.Context, meta *types.RequestMe
 	decision, err := responsespkg.ResolveRouting(responsespkg.RoutingTarget{
 		ModelID:            mt.Model.ID,
 		Target:             mt.Target,
-		CSGHubHosted:       isCSGHubHostedModel(mt.Model),
+		ModelHubHosted:     isModelHubHostedModel(mt.Model),
 		RuntimeFramework:   mt.Model.RuntimeFramework,
 		ImageID:            mt.Model.ImageID,
 		SupportedEndpoints: mt.Upstream.SupportedEndpoints,

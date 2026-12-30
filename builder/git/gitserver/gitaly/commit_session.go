@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"path/filepath"
 
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
 	"gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
-	"opencsg.com/csghub-server/builder/git/gitserver"
 )
 
 // SquashCommit collapses the commit range [StartSha, EndSha] into one commit

@@ -2,7 +2,7 @@
 
 AudioFly is a latent-diffusion text-to-audio model that ships its own
 inference code (the `ldm` package) inside the model repository. This server
-wraps it with the same speech API surface as vLLM-Omni so the CSGHub
+wraps it with the same speech API surface as vLLM-Omni so the ModelHub
 aigateway can proxy /v1/audio/speech requests to it unchanged:
 
   POST /v1/audio/speech        -> binary wav audio

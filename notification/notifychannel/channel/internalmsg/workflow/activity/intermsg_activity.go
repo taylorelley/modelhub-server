@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 	"go.temporal.io/sdk/activity"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
 )
 
 type BatchInsertUserMessage struct {

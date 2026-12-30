@@ -6,12 +6,12 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/config"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/informers"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/tools/cache"
-	"opencsg.com/csghub-server/common/config"
 )
 
 // WebhookEndpointHandler defines the interface for handling updates to the webhook endpoint.

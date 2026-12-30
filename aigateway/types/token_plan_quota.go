@@ -3,7 +3,7 @@ package types
 import (
 	"fmt"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TokenPlanQuotaExceededError reports that the tenant's active token plan

@@ -6,11 +6,11 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/tests"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func newEdgeTestNode(t *testing.T, store database.EdgeServingStore, uuid, owner string) *database.EdgeNode {
@@ -119,7 +119,7 @@ func TestEdgeServingStore_PublicationAndUsageSQLContracts(t *testing.T) {
 			Provider: "csglite", Source: types.UpstreamSourceLite, SourceID: app.ID, IsFullURL: true,
 		},
 		Prices: []database.AccountPrice{{
-			SkuType: types.SKUCSGHub, SkuKind: types.SKUPromptToken, SkuPrice: 100, SkuUnit: types.EdgePriceUnit,
+			SkuType: types.SKUModelHub, SkuKind: types.SKUPromptToken, SkuPrice: 100, SkuUnit: types.EdgePriceUnit,
 			ResourceID: "thirdparty://" + app.PublicModelID, SkuStatus: types.SkuStatusEnabled, SkuDesc: "p",
 		}},
 	}

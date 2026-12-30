@@ -10,15 +10,15 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockgitserver "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/git/gitserver"
-	mockdatabase "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mockgitserver "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	mockdatabase "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestClawHubComponent_SearchOnlyReturnsSkillsWithVersions(t *testing.T) {
@@ -234,8 +234,8 @@ func TestParseSkillNameAndVersion(t *testing.T) {
 	require.Equal(t, "demo-skill", name)
 	require.Equal(t, "v1.0.2", version)
 
-	name, version = parseSkillNameAndVersion("csghub-server-api")
-	require.Equal(t, "csghub-server-api", name)
+	name, version = parseSkillNameAndVersion("modelhub-server-api")
+	require.Equal(t, "modelhub-server-api", name)
 	require.Equal(t, "", version)
 
 	name, version = parseSkillNameAndVersion("demo-skill-1-0-2")
@@ -686,7 +686,7 @@ func TestClawHubComponent_CommitSkillFilesSyncsExistingRepo(t *testing.T) {
 		require.Equal(t, types.SkillRepo, req.RepoType)
 		require.Equal(t, types.MainBranch, req.Revision)
 		require.Equal(t, "u", req.Username)
-		require.Equal(t, "u@users.noreply.csghub.com", req.Email)
+		require.Equal(t, "u@users.noreply.modelhub.invalid", req.Email)
 		require.Equal(t, "Publish version v1.0.0", req.Message)
 		require.Equal(t, []gitserver.CommitFile{
 			{

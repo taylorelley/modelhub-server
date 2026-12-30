@@ -17,7 +17,7 @@ func TestCheckServiceSecrets(t *testing.T) {
 	cfg.APIToken = "token"
 	cfg.Credential.MasterKeyBase64 = " "
 	err := cfg.CheckServiceSecrets("start rproxy")
-	require.EqualError(t, err, "start rproxy cannot start: set STARHUB_JWT_SIGNING_KEY, OPENCSG_CREDENTIAL_MASTER_KEY_BASE64, STARHUB_SERVER_SPACE_SESSION_SECRET_KEY")
+	require.EqualError(t, err, "start rproxy cannot start: set MODELHUB_JWT_SIGNING_KEY, MODELHUB_CREDENTIAL_MASTER_KEY_BASE64, MODELHUB_SERVER_SPACE_SESSION_SECRET_KEY")
 
 	cfg.JWT.SigningKey = "jwt"
 	cfg.Credential.MasterKeyBase64 = "key"

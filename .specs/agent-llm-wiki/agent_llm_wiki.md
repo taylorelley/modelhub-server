@@ -2,7 +2,7 @@
 
 ## Status
 
-This document defines the intended CSGHub integration with llmservice (LLM-Wiki) for EE and SaaS builds. It covers:
+This document defines the intended ModelHub integration with llmservice (LLM-Wiki) for EE and SaaS builds. It covers:
 
 1. an authenticated API proxy for per-KB management traffic;
 2. an authenticated AIGateway proxy for per-KB MCP traffic; and
@@ -12,7 +12,7 @@ The document separates committed product behavior from unresolved integration co
 
 ## Goals
 
-- Expose llmservice management APIs through the CSGHub API without exposing llmservice directly to clients.
+- Expose llmservice management APIs through the ModelHub API without exposing llmservice directly to clients.
 - Expose each LLM-Wiki knowledge base as an MCP endpoint through AIGateway.
 - Distinguish Langflow/Csgbot and LLM-Wiki knowledge bases explicitly.
 - Allow a knowledge base to belong to a personal or organization namespace.
@@ -73,14 +73,14 @@ The shared configuration contains an `LLMWiki` section:
 
 ```go
 LLMWiki struct {
-    Host string `env:"OPENCSG_LLMWIKI_SERVER_HOST" default:"http://127.0.0.1"`
-    Port int    `env:"OPENCSG_LLMWIKI_SERVER_PORT" default:"8100"`
+    Host string `env:"MODELHUB_LLMWIKI_SERVER_HOST" default:"http://127.0.0.1"`
+    Port int    `env:"MODELHUB_LLMWIKI_SERVER_PORT" default:"8100"`
 }
 ```
 
 The deployment configures the llmservice management endpoint through these environment variables. No static management API path list is configured because the API service forwards the authorized per-KB subresource path. Per-KB MCP endpoints are supplied during KB registration rather than through this shared configuration.
 
-The public management entry point returned as `metadata.base_url` uses the same API origin as CSGClaw's `CSGHUB_API_BASE_URL`: `Model.DownloadEndpoint` (`STARHUB_SERVER_MODEL_DOWNLOAD_ENDPOINT`). It is independent from `APIServer.PublicDomain`, which may point to the portal, and from the AI Gateway origin (`OPENCSG_AIGATEWAY_ORIGIN`, defaulting to `AIGateway.PublicAIGatewayURL` without `/v1`), which is used only for the public MCP URL.
+The public management entry point returned as `metadata.base_url` uses the same API origin as CSGClaw's `CSGHUB_API_BASE_URL`: `Model.DownloadEndpoint` (`MODELHUB_SERVER_MODEL_DOWNLOAD_ENDPOINT`). It is independent from `APIServer.PublicDomain`, which may point to the portal, and from the AI Gateway origin (`MODELHUB_AIGATEWAY_ORIGIN`, defaulting to `AIGateway.PublicAIGatewayURL` without `/v1`), which is used only for the public MCP URL.
 
 ## Management API Proxy
 
@@ -141,13 +141,13 @@ The proxy preserves:
 - the upstream status code and headers; and
 - buffered and streaming response bodies.
 
-The API authenticates the client with the CSGHub user access token, then removes the inbound `Authorization` and `Cookie` headers before contacting llmservice.
+The API authenticates the client with the ModelHub user access token, then removes the inbound `Authorization` and `Cookie` headers before contacting llmservice.
 
 The proxy injects trusted platform headers:
 
 | Header | Value |
 | --- | --- |
-| `X-Request-ID` | The current CSGHub trace request ID. |
+| `X-Request-ID` | The current ModelHub trace request ID. |
 | `X-CSGHub-Actor-ID` | The authenticated user's UUID. |
 | `X-CSGHub-Actor-Name` | The authenticated user's login name. Sent on non-GET methods (`POST`/`PUT`/`PATCH`/`DELETE`, including the read-only `/query` and `/preview-queries` POSTs) so LLM-Wiki can record the operator in its operation logs. |
 
@@ -184,7 +184,7 @@ No wildcard subpath is exposed. MCP `GET`, `POST`, and `DELETE` requests use the
 
 The route is available only in EE and SaaS builds and applies `License.Check`, `Auth.NeedLogin`, and `Auth.NeedAccessToken` before the handler.
 
-Each CSGHub KB record stores its private per-KB MCP endpoint in `metadata.mcp_endpoint_url` during registration. AIGateway resolves that value only after read authorization and proxies directly to its origin and `/mcp` path:
+Each ModelHub KB record stores its private per-KB MCP endpoint in `metadata.mcp_endpoint_url` during registration. AIGateway resolves that value only after read authorization and proxies directly to its origin and `/mcp` path:
 
 ```text
 /v1/llmwikis/{kb_id}/mcp
@@ -268,12 +268,12 @@ Create input contains:
 
 `type` is optional for backward compatibility and defaults to `langflow`. It is immutable after creation. The list API accepts an optional `type` query filter.
 
-An LLM-Wiki KB is created in one of two modes. In registry mode the caller supplies an existing KB's `kb_id` as `content_id` and its private per-KB MCP service URL in `metadata.mcp_endpoint_url`; CSGHub stores that private URL for authorized AIGateway routing and does not call the LLM-Wiki backend. In auto-provision mode `metadata.mcp_endpoint_url` is omitted: CSGHub creates the KB on the LLM-Wiki backend with the request `content_id` as `kb_id`, stamps the record metadata with `backend_managed: true`, and stores the backend-returned MCP endpoint when it is routable (absolute `http` URL, path exactly `/mcp`, no credentials/query/fragment). `content_id` is globally unique; a duplicate is rejected before provisioning, and create-failure compensation re-checks content-ID ownership before deleting a backend resource so it never removes a resource owned by another record. Deleting a `backend_managed` record — by numeric ID or by content ID — deletes the LLM-Wiki backend resource; deleting a registry record never touches the backend.
+An LLM-Wiki KB is created in one of two modes. In registry mode the caller supplies an existing KB's `kb_id` as `content_id` and its private per-KB MCP service URL in `metadata.mcp_endpoint_url`; ModelHub stores that private URL for authorized AIGateway routing and does not call the LLM-Wiki backend. In auto-provision mode `metadata.mcp_endpoint_url` is omitted: ModelHub creates the KB on the LLM-Wiki backend with the request `content_id` as `kb_id`, stamps the record metadata with `backend_managed: true`, and stores the backend-returned MCP endpoint when it is routable (absolute `http` URL, path exactly `/mcp`, no credentials/query/fragment). `content_id` is globally unique; a duplicate is rejected before provisioning, and create-failure compensation re-checks content-ID ownership before deleting a backend resource so it never removes a resource owned by another record. Deleting a `backend_managed` record — by numeric ID or by content ID — deletes the LLM-Wiki backend resource; deleting a registry record never touches the backend.
 
 LLM-Wiki create, list, and detail responses expose two client entry points:
 
 - `metadata.base_url` is the absolute management-proxy base URL: `{Model.DownloadEndpoint}/api/v1/llmwikis/{content_id}`;
-- `metadata.mcp_endpoint_url` is the public AIGateway route: `{AIGatewayOrigin()}/v1/llmwikis/{content_id}/mcp`. The origin is `OPENCSG_AIGATEWAY_ORIGIN`, or `AIGateway.PublicAIGatewayURL` without `/v1` when unset. The route needs an access token, so on Agent Substrate it must not be on the inference host, which gets the API key.
+- `metadata.mcp_endpoint_url` is the public AIGateway route: `{AIGatewayOrigin()}/v1/llmwikis/{content_id}/mcp`. The origin is `MODELHUB_AIGATEWAY_ORIGIN`, or `AIGateway.PublicAIGatewayURL` without `/v1` when unset. The route needs an access token, so on Agent Substrate it must not be on the inference host, which gets the API key.
 
 The stored private MCP endpoint is never returned to API clients. If live `resource_state` contains `mcp_endpoint_url`, that duplicate field is omitted from the public projection; clients use the stable top-level `metadata.mcp_endpoint_url` entry point.
 
@@ -547,7 +547,7 @@ Each capability should be independently disableable during rollout when its upst
 
 | Item | Status | Required resolution |
 | --- | --- | --- |
-| llmservice endpoint | Defined | Configure host and port through `OPENCSG_LLMWIKI_SERVER_HOST` and `OPENCSG_LLMWIKI_SERVER_PORT`. |
+| llmservice endpoint | Defined | Configure host and port through `MODELHUB_LLMWIKI_SERVER_HOST` and `MODELHUB_LLMWIKI_SERVER_PORT`. |
 | Control-plane upstream paths | Defined | Proxy only `/internal/v1/knowledge-bases/{kb_id}/*path`. |
 | Per-KB MCP path | Defined | Store `metadata.mcp_endpoint_url` during registration and proxy exact `/v1/llmwikis/{kb_id}/mcp` directly to that service's `/mcp` endpoint. |
 | MCP authorization | Defined | Apply shared read permission regardless of the MCP transport method. |

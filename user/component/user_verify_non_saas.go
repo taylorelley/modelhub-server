@@ -3,8 +3,8 @@
 package component
 
 import (
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // userVerifyEditionAPI keeps external identity operations out of non-SaaS editions.

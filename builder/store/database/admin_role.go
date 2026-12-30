@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // Role stores metadata for both administrator and ordinary roles.

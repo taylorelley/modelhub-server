@@ -6,19 +6,19 @@ package types
 // database, configuration or the file system.
 //
 // Adding an entry: declare the definition, add it to its product table with
-// a category (CSGHub), status and en-US text, and implement its
+// a category (ModelHub), status and en-US text, and implement its
 // enforcement point. Only enforced features belong here. Keys are permanent
 // once a license carries them: signed licenses and deployed servers both
 // depend on the exact key, so a key is never renamed.
 //
 // Key rules (checked by TestFeatureCatalogRules):
-//   - CSGHub: "<namespace>.<category>.<name>", category declared in the table.
+//   - ModelHub: "<namespace>.<category>.<name>", category declared in the table.
 //     feature.audit_log predates this rule and keeps its key; its category
 //     comes from the table.
 //   - CSGLite: "<namespace>.lite.<name>"; CSGLite owns the "lite" segment.
 //   - namespace is "feature" for boolean flags and "quota" for integer limits.
 
-// CSGHub feature flags.
+// ModelHub feature flags.
 var (
 	// FeatureSystemAuditLog gates audit log access.
 	FeatureSystemAuditLog = FeatureDefinition{Key: "feature.audit_log", Type: FeatureTypeBoolean, DefaultValue: true}
@@ -31,7 +31,7 @@ var (
 // CSGLite feature flags and limits.
 // CSGLite (github.com/opencsgs/csglite) verifies licenses signed by this
 // issuer with Product "CSGLite". Its keys carry a "lite." product segment so
-// they cannot collide with CSGHub's own flags in this flat namespace, and they
+// they cannot collide with ModelHub's own flags in this flat namespace, and they
 // must match internal/license/features.go in the csglite repository verbatim.
 var (
 	FeatureLiteProviderPools   = FeatureDefinition{Key: "feature.lite.provider_pools", Type: FeatureTypeBoolean, DefaultValue: true}
@@ -55,7 +55,7 @@ var (
 func featureProducts() []featureProduct {
 	return []featureProduct{
 		{
-			Name: string(LicenseProductCSGHub),
+			Name: string(LicenseProductModelHub),
 			Categories: []featureCategory{
 				{ID: "system", Text: map[string]featureText{
 					"en-US": {Name: "System"},

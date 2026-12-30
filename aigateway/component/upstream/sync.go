@@ -7,19 +7,19 @@ import (
 	"net/url"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/component/router"
-	aigatewaytypes "opencsg.com/csghub-server/aigateway/types"
-	deploybuilder "opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	commontypes "opencsg.com/csghub-server/common/types"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/aigateway/component/router"
+	aigatewaytypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	deploybuilder "github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // AIGatewayUpstreamSyncComponent handles syncing deploy lifecycle events
 // to the unified ai_gateway_upstreams table. It is the write-side counterpart
 // to the AIGateway routing read path — internal deploys are persisted as
-// upstreams with source=csghub so they can be served uniformly alongside
+// upstreams with source=modelhub so they can be served uniformly alongside
 // external upstreams.
 type AIGatewayUpstreamSyncComponent interface {
 	// SyncRunningDeploy creates or updates an upstream for a running deploy.
@@ -82,7 +82,7 @@ func NewAIGatewayUpstreamSyncComponentDefault(cfg *config.Config) AIGatewayUpstr
 // SyncRunningDeploy handles a "deploy is running" event.
 //
 // Flow:
-//  1. Look up the existing upstream by source=csghub + source_id=deploy.ID.
+//  1. Look up the existing upstream by source=modelhub + source_id=deploy.ID.
 //     - If found AND its llm_config still exists: update the upstream in place,
 //     reusing the existing llm_config_id. This prevents duplicate llm_configs
 //     when an admin has manually moved the upstream to a different llm_config.
@@ -97,7 +97,7 @@ func (c *aiGatewayUpstreamSyncComponentImpl) SyncRunningDeploy(ctx context.Conte
 	}
 
 	// Step 1: check if an upstream already exists for this deploy.
-	existing, err := c.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, info.DeployID)
+	existing, err := c.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, info.DeployID)
 	if err != nil {
 		return fmt.Errorf("lookup existing upstream for deploy %d: %w", info.DeployID, err)
 	}
@@ -171,7 +171,7 @@ func (c *aiGatewayUpstreamSyncComponentImpl) SyncRunningDeploy(ctx context.Conte
 		Enabled:     true,
 		ModelName:   info.RepoPath,
 		Provider:    info.Provider,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    info.DeployID,
 		Metadata: &commontypes.UpstreamMetadata{
 			InternalModelInfo: c.buildInternalModelInfo(info, hostOverride),
@@ -268,7 +268,7 @@ func (c *aiGatewayUpstreamSyncComponentImpl) mergeSyncOwnedMetadata(existing *co
 // DisableDeployTarget handles a "deploy stopped" event.
 // It finds the upstream by source+source_id and sets enabled=false.
 func (c *aiGatewayUpstreamSyncComponentImpl) DisableDeployTarget(ctx context.Context, deployID int64) error {
-	upstream, err := c.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deployID)
+	upstream, err := c.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deployID)
 	if err != nil {
 		return fmt.Errorf("find upstream for deploy %d to disable: %w", deployID, err)
 	}
@@ -289,7 +289,7 @@ func (c *aiGatewayUpstreamSyncComponentImpl) DisableDeployTarget(ctx context.Con
 // llm_config is left with no upstreams after the deletion, the llm_config is
 // deleted as well so no unroutable orphan configs accumulate.
 func (c *aiGatewayUpstreamSyncComponentImpl) DeleteDeployTarget(ctx context.Context, deployID int64) error {
-	upstream, err := c.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, deployID)
+	upstream, err := c.upstreamStore.GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, deployID)
 	if err != nil {
 		return fmt.Errorf("find upstream for deploy %d to delete: %w", deployID, err)
 	}
@@ -321,7 +321,7 @@ func (c *aiGatewayUpstreamSyncComponentImpl) DeleteDeployTarget(ctx context.Cont
 
 // ReconcileUpstreams performs a full reconciliation pass.
 //  1. Lists all running serverless and inference deploys and syncs each one.
-//  2. Lists all enabled csghub upstreams and disables any whose deploy
+//  2. Lists all enabled modelhub upstreams and disables any whose deploy
 //     is no longer in the running set (ghost upstreams).
 func (c *aiGatewayUpstreamSyncComponentImpl) ReconcileUpstreams(ctx context.Context) error {
 	// Sync all running deploys — only serverless and inference types are
@@ -356,13 +356,13 @@ func (c *aiGatewayUpstreamSyncComponentImpl) ReconcileUpstreams(ctx context.Cont
 		}
 	}
 
-	// Check for ghost upstreams — csghub upstreams whose deploys are no longer running.
-	csghubUpstreams, err := c.upstreamStore.ListEnabledBySource(ctx, commontypes.UpstreamSourceCSGHubDeploy)
+	// Check for ghost upstreams — modelhub upstreams whose deploys are no longer running.
+	modelhubUpstreams, err := c.upstreamStore.ListEnabledBySource(ctx, commontypes.UpstreamSourceModelHubDeploy)
 	if err != nil {
-		return fmt.Errorf("reconcile: list csghub upstreams: %w", err)
+		return fmt.Errorf("reconcile: list modelhub upstreams: %w", err)
 	}
 
-	for _, upstream := range csghubUpstreams {
+	for _, upstream := range modelhubUpstreams {
 		if _, ok := runningDeployIDs[upstream.SourceID]; !ok {
 			slog.InfoContext(ctx, "reconcile: disabling ghost upstream", "upstream_id", upstream.ID, "source_id", upstream.SourceID)
 			upstream.Enabled = false
@@ -377,7 +377,7 @@ func (c *aiGatewayUpstreamSyncComponentImpl) ReconcileUpstreams(ctx context.Cont
 
 func (c *aiGatewayUpstreamSyncComponentImpl) buildInternalModelInfo(info *commontypes.DeployUpstreamInfo, hostOverride string) *commontypes.InternalModelInfo {
 	return &commontypes.InternalModelInfo{
-		CSGHubModelID:    info.RepoPath,
+		ModelHubModelID:  info.RepoPath,
 		RepoName:         info.RepoName,
 		HFPath:           info.HFPath,
 		LegacyModelID:    info.LegacyModelID,

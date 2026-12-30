@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestGetModelInfo_AdditionalCorrections(t *testing.T) {
@@ -56,7 +56,7 @@ func TestGetModelInfo_AdditionalCorrections(t *testing.T) {
 	}
 }
 
-// Compact real shape/multiplicity fixtures: 642 OpenCSG shards plus GPT-OSS
+// Compact real shape/multiplicity fixtures: 642 ModelHub shards plus GPT-OSS
 // Hugging Face headers, checked on 2026-10-14. No tensor values or execution.
 func TestGetModelInfo_RealQuantizedModelShapes(t *testing.T) {
 	var fixtures []struct {

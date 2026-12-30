@@ -6,8 +6,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func upstream(id int64, mutate func(*database.Upstream)) *database.Upstream {
@@ -246,9 +246,9 @@ func TestResolveUpstreamCall_FallsBackToUnhealthyUpstream(t *testing.T) {
 	assert.Equal(t, "https://upstream.example.com/v1", call.endpoint)
 }
 
-func TestResolveUpstreamCall_CSGHubDeployDefaultsToChat(t *testing.T) {
+func TestResolveUpstreamCall_ModelHubDeployDefaultsToChat(t *testing.T) {
 	cfg := llmConfig("m", upstream(1, func(u *database.Upstream) {
-		u.Source = types.UpstreamSourceCSGHubDeploy
+		u.Source = types.UpstreamSourceModelHubDeploy
 	}))
 
 	call, err := resolveUpstreamCall(cfg)

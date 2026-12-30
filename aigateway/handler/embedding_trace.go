@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
-	"opencsg.com/csghub-server/aigateway/token"
-	"opencsg.com/csghub-server/aigateway/types"
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 func (h *OpenAIHandlerImpl) startEmbeddingTrace(ctx context.Context, modelID string, modelTarget *resolvedModelTarget, req *types.EmbeddingRequest, requestID string, userID string) (context.Context, llmtrace.EmbeddingRecorder) {

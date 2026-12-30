@@ -14,8 +14,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/api/httpbase"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 // captureLog is a helper that installs a slog JSON handler writing to a buffer

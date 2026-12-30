@@ -5,9 +5,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestWithPrefix(t *testing.T) {
@@ -131,9 +131,9 @@ func TestBuildCloneInfo(t *testing.T) {
 			args: args{
 				config: &config.Config{
 					APIServer: struct {
-						Port         int    `env:"STARHUB_SERVER_SERVER_PORT" default:"8080"`
-						PublicDomain string `env:"STARHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
-						SSHDomain    string `env:"STARHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
+						Port         int    `env:"MODELHUB_SERVER_SERVER_PORT" default:"8080"`
+						PublicDomain string `env:"MODELHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
+						SSHDomain    string `env:"MODELHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
 					}{
 						Port:         8080,
 						PublicDomain: "https://opencsg.com",
@@ -155,9 +155,9 @@ func TestBuildCloneInfo(t *testing.T) {
 			args: args{
 				config: &config.Config{
 					APIServer: struct {
-						Port         int    `env:"STARHUB_SERVER_SERVER_PORT" default:"8080"`
-						PublicDomain string `env:"STARHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
-						SSHDomain    string `env:"STARHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
+						Port         int    `env:"MODELHUB_SERVER_SERVER_PORT" default:"8080"`
+						PublicDomain string `env:"MODELHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
+						SSHDomain    string `env:"MODELHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
 					}{
 						Port:         8080,
 						PublicDomain: "https://opencsg.com",
@@ -179,9 +179,9 @@ func TestBuildCloneInfo(t *testing.T) {
 			args: args{
 				config: &config.Config{
 					APIServer: struct {
-						Port         int    `env:"STARHUB_SERVER_SERVER_PORT" default:"8080"`
-						PublicDomain string `env:"STARHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
-						SSHDomain    string `env:"STARHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
+						Port         int    `env:"MODELHUB_SERVER_SERVER_PORT" default:"8080"`
+						PublicDomain string `env:"MODELHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
+						SSHDomain    string `env:"MODELHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
 					}{
 						Port:         8080,
 						PublicDomain: "https://opencsg.com",
@@ -203,9 +203,9 @@ func TestBuildCloneInfo(t *testing.T) {
 			args: args{
 				config: &config.Config{
 					APIServer: struct {
-						Port         int    `env:"STARHUB_SERVER_SERVER_PORT" default:"8080"`
-						PublicDomain string `env:"STARHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
-						SSHDomain    string `env:"STARHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
+						Port         int    `env:"MODELHUB_SERVER_SERVER_PORT" default:"8080"`
+						PublicDomain string `env:"MODELHUB_SERVER_PUBLIC_DOMAIN" default:"http://localhost:8080"`
+						SSHDomain    string `env:"MODELHUB_SERVER_SSH_DOMAIN" default:"ssh://git@localhost:2222"`
 					}{
 						Port:         8080,
 						PublicDomain: "https://opencsg.com",

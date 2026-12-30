@@ -8,11 +8,11 @@ import (
 	"slices"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/dialect"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // RepositoryAccessMode identifies the source of a repository visibility scope.

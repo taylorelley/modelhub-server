@@ -11,8 +11,8 @@ import (
 	"reflect"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/builder/store/database"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/builder/store/database"
 
 	"github.com/uptrace/bun/migrate"
 )

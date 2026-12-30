@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 const (
@@ -42,7 +42,7 @@ var sglangDiffusionAspectRatios = []struct {
 }
 
 // SGLangDiffusionAdapter normalizes the SGLang Diffusion async video API served
-// by CSGHub deployments, such as MiniMax-H3.
+// by ModelHub deployments, such as MiniMax-H3.
 // Docs:
 //   - https://docs.sglang.io/cookbook/diffusion/MiniMax/MiniMax-H3
 type SGLangDiffusionAdapter struct{}
@@ -59,7 +59,7 @@ func (a *SGLangDiffusionAdapter) CanHandle(model *types.Model) bool {
 	if model == nil {
 		return false
 	}
-	if strings.TrimSpace(model.CSGHubModelID) == "" {
+	if strings.TrimSpace(model.ModelHubModelID) == "" {
 		return false
 	}
 	// serve.sh starts SGLang Diffusion for both video tasks, since a repo tagged
@@ -171,7 +171,7 @@ func isSGLangDiffusionReferenceOnlyModel(model *types.Model) bool {
 	if model == nil {
 		return false
 	}
-	return strings.Contains(strings.NewReplacer("-", "", "_", "").Replace(strings.ToLower(model.CSGHubModelID)), "fasth3omni")
+	return strings.Contains(strings.NewReplacer("-", "", "_", "").Replace(strings.ToLower(model.ModelHubModelID)), "fasth3omni")
 }
 
 // countSGLangDiffusionConditionImages counts the images in the validated

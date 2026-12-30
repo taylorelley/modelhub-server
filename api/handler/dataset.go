@@ -8,12 +8,12 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 func NewDatasetHandler(config *config.Config) (*DatasetHandler, error) {
@@ -114,7 +114,7 @@ func (h *DatasetHandler) Create(ctx *gin.Context) {
 // @Param        license_tag query string false "filter by license tag"
 // @Param        language_tag query string false "filter by language tag"
 // @Param        sort query string false "sort by"
-// @Param        source query string false "source" Enums(opencsg, huggingface, local)
+// @Param        source query string false "source" Enums(modelhub, huggingface, local)
 // @Param        xnet_migration_status query string false "filter by xnet migration status" Enums(pending, running, completed, failed)
 // @Param        compliance_status query string false "filter by compliance status" Enums(compliant, pending_review, non_compliant)
 // @Param        dataset_type query string false "filter by dataset type" Enums(commercial, normal)

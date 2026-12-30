@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/httpbase"
-	commonlog "opencsg.com/csghub-server/common/log"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
-	"opencsg.com/csghub-server/common/utils/trace"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	commonlog "github.com/taylorelley/modelhub-server/common/log"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 func Log() gin.HandlerFunc {

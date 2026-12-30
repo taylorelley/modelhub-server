@@ -9,11 +9,11 @@ import (
 	"sync"
 	"time"
 
-	"opencsg.com/csghub-server/builder/deploy/cluster"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	rcommon "opencsg.com/csghub-server/runner/common"
+	"github.com/taylorelley/modelhub-server/builder/deploy/cluster"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	rcommon "github.com/taylorelley/modelhub-server/runner/common"
 )
 
 type clusterComponentImpl struct {

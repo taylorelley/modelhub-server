@@ -1,4 +1,4 @@
-# CSGHUB Nginx Images Building
+# ModelHub Nginx Images Building
 
 ## Login Container Registry
 ```bash

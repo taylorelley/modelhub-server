@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
 )
 
 // Exercise the same stateless receive-pack wire protocol used by Gitaly,

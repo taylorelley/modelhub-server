@@ -8,8 +8,8 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // SendInviterPresent grants the inviter reward described by the activity

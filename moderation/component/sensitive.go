@@ -4,11 +4,11 @@ import (
 	"context"
 	"fmt"
 
-	gwtype "opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
-	"opencsg.com/csghub-server/moderation/checker"
+	gwtype "github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/moderation/checker"
 )
 
 type SensitiveComponent interface {

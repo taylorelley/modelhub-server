@@ -6,8 +6,8 @@ import (
 	"github.com/grafana/sigil-sdk/go/sigil"
 	"github.com/stretchr/testify/require"
 
-	aigatewaytypes "opencsg.com/csghub-server/aigateway/types"
-	commontypes "opencsg.com/csghub-server/common/types"
+	aigatewaytypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestCaptureForKeepsEdgeRequestsMetadataOnly(t *testing.T) {

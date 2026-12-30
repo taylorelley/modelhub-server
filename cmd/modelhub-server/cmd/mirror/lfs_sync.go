@@ -1,0 +1,102 @@
+package mirror
+
+import (
+	"context"
+	"fmt"
+	"log/slog"
+	"time"
+
+	"github.com/spf13/cobra"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/api/workflow"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	sharedcomponent "github.com/taylorelley/modelhub-server/component"
+	mirrorcomponent "github.com/taylorelley/modelhub-server/mirror/component"
+	"github.com/taylorelley/modelhub-server/mirror/lfssyncer"
+	"github.com/taylorelley/modelhub-server/mirror/router"
+)
+
+var lfsSyncCmd = &cobra.Command{
+	Use:     "lfs-sync",
+	Short:   "Start the repoisotry lfs files sync server",
+	Example: lfsSyncExample(),
+	RunE: func(*cobra.Command, []string) (err error) {
+		cfg, err := config.LoadConfig()
+		if err != nil {
+			return err
+		}
+		dbConfig := database.DBConfig{
+			Dialect: database.DatabaseDialect(cfg.Database.Driver),
+			DSN:     cfg.Database.DSN,
+		}
+		if err := database.InitDB(dbConfig); err != nil {
+			slog.Error("failed to initialize database", slog.Any("error", err))
+			return fmt.Errorf("database initialization failed: %w", err)
+		}
+
+		r, err := router.NewRouter(cfg)
+		if err != nil {
+			return fmt.Errorf("failed to init router: %w", err)
+		}
+		slog.Info("http server is running", slog.Any("port", cfg.LfsSync.Port))
+		server := httpbase.NewGracefulServer(
+			httpbase.GraceServerOpt{
+				Port: cfg.LfsSync.Port,
+			},
+			r,
+		)
+
+		slog.Info("start temporal workflow")
+		err = workflow.StartWorkflow(cfg, false)
+		if err != nil {
+			return err
+		}
+		defer temporal.Stop()
+
+		lfsSyncer, err := lfssyncer.NewLfsSyncWorker(cfg)
+		if err != nil {
+			return err
+		}
+
+		reporter := sharedcomponent.NewMirrorMetricsReporter(cfg, "lfs")
+		defer func() {
+			ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+			defer cancel()
+			reporter.Stop(ctx)
+		}()
+
+		lfsWorkClient, err := mirrorcomponent.NewLFSWorkClient(context.Background(), cfg.Database.DSN, mirrorcomponent.LFSWorkDeps{
+			MirrorTaskStore: database.NewMirrorTaskJobStore(),
+			Syncer:          lfsSyncer,
+			MaxWorkers:      cfg.Mirror.WorkerNumber,
+			Reporter:        reporter,
+		})
+		if err != nil {
+			return fmt.Errorf("failed to create LFS workhub client: %w", err)
+		}
+		if err := lfsWorkClient.Start(context.Background()); err != nil {
+			return fmt.Errorf("failed to start LFS workhub client: %w", err)
+		}
+		reporter.SetState("ready")
+		defer func() {
+			reporter.SetState("stopping")
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			if err := lfsWorkClient.Stop(ctx); err != nil {
+				slog.Error("failed to stop LFS workhub client", slog.Any("error", err))
+			}
+		}()
+
+		server.Run()
+		return nil
+	},
+}
+
+func lfsSyncExample() string {
+	return `
+# for development
+modelhub-server mirror lfs-sync
+`
+}

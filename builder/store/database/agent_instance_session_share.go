@@ -3,7 +3,7 @@ package database
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 // AgentInstanceSessionShare stores a snapshot pointer for sharing a session read-only.

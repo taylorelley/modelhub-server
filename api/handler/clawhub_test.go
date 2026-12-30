@@ -6,9 +6,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/types"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type ClawHubTester struct {
@@ -184,14 +184,14 @@ func TestClawHubHandler_PublishSkill_DefaultsVersionFromFormCompatibility(t *tes
 	tester.WithUser()
 	tester.WithMultipartForm(&multipart.Form{
 		Value: map[string][]string{
-			"slug": {"csghub-server-api"},
+			"slug": {"modelhub-server-api"},
 		},
 		File: map[string][]*multipart.FileHeader{},
 	})
 
 	tester.mocks.clawhub.EXPECT().PublishSkill(tester.Ctx(), &types.ClawHubPublishRequest{
-		Slug:        "csghub-server-api",
-		DisplayName: "csghub-server-api",
+		Slug:        "modelhub-server-api",
+		DisplayName: "modelhub-server-api",
 		Version:     "",
 	}, map[string][]byte{}, "u").Return(&types.ClawHubPublishSkillResponse{
 		Ok:        true,

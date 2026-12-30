@@ -9,14 +9,14 @@ generator. This bounds the complete request, including streamed responses.
 Override the default in the **Runner process** environment:
 
 ```sh
-STARHUB_SERVER_MODEL_REQUEST_TIMEOUT_SECONDS=1800
-STARHUB_SERVER_SPACE_REQUEST_TIMEOUT_SECONDS=3600
+MODELHUB_SERVER_MODEL_REQUEST_TIMEOUT_SECONDS=1800
+MODELHUB_SERVER_SPACE_REQUEST_TIMEOUT_SECONDS=3600
 ```
 
 The model setting covers ordinary inference, PD and multi-host proxies. The
 Space setting is independent, including legacy requests with an empty RepoType
 and DeployType=SpaceType. Unset, zero or negative values resolve to 3600 seconds. This is distinct from
-`STARHUB_SERVER_MODEL_DEPLOY_TIMEOUT_IN_MINUTES`, which controls deployment
+`MODELHUB_SERVER_MODEL_DEPLOY_TIMEOUT_IN_MINUTES`, which controls deployment
 readiness. A vLLM environment variable or engine argument cannot change the
 Knative queue-proxy request timeout. There is no new admin-panel field in this change.
 

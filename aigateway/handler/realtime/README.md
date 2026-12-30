@@ -21,7 +21,7 @@ matches OpenAI (`/v1/realtime?intent=transcription`), Azure OpenAI GA
 ```http
 GET /v1/realtime?intent=transcription&model=<gateway-model-id>
 Upgrade: websocket
-Authorization: Bearer <OPENCSG_API_KEY>
+Authorization: Bearer <MODELHUB_API_KEY>
 ```
 
 - `model` is required: the gateway resolves and authorizes the model before the

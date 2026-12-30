@@ -13,7 +13,7 @@ import (
 	"github.com/jarcoal/httpmock"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 func newPorticoTestConfig(t *testing.T, endpoint string) (*config.Config, *miniredis.Miniredis) {

@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // useOfflineFallbackTokenizer swaps the fallback tokenizer factory for an
@@ -39,7 +39,7 @@ func TestNewTokenizerImplFallback(t *testing.T) {
 		require.NotNil(t, tk)
 
 		// Mirrors the rerank handler input: query plus joined documents.
-		count, err := tk.EmbeddingEncode("what is csghub?\nfirst document\nsecond document")
+		count, err := tk.EmbeddingEncode("what is modelhub?\nfirst document\nsecond document")
 		require.NoError(t, err)
 		assert.Greater(t, count, int64(0))
 	})

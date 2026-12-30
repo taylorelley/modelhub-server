@@ -13,12 +13,12 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	storecache "opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mockcache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	storecache "github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestDatasetTreePageReusesFullSnapshot(t *testing.T) {
@@ -85,7 +85,7 @@ func TestDatasetTreePageChecksPermissionBeforeUsingSnapshot(t *testing.T) {
 func TestDatasetTreePageUsesDirectOffsetForStoredMetadata(t *testing.T) {
 	ctx := context.Background()
 	c := initializeTestRepoComponent(ctx, t)
-	c.mocks.stores.RepoMock().EXPECT().FindByPath(mock.Anything, types.DatasetRepo, "alice", "remote").Return(&database.Repository{ID: 19, Source: types.OpenCSGSource}, nil).Once()
+	c.mocks.stores.RepoMock().EXPECT().FindByPath(mock.Anything, types.DatasetRepo, "alice", "remote").Return(&database.Repository{ID: 19, Source: types.ModelHubSource}, nil).Once()
 	c.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, int64(19)).Return(nil, sql.ErrNoRows).Once()
 	c.mocks.stores.FileMock().EXPECT().FindByParentPath(ctx, int64(19), "/", &types.OffsetPagination{Limit: 200, Offset: 400}).Return([]database.File{{Name: "third-page"}}, nil).Once()
 	result, err := c.DatasetTreePage(ctx, types.DatasetTreePageRequest{

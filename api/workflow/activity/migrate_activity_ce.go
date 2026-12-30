@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func (a *Activities) BatchMigrateToXnet(ctx context.Context) (types.XnetDispatchBatchResult, error) {

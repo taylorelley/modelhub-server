@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"log/slog"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	k8s_errors "k8s.io/apimachinery/pkg/api/errors"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func (cluster *Cluster) GetResourceAvailability(ctx context.Context, config *config.Config) (types.ResourceStatus, map[string]types.NodeResourceInfo, error) {

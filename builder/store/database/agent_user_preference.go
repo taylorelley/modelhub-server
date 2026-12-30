@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 // AgentUserPreference represents a user's preference for an agent-related entity

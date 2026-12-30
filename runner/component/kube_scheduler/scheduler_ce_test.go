@@ -7,8 +7,8 @@ import (
 
 	"github.com/argoproj/argo-workflows/v3/pkg/apis/workflow/v1alpha1"
 	"github.com/stretchr/testify/assert"
+	"github.com/taylorelley/modelhub-server/common/types"
 	corev1 "k8s.io/api/core/v1"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func TestNewApplier_CE(t *testing.T) {

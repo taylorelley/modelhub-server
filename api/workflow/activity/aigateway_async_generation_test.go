@@ -10,8 +10,8 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockaigatewaytask "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/task"
-	commontypes "opencsg.com/csghub-server/common/types"
+	mockaigatewaytask "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/task"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func sampleTarget(id int64) commontypes.AIGatewayAsyncGenerationTarget {

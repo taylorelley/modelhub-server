@@ -1,7 +1,7 @@
 package types
 
 const (
-	OpenCSGPrefix     = "CSG_"
+	ModelHubPrefix    = "CSG_"
 	HuggingfacePrefix = "HF_"
 
 	// UserNamespaceType identifies a namespace owned by an individual user.

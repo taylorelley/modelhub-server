@@ -77,11 +77,11 @@ if [ $? -eq 0 ]; then
     echo "Fine-tuning completed successfully!"
 
     if [ "${SKIP_EXPORT:-false}" != "true" ] && [ "${EXPORT_TO_HF:-false}" = "true" ]; then
-        echo "Starting export to CSGHUB..."
+        echo "Starting export to ModelHub..."
         if /etc/csghub/export-to-csg.sh; then
-            echo "Export to CSGHUB completed successfully!"
+            echo "Export to ModelHub completed successfully!"
         else
-            echo "Export to CSGHUB failed!"
+            echo "Export to ModelHub failed!"
             exit 1
         fi
     else

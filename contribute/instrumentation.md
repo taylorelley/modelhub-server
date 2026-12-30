@@ -1,10 +1,10 @@
-# Instrumenting CSGHub Server
+# Instrumenting ModelHub Server
 
-This guide provides conventions and best practices for instrumenting the CSGHub server using logs, metrics, and traces.
+This guide provides conventions and best practices for instrumenting the ModelHub server using logs, metrics, and traces.
 
 ## Enable Instrumentation Collection
 
-CSGHub Server uses OpenTelemetry to collect instrumentation data. To enable this, set the `instrumentation.otlp_endpoint` in the config file to your OpenTelemetry collector's address. For logging, we use the `slogs` package. If you enable `instrumentation.otlp_logging`, an extra `otelslog` handler will be attached to the logger and logs will be collected by the OpenTelemetry collector. The code which setup OpenTelemetry SDK can be found here: builder/instrumentation/otel.go.
+ModelHub Server uses OpenTelemetry to collect instrumentation data. To enable this, set the `instrumentation.otlp_endpoint` in the config file to your OpenTelemetry collector's address. For logging, we use the `slogs` package. If you enable `instrumentation.otlp_logging`, an extra `otelslog` handler will be attached to the logger and logs will be collected by the OpenTelemetry collector. The code which setup OpenTelemetry SDK can be found here: builder/instrumentation/otel.go.
 
 For a quick setup to test and visualize logs, traces, and metrics locally, see the [Start Grafana LGTM and Visualize Logs/Traces/Metrics Locally](#start-grafana-lgtm-and-visualize-logstracesmetrics-locally) section.
 
@@ -44,7 +44,7 @@ Metrics provide quantitative data about the application's performance and resour
 
 ### Usage
 
-CSGHub Server automatically reports Go runtime metrics to the OpenTelemetry endpoint when enabled. You can also report custom metrics manually.
+ModelHub Server automatically reports Go runtime metrics to the OpenTelemetry endpoint when enabled. You can also report custom metrics manually.
 
 ## Traces
 
@@ -127,7 +127,7 @@ func (s *MyService) Hello(ctx context.Context, name string) (string, error) {
    otlp_logging = true
    ```
 
-   Then, restart the CSGHub server.
+   Then, restart the ModelHub server.
 
 3. **Browse Logs/Traces/Metrics in Grafana**
    Open [http://localhost:3000](http://localhost:3000) to view the collected logs, traces, and metrics. You can also import example dashboards here: builder/instrumentation/grafana-dashboards-example.

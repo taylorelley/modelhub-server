@@ -3,8 +3,8 @@ package sensitive
 import (
 	"log/slog"
 
-	"opencsg.com/csghub-server/builder/sensitive/internal"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/sensitive/internal"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 type Mutable struct {

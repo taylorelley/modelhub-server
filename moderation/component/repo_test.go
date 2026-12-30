@@ -11,21 +11,21 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	mockgit "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	mocktemporal "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/temporal"
+	mocktypes "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/common/types"
+	mockSensit "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/moderation/checker"
+	wfCommon "github.com/taylorelley/modelhub-server/moderation/workflow/common"
 	"go.temporal.io/sdk/client"
 	tmocks "go.temporal.io/sdk/mocks"
-	mockgit "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/git/gitserver"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	mocktemporal "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/temporal"
-	mocktypes "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types"
-	mockSensit "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/common/types/sensitive"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
-	"opencsg.com/csghub-server/moderation/checker"
-	wfCommon "opencsg.com/csghub-server/moderation/workflow/common"
 )
 
 func TestRepoComponent_CheckRequestV2(t *testing.T) {
@@ -648,7 +648,7 @@ func TestRepoComponent_CheckRepoFiles_ImageByStream(t *testing.T) {
 				concurrencyLimit: 10,
 			}
 			repoComp.config = &config.Config{}
-			repoComp.config.APIServer.PublicDomain = "https://hub.opencsg.com"
+			repoComp.config.APIServer.PublicDomain = "https://hub.modelhub.com"
 
 			imageFile := &database.RepositoryFile{
 				ID:           1,
@@ -710,7 +710,7 @@ func TestRepoComponent_CheckRepoFiles_ImageByStream(t *testing.T) {
 			concurrencyLimit: 10,
 		}
 		repoComp.config = &config.Config{}
-		repoComp.config.APIServer.PublicDomain = "https://hub.opencsg.com"
+		repoComp.config.APIServer.PublicDomain = "https://hub.modelhub.com"
 
 		repo := &database.Repository{
 			ID:                   1,
@@ -786,7 +786,7 @@ func TestRepoComponent_CheckRepoFiles_ImageByStream(t *testing.T) {
 			concurrencyLimit: 10,
 		}
 		repoComp.config = &config.Config{}
-		repoComp.config.APIServer.PublicDomain = "https://hub.opencsg.com"
+		repoComp.config.APIServer.PublicDomain = "https://hub.modelhub.com"
 
 		repo := &database.Repository{
 			ID:                   1,
@@ -882,7 +882,7 @@ func TestRepoComponent_CheckRepoFiles_ImageByStream(t *testing.T) {
 			concurrencyLimit: 10,
 		}
 		repoComp.config = &config.Config{}
-		repoComp.config.APIServer.PublicDomain = "https://hub.opencsg.com"
+		repoComp.config.APIServer.PublicDomain = "https://hub.modelhub.com"
 
 		repo := &database.Repository{
 			ID:                   1,

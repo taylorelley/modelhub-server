@@ -3,7 +3,7 @@ package types
 import (
 	"encoding/json"
 
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // Metadata key constants used when enriching model metadata.
@@ -42,18 +42,18 @@ type BaseModel struct {
 
 // InternalModelInfo represents the internal model fields
 type InternalModelInfo struct {
-	CSGHubModelID    string               `json:"-"` // the internal model id (repo path) in CSGHub
+	ModelHubModelID  string               `json:"-"` // the internal model id (repo path) in ModelHub
 	LegacyModelID    string               `json:"-"` // the previous public model id, used for backward-compatible lookup
 	OwnerUUID        string               `json:"-"` // the uuid of deploy owner
 	OwnerUsername    string               `json:"-"` // the username of deploy owner
 	OwnerNamespace   string               `json:"-"` // billing/listing namespace (username or org)
 	OwnerType        string               `json:"-"` // "user" or "organization"
-	ClusterID        string               `json:"-"` // the deployed cluster id in CSGHub
-	SvcName          string               `json:"-"` // the internal service name in CSGHub
-	SvcType          int                  `json:"-"` // the internal service type like dedicated or serverless in CSGHub
+	ClusterID        string               `json:"-"` // the deployed cluster id in ModelHub
+	SvcName          string               `json:"-"` // the internal service name in ModelHub
+	SvcType          int                  `json:"-"` // the internal service type like dedicated or serverless in ModelHub
 	Hardware         commontypes.HardWare `json:"-"` // the deployed hardware
 	RuntimeFramework string               `json:"-"` // the deployed framework
-	ImageID          string               `json:"-"` // the deployed image id in CSGHub
+	ImageID          string               `json:"-"` // the deployed image id in ModelHub
 	EngineArgs       string               `json:"-"` // the engine args for function call detection
 	SourceDeployID   int64                `json:"-"` // the source deploy ID
 	CreatedAt        int64                `json:"-"` // the deploy creation timestamp (unix)
@@ -123,7 +123,7 @@ func (m Model) MarshalJSON() ([]byte, error) {
 			Availability        *ModelAvailability           `json:"availability,omitempty"`
 			UpstreamStatus      []UpstreamAvailability       `json:"upstream_availabilities,omitempty"`
 			Metadata            map[string]any               `json:"metadata"`
-			CSGHubModelID       *string                      `json:"csghub_model_id,omitempty"`
+			ModelHubModelID     *string                      `json:"csghub_model_id,omitempty"`
 			OwnerUUID           *string                      `json:"owner_uuid,omitempty"`
 			ClusterID           *string                      `json:"cluster_id,omitempty"`
 			SvcName             *string                      `json:"svc_name,omitempty"`
@@ -154,8 +154,8 @@ func (m Model) MarshalJSON() ([]byte, error) {
 			supportFC := m.SupportFunctionCall
 			resp.SupportFunctionCall = &supportFC
 		}
-		if m.CSGHubModelID != "" {
-			resp.CSGHubModelID = &m.CSGHubModelID
+		if m.ModelHubModelID != "" {
+			resp.ModelHubModelID = &m.ModelHubModelID
 		}
 		if m.OwnerUUID != "" {
 			resp.OwnerUUID = &m.OwnerUUID
@@ -213,7 +213,7 @@ func (m *Model) UnmarshalJSON(data []byte) error {
 		Availability        *ModelAvailability           `json:"availability,omitempty"`
 		UpstreamStatus      []UpstreamAvailability       `json:"upstream_availabilities,omitempty"`
 		Metadata            map[string]any               `json:"metadata"`
-		CSGHubModelID       string                       `json:"csghub_model_id,omitempty"`
+		ModelHubModelID     string                       `json:"csghub_model_id,omitempty"`
 		OwnerUUID           string                       `json:"owner_uuid,omitempty"`
 		ClusterID           string                       `json:"cluster_id,omitempty"`
 		SvcName             string                       `json:"svc_name,omitempty"`
@@ -242,7 +242,7 @@ func (m *Model) UnmarshalJSON(data []byte) error {
 	m.Availability = aux.Availability
 	m.UpstreamAvailabilities = aux.UpstreamStatus
 	m.Metadata = aux.Metadata
-	m.CSGHubModelID = aux.CSGHubModelID
+	m.ModelHubModelID = aux.ModelHubModelID
 	m.OwnerUUID = aux.OwnerUUID
 	m.ClusterID = aux.ClusterID
 	m.SvcName = aux.SvcName
@@ -341,7 +341,7 @@ type UserPreferenceRequest struct {
 	Models   []Model
 }
 
-const OpenCSGAppNameHeader string = "OpenCSG-App-Name"
+const ModelHubAppNameHeader string = "OpenCSG-App-Name"
 
 const (
 	AgenticHubApp    = "Agentichub"

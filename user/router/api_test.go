@@ -7,7 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
 )
 
 // TestUserAndPersonalTokenUpdateRoutes verifies that both PUT routes register

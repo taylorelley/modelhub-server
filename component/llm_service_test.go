@@ -11,15 +11,15 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockdatabase "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	mockComps "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/aigateway/component/router"
-	"opencsg.com/csghub-server/aigateway/sample"
-	aigatewaytypes "opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/tests"
-	"opencsg.com/csghub-server/common/types"
+	mockdatabase "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	mockComps "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/aigateway/component/router"
+	"github.com/taylorelley/modelhub-server/aigateway/sample"
+	aigatewaytypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestLLMServiceComponent_CreateLLMConfig(t *testing.T) {
@@ -352,11 +352,11 @@ func TestAggregateLLMSource(t *testing.T) {
 			want: types.UpstreamSourceExternal,
 		},
 		{
-			name: "single csghub upstream",
+			name: "single modelhub upstream",
 			upstreams: []types.UpstreamConfig{
-				{Source: types.UpstreamSourceCSGHubDeploy},
+				{Source: types.UpstreamSourceModelHubDeploy},
 			},
-			want: types.UpstreamSourceCSGHubDeploy,
+			want: types.UpstreamSourceModelHubDeploy,
 		},
 		{
 			name: "multiple upstreams same external source",
@@ -367,25 +367,25 @@ func TestAggregateLLMSource(t *testing.T) {
 			want: types.UpstreamSourceExternal,
 		},
 		{
-			name: "multiple upstreams same csghub source",
+			name: "multiple upstreams same modelhub source",
 			upstreams: []types.UpstreamConfig{
-				{Source: types.UpstreamSourceCSGHubDeploy},
-				{Source: types.UpstreamSourceCSGHubDeploy},
+				{Source: types.UpstreamSourceModelHubDeploy},
+				{Source: types.UpstreamSourceModelHubDeploy},
 			},
-			want: types.UpstreamSourceCSGHubDeploy,
+			want: types.UpstreamSourceModelHubDeploy,
 		},
 		{
-			name: "mixed external and csghub sources",
+			name: "mixed external and modelhub sources",
 			upstreams: []types.UpstreamConfig{
 				{Source: types.UpstreamSourceExternal},
-				{Source: types.UpstreamSourceCSGHubDeploy},
+				{Source: types.UpstreamSourceModelHubDeploy},
 			},
 			want: types.UpstreamSourceMixed,
 		},
 		{
-			name: "mixed csghub and external sources (reverse order)",
+			name: "mixed modelhub and external sources (reverse order)",
 			upstreams: []types.UpstreamConfig{
-				{Source: types.UpstreamSourceCSGHubDeploy},
+				{Source: types.UpstreamSourceModelHubDeploy},
 				{Source: types.UpstreamSourceExternal},
 			},
 			want: types.UpstreamSourceMixed,
@@ -394,7 +394,7 @@ func TestAggregateLLMSource(t *testing.T) {
 			name: "three upstreams with mixed sources",
 			upstreams: []types.UpstreamConfig{
 				{Source: types.UpstreamSourceExternal},
-				{Source: types.UpstreamSourceCSGHubDeploy},
+				{Source: types.UpstreamSourceModelHubDeploy},
 				{Source: types.UpstreamSourceExternal},
 			},
 			want: types.UpstreamSourceMixed,
@@ -448,22 +448,22 @@ func TestLLMServiceComponent_IndexLLMConfig_WithSource(t *testing.T) {
 		Enabled:   true,
 		Upstreams: []database.Upstream{
 			{ID: 3, Source: types.UpstreamSourceExternal, URL: "http://ext3", Enabled: true, Weight: 1},
-			{ID: 4, Source: types.UpstreamSourceCSGHubDeploy, URL: "http://csghub1", Enabled: true, Weight: 1},
+			{ID: 4, Source: types.UpstreamSourceModelHubDeploy, URL: "http://modelhub1", Enabled: true, Weight: 1},
 		},
 	}
-	// LLM config with all csghub upstreams — aggregated source should be "csghub"
-	dbLLMConfigCSGHub := &database.LLMConfig{
+	// LLM config with all modelhub upstreams — aggregated source should be "csghub"
+	dbLLMConfigModelHub := &database.LLMConfig{
 		ID:        202,
-		ModelName: "csghub-model",
+		ModelName: "modelhub-model",
 		Type:      666,
 		Enabled:   true,
 		Upstreams: []database.Upstream{
-			{ID: 5, Source: types.UpstreamSourceCSGHubDeploy, URL: "http://csghub2", Enabled: true, Weight: 1},
+			{ID: 5, Source: types.UpstreamSourceModelHubDeploy, URL: "http://modelhub2", Enabled: true, Weight: 1},
 		},
 	}
 
 	stores.LLMConfigMock().EXPECT().Index(ctx, per, page, expectedSearch).
-		Return([]*database.LLMConfig{dbLLMConfig, dbLLMConfigMixed, dbLLMConfigCSGHub}, 3, nil)
+		Return([]*database.LLMConfig{dbLLMConfig, dbLLMConfigMixed, dbLLMConfigModelHub}, 3, nil)
 
 	res, total, err := mc.IndexLLMConfig(ctx, per, page, search)
 	require.Nil(t, err)
@@ -475,8 +475,8 @@ func TestLLMServiceComponent_IndexLLMConfig_WithSource(t *testing.T) {
 	require.Equal(t, types.UpstreamSourceExternal, res[0].Source)
 	// Second config: mixed sources
 	require.Equal(t, types.UpstreamSourceMixed, res[1].Source)
-	// Third config: all csghub upstreams
-	require.Equal(t, types.UpstreamSourceCSGHubDeploy, res[2].Source)
+	// Third config: all modelhub upstreams
+	require.Equal(t, types.UpstreamSourceModelHubDeploy, res[2].Source)
 }
 
 func TestLLMServiceComponent_IndexPromptPrefix(t *testing.T) {
@@ -1362,7 +1362,7 @@ func TestLLMServiceComponent_DeleteUpstream_CostOfflineFailureIgnored(t *testing
 	require.Nil(t, err)
 }
 
-func TestLLMServiceComponent_UpdateUpstream_CSGHubAllowsEnabledToggle(t *testing.T) {
+func TestLLMServiceComponent_UpdateUpstream_ModelHubAllowsEnabledToggle(t *testing.T) {
 	ctx := context.TODO()
 	upstreamStore := mockdatabase.NewMockUpstreamStore(t)
 	healthStateStore := mockdatabase.NewMockAIGatewayUpstreamHealthStateStore(t)
@@ -1371,13 +1371,13 @@ func TestLLMServiceComponent_UpdateUpstream_CSGHubAllowsEnabledToggle(t *testing
 	dbUp := &database.Upstream{
 		ID:          65,
 		LLMConfigID: 74,
-		URL:         "http://original-csghub-url",
+		URL:         "http://original-modelhub-url",
 		Weight:      1,
 		Enabled:     false,
 		ModelName:   "original-model",
 		AuthHeader:  "original-auth",
 		Provider:    "inference",
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    964,
 	}
 	upstreamStore.EXPECT().GetByID(ctx, int64(65)).Return(dbUp, nil)
@@ -1401,14 +1401,14 @@ func TestLLMServiceComponent_UpdateUpstream_CSGHubAllowsEnabledToggle(t *testing
 	// Enabled should be updated to true
 	require.True(t, res.Enabled)
 	// Source-owned fields should remain unchanged
-	require.Equal(t, "http://original-csghub-url", res.URL)
+	require.Equal(t, "http://original-modelhub-url", res.URL)
 	require.Equal(t, "original-model", res.ModelName)
 	require.Equal(t, "original-auth", res.AuthHeader)
 	require.Equal(t, "original-auth", dbUp.AuthHeader)
 	require.Equal(t, "inference", res.Provider)
 }
 
-func TestLLMServiceComponent_UpdateUpstream_CSGHubProtectsSourceOwnedFields(t *testing.T) {
+func TestLLMServiceComponent_UpdateUpstream_ModelHubProtectsSourceOwnedFields(t *testing.T) {
 	ctx := context.TODO()
 	upstreamStore := mockdatabase.NewMockUpstreamStore(t)
 	healthStateStore := mockdatabase.NewMockAIGatewayUpstreamHealthStateStore(t)
@@ -1417,13 +1417,13 @@ func TestLLMServiceComponent_UpdateUpstream_CSGHubProtectsSourceOwnedFields(t *t
 	dbUp := &database.Upstream{
 		ID:          65,
 		LLMConfigID: 74,
-		URL:         "http://original-csghub-url",
+		URL:         "http://original-modelhub-url",
 		Weight:      1,
 		Enabled:     false,
 		ModelName:   "original-model",
 		AuthHeader:  "original-auth",
 		Provider:    "inference",
-		Source:      types.UpstreamSourceCSGHubDeploy,
+		Source:      types.UpstreamSourceModelHubDeploy,
 		SourceID:    964,
 	}
 	upstreamStore.EXPECT().GetByID(ctx, int64(65)).Return(dbUp, nil)
@@ -1453,7 +1453,7 @@ func TestLLMServiceComponent_UpdateUpstream_CSGHubProtectsSourceOwnedFields(t *t
 	require.Nil(t, err)
 	require.NotNil(t, res)
 	// Source-owned fields must NOT be updated
-	require.Equal(t, "http://original-csghub-url", res.URL)
+	require.Equal(t, "http://original-modelhub-url", res.URL)
 	require.Equal(t, "original-model", res.ModelName)
 	require.Equal(t, "original-auth", res.AuthHeader)
 	require.Equal(t, "original-auth", dbUp.AuthHeader)
@@ -1567,7 +1567,7 @@ func TestLLMServiceComponent_DeleteLLMConfig(t *testing.T) {
 	}, nil)
 	stores.LLMConfigMock().EXPECT().Delete(ctx, int64(123)).Return(nil)
 	mockAcct.EXPECT().OffLinePrice(ctx, types.AcctPriceOffLineReq{
-		SkuType:    types.SKUCSGHub,
+		SkuType:    types.SKUModelHub,
 		ResourceID: fmt.Sprintf(types.ExternalLLMResourceFmt, "test-model"),
 	}).Return(nil, nil)
 	mockAcct.EXPECT().OffLinePrice(ctx, types.AcctPriceOffLineReq{
@@ -2962,7 +2962,7 @@ func TestLLMServiceUpstreamReasoningConfiguration(t *testing.T) {
 	})
 	t.Run("update internal upstream preserves config", func(t *testing.T) {
 		store := mockdatabase.NewMockUpstreamStore(t)
-		row := &database.Upstream{ID: 10, URL: "http://test/v1", Enabled: true, Source: types.UpstreamSourceCSGHubDeploy}
+		row := &database.Upstream{ID: 10, URL: "http://test/v1", Enabled: true, Source: types.UpstreamSourceModelHubDeploy}
 		store.EXPECT().GetByID(ctx, int64(10)).Return(row, nil).Twice()
 		store.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
 			return u.ReasoningConfig != nil && u.ReasoningConfig.Levels[0] == "medium"

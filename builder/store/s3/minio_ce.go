@@ -8,7 +8,7 @@ import (
 	"io"
 
 	"github.com/minio/minio-go/v7"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 type minioClient struct {

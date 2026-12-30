@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"opencsg.com/csghub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
 )
 
 // AccountStatus controls whether an account may authenticate independently of its credentials.
@@ -234,7 +234,7 @@ type CreateUserTokenRequest struct {
 	OpUUID    string `json:"-"`
 	NSUUID    string `json:"-"`
 	TokenName string `json:"name"`
-	// default to csghub
+	// default to modelhub
 	Application AccessTokenApp `json:"application,omitempty"`
 	// default to empty, means full permission
 	Permission string    `json:"permission,omitempty"`
@@ -492,7 +492,7 @@ type AccessTokenApp string
 
 const (
 	AccessTokenAppGit       AccessTokenApp = "git"
-	AccessTokenAppCSGHub                   = AccessTokenAppGit
+	AccessTokenAppModelHub                 = AccessTokenAppGit
 	AccessTokenAppMirror    AccessTokenApp = "mirror"
 	AccessTokenAppStarship  AccessTokenApp = "starship"
 	AccessTokenAppAIGateway AccessTokenApp = "aigateway"
@@ -589,7 +589,7 @@ const (
 	// or SMS verification codes; it consults the block_request switches only.
 	RiskCheckActionRequest RiskCheckAction = "request"
 	// RiskCheckActionUpdate gates in-process profile contact updates (email
-	// or phone rebinding on starhub-server); it consults the block_signup
+	// or phone rebinding on modelhub-server); it consults the block_signup
 	// switches, since binding a new contact brings it into the system the
 	// same way registration does.
 	RiskCheckActionUpdate RiskCheckAction = "update"

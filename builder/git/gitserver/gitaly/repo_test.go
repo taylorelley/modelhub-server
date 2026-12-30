@@ -10,11 +10,11 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	gitalypb_mock "github.com/taylorelley/modelhub-server/_mocks/gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
-	gitalypb_mock "opencsg.com/csghub-server/_mocks/gitlab.com/gitlab-org/gitaly/v16/proto/go/gitalypb"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func TestGitalyRepo_CloneProjectStorage(t *testing.T) {

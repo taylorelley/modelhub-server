@@ -1,34 +1,34 @@
 # Memory Adapter Architecture & Development Guide
 
-This guide explains how CSGHub integrates memory backends and how to implement a new backend adapter.
+This guide explains how ModelHub integrates memory backends and how to implement a new backend adapter.
 
 ## Architecture Overview
 
-CSGHub uses an adapter pattern to isolate backend-specific logic from the API/handler layer.
+ModelHub uses an adapter pattern to isolate backend-specific logic from the API/handler layer.
 
 ```
-csghub-server/component/memory.go
+modelhub-server/component/memory.go
         |
         v
-csghub-server/builder/memory/adapter.go   (Adapter interface)
+modelhub-server/builder/memory/adapter.go   (Adapter interface)
         |
         v
-csghub-server/builder/memory/registry.go  (adapter registry)
+modelhub-server/builder/memory/registry.go  (adapter registry)
         |
         v
-csghub-server/builder/memory/<backend>/   (backend implementation)
+modelhub-server/builder/memory/<backend>/   (backend implementation)
 ```
 
 Key points:
 
 - The **API layer** deals only with canonical request/response types in `common/types`.
 - The **adapter** converts canonical requests/responses to backend-specific formats.
-- The **registry** selects the adapter by name via `OPENCSG_MEMORY_BACKEND`.
+- The **registry** selects the adapter by name via `MODELHUB_MEMORY_BACKEND`.
 - Each backend package registers itself with `init()` and a `RegisterAdapter` call.
 
 ## Adapter Interface
 
-`csghub-server/builder/memory/adapter.go`
+`modelhub-server/builder/memory/adapter.go`
 
 ```go
 type Adapter interface {
@@ -59,7 +59,7 @@ If your adapter implements these, the component will apply the configured timeou
 1) Create a new backend package:
 
 ```
-csghub-server/builder/memory/<backend>/
+modelhub-server/builder/memory/<backend>/
 ```
 
 2) Implement an adapter struct with the `Adapter` interface.
@@ -77,13 +77,13 @@ func init() {
 4) Add a blank import in `component/memory.go` so the registration runs:
 
 ```go
-import _ "opencsg.com/csghub-server/builder/memory/your_backend"
+import _ "github.com/taylorelley/modelhub-server/builder/memory/your_backend"
 ```
 
 ## Recommended File Layout
 
 ```
-csghub-server/builder/memory/your_backend/
+modelhub-server/builder/memory/your_backend/
   adapter.go   // Adapter implementation
   client.go    // HTTP/SDK client
   mapper.go    // Request/response mapping
@@ -92,7 +92,7 @@ csghub-server/builder/memory/your_backend/
 
 ## Canonical Model Expectations
 
-Canonical request/response types live in `csghub-server/common/types/memory.go`.
+Canonical request/response types live in `modelhub-server/common/types/memory.go`.
 
 Key semantics:
 
@@ -108,12 +108,12 @@ The MemMachine adapter demonstrates common patterns:
 - Mapping `min_similarity` to the backend `score_threshold`.
 - Converting MemMachine episodic/semantic shapes into a flat `MemoryMessage` list.
 - Adding `agent_id` / `session_id` into backend metadata for add operations.
-- Translating CSGHub `uid` prefixes for delete or list-by-uid requests.
+- Translating ModelHub `uid` prefixes for delete or list-by-uid requests.
 
 See:
 
-- `csghub-server/builder/memory/memmachine/mapper.go`
-- `csghub-server/builder/memory/memmachine/client.go`
+- `modelhub-server/builder/memory/memmachine/mapper.go`
+- `modelhub-server/builder/memory/memmachine/client.go`
 
 ## Testing
 
@@ -126,7 +126,7 @@ Recommended test coverage:
 Example:
 
 ```
-cd csghub-server
+cd modelhub-server
 
 go test ./builder/memory/memmachine
 ```

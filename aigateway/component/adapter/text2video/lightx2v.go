@@ -12,9 +12,9 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/httparchive"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/httparchive"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
@@ -22,7 +22,7 @@ const (
 	lightX2VMaxImageBytes = 20 << 20
 )
 
-// LightX2VAdapter normalizes the internal CSGHub LightX2V video generation API.
+// LightX2VAdapter normalizes the internal ModelHub LightX2V video generation API.
 // Docs:
 //   - docker/inference/video-generation/Readme.md
 type LightX2VAdapter struct{}
@@ -39,7 +39,7 @@ func (a *LightX2VAdapter) CanHandle(model *types.Model) bool {
 	if model == nil {
 		return false
 	}
-	if strings.TrimSpace(model.CSGHubModelID) == "" {
+	if strings.TrimSpace(model.ModelHubModelID) == "" {
 		return false
 	}
 	if model.Task != string(commonTypes.Text2Video) && model.Task != string(commonTypes.Image2Video) {

@@ -1,6 +1,6 @@
 package router
 
-import commontypes "opencsg.com/csghub-server/common/types"
+import commontypes "github.com/taylorelley/modelhub-server/common/types"
 
 // RuntimeLoadProvider supplies a positive, dimensionless cost multiplier from a
 // runtime load snapshot. Equal factors preserve configured weight distribution;

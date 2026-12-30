@@ -11,7 +11,7 @@ func TestMirrorTrustedDomainsConfig(t *testing.T) {
 	previous := configFile
 	SetConfigFile("")
 	t.Cleanup(func() { SetConfigFile(previous) })
-	const key = "STARHUB_SERVER_MIRROR_TRUSTED_DOMAINS"
+	const key = "MODELHUB_SERVER_MIRROR_TRUSTED_DOMAINS"
 	t.Setenv(key, "")
 	require.NoError(t, os.Unsetenv(key))
 	cfg, err := loadConfig()

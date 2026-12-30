@@ -14,7 +14,7 @@ Passwords, tokens and signing keys have no working default. A service that needs
 | MODELHUB_SERVER_SERVER_DOCS_HOST | `http://localhost:6636` | Host of the Swagger documentation |
 | MODELHUB_DATABASE_DRIVER | pg | Database type |
 | MODELHUB_DATABASE_DSN | none | Database connection string, e.g. `postgresql://modelhub:<password>@localhost:5432/modelhub_server?sslmode=disable` |
-| MODELHUB_DATABASE_SEARCH_CONFIGURATION | modelhub | PostgreSQL text search configuration. A database created by upstream CSGHub needs `opencsgchinese` |
+| MODELHUB_DATABASE_SEARCH_CONFIGURATION | modelhub | PostgreSQL text search configuration. A database created by upstream ModelHub needs `opencsgchinese` |
 | MODELHUB_CREDENTIAL_MASTER_KEY_BASE64 | none, required | Base64 of 32 random bytes; encrypts stored credentials. Keep it safe: credentials cannot be read without it |
 | MODELHUB_SERVER_TIMEZONE | UTC | Time zone of the application |
 | MODELHUB_SERVER_GIT_COMMIT_SESSION_SIGNING_KEY | none | Key that signs batched commit sessions |

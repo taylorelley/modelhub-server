@@ -1,6 +1,6 @@
 package handler
 
-import "opencsg.com/csghub-server/builder/analytics"
+import "github.com/taylorelley/modelhub-server/builder/analytics"
 
 type recordingPublisher struct {
 	events []analytics.Event

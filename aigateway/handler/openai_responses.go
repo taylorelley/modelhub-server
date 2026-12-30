@@ -7,13 +7,13 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	responsespkg "opencsg.com/csghub-server/aigateway/handler/responses"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/common/utils/trace"
+	responsespkg "github.com/taylorelley/modelhub-server/aigateway/handler/responses"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
-func isCSGHubHostedModel(model *types.Model) bool {
+func isModelHubHostedModel(model *types.Model) bool {
 	return model != nil && model.SvcName != ""
 }
 

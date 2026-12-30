@@ -2,9 +2,9 @@ package handler
 
 import (
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 	"net/http"
 	"net/http/httptest"
-	"opencsg.com/csghub-server/aigateway/types"
 	"testing"
 )
 

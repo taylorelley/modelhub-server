@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type LicenseStore interface {
@@ -142,7 +142,7 @@ func (s *licenseStoreImpl) getLatestActive(ctx context.Context, platformOnly boo
 		Order("id DESC").
 		Limit(1)
 	if platformOnly {
-		query = query.Where("product = ?", types.LicenseProductCSGHub)
+		query = query.Where("product = ?", types.LicenseProductModelHub)
 	}
 	err := query.Scan(ctx)
 	if err != nil {
@@ -166,7 +166,7 @@ func (s *licenseStoreImpl) getNextUpcoming(ctx context.Context, platformOnly boo
 		Order("start_time ASC", "id DESC").
 		Limit(1)
 	if platformOnly {
-		query = query.Where("product = ?", types.LicenseProductCSGHub)
+		query = query.Where("product = ?", types.LicenseProductModelHub)
 	}
 	err := query.Scan(ctx)
 	if err != nil {

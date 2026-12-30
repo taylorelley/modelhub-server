@@ -7,14 +7,14 @@ import (
 
 	"github.com/gin-contrib/pprof"
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/builder/deploy/cluster"
-	"opencsg.com/csghub-server/builder/instrumentation"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component/reporter"
-	"opencsg.com/csghub-server/runner/component"
-	"opencsg.com/csghub-server/runner/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/builder/deploy/cluster"
+	"github.com/taylorelley/modelhub-server/builder/instrumentation"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component/reporter"
+	"github.com/taylorelley/modelhub-server/runner/component"
+	"github.com/taylorelley/modelhub-server/runner/handler"
 )
 
 // NewHttpServer builds the runner HTTP server. The returned cleanup function (non-nil in

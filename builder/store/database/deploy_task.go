@@ -12,10 +12,10 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 var finishedDeployStatuses = []int{common.Stopped, common.Deleted, common.BuildFailed, common.DeployFailed}
@@ -456,7 +456,7 @@ func (s *deployTaskStoreImpl) UpdateInTx(ctx context.Context, deployColumns, dep
 // the user created plus the deploys whose owner namespace is a namespace the
 // user belongs to (user namespace or an organization the user is a member of).
 // Organization instances stay visible to every member per issue
-// csghub-portal#3416, while other users' personal instances stay hidden.
+// modelhub-portal#3416, while other users' personal instances stay hidden.
 func (s *deployTaskStoreImpl) ListDeploy(ctx context.Context, repoType types.RepositoryType, repoID, userID int64, username string) ([]Deploy, error) {
 	var result []Deploy
 	query := s.db.Operator.Core.NewSelect().Model(&result).

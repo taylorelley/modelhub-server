@@ -10,10 +10,10 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/handler/protocol"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/common/errorx"
-	commonType "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/protocol"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commonType "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // --- Mock implementations ---

@@ -10,19 +10,19 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestLightX2VAdapter_CanHandle(t *testing.T) {
 	adapter := NewLightX2VAdapter()
 	require.True(t, adapter.CanHandle(&types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Video)},
-		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-T2V-A14B"},
+		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-T2V-A14B"},
 	}))
 	require.True(t, adapter.CanHandle(&types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Image2Video)},
-		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-I2V-A14B"},
+		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-I2V-A14B"},
 	}))
 	require.False(t, adapter.CanHandle(&types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Video)},
@@ -30,7 +30,7 @@ func TestLightX2VAdapter_CanHandle(t *testing.T) {
 	}))
 	require.False(t, adapter.CanHandle(&types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Image)},
-		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-T2V-A14B"},
+		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-T2V-A14B"},
 	}))
 	require.False(t, adapter.CanHandle(&types.Model{
 		BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Video)},
@@ -40,7 +40,7 @@ func TestLightX2VAdapter_CanHandle(t *testing.T) {
 
 func TestLightX2VAdapter_BuildCreateRequest_T2V(t *testing.T) {
 	adapter := NewLightX2VAdapter()
-	providerReq, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-T2V-A14B"}}, CreateRequestInput{
+	providerReq, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-T2V-A14B"}}, CreateRequestInput{
 		Request: types.VideoGenerationRequest{
 			Prompt:  "a calm sea",
 			Size:    "1280x720",
@@ -56,7 +56,7 @@ func TestLightX2VAdapter_BuildCreateRequest_T2V(t *testing.T) {
 func TestLightX2VAdapter_BuildCreateRequest_Multipart(t *testing.T) {
 	adapter := NewLightX2VAdapter()
 	form := buildLightX2VMultipartForm(t)
-	providerReq, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-I2V-A14B"}}, CreateRequestInput{
+	providerReq, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-I2V-A14B"}}, CreateRequestInput{
 		Request: types.VideoGenerationRequest{
 			Prompt:  "animate this image",
 			Size:    "1280x720",
@@ -78,7 +78,7 @@ func TestLightX2VAdapter_BuildCreateRequest_Multipart(t *testing.T) {
 func TestLightX2VAdapter_BuildCreateRequest_MultipartWithoutImageFallsBackToJSON(t *testing.T) {
 	adapter := NewLightX2VAdapter()
 	form := buildLightX2VTextOnlyMultipartForm(t)
-	providerReq, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-T2V-A14B"}}, CreateRequestInput{
+	providerReq, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-T2V-A14B"}}, CreateRequestInput{
 		Request: types.VideoGenerationRequest{
 			Prompt:  "text only multipart",
 			Size:    "1280x720",
@@ -101,7 +101,7 @@ func TestLightX2VAdapter_BuildCreateRequest_ImageURL(t *testing.T) {
 	}))
 	defer server.Close()
 
-	providerReq, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-I2V-A14B"}}, CreateRequestInput{
+	providerReq, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-I2V-A14B"}}, CreateRequestInput{
 		Request: types.VideoGenerationRequest{
 			Prompt: "animate this image",
 			InputReference: &types.ImageInputReferenceParam{
@@ -116,7 +116,7 @@ func TestLightX2VAdapter_BuildCreateRequest_ImageURL(t *testing.T) {
 
 func TestLightX2VAdapter_RejectsFileID(t *testing.T) {
 	adapter := NewLightX2VAdapter()
-	_, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-I2V-A14B"}}, CreateRequestInput{
+	_, err := adapter.BuildCreateRequest(context.Background(), &types.Model{InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-I2V-A14B"}}, CreateRequestInput{
 		Request: types.VideoGenerationRequest{
 			Prompt: "animate this image",
 			InputReference: &types.ImageInputReferenceParam{

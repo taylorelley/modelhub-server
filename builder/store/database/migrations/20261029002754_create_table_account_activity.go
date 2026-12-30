@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // AccountActivity is the activity catalog behind the present activities that
@@ -41,7 +41,7 @@ func init() {
 			{ActID: 1002, ActCode: "autohub_new_user", ActName: "AutoHub New User", Status: "expired", Description: "use autohub for first time", VoucherValue: 0},
 			{ActID: 1003, ActCode: "invitee_credit", ActName: "Invitee Credit", Status: "active", Description: "present credit to invitee", VoucherValue: 9900, ValidDuration: 90 * 24 * 60 * 60 * 1}, // 90 days
 			{ActID: 1004, ActCode: "inviter_credit", ActName: "Inviter Credit", Status: "active", Description: "present credit to inviter", VoucherValue: 9900, ValidDuration: 90 * 24 * 60 * 60 * 1}, // 90 days
-			{ActID: 1005, ActCode: "csghub_new_user", ActName: "CSGHub New User", Status: "active", Description: "register csghub new user and fill in phone and email", VoucherValue: 1000},
+			{ActID: 1005, ActCode: "csghub_new_user", ActName: "ModelHub New User", Status: "active", Description: "register csghub new user and fill in phone and email", VoucherValue: 1000},
 		}
 		if _, err := db.NewInsert().Model(&activities).Exec(ctx); err != nil {
 			return fmt.Errorf("failed to seed account_activity, error: %w", err)

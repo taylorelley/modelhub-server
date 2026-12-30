@@ -4,7 +4,7 @@ package plan
 
 import (
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 func prepareAutoProfileHeader(c *gin.Context, meta *types.RequestMetadata, _ bool) (string, error) {

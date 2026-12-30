@@ -15,21 +15,21 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
-	"opencsg.com/csghub-server/api/handler"
-	"opencsg.com/csghub-server/api/handler/callback"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/api/workflow"
-	"opencsg.com/csghub-server/builder/analytics"
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/instrumentation"
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	bldprometheus "opencsg.com/csghub-server/builder/prometheus"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/i18n"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/handler"
+	"github.com/taylorelley/modelhub-server/api/handler/callback"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/api/workflow"
+	"github.com/taylorelley/modelhub-server/builder/analytics"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/instrumentation"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	bldprometheus "github.com/taylorelley/modelhub-server/builder/prometheus"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/i18n"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 func RunServer(config *config.Config, enableSwagger bool) {
@@ -64,7 +64,7 @@ func RunServer(config *config.Config, enableSwagger bool) {
 	if err != nil {
 		panic(err)
 	}
-	slog.Info("csghub service is running", slog.Any("port", config.APIServer.Port))
+	slog.Info("modelhub service is running", slog.Any("port", config.APIServer.Port))
 	server := httpbase.NewGracefulServer(
 		httpbase.GraceServerOpt{
 			Port: config.APIServer.Port,
@@ -90,7 +90,7 @@ func NewRouter(config *config.Config, enableSwagger bool) (*gin.Engine, error) {
 	r := gin.New()
 	middleware.SetInfraMiddleware(r, config, instrumentation.Server)
 	r.Use(middleware.BuildCORS(config))
-	r.Use(middleware.XOpenCSGHeader())
+	r.Use(middleware.XModelHubHeader())
 	r.Use(middleware.ModifyAcceptLanguageMiddleware())
 	middlewareCollection := middleware.MiddlewareCollection{}
 	middlewareCollection.Auth.NeedAPIKey = middleware.NeedAPIKey(config)

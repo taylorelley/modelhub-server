@@ -61,8 +61,8 @@ func TestConfig_InternalAIGatewayURL(t *testing.T) {
 	t.Run("normal defaults load the in-cluster service name and port", func(t *testing.T) {
 		cfg := &Config{}
 		defaults.SetDefaults(cfg)
-		require.Equal(t, "http://csghub-aigateway:8094", cfg.AIGateway.InternalURL)
-		require.Equal(t, "http://csghub-aigateway:8094", cfg.InternalAIGatewayURL())
+		require.Equal(t, "http://modelhub-aigateway:8094", cfg.AIGateway.InternalURL)
+		require.Equal(t, "http://modelhub-aigateway:8094", cfg.InternalAIGatewayURL())
 	})
 }
 

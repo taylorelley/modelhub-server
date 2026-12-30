@@ -1,8 +1,8 @@
 package handler
 
 import (
-	audioadapter "opencsg.com/csghub-server/aigateway/component/adapter/audio"
-	"opencsg.com/csghub-server/aigateway/types"
+	audioadapter "github.com/taylorelley/modelhub-server/aigateway/component/adapter/audio"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 func (h *OpenAIHandlerImpl) audioAdapter(model *types.Model) audioadapter.Adapter {

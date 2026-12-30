@@ -3,7 +3,7 @@ package memory
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type Adapter interface {

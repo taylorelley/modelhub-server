@@ -54,9 +54,9 @@ func eagle3RegistryFilePath() string {
 }
 
 // eagle3RegistryFilePathIn joins the registry file onto baseDir, undoing the
-// cmd/csghub-server prefix used by go run.
+// cmd/modelhub-server prefix used by go run.
 func eagle3RegistryFilePathIn(baseDir string) string {
-	baseDir = strings.TrimSuffix(baseDir, "/cmd/csghub-server")
+	baseDir = strings.TrimSuffix(baseDir, "/cmd/modelhub-server")
 	return filepath.Join(baseDir, eagle3RegistryRelPath)
 }
 

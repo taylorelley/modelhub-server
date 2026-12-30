@@ -3,9 +3,9 @@ package handler
 import (
 	"context"
 
-	llmtrace "opencsg.com/csghub-server/aigateway/component/trace"
-	"opencsg.com/csghub-server/aigateway/handler/decisions"
-	"opencsg.com/csghub-server/aigateway/types"
+	llmtrace "github.com/taylorelley/modelhub-server/aigateway/component/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/decisions"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // decisionsTracerAdapter gives the protocol handler the same generation

@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
 )
 
 func TestQueryBool(t *testing.T) {

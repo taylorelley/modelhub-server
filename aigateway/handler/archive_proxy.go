@@ -1,9 +1,9 @@
 package handler
 
 import (
-	"opencsg.com/csghub-server/aigateway/httparchive"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/proxy"
+	"github.com/taylorelley/modelhub-server/aigateway/httparchive"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/proxy"
 )
 
 // newArchiveProxy is shared by every Gateway protocol, including unknown future bodies.

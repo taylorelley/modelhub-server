@@ -8,10 +8,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type UserTester struct {
@@ -503,7 +503,7 @@ func TestUserHandler_CreateUserResource(t *testing.T) {
 
 	tester.mocks.user.EXPECT().CreateUserResource(tester.Ctx(), types.CreateUserResourceReq{
 		Username:     "u",
-		OrderDetails: []types.AcctOrderDetailReq{{ResourceID: "r", SkuType: types.SKUCSGHub}},
+		OrderDetails: []types.AcctOrderDetailReq{{ResourceID: "r", SkuType: types.SKUModelHub}},
 	}).Return(nil)
 	tester.WithUser().WithParam("username", "u").WithBody(t, &types.CreateUserResourceReq{
 		OrderDetails: []types.AcctOrderDetailReq{{ResourceID: "r"}},

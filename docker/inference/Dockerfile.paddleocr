@@ -16,7 +16,7 @@ RUN apt-get update && \
 
 WORKDIR /etc/csghub
 # huggingface-hub pinned <1.0: hf_hub 1.x snapshot_download lists files via the
-# /tree API, which CSGHub's /hf endpoint does not implement (0.x uses
+# /tree API, which ModelHub's /hf endpoint does not implement (0.x uses
 # model_info + siblings, which works).
 RUN pip install --no-cache-dir paddlepaddle-gpu==3.3.1 \
         -i https://www.paddlepaddle.org.cn/packages/stable/cu126/ && \

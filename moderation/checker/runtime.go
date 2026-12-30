@@ -4,10 +4,10 @@ import (
 	"context"
 	"sync/atomic"
 
-	"opencsg.com/csghub-server/builder/sensitive"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	st "opencsg.com/csghub-server/common/types/sensitive"
+	"github.com/taylorelley/modelhub-server/builder/sensitive"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	st "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 type policyState struct {

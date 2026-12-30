@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type AccountSubscriptionUsageStore interface {
@@ -118,7 +118,7 @@ func UpdateSubscriptionUsage(ctx context.Context, tx bun.Tx, input AccountStatem
 	}
 
 	if usageErr == nil {
-		if skuType == types.SKUCSGHub {
+		if skuType == types.SKUModelHub {
 			usage.Used += input.Value
 		} else {
 			usage.Used += input.RegularValue
@@ -141,7 +141,7 @@ func UpdateSubscriptionUsage(ctx context.Context, tx bun.Tx, input AccountStatem
 			SkuType:      skuType,
 			ValueType:    input.ValueType,
 		}
-		if skuType == types.SKUCSGHub {
+		if skuType == types.SKUModelHub {
 			usage.Used = input.Value
 		} else {
 			usage.Used = input.RegularValue

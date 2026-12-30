@@ -9,12 +9,12 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/component/router"
-	"opencsg.com/csghub-server/aigateway/handler/plan"
-	"opencsg.com/csghub-server/aigateway/handler/protocol"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/common/errorx"
-	commonType "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/component/router"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/plan"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/protocol"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	commonType "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // SetMetricsModelParams bundles inputs for SetMetricsModelTarget so the
@@ -41,7 +41,7 @@ type resolvedModelTarget struct {
 	// Provider, SupportedEndpoints, IsFullURL, health/circuit state and the
 	// per-attempt reporting fields (ID, URL) from it.
 	Upstream commonType.UpstreamConfig
-	// TargetReq is the legacy CSGHub cluster-deploy endpoint descriptor
+	// TargetReq is the legacy ModelHub cluster-deploy endpoint descriptor
 	// (cluster ID / svc name / endpoint). It is kept in sync with Target but
 	// is NOT part of the proxy path — its only consumer is error reporting
 	// (modelTargetError → handleModelTargetError logs it as "targetReq").
@@ -279,10 +279,10 @@ func (h *OpenAIHandlerImpl) resolveModelTargetWithOptions(req resolveModelTarget
 	}
 
 	// When the model has upstreams configured (the unified path), prefer the
-	// endpoint/upstream routing path. Only fall back to the legacy CSGHub
+	// endpoint/upstream routing path. Only fall back to the legacy ModelHub
 	// cluster-deploy path for models that have SvcName but no upstreams.
 	if len(model.SvcName) > 0 && len(model.Upstreams) == 0 {
-		resolved.Target, resolved.Host, resolved.ModelName, err = h.resolveCSGHubModelTarget(ctx, model, targetReq)
+		resolved.Target, resolved.Host, resolved.ModelName, err = h.resolveModelHubModelTarget(ctx, model, targetReq)
 		if err != nil {
 			return nil, err
 		}
@@ -324,12 +324,12 @@ func (h *OpenAIHandlerImpl) resolveModelTargetWithOptions(req resolveModelTarget
 	return resolved, nil
 }
 
-func (h *OpenAIHandlerImpl) resolveCSGHubModelTarget(
+func (h *OpenAIHandlerImpl) resolveModelHubModelTarget(
 	_ context.Context,
 	model *types.Model,
 	_ commonType.EndpointReq,
 ) (string, string, string, error) {
-	return model.Endpoint, model.InternalModelInfo.Host, model.CSGHubModelID, nil
+	return model.Endpoint, model.InternalModelInfo.Host, model.ModelHubModelID, nil
 }
 
 func (h *OpenAIHandlerImpl) resolveEndpointModelTarget(
@@ -563,7 +563,7 @@ func applyEndpointOverrides(model *types.Model, upstream commonType.UpstreamConf
 	}
 	model.Provider = upstream.Provider
 	model.UpstreamID = upstream.ID
-	// Apply host override from upstream metadata (used for internal csghub deploys
+	// Apply host override from upstream metadata (used for internal modelhub deploys
 	// that need a specific Host header to reach the correct service). The actual
 	// Host header is set later in resolveEndpointModelTarget via upstreamHostOverride().
 	if upstreamHostOverride(upstream) != "" {
@@ -572,7 +572,7 @@ func applyEndpointOverrides(model *types.Model, upstream commonType.UpstreamConf
 }
 
 // upstreamHostOverride extracts the Host header override from upstream metadata.
-// This is set by the deploy sync for internal csghub upstreams and is needed
+// This is set by the deploy sync for internal modelhub upstreams and is needed
 // for k8s multi-tenant routing where the HTTP Host header must match the
 // deploy service hostname.
 func upstreamHostOverride(upstream commonType.UpstreamConfig) string {
@@ -726,7 +726,7 @@ func autoReasoningUpstreams(model *types.Model, decision *types.AutoRouteDecisio
 		}
 		if decision.SupportsReasoningProtocol != nil {
 			route, err := protocol.ResolveRouting(types.Protocol(clientProtocol), protocol.RoutingTarget{
-				ModelID: model.ID, Target: u.URL, CSGHubHosted: model.SvcName != "", RuntimeFramework: model.RuntimeFramework, ImageID: model.ImageID,
+				ModelID: model.ID, Target: u.URL, ModelHubHosted: model.SvcName != "", RuntimeFramework: model.RuntimeFramework, ImageID: model.ImageID,
 				ProtocolOverride: u.MetadataProtocol(), SupportedEndpoints: u.SupportedEndpoints, IsFullURL: u.IsFullURL,
 			})
 			if err != nil || route.Mode == protocol.ModeDisabled || !decision.SupportsReasoningProtocol(u.ID, string(route.WireProtocol())) {

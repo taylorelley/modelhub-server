@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // AutoUsageStatRow is one (day, serving model) group of automatic-routing

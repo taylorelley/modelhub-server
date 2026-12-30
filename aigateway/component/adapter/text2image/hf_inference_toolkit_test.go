@@ -9,8 +9,8 @@ import (
 	"github.com/openai/openai-go/v3"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/aigateway/types"
-	commonTypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	commonTypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // mockStorage implements types.Storage for tests
@@ -37,7 +37,7 @@ func TestHFInferenceToolkitAdapter_CanHandle(t *testing.T) {
 			name: "hf inference toolkit self-hosted text to image",
 			model: &types.Model{
 				BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Image)},
-				InternalModelInfo: types.InternalModelInfo{CSGHubModelID: "namespace/model", RuntimeFramework: frameworkHFInferenceToolkit},
+				InternalModelInfo: types.InternalModelInfo{ModelHubModelID: "namespace/model", RuntimeFramework: frameworkHFInferenceToolkit},
 			},
 			want: true,
 		},
@@ -45,7 +45,7 @@ func TestHFInferenceToolkitAdapter_CanHandle(t *testing.T) {
 			name: "amd hf inference toolkit self-hosted text to image",
 			model: &types.Model{
 				BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Image)},
-				InternalModelInfo: types.InternalModelInfo{CSGHubModelID: "namespace/model", RuntimeFramework: frameworkAMDHfInferenceToolkit},
+				InternalModelInfo: types.InternalModelInfo{ModelHubModelID: "namespace/model", RuntimeFramework: frameworkAMDHfInferenceToolkit},
 			},
 			want: true,
 		},
@@ -53,7 +53,7 @@ func TestHFInferenceToolkitAdapter_CanHandle(t *testing.T) {
 			name: "runtime framework matching is normalized",
 			model: &types.Model{
 				BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Image)},
-				InternalModelInfo: types.InternalModelInfo{CSGHubModelID: "namespace/model", RuntimeFramework: " AMD-HF-Inference-Toolkit "},
+				InternalModelInfo: types.InternalModelInfo{ModelHubModelID: "namespace/model", RuntimeFramework: " AMD-HF-Inference-Toolkit "},
 			},
 			want: true,
 		},
@@ -61,30 +61,30 @@ func TestHFInferenceToolkitAdapter_CanHandle(t *testing.T) {
 			name: "reject non text to image task",
 			model: &types.Model{
 				BaseModel:         types.BaseModel{Task: string(commonTypes.TextGeneration)},
-				InternalModelInfo: types.InternalModelInfo{CSGHubModelID: "namespace/model", RuntimeFramework: frameworkAMDHfInferenceToolkit},
+				InternalModelInfo: types.InternalModelInfo{ModelHubModelID: "namespace/model", RuntimeFramework: frameworkAMDHfInferenceToolkit},
 			},
 			want: false,
 		},
 		{
-			name: "accept serverless csghub deploy with hf inference toolkit",
+			name: "accept serverless modelhub deploy with hf inference toolkit",
 			model: &types.Model{
 				BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Image)},
-				InternalModelInfo: types.InternalModelInfo{CSGHubModelID: "Qwen/Qwen-Image-2512", RuntimeFramework: frameworkHFInferenceToolkit},
+				InternalModelInfo: types.InternalModelInfo{ModelHubModelID: "Qwen/Qwen-Image-2512", RuntimeFramework: frameworkHFInferenceToolkit},
 				ExternalModelInfo: types.ExternalModelInfo{Provider: commonTypes.ProviderTypeServerless},
 			},
 			want: true,
 		},
 		{
-			name: "accept inference csghub deploy with hf inference toolkit",
+			name: "accept inference modelhub deploy with hf inference toolkit",
 			model: &types.Model{
 				BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Image)},
-				InternalModelInfo: types.InternalModelInfo{CSGHubModelID: "namespace/model", RuntimeFramework: frameworkHFInferenceToolkit},
+				InternalModelInfo: types.InternalModelInfo{ModelHubModelID: "namespace/model", RuntimeFramework: frameworkHFInferenceToolkit},
 				ExternalModelInfo: types.ExternalModelInfo{Provider: commonTypes.ProviderTypeInference},
 			},
 			want: true,
 		},
 		{
-			name: "accept opencsg provider without runtime framework",
+			name: "accept modelhub provider without runtime framework",
 			model: &types.Model{
 				ExternalModelInfo: types.ExternalModelInfo{Provider: "opencsg"},
 			},
@@ -94,7 +94,7 @@ func TestHFInferenceToolkitAdapter_CanHandle(t *testing.T) {
 			name: "reject serverless provider without matching runtime framework",
 			model: &types.Model{
 				BaseModel:         types.BaseModel{Task: string(commonTypes.Text2Image)},
-				InternalModelInfo: types.InternalModelInfo{CSGHubModelID: "namespace/model", RuntimeFramework: "vllm"},
+				InternalModelInfo: types.InternalModelInfo{ModelHubModelID: "namespace/model", RuntimeFramework: "vllm"},
 				ExternalModelInfo: types.ExternalModelInfo{Provider: commonTypes.ProviderTypeServerless},
 			},
 			want: false,

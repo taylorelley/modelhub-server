@@ -20,8 +20,8 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/jarcoal/httpmock"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 	"golang.org/x/oauth2"
-	"opencsg.com/csghub-server/common/errorx"
 )
 
 func TestCasdoorTokenFailureDoesNotExposeCredentials(t *testing.T) {

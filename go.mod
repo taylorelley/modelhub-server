@@ -1,4 +1,4 @@
-module opencsg.com/csghub-server
+module github.com/taylorelley/modelhub-server
 
 go 1.27.0
 

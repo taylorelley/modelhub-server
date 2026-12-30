@@ -10,7 +10,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	commonutils "opencsg.com/csghub-server/common/utils/common"
+	commonutils "github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 func TestReverseProxy_AcceptEncodingDefaultGzip(t *testing.T) {
@@ -157,8 +157,8 @@ func serveHTTPWithError(t *testing.T, rp ReverseProxy, w http.ResponseWriter, r 
 
 // 	"github.com/stretchr/testify/mock"
 // 	"github.com/stretchr/testify/require"
-// 	mockrpc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-// 	"opencsg.com/csghub-server/builder/rpc"
+// 	mockrpc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+// 	"github.com/taylorelley/modelhub-server/builder/rpc"
 // )
 
 // func TestReverseProxy(t *testing.T) {

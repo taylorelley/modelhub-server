@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // ErrAmbiguousCustomerLicense reports more than one active license row for the

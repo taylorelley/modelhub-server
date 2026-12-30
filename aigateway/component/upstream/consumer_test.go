@@ -7,10 +7,10 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockupstream "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/component/upstream"
-	mockmq "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/mq"
-	bldmq "opencsg.com/csghub-server/builder/mq"
-	commontypes "opencsg.com/csghub-server/common/types"
+	mockupstream "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/component/upstream"
+	mockmq "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/mq"
+	bldmq "github.com/taylorelley/modelhub-server/builder/mq"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 // noopAcker is a test double for bldmq.MessageAcker that records ACK/NAK calls.

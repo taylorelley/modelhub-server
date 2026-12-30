@@ -4,7 +4,7 @@ package component
 
 import (
 	"context"
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 func ObserveRouteCall(ctx context.Context, target types.RouteCallTarget, body []byte) *RouteCallObservation {

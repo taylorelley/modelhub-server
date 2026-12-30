@@ -8,9 +8,9 @@ import (
 	"slices"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/dialect"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type XnetDispatchStatus string

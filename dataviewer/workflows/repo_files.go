@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/common/types"
-	dvCom "opencsg.com/csghub-server/dataviewer/common"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/common/types"
+	dvCom "github.com/taylorelley/modelhub-server/dataviewer/common"
 )
 
 const (
@@ -19,7 +19,7 @@ const (
 
 var (
 	GitDefaultUserName  = "admin"
-	GitDefaultUserEmail = "admin@csghub.com"
+	GitDefaultUserEmail = "admin@modelhub.invalid"
 	DefaultSubsetName   = "default"
 	SplitName           = dvCom.SplitName{
 		Train: "train",

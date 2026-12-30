@@ -32,7 +32,7 @@ MODEL_SOURCE="${PADDLEOCR_MODEL_SOURCE:-hub}"
 if [ "${MODEL_SOURCE}" = "local-only" ]; then
   export PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True
 elif [ "${MODEL_SOURCE}" = "hub" ]; then
-  # CSGHub serves its HuggingFace-compatible API under the /hf subpath, so
+  # ModelHub serves its HuggingFace-compatible API under the /hf subpath, so
   # PaddleX's HF hoster must use ${HF_ENDPOINT}/hf, not ${HF_ENDPOINT}.
   export PADDLE_PDX_HUGGING_FACE_ENDPOINT="${PADDLE_PDX_HUGGING_FACE_ENDPOINT:-${HF_ENDPOINT%/}/hf}"
   export PADDLE_PDX_MODEL_SOURCE=huggingface

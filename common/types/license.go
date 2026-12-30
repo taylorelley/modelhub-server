@@ -3,7 +3,7 @@ package types
 import (
 	"time"
 
-	"opencsg.com/csghub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
 )
 
 var (

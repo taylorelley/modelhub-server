@@ -14,13 +14,13 @@ import (
 	"strings"
 	"time"
 
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/loki"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	hubcom "opencsg.com/csghub-server/common/utils/common"
-	runnerTypes "opencsg.com/csghub-server/runner/types"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	hubcom "github.com/taylorelley/modelhub-server/common/utils/common"
+	runnerTypes "github.com/taylorelley/modelhub-server/runner/types"
 )
 
 type DeployWorkflowFunc func(buildTask, runTask *database.DeployTask)

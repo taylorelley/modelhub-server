@@ -36,8 +36,8 @@ The API token must be at least 128 characters long, and requests to the API must
 Services read environment variables, or a TOML file given with `--config`:
 
 ```
-go run cmd/csghub-server/main.go start server --config local.toml
-go run cmd/csghub-server/main.go deploy runner --config local.toml
+go run cmd/modelhub-server/main.go start server --config local.toml
+go run cmd/modelhub-server/main.go deploy runner --config local.toml
 ```
 
 Copy the [example config file](common/config/config.toml.example) and change it as needed. [The configuration page](docs/en/config.md) explains the main settings, and [config.go](common/config/config.go) defines them all. TOML names are the snake_case form of the struct fields.

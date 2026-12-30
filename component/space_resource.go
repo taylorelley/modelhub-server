@@ -10,11 +10,11 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func maskNodeName(nodeName string) string {
@@ -357,7 +357,7 @@ func (c *spaceResourceComponentImpl) Delete(ctx context.Context, id int64) error
 
 	// Off-line the corresponding price info
 	delReq := types.AcctPriceOffLineReq{
-		SkuType:    types.SKUCSGHub,
+		SkuType:    types.SKUModelHub,
 		ResourceID: strconv.FormatInt(id, 10),
 	}
 	_, err = c.accountComponent.OffLinePrice(ctx, delReq)

@@ -1,12 +1,12 @@
 package workflow
 
 import (
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/moderation/workflow/activity"
+	"github.com/taylorelley/modelhub-server/moderation/workflow/common"
 	"go.temporal.io/sdk/worker"
 	"go.temporal.io/sdk/workflow"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/moderation/workflow/activity"
-	"opencsg.com/csghub-server/moderation/workflow/common"
 )
 
 func RegisterWorker(cfg *config.Config, wfClient temporal.Client) {

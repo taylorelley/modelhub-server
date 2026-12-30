@@ -13,11 +13,11 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // discountMockClock makes code years, lifecycle boundaries and update timestamps deterministic.
@@ -90,7 +90,7 @@ func (h *discountStoreMock) expectRefresh(activationErr error) {
 			Set("updated_at = ?", discountMockClock).Where("status = ?", status).Where("end_at < ?", discountMockClock.Unix()).String()
 		h.mock.ExpectExec(query).WillReturnResult(sqlmock.NewResult(0, 1))
 	}
-	h.mock.ExpectExec("SAVEPOINT csghub_discount_activation_sp").WillReturnResult(sqlmock.NewResult(0, 0))
+	h.mock.ExpectExec("SAVEPOINT modelhub_discount_activation_sp").WillReturnResult(sqlmock.NewResult(0, 0))
 	query := fmt.Sprintf(`UPDATE account_discounts AS d SET status = 'active', updated_at = '%s'
  WHERE d.id IN ( SELECT DISTINCT ON (p.target_uuid) p.id FROM account_discounts AS p
  WHERE p.status = 'pending' AND p.start_at <= %d AND p.end_at >= %d
@@ -99,11 +99,11 @@ func (h *discountStoreMock) expectRefresh(activationErr error) {
 	expectation := h.mock.ExpectExec(query)
 	if activationErr != nil {
 		expectation.WillReturnError(activationErr)
-		h.mock.ExpectExec("ROLLBACK TO SAVEPOINT csghub_discount_activation_sp").WillReturnResult(sqlmock.NewResult(0, 0))
+		h.mock.ExpectExec("ROLLBACK TO SAVEPOINT modelhub_discount_activation_sp").WillReturnResult(sqlmock.NewResult(0, 0))
 	} else {
 		expectation.WillReturnResult(sqlmock.NewResult(0, 1))
 	}
-	h.mock.ExpectExec("RELEASE SAVEPOINT csghub_discount_activation_sp").WillReturnResult(sqlmock.NewResult(0, 0))
+	h.mock.ExpectExec("RELEASE SAVEPOINT modelhub_discount_activation_sp").WillReturnResult(sqlmock.NewResult(0, 0))
 }
 
 // expectOverlap pins inclusive boundaries, effective statuses, target identity and self-exclusion.

@@ -2,7 +2,7 @@
 
 package component
 
-import "opencsg.com/csghub-server/builder/store/database"
+import "github.com/taylorelley/modelhub-server/builder/store/database"
 
 // newExtendOpenaiForTest creates an extendOpenai struct with DB-backed stores
 // for E2E tests. In CE variant, extendOpenai is empty.

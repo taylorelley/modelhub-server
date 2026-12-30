@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log/slog"
 
-	"opencsg.com/csghub-server/aigateway/component/upstream"
+	"github.com/taylorelley/modelhub-server/aigateway/component/upstream"
 )
 
 // UpstreamSyncReconcile is the Temporal activity that performs full reconciliation

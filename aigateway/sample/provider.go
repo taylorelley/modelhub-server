@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	"opencsg.com/csghub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 type requestFactory func(types.SampleInput) (*types.SampleRequest, error)

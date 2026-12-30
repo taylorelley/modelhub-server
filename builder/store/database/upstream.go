@@ -9,10 +9,10 @@ import (
 	"log/slog"
 	"strings"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // Upstream represents a single upstream endpoint linked to an LLMConfig.
@@ -59,7 +59,7 @@ type Upstream struct {
 // connection test should probe for this upstream (see
 // commontypes.ResolveSampleEndpoint): full URLs and URLs already carrying a
 // protocol path are used as-is; base URLs declared with API formats (or
-// CSGHub-hosted deploys, which default to chat) get the protocol's standard
+// ModelHub-hosted deploys, which default to chat) get the protocol's standard
 // path appended.
 func (u *Upstream) EffectiveSampleEndpoint() string {
 	return types.UpstreamConfig{
@@ -91,10 +91,10 @@ type UpstreamStore interface {
 	ListHealthCheckEnabled(ctx context.Context) ([]*Upstream, error)
 	// DeleteByLLMConfigID deletes all upstreams for a given llm_config.
 	DeleteByLLMConfigID(ctx context.Context, llmConfigID int64) error
-	// GetBySourceID returns the upstream for a given source and source_id (e.g. csghub deploy).
+	// GetBySourceID returns the upstream for a given source and source_id (e.g. modelhub deploy).
 	// Returns (nil, nil) when no matching upstream exists.
 	GetBySourceID(ctx context.Context, source types.UpstreamSource, sourceID int64) (*Upstream, error)
-	// GetLLMConfigIDBySourceID resolves the llm_config_id for a csghub deploy
+	// GetLLMConfigIDBySourceID resolves the llm_config_id for a modelhub deploy
 	// upstream, verifying that the referenced llm_configs row still exists.
 	// The inner join guarantees consistency: orphaned upstreams whose
 	// llm_config has been deleted yield no row. Returns (0, nil) in that case.
@@ -372,7 +372,7 @@ func (s *upstreamStoreImpl) MapUpstreamIDsToLLMConfigIDs(ctx context.Context, up
 	return result, nil
 }
 
-// GetLLMConfigIDBySourceID resolves the llm_config_id for a csghub deploy
+// GetLLMConfigIDBySourceID resolves the llm_config_id for a modelhub deploy
 // upstream, verifying that the referenced llm_configs row still exists.
 // The inner join guarantees consistency: orphaned upstreams whose
 // llm_config has been deleted yield no row. Returns (0, nil) in that case.

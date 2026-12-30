@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/handler/streamdecoder"
-	"opencsg.com/csghub-server/aigateway/token"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/aigateway/handler/streamdecoder"
+	"github.com/taylorelley/modelhub-server/aigateway/token"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (

@@ -5,8 +5,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestExtractDeployTargetAndHost_EmptyAppEndpoint(t *testing.T) {
@@ -87,19 +87,19 @@ func TestExtractDeployTargetAndHost_WithAppEndpoint_HttpEndpoint(t *testing.T) {
 	ctx := context.Background()
 	cluster := &database.ClusterInfo{
 		ClusterID:   "cluster-1",
-		AppEndpoint: "spaces.app.opencsg.com",
+		AppEndpoint: "spaces.app.modelhub.com",
 	}
 	req := types.EndpointReq{
 		Target:   "http://svc.default.svc.cluster.local",
 		Host:     "",
 		SvcName:  "u-user-space",
-		Endpoint: "http://u-user-space.spaces.app.opencsg.com",
+		Endpoint: "http://u-user-space.spaces.app.modelhub.com",
 	}
 
 	target, host, err := ExtractDeployTargetAndHost(ctx, cluster, req)
 	require.Nil(t, err)
-	require.Equal(t, "spaces.app.opencsg.com", target)
-	require.Equal(t, "u-user-space.spaces.app.opencsg.com", host)
+	require.Equal(t, "spaces.app.modelhub.com", target)
+	require.Equal(t, "u-user-space.spaces.app.modelhub.com", host)
 }
 
 func TestExtractHostFromEndpoint_ValidURL(t *testing.T) {

@@ -8,8 +8,8 @@ import (
 type LicenseProduct string
 
 const (
-	LicenseProductCSGHub  LicenseProduct = "CSGHub"
-	LicenseProductCSGLite LicenseProduct = "CSGLite"
+	LicenseProductModelHub LicenseProduct = "CSGHub"
+	LicenseProductCSGLite  LicenseProduct = "CSGLite"
 )
 
 func ParseLicenseProduct(skuType string) (LicenseProduct, bool) {

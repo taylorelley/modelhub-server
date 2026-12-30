@@ -5,11 +5,11 @@ import (
 	"fmt"
 	"github.com/gin-contrib/pprof"
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/api/middleware"
-	"opencsg.com/csghub-server/builder/instrumentation"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/logcollector/component"
-	"opencsg.com/csghub-server/logcollector/handler"
+	"github.com/taylorelley/modelhub-server/api/middleware"
+	"github.com/taylorelley/modelhub-server/builder/instrumentation"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/logcollector/component"
+	"github.com/taylorelley/modelhub-server/logcollector/handler"
 )
 
 func NewHttpServer(ctx context.Context, config *config.Config) (*gin.Engine, component.LogFactory, error) {

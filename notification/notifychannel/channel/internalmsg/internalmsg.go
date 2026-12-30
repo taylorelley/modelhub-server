@@ -8,14 +8,14 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	notifychannel "github.com/taylorelley/modelhub-server/notification/notifychannel"
+	internalmsgworkflow "github.com/taylorelley/modelhub-server/notification/notifychannel/channel/internalmsg/workflow"
+	"github.com/taylorelley/modelhub-server/notification/utils"
+	"github.com/taylorelley/modelhub-server/notification/workflow"
 	"go.temporal.io/sdk/client"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	notifychannel "opencsg.com/csghub-server/notification/notifychannel"
-	internalmsgworkflow "opencsg.com/csghub-server/notification/notifychannel/channel/internalmsg/workflow"
-	"opencsg.com/csghub-server/notification/utils"
-	"opencsg.com/csghub-server/notification/workflow"
 )
 
 type InternalMessageChannel struct {

@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/notification/utils"
 	"gopkg.in/gomail.v2"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/notification/utils"
 )
 
 type emailService struct {

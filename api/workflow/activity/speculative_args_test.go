@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/require"
 	"go.temporal.io/sdk/log"
 
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // nopLogger discards log output for pure-function composition tests.
@@ -109,9 +109,9 @@ func TestComposeSpeculativeArgs(t *testing.T) {
 			name:         "vllm eagle3 with draft model and whitelisted arch",
 			engineName:   "nvidia-vllm",
 			version:      "25.11-py3",
-			argValues:    map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "opencsg/eagle3-llama", "spec-num-tokens": "3"},
+			argValues:    map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "modelhub/eagle3-llama", "spec-num-tokens": "3"},
 			arch:         "LlamaForCausalLM",
-			wantContains: `--speculative-config {"method":"eagle3","model":"/workspace/opencsg/eagle3-llama","num_speculative_tokens":3}`,
+			wantContains: `--speculative-config {"method":"eagle3","model":"/workspace/modelhub/eagle3-llama","num_speculative_tokens":3}`,
 			wantActive:   true,
 		},
 		{
@@ -126,7 +126,7 @@ func TestComposeSpeculativeArgs(t *testing.T) {
 			name:          "vllm eagle3 non-whitelisted target arch is skipped",
 			engineName:    "nvidia-vllm",
 			version:       "25.11-py3",
-			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "opencsg/eagle3-x"},
+			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "modelhub/eagle3-x"},
 			arch:          "MiniMaxM2ForCausalLM",
 			wantNotInject: true,
 		},
@@ -136,7 +136,7 @@ func TestComposeSpeculativeArgs(t *testing.T) {
 			name:          "vllm 0.8.4 eagle3 is skipped",
 			engineName:    "vllm",
 			version:       "v0.8.4",
-			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "opencsg/eagle3-llama"},
+			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "modelhub/eagle3-llama"},
 			arch:          "LlamaForCausalLM",
 			wantNotInject: true,
 		},
@@ -145,7 +145,7 @@ func TestComposeSpeculativeArgs(t *testing.T) {
 			name:          "vllm 0.9.0 eagle3 qwen target is skipped",
 			engineName:    "vllm",
 			version:       "v0.9.0",
-			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "opencsg/eagle3-qwen"},
+			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "modelhub/eagle3-qwen"},
 			arch:          "Qwen2ForCausalLM",
 			wantNotInject: true,
 		},
@@ -154,9 +154,9 @@ func TestComposeSpeculativeArgs(t *testing.T) {
 			name:         "vllm 0.10.1 eagle3 qwen target is composed",
 			engineName:   "vllm",
 			version:      "v0.10.1",
-			argValues:    map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "opencsg/eagle3-qwen", "spec-num-tokens": "3"},
+			argValues:    map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "modelhub/eagle3-qwen", "spec-num-tokens": "3"},
 			arch:         "Qwen2ForCausalLM",
-			wantContains: `--speculative-config {"method":"eagle3","model":"/workspace/opencsg/eagle3-qwen","num_speculative_tokens":3}`,
+			wantContains: `--speculative-config {"method":"eagle3","model":"/workspace/modelhub/eagle3-qwen","num_speculative_tokens":3}`,
 			wantActive:   true,
 		},
 		{
@@ -165,7 +165,7 @@ func TestComposeSpeculativeArgs(t *testing.T) {
 			name:          "vllm NGC 25.09 eagle3 minicpm target is skipped",
 			engineName:    "nvidia-vllm",
 			version:       "25.09-py3",
-			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "opencsg/eagle3-minicpm"},
+			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "modelhub/eagle3-minicpm"},
 			arch:          "MiniCPMForCausalLM",
 			wantNotInject: true,
 		},
@@ -181,7 +181,7 @@ func TestComposeSpeculativeArgs(t *testing.T) {
 			name:          "vllm eagle3 draft model with shell metacharacters is rejected",
 			engineName:    "nvidia-vllm",
 			version:       "25.11-py3",
-			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "opencsg/$(id)"},
+			argValues:     map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "modelhub/$(id)"},
 			arch:          "LlamaForCausalLM",
 			wantNotInject: true,
 		},
@@ -221,9 +221,9 @@ func TestComposeSpeculativeArgs(t *testing.T) {
 			name:         "sglang eagle3 requires draft path",
 			engineName:   "nvidia-sglang",
 			version:      "25.10-py3",
-			argValues:    map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "opencsg/eagle3-qwen", "spec-num-tokens": "4"},
+			argValues:    map[string]string{"spec-decode-method": "eagle3", "spec-draft-model": "modelhub/eagle3-qwen", "spec-num-tokens": "4"},
 			arch:         "Qwen2ForCausalLM",
-			wantContains: "--speculative-algorithm EAGLE3 --speculative-draft-model-path /workspace/opencsg/eagle3-qwen --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4",
+			wantContains: "--speculative-algorithm EAGLE3 --speculative-draft-model-path /workspace/modelhub/eagle3-qwen --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4",
 			wantActive:   true,
 		},
 		{
@@ -352,7 +352,7 @@ func TestComposeSpeculativeArgs_NgramStripsAsyncScheduling(t *testing.T) {
 			EngineArgsStr: "--max-model-len 8192 --async-scheduling",
 			ArgValues: map[string]string{
 				specArgMethod:     "eagle3",
-				specArgDraftModel: "opencsg/eagle3-llama",
+				specArgDraftModel: "modelhub/eagle3-llama",
 			},
 			Runtime:    runtimeConfig{EngineName: "nvidia-vllm", EngineVersion: "25.11-py3"},
 			ArchLookup: func() string { return "LlamaForCausalLM" },
@@ -522,7 +522,7 @@ func TestSetEngineArgsSkipsVirtualParams(t *testing.T) {
 		EngineArgs: `{"max-model-len":"8192","spec-num-tokens":"3","spec-decode-method":"mtp"}`,
 	}
 
-	state := a.setEngineArgs(context.Background(), nopLogger(), envMap, deployInfo, rc, "opencsg/test-model")
+	state := a.setEngineArgs(context.Background(), nopLogger(), envMap, deployInfo, rc, "modelhub/test-model")
 
 	require.Contains(t, envMap["ENGINE_ARGS"], "--max-model-len 8192")
 	require.NotContains(t, envMap["ENGINE_ARGS"], "--spec-decode-method")
@@ -821,7 +821,7 @@ func TestSetEngineArgsAutoInjectMTP(t *testing.T) {
 			}
 
 			envMap := map[string]string{}
-			state := tester.activities.setEngineArgs(context.Background(), nopLogger(), envMap, deployInfo, rc, "opencsg/test-model")
+			state := tester.activities.setEngineArgs(context.Background(), nopLogger(), envMap, deployInfo, rc, "modelhub/test-model")
 
 			if tt.wantNotContains != "" {
 				require.NotContains(t, envMap["ENGINE_ARGS"], tt.wantNotContains)
@@ -859,18 +859,18 @@ func TestSetEngineArgsDraftRepoEnv(t *testing.T) {
 	a := &DeployActivity{mds: mds}
 	envMap := map[string]string{}
 	deployInfo := &database.Deploy{
-		EngineArgs: `{"spec-decode-method":"eagle3","spec-draft-model":"opencsg/eagle3-llama","spec-num-tokens":"3"}`,
+		EngineArgs: `{"spec-decode-method":"eagle3","spec-draft-model":"modelhub/eagle3-llama","spec-num-tokens":"3"}`,
 	}
-	state := a.setEngineArgs(ctx, nopLogger(), envMap, deployInfo, rc, "opencsg/test-model")
-	require.Equal(t, "opencsg/eagle3-llama", envMap["SPEC_DRAFT_REPO_ID"])
+	state := a.setEngineArgs(ctx, nopLogger(), envMap, deployInfo, rc, "modelhub/test-model")
+	require.Equal(t, "modelhub/eagle3-llama", envMap["SPEC_DRAFT_REPO_ID"])
 	require.True(t, state.Active)
 
 	// A draft repo selection without eagle3 must not leak into SPEC_DRAFT_REPO_ID.
 	envMap = map[string]string{}
 	deployInfo = &database.Deploy{
-		EngineArgs: `{"spec-decode-method":"mtp","spec-draft-model":"opencsg/eagle3-llama"}`,
+		EngineArgs: `{"spec-decode-method":"mtp","spec-draft-model":"modelhub/eagle3-llama"}`,
 	}
-	state = a.setEngineArgs(ctx, nopLogger(), envMap, deployInfo, rc, "opencsg/test-model")
+	state = a.setEngineArgs(ctx, nopLogger(), envMap, deployInfo, rc, "modelhub/test-model")
 	require.NotContains(t, envMap, "SPEC_DRAFT_REPO_ID")
 	require.True(t, state.Active)
 }
@@ -892,7 +892,7 @@ func TestSetEngineArgsNgramDropsAsyncScheduling(t *testing.T) {
 	deployInfo := &database.Deploy{
 		EngineArgs: `{"spec-decode-method":"ngram","max-model-len":"8192"}`,
 	}
-	state := a.setEngineArgs(context.Background(), nopLogger(), envMap, deployInfo, rc, "opencsg/test-model")
+	state := a.setEngineArgs(context.Background(), nopLogger(), envMap, deployInfo, rc, "modelhub/test-model")
 
 	require.True(t, state.Active)
 	require.Contains(t, envMap["ENGINE_ARGS"], `"method":"ngram"`)
@@ -907,7 +907,7 @@ func TestJsonSafeValue(t *testing.T) {
 
 	// Path traversal is rejected even though '.' is individually allowed.
 	require.False(t, jsonSafeValue("../etc/passwd"))
-	require.False(t, jsonSafeValue("opencsg/.."))
+	require.False(t, jsonSafeValue("modelhub/.."))
 	// Everything else fails closed: JSON breakers, shell metacharacters,
 	// globbing characters, whitespace, and non-ASCII.
 	for _, s := range []string{
@@ -923,7 +923,7 @@ func TestJsonSafeValue(t *testing.T) {
 		"a?b",
 		"a[b]",
 		"a{b}",
-		"opencsg/$(id)",
+		"modelhub/$(id)",
 		"模型",
 	} {
 		require.Falsef(t, jsonSafeValue(s), "expected %q to be rejected", s)
@@ -941,7 +941,7 @@ func TestSpecDecodeStateFromEngineArgs(t *testing.T) {
 		{name: "not json", engineArgs: "not-json", wantEnabled: false},
 		{name: "unset", engineArgs: `{"spec-num-tokens":"2"}`, wantEnabled: false},
 		{name: "off", engineArgs: `{"spec-decode-method":"off"}`, wantEnabled: false, wantMethod: "off"},
-		{name: "eagle3", engineArgs: `{"spec-decode-method":"eagle3","spec-draft-model":"opencsg/eagle3-llama"}`, wantEnabled: true, wantMethod: "eagle3"},
+		{name: "eagle3", engineArgs: `{"spec-decode-method":"eagle3","spec-draft-model":"modelhub/eagle3-llama"}`, wantEnabled: true, wantMethod: "eagle3"},
 		{name: "ngram", engineArgs: `{"spec-decode-method":"ngram"}`, wantEnabled: true, wantMethod: "ngram"},
 		{name: "mtp", engineArgs: `{"spec-decode-method":"mtp"}`, wantEnabled: true, wantMethod: "mtp"},
 	}

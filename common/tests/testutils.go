@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/testutil"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/testutil"
 )
 
 // CheckZhparser reports extension availability from the supplied connection.

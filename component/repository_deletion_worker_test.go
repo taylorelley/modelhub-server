@@ -8,12 +8,12 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/workhub"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/workhub"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type deletionStep struct {

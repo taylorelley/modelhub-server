@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"log/slog"
 
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/notification/notifychannel"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/notification/notifychannel"
 )
 
 type Factory interface {

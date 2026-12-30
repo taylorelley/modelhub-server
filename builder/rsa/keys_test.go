@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/assert"
-	mockrsa "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rsa"
-	"opencsg.com/csghub-server/common/types"
+	mockrsa "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rsa"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 var (

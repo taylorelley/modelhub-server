@@ -11,23 +11,23 @@ import (
 	"testing"
 	"time"
 
-	mockReporter "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component/reporter"
-	mockSender "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component/reporter/sender"
+	mockReporter "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component/reporter"
+	mockSender "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component/reporter/sender"
 
 	"github.com/bwmarrin/snowflake"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockacct "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/accounting"
-	mockbuilder "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/deploy/imagebuilder"
-	mockrunner "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/deploy/imagerunner"
-	mockScheduler "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/deploy/scheduler"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/loki"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/tests"
-	"opencsg.com/csghub-server/common/types"
+	mockacct "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/accounting"
+	mockbuilder "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/deploy/imagebuilder"
+	mockrunner "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/deploy/imagerunner"
+	mockScheduler "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/deploy/scheduler"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/loki"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/common/types"
 
 	corev1 "k8s.io/api/core/v1"
 )
@@ -1355,7 +1355,7 @@ func TestDeployer_Wakeup(t *testing.T) {
 			Name:      "space",
 			SvcName:   "test-svc",
 			ClusterID: "cluster-1",
-			Endpoint:  "http://test-svc.app.opencsg.com",
+			Endpoint:  "http://test-svc.app.modelhub.com",
 		}
 
 		err := d.Wakeup(ctx, dr)
@@ -1408,7 +1408,7 @@ func TestDeployer_Wakeup(t *testing.T) {
 			Name:      "space",
 			SvcName:   "test-svc",
 			ClusterID: "cluster-1",
-			Endpoint:  "http://test-svc.app.opencsg.com",
+			Endpoint:  "http://test-svc.app.modelhub.com",
 		}
 
 		err := d.Wakeup(ctx, dr)
@@ -1438,7 +1438,7 @@ func TestDeployer_Wakeup(t *testing.T) {
 			Name:      "space",
 			SvcName:   "test-svc",
 			ClusterID: "cluster-1",
-			Endpoint:  "http://test-svc.app.opencsg.com",
+			Endpoint:  "http://test-svc.app.modelhub.com",
 		}
 
 		err := d.Wakeup(ctx, dr)
@@ -1469,7 +1469,7 @@ func TestDeployer_Wakeup(t *testing.T) {
 			Name:      "space",
 			SvcName:   "test-svc",
 			ClusterID: "cluster-1",
-			Endpoint:  "http://test-svc.app.opencsg.com",
+			Endpoint:  "http://test-svc.app.modelhub.com",
 		}
 
 		err := d.Wakeup(ctx, dr)

@@ -1,8 +1,8 @@
 package plan
 
 import (
-	"opencsg.com/csghub-server/api/httpbase"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 
 	"github.com/gin-gonic/gin"
 )

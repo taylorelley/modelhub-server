@@ -4,23 +4,23 @@ import (
 	"compress/gzip"
 	"errors"
 	"fmt"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 	"io"
 	"log/slog"
 	"net/http"
-	"opencsg.com/csghub-server/common/utils/common"
 	"path/filepath"
 	"strconv"
 	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang/gddo/httputil"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/analytics"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/analytics"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component"
 )
 
 func NewGitHTTPHandler(config *config.Config) (*GitHTTPHandler, error) {
@@ -63,7 +63,7 @@ func (h *GitHTTPHandler) InfoRefs(ctx *gin.Context) {
 	if err != nil {
 		slog.ErrorContext(ctx.Request.Context(), "git http info refs", slog.Any("error", err))
 		if errors.Is(err, errorx.ErrUnauthorized) {
-			ctx.Header("WWW-Authenticate", "Basic realm=opencsg-git")
+			ctx.Header("WWW-Authenticate", "Basic realm=modelhub-git")
 			ctx.PureJSON(http.StatusUnauthorized, nil)
 			return
 		}
@@ -189,7 +189,7 @@ func (h *GitHTTPHandler) GitReceivePack(ctx *gin.Context) {
 			})
 		}
 		if errors.Is(err, errorx.ErrUnauthorized) {
-			ctx.Header("WWW-Authenticate", "Basic realm=opencsg-git")
+			ctx.Header("WWW-Authenticate", "Basic realm=modelhub-git")
 			ctx.PureJSON(http.StatusUnauthorized, nil)
 			return
 		}
@@ -225,7 +225,7 @@ func (h *GitHTTPHandler) LfsBatch(ctx *gin.Context) {
 		httpErr := &errorx.HTTPError{}
 		switch {
 		case errors.Is(err, errorx.ErrUnauthorized):
-			ctx.Header("WWW-Authenticate", "Basic realm=opencsg-git")
+			ctx.Header("WWW-Authenticate", "Basic realm=modelhub-git")
 			ctx.PureJSON(http.StatusUnauthorized, nil)
 			return
 		case errors.Is(err, errorx.ErrForbidden):
@@ -269,7 +269,7 @@ func (h *GitHTTPHandler) LfsBatchHF(ctx *gin.Context) {
 		httpErr := &errorx.HTTPError{}
 		switch {
 		case errors.Is(err, errorx.ErrUnauthorized):
-			ctx.Header("WWW-Authenticate", "Basic realm=opencsg-git")
+			ctx.Header("WWW-Authenticate", "Basic realm=modelhub-git")
 			ctx.PureJSON(http.StatusUnauthorized, nil)
 			return
 		case errors.Is(err, errorx.ErrForbidden):
@@ -429,7 +429,7 @@ func (h *GitHTTPHandler) ListLocks(ctx *gin.Context) {
 	res, err := h.gitHttp.ListLocks(ctx.Request.Context(), req)
 	if err != nil {
 		if errors.Is(err, errorx.ErrUnauthorized) {
-			ctx.Header("WWW-Authenticate", "Basic realm=opencsg-git")
+			ctx.Header("WWW-Authenticate", "Basic realm=modelhub-git")
 			ctx.PureJSON(http.StatusUnauthorized, types.LFSLockError{
 				Message: "You must have access to read locks",
 			})
@@ -476,7 +476,7 @@ func (h *GitHTTPHandler) CreateLock(ctx *gin.Context) {
 		}
 
 		if errors.Is(err, errorx.ErrUnauthorized) {
-			ctx.Header("WWW-Authenticate", "Basic realm=opencsg-git")
+			ctx.Header("WWW-Authenticate", "Basic realm=modelhub-git")
 			ctx.PureJSON(http.StatusUnauthorized, types.LFSLockError{
 				Message: "You must have push access to create locks",
 			})
@@ -569,7 +569,7 @@ func (h *GitHTTPHandler) UnLock(ctx *gin.Context) {
 	lock, err = h.gitHttp.UnLock(ctx.Request.Context(), req)
 	if err != nil {
 		if errors.Is(err, errorx.ErrUnauthorized) {
-			ctx.Header("WWW-Authenticate", "Basic realm=opencsg-git")
+			ctx.Header("WWW-Authenticate", "Basic realm=modelhub-git")
 			ctx.PureJSON(http.StatusUnauthorized, types.LFSLockError{
 				Message: "You must have push access to create locks",
 			})

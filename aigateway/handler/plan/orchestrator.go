@@ -4,9 +4,9 @@ import (
 	"log/slog"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	commontrace "opencsg.com/csghub-server/common/utils/trace"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	commontrace "github.com/taylorelley/modelhub-server/common/utils/trace"
 )
 
 // Orchestrator wires the three phases together.  It owns no business logic:

@@ -6,11 +6,11 @@ import (
 	"log/slog"
 
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	openfgaprovider "github.com/taylorelley/modelhub-server/builder/rebac/openfga"
+	modelopenfga "github.com/taylorelley/modelhub-server/builder/store/database/openfga"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/builder/rebac"
-	openfgaprovider "opencsg.com/csghub-server/builder/rebac/openfga"
-	modelopenfga "opencsg.com/csghub-server/builder/store/database/openfga"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func init() {

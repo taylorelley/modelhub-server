@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"log/slog"
 
+	"github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/config"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/log"
-	"opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/config"
 )
 
 var (
@@ -19,7 +19,7 @@ func StartWorkflow(cfg *config.Config) error {
 	workflowClient, err = temporal.NewClient(client.Options{
 		HostPort: cfg.WorkFLow.Endpoint,
 		Logger:   log.NewStructuredLogger(slog.Default()),
-	}, "csghub-notification")
+	}, "modelhub-notification")
 	if err != nil {
 		return fmt.Errorf("unable to create workflow client, error: %w", err)
 	}

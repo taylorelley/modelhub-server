@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	commontypes "opencsg.com/csghub-server/common/types"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestResolveResponsesRoutingNativeResponsesURL(t *testing.T) {
@@ -33,7 +33,7 @@ func TestResolveResponsesRoutingChatCompletionsURL(t *testing.T) {
 func TestResolveResponsesRoutingAzureChatCompletionsURL(t *testing.T) {
 	decision, err := ResolveRouting(RoutingTarget{
 		ModelID: "azure-gpt",
-		Target:  "https://opencsg-us.openai.azure.com/openai/deployments/csg-gpt4/chat/completions?api-version=2024-02-15-preview",
+		Target:  "https://modelhub-us.openai.azure.com/openai/deployments/csg-gpt4/chat/completions?api-version=2024-02-15-preview",
 	})
 	require.NoError(t, err)
 	require.Equal(t, ResponsesModeChatAdapter, decision.Mode)
@@ -49,7 +49,7 @@ func TestResolveResponsesRoutingUnsupportedURL(t *testing.T) {
 	require.Equal(t, "unsupported_upstream_url", decision.Reason)
 }
 
-func TestResolveResponsesRoutingCSGHubHostedVLLMNative(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedVLLMNative(t *testing.T) {
 	for _, tc := range []struct {
 		name             string
 		runtimeFramework string
@@ -67,19 +67,19 @@ func TestResolveResponsesRoutingCSGHubHostedVLLMNative(t *testing.T) {
 			decision, err := ResolveRouting(RoutingTarget{
 				ModelID:          "hosted-vllm",
 				Target:           "https://model.internal",
-				CSGHubHosted:     true,
+				ModelHubHosted:   true,
 				RuntimeFramework: tc.runtimeFramework,
 				ImageID:          tc.imageID,
 			})
 			require.NoError(t, err)
 			require.Equal(t, ResponsesModeNative, decision.Mode)
 			require.Equal(t, "https://model.internal/v1/responses", decision.BackendURL)
-			require.Equal(t, "csghub_hosted_vllm_native", decision.Reason)
+			require.Equal(t, "modelhub_hosted_vllm_native", decision.Reason)
 		})
 	}
 }
 
-func TestResolveResponsesRoutingCSGHubHostedVLLMChatAdapter(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedVLLMChatAdapter(t *testing.T) {
 	for _, tc := range []struct {
 		name    string
 		imageID string
@@ -94,19 +94,19 @@ func TestResolveResponsesRoutingCSGHubHostedVLLMChatAdapter(t *testing.T) {
 			decision, err := ResolveRouting(RoutingTarget{
 				ModelID:          "hosted-vllm",
 				Target:           "https://model.internal/",
-				CSGHubHosted:     true,
+				ModelHubHosted:   true,
 				RuntimeFramework: "vllm",
 				ImageID:          tc.imageID,
 			})
 			require.NoError(t, err)
 			require.Equal(t, ResponsesModeChatAdapter, decision.Mode)
 			require.Equal(t, "https://model.internal/v1/chat/completions", decision.BackendURL)
-			require.Equal(t, "csghub_hosted_vllm_chat_adapter", decision.Reason)
+			require.Equal(t, "modelhub_hosted_vllm_chat_adapter", decision.Reason)
 		})
 	}
 }
 
-func TestResolveResponsesRoutingCSGHubHostedSchemeLessTarget(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedSchemeLessTarget(t *testing.T) {
 	for _, tc := range []struct {
 		name    string
 		target  string
@@ -119,23 +119,23 @@ func TestResolveResponsesRoutingCSGHubHostedSchemeLessTarget(t *testing.T) {
 			decision, err := ResolveRouting(RoutingTarget{
 				ModelID:          "hosted-vllm",
 				Target:           tc.target,
-				CSGHubHosted:     true,
+				ModelHubHosted:   true,
 				RuntimeFramework: "vllm",
 				ImageID:          "opencsghq/vllm:v0.24.0",
 			})
 			require.NoError(t, err)
 			require.Equal(t, ResponsesModeNative, decision.Mode)
 			require.Equal(t, tc.wantURL, decision.BackendURL)
-			require.Equal(t, "csghub_hosted_vllm_native", decision.Reason)
+			require.Equal(t, "modelhub_hosted_vllm_native", decision.Reason)
 		})
 	}
 }
 
-func TestResolveResponsesRoutingCSGHubHostedSchemeLessTargetWithPath(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedSchemeLessTargetWithPath(t *testing.T) {
 	_, err := ResolveRouting(RoutingTarget{
 		ModelID:          "hosted-vllm",
 		Target:           "cluster.local:8000/v1",
-		CSGHubHosted:     true,
+		ModelHubHosted:   true,
 		RuntimeFramework: "vllm",
 		ImageID:          "opencsghq/vllm:v0.24.0",
 	})
@@ -144,21 +144,21 @@ func TestResolveResponsesRoutingCSGHubHostedSchemeLessTargetWithPath(t *testing.
 	require.Contains(t, err.Error(), `please prepend "http://"`)
 }
 
-func TestResolveResponsesRoutingCSGHubHostedSGLangChatAdapter(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedSGLangChatAdapter(t *testing.T) {
 	decision, err := ResolveRouting(RoutingTarget{
 		ModelID:          "hosted-sglang",
 		Target:           "https://model.internal/base",
-		CSGHubHosted:     true,
+		ModelHubHosted:   true,
 		RuntimeFramework: "nvidia-sglang",
 		ImageID:          "opencsghq/nvidia-sglang:latest",
 	})
 	require.NoError(t, err)
 	require.Equal(t, ResponsesModeChatAdapter, decision.Mode)
 	require.Equal(t, "https://model.internal/base/v1/chat/completions", decision.BackendURL)
-	require.Equal(t, "csghub_hosted_sglang_chat_adapter", decision.Reason)
+	require.Equal(t, "modelhub_hosted_sglang_chat_adapter", decision.Reason)
 }
 
-func TestResolveResponsesRoutingCSGHubHostedSGLangNative(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedSGLangNative(t *testing.T) {
 	for _, tc := range []struct {
 		name             string
 		runtimeFramework string
@@ -172,19 +172,19 @@ func TestResolveResponsesRoutingCSGHubHostedSGLangNative(t *testing.T) {
 			decision, err := ResolveRouting(RoutingTarget{
 				ModelID:          "hosted-sglang",
 				Target:           "https://model.internal",
-				CSGHubHosted:     true,
+				ModelHubHosted:   true,
 				RuntimeFramework: tc.runtimeFramework,
 				ImageID:          tc.imageID,
 			})
 			require.NoError(t, err)
 			require.Equal(t, ResponsesModeNative, decision.Mode)
 			require.Equal(t, "https://model.internal/v1/responses", decision.BackendURL)
-			require.Equal(t, "csghub_hosted_sglang_native", decision.Reason)
+			require.Equal(t, "modelhub_hosted_sglang_native", decision.Reason)
 		})
 	}
 }
 
-func TestResolveResponsesRoutingCSGHubHostedSGLangNonNative(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedSGLangNonNative(t *testing.T) {
 	for _, tc := range []struct {
 		name    string
 		imageID string
@@ -196,19 +196,19 @@ func TestResolveResponsesRoutingCSGHubHostedSGLangNonNative(t *testing.T) {
 			decision, err := ResolveRouting(RoutingTarget{
 				ModelID:          "hosted-sglang",
 				Target:           "https://model.internal",
-				CSGHubHosted:     true,
+				ModelHubHosted:   true,
 				RuntimeFramework: "sglang",
 				ImageID:          tc.imageID,
 			})
 			require.NoError(t, err)
 			require.Equal(t, ResponsesModeChatAdapter, decision.Mode)
 			require.Equal(t, "https://model.internal/v1/chat/completions", decision.BackendURL)
-			require.Equal(t, "csghub_hosted_sglang_chat_adapter", decision.Reason)
+			require.Equal(t, "modelhub_hosted_sglang_chat_adapter", decision.Reason)
 		})
 	}
 }
 
-func TestResolveResponsesRoutingCSGHubHostedLlamaCppNative(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedLlamaCppNative(t *testing.T) {
 	for _, tc := range []struct {
 		name             string
 		target           string
@@ -249,42 +249,42 @@ func TestResolveResponsesRoutingCSGHubHostedLlamaCppNative(t *testing.T) {
 			decision, err := ResolveRouting(RoutingTarget{
 				ModelID:          "hosted-llama-cpp",
 				Target:           tc.target,
-				CSGHubHosted:     true,
+				ModelHubHosted:   true,
 				RuntimeFramework: tc.runtimeFramework,
 				ImageID:          tc.imageID,
 			})
 			require.NoError(t, err)
 			require.Equal(t, ResponsesModeNative, decision.Mode)
 			require.Equal(t, tc.wantURL, decision.BackendURL)
-			require.Equal(t, "csghub_hosted_llama_cpp_native", decision.Reason)
+			require.Equal(t, "modelhub_hosted_llama_cpp_native", decision.Reason)
 		})
 	}
 }
 
-func TestResolveResponsesRoutingCSGHubHostedLlamaArchitectureIsUnsupported(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedLlamaArchitectureIsUnsupported(t *testing.T) {
 	decision, err := ResolveRouting(RoutingTarget{
 		ModelID:          "hosted-llama",
 		Target:           "https://model.internal",
-		CSGHubHosted:     true,
+		ModelHubHosted:   true,
 		RuntimeFramework: "llama",
 		ImageID:          "opencsghq/inference:latest",
 	})
 	require.NoError(t, err)
 	require.Equal(t, ResponsesModeDisabled, decision.Mode)
-	require.Equal(t, "unsupported_csghub_hosted_runtime", decision.Reason)
+	require.Equal(t, "unsupported_modelhub_hosted_runtime", decision.Reason)
 }
 
-func TestResolveResponsesRoutingCSGHubHostedUnknownRuntime(t *testing.T) {
+func TestResolveResponsesRoutingModelHubHostedUnknownRuntime(t *testing.T) {
 	decision, err := ResolveRouting(RoutingTarget{
 		ModelID:          "hosted-unknown",
 		Target:           "https://model.internal",
-		CSGHubHosted:     true,
+		ModelHubHosted:   true,
 		RuntimeFramework: "mindie",
 		ImageID:          "opencsghq/mindie:latest",
 	})
 	require.NoError(t, err)
 	require.Equal(t, ResponsesModeDisabled, decision.Mode)
-	require.Equal(t, "unsupported_csghub_hosted_runtime", decision.Reason)
+	require.Equal(t, "unsupported_modelhub_hosted_runtime", decision.Reason)
 }
 
 func TestResolveResponsesRoutingRejectsPartialPathSegmentMatches(t *testing.T) {
@@ -372,13 +372,13 @@ func TestResolveResponsesRoutingDeclaredFormats(t *testing.T) {
 		require.Equal(t, ResponsesModeDisabled, decision.Mode)
 	})
 
-	t.Run("CSGHub-hosted targets keep runtime version gating despite the backfilled chat declaration", func(t *testing.T) {
-		// The migration backfills {"chat": null} for csghub rows; that derived
+	t.Run("ModelHub-hosted targets keep runtime version gating despite the backfilled chat declaration", func(t *testing.T) {
+		// The migration backfills {"chat": null} for modelhub rows; that derived
 		// declaration must not bypass resolveHostedRouting's version gating.
 		decision, err := ResolveRouting(RoutingTarget{
 			ModelID:            "hosted-model",
 			Target:             "http://model-svc:8080",
-			CSGHubHosted:       true,
+			ModelHubHosted:     true,
 			RuntimeFramework:   "vllm",
 			ImageID:            "opencsghq/vllm:v0.25.1",
 			SupportedEndpoints: map[commontypes.ApiFormat]string{commontypes.ApiFormatChat: ""},
@@ -389,11 +389,11 @@ func TestResolveResponsesRoutingDeclaredFormats(t *testing.T) {
 		require.NotEqual(t, "declared_format_chat_adapter", decision.Reason)
 	})
 
-	t.Run("CSGHub-hosted targets below the native responses version keep the chat adapter", func(t *testing.T) {
+	t.Run("ModelHub-hosted targets below the native responses version keep the chat adapter", func(t *testing.T) {
 		decision, err := ResolveRouting(RoutingTarget{
 			ModelID:            "hosted-model",
 			Target:             "http://model-svc:8080",
-			CSGHubHosted:       true,
+			ModelHubHosted:     true,
 			RuntimeFramework:   "vllm",
 			ImageID:            "opencsghq/vllm:v0.23.0",
 			SupportedEndpoints: map[commontypes.ApiFormat]string{commontypes.ApiFormatChat: ""},

@@ -9,17 +9,17 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/builder/deploy"
-	"opencsg.com/csghub-server/builder/prometheus"
-	"opencsg.com/csghub-server/builder/rebac"
-	rebacfactory "opencsg.com/csghub-server/builder/rebac/factory"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
-	rtypes "opencsg.com/csghub-server/runner/types"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	"github.com/taylorelley/modelhub-server/builder/prometheus"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	rebacfactory "github.com/taylorelley/modelhub-server/builder/rebac/factory"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
+	rtypes "github.com/taylorelley/modelhub-server/runner/types"
 )
 
 type MonitorComponent interface {

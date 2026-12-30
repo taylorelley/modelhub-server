@@ -18,7 +18,7 @@ var registerSQLiteLockDriver sync.Once
 // OpenSQLiteWithTransactionLocks emulates PostgreSQL advisory transaction locks using SQLite's writer lock.
 // It preserves real SQLite transactions and queries; it does not validate PostgreSQL lock semantics.
 func OpenSQLiteWithTransactionLocks(dsn string) (*sql.DB, error) {
-	const name = "csghub_sqlite_transaction_lock_test"
+	const name = "modelhub_sqlite_transaction_lock_test"
 	registerSQLiteLockDriver.Do(func() { sql.Register(name, sqliteLockDriver{sqliteshim.Driver()}) })
 	return sql.Open(name, dsn)
 }

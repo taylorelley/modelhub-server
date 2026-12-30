@@ -10,16 +10,16 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/mock"
+	workflow_mock "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/temporal"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/api/workflow"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/commitsession"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"go.temporal.io/sdk/client"
 	temporal_mock "go.temporal.io/sdk/mocks"
-	workflow_mock "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/temporal"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/api/workflow"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/commitsession"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type InternalTester struct {
@@ -190,7 +190,7 @@ func TestInternalHandler_PostReceive(t *testing.T) {
 			return h.PostReceive
 		})
 		tester.handler.config.Git.CommitSessionSigningKey = key
-		tester.handler.config.Git.WelcomeMessage = "Welcome to OpenCSG!"
+		tester.handler.config.Git.WelcomeMessage = "Welcome to ModelHub!"
 
 		tester.mocks.internal.EXPECT().RepositoryID(tester.Ctx(), types.ModelRepo, "u", "r").Return(7, nil).Once()
 		tester.mocks.internal.EXPECT().GetCommitDiff(tester.Ctx(), types.GetDiffBetweenTwoCommitsReq{
@@ -222,7 +222,7 @@ func TestInternalHandler_PostReceive(t *testing.T) {
 			"reference_counter_decreased": true,
 			"messages": []Messages{
 				{
-					Message: "Welcome to OpenCSG!",
+					Message: "Welcome to ModelHub!",
 					Type:    "alert",
 				},
 			},
@@ -269,7 +269,7 @@ func TestInternalHandler_PostReceiveSkipsStagingBranch(t *testing.T) {
 	tester := NewInternalTester(t).WithHandleFunc(func(h *InternalHandler) gin.HandlerFunc {
 		return h.PostReceive
 	})
-	tester.handler.config.Git.WelcomeMessage = "Welcome to OpenCSG!"
+	tester.handler.config.Git.WelcomeMessage = "Welcome to ModelHub!"
 
 	tester.handler.config.Git.CommitSessionSigningKey = "01234567890123456789012345678901"
 
@@ -284,7 +284,7 @@ func TestInternalHandler_PostReceiveSkipsStagingBranch(t *testing.T) {
 		"reference_counter_decreased": true,
 		"messages": []Messages{
 			{
-				Message: "Welcome to OpenCSG!",
+				Message: "Welcome to ModelHub!",
 				Type:    "alert",
 			},
 		},

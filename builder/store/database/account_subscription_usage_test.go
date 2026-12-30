@@ -10,10 +10,10 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/stretchr/testify/require"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // TestUpdateSubscriptionUsageCalendarBoundaries requires the processing month to roll over at midnight.
@@ -39,7 +39,7 @@ func TestUpdateSubscriptionUsageCalendarBoundaries(t *testing.T) {
 					mock.ExpectExec(`^UPDATE "account_subscription_usages" AS "account_subscription_usage" SET .*"used" = 5,.*"bill_month" = '` + regexp.QuoteMeta(month) + `'.*WHERE \("account_subscription_usage"\."id" = 1\)$`).WithoutArgs().WillReturnResult(sqlmock.NewResult(0, 1))
 					mock.ExpectCommit()
 					err := db.Core.RunInTx(t.Context(), nil, func(ctx context.Context, tx bun.Tx) error {
-						return database.UpdateSubscriptionUsage(ctx, tx, database.AccountStatement{UserUUID: "calendar-user", ResourceID: "calendar-resource", Value: 3, ValueType: types.TokenNumberType}, types.SKUCSGHub)
+						return database.UpdateSubscriptionUsage(ctx, tx, database.AccountStatement{UserUUID: "calendar-user", ResourceID: "calendar-resource", Value: 3, ValueType: types.TokenNumberType}, types.SKUModelHub)
 					})
 					require.NoError(t, err)
 				}
@@ -101,7 +101,7 @@ func TestAccountSubscriptionUsageStore_CURD(t *testing.T) {
 		err = stStore.Create(ctx, statement, types.AcctStatementExtra{})
 		require.Nil(t, err)
 
-		res, err := usageStore.GetByBillID(ctx, statement.SubBillID, statement.UserUUID, types.SKUCSGHub)
+		res, err := usageStore.GetByBillID(ctx, statement.SubBillID, statement.UserUUID, types.SKUModelHub)
 		require.Nil(t, err)
 		require.Equal(t, 1, len(res))
 
@@ -121,7 +121,7 @@ func TestAccountSubscriptionUsageStore_CURD(t *testing.T) {
 		err = stStore.Create(ctx, statement, types.AcctStatementExtra{})
 		require.Nil(t, err)
 
-		res, err = usageStore.GetByBillMonth(ctx, time.Now().Format("2006-01"), statement.UserUUID, types.SKUCSGHub)
+		res, err = usageStore.GetByBillMonth(ctx, time.Now().Format("2006-01"), statement.UserUUID, types.SKUModelHub)
 		require.Nil(t, err)
 		require.Equal(t, 1, len(res))
 		require.Equal(t, statement.ResourceID, res[0].ResourceID)

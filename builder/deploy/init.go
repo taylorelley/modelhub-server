@@ -4,14 +4,14 @@ import (
 	"context"
 	"fmt"
 
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/component/reporter"
-	"opencsg.com/csghub-server/component/reporter/sender"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/component/reporter"
+	"github.com/taylorelley/modelhub-server/component/reporter/sender"
 
-	"opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/deploy/imagebuilder"
-	"opencsg.com/csghub-server/builder/deploy/imagerunner"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/deploy/imagebuilder"
+	"github.com/taylorelley/modelhub-server/builder/deploy/imagerunner"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 var (
@@ -29,7 +29,7 @@ func Init(c common.DeployConfig, config *config.Config, startJobs bool) error {
 		panic(fmt.Errorf("failed to create image runner:%w", err))
 	}
 
-	logReporter, err := reporter.NewAndStartLogCollector(context.TODO(), config, types.ClientTypeCSGHUB)
+	logReporter, err := reporter.NewAndStartLogCollector(context.TODO(), config, types.ClientTypeMODELHUB)
 	if err != nil {
 		return fmt.Errorf("failed to create log reporter:%w", err)
 	}

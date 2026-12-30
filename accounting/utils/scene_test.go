@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestScene_IsNeedCalculateBill(t *testing.T) {
@@ -65,12 +65,12 @@ func TestScene_GetSkuUnitTypeByScene(t *testing.T) {
 
 func TestScene_GetSKUTypeByScene(t *testing.T) {
 	scenes := map[types.SceneType]types.SKUType{
-		types.SceneModelInference:  types.SKUCSGHub,
-		types.SceneSpace:           types.SKUCSGHub,
-		types.SceneModelFinetune:   types.SKUCSGHub,
-		types.SceneMultiSync:       types.SKUCSGHub,
-		types.SceneEvaluation:      types.SKUCSGHub,
-		types.SceneModelServerless: types.SKUCSGHub,
+		types.SceneModelInference:  types.SKUModelHub,
+		types.SceneSpace:           types.SKUModelHub,
+		types.SceneModelFinetune:   types.SKUModelHub,
+		types.SceneMultiSync:       types.SKUModelHub,
+		types.SceneEvaluation:      types.SKUModelHub,
+		types.SceneModelServerless: types.SKUModelHub,
 		types.SceneStarship:        types.SKUStarship,
 		types.SceneGuiAgent:        types.SKUStarship,
 	}

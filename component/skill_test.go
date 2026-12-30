@@ -17,13 +17,13 @@ import (
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
-	mock_database "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	mock_component "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	mock_database "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	mock_component "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestSkillComponent_Create(t *testing.T) {
@@ -213,10 +213,10 @@ func TestNormalizeSkillCreateIdentity(t *testing.T) {
 			expectedNickname: "self-improving-agent",
 		},
 		{
-			name:             "csghub-server-api",
-			nickname:         "CSGHub Server API",
-			expectedName:     "csghub-server-api",
-			expectedNickname: "CSGHub Server API",
+			name:             "modelhub-server-api",
+			nickname:         "ModelHub Server API",
+			expectedName:     "modelhub-server-api",
+			expectedNickname: "ModelHub Server API",
 		},
 	}
 

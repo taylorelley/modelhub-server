@@ -8,17 +8,17 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/types"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (
-	policyBucket   = "opencsg-public-resource"
+	policyBucket   = "modelhub-public-resource"
 	policyEndpoint = "cdn.example.com"
-	policyAudioURL = "https://opencsg-public-resource.cdn.example.com/audio/11111111-1111-4111-8111-111111111111.mp3"
-	policyVideoURL = "https://opencsg-public-resource.cdn.example.com/video/22222222-2222-4222-8222-222222222222.mp4"
-	policyImageURL = "https://opencsg-public-resource.cdn.example.com/image/33333333-3333-4333-8333-333333333333.png"
+	policyAudioURL = "https://modelhub-public-resource.cdn.example.com/audio/11111111-1111-4111-8111-111111111111.mp3"
+	policyVideoURL = "https://modelhub-public-resource.cdn.example.com/video/22222222-2222-4222-8222-222222222222.mp4"
+	policyImageURL = "https://modelhub-public-resource.cdn.example.com/image/33333333-3333-4333-8333-333333333333.png"
 )
 
 func newTestPolicy(t *testing.T, enabled bool, images SensitiveComponent, media MediaModerationComponent) CommentMediaPolicy {
@@ -210,7 +210,7 @@ func TestCommentMediaPolicy_ImageLimitCheckedBeforeExternalCalls(t *testing.T) {
 	images := mockcomponent.NewMockSensitiveComponent(t)
 	media := mockcomponent.NewMockMediaModerationComponent(t)
 	policy := newCommentMediaPolicy(true, true, policyBucket, policyEndpoint, "", 1, 1, 2, images, media)
-	content := `![a](` + policyImageURL + `)![b](https://opencsg-public-resource.cdn.example.com/image/44444444-4444-4444-8444-444444444444.png)`
+	content := `![a](` + policyImageURL + `)![b](https://modelhub-public-resource.cdn.example.com/image/44444444-4444-4444-8444-444444444444.png)`
 
 	decision, err := policy.Check(context.Background(), content)
 	require.Error(t, err)

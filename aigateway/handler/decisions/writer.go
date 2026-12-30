@@ -9,8 +9,8 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	decisioncomp "opencsg.com/csghub-server/aigateway/component/decisions"
-	"opencsg.com/csghub-server/aigateway/types"
+	decisioncomp "github.com/taylorelley/modelhub-server/aigateway/component/decisions"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
 )
 
 // decisionsResponseWriter buffers the proxied upstream response. Decisions

@@ -2,7 +2,7 @@
 
 package handler
 
-import "opencsg.com/csghub-server/aigateway/types"
+import "github.com/taylorelley/modelhub-server/aigateway/types"
 
 func modelSKUPriceStatus(model *types.Model) (requiresSKUPrice bool, hasConfiguredSKUPrice bool) {
 	return false, false

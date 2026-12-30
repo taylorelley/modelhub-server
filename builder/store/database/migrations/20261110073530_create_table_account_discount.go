@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // AccountDiscount mirrors the discount model of builder/store/database at the

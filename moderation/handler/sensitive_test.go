@@ -10,9 +10,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	mock_sensitive "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/moderation/component"
-	"opencsg.com/csghub-server/common/types"
-	ss_type "opencsg.com/csghub-server/common/types/sensitive"
+	mock_sensitive "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/moderation/component"
+	"github.com/taylorelley/modelhub-server/common/types"
+	ss_type "github.com/taylorelley/modelhub-server/common/types/sensitive"
 )
 
 func TestSensitiveHandler_Image(t *testing.T) {

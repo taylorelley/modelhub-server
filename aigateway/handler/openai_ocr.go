@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"opencsg.com/csghub-server/aigateway/component/adapter/ocr"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/ocr"
 )
 
 const (

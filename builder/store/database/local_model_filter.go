@@ -8,9 +8,9 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/schema"
-	"opencsg.com/csghub-server/common/types"
 )
 
 const (

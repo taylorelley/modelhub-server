@@ -22,22 +22,22 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	mockrebac "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rebac"
+	mockrpc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	mockcache "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/deploy"
+	deployStatus "github.com/taylorelley/modelhub-server/builder/deploy/common"
+	"github.com/taylorelley/modelhub-server/builder/git/gitserver"
+	"github.com/taylorelley/modelhub-server/builder/rebac"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/tests"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-	mockrebac "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rebac"
-	mockrpc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	mockcache "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/deploy"
-	deployStatus "opencsg.com/csghub-server/builder/deploy/common"
-	"opencsg.com/csghub-server/builder/git/gitserver"
-	"opencsg.com/csghub-server/builder/rebac"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/tests"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
 )
 
 // TestRepoComponent_CreateRepoForAuthorizedUser preserves the authorized identity and transactional tuple namespace.
@@ -2580,7 +2580,7 @@ func TestRepoComponent_AllowAccessEndpoint(t *testing.T) {
 }
 
 func TestRepoComponent_AllowAccessEndpoint_PublicRequiresLogin(t *testing.T) {
-	// issue csghub-portal#3416: public endpoints require an authenticated user
+	// issue modelhub-portal#3416: public endpoints require an authenticated user
 	ctx := context.TODO()
 	repo := initializeTestRepoComponent(ctx, t)
 
@@ -3779,7 +3779,7 @@ func TestRepoComponent_TreeV2Remote(t *testing.T) {
 		Private: true,
 		User:    user,
 		Path:    fmt.Sprintf("%s/%s", ns.Path, "repo_name"),
-		Source:  types.OpenCSGSource,
+		Source:  types.ModelHubSource,
 	}
 	repoComp.mocks.stores.RepoMock().EXPECT().FindByPath(mock.Anything, types.ModelRepo, ns.Path, repo.Name).Return(repo, nil)
 	repoComp.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, int64(1)).Return(nil, sql.ErrNoRows)
@@ -3894,7 +3894,7 @@ func TestRepoComponent_LogsTreeRemote(t *testing.T) {
 		Private: true,
 		User:    user,
 		Path:    fmt.Sprintf("%s/%s", ns.Path, "repo_name"),
-		Source:  types.OpenCSGSource,
+		Source:  types.ModelHubSource,
 	}
 	repoComp.mocks.stores.RepoMock().EXPECT().FindByPath(mock.Anything, types.ModelRepo, ns.Path, repo.Name).Return(repo, nil)
 	repoComp.mocks.stores.MirrorMock().EXPECT().FindByRepoID(ctx, int64(1)).Return(nil, sql.ErrNoRows)
@@ -3947,7 +3947,7 @@ func TestRepoComponent_FixRepoSource(t *testing.T) {
 		Private: true,
 		User:    user,
 		Path:    fmt.Sprintf("%s/%s", ns.Path, "repo_name"),
-		Source:  types.OpenCSGSource,
+		Source:  types.ModelHubSource,
 		Mirror: database.Mirror{
 			ID:        1,
 			SourceUrl: "https://opencsg.com/abc/def.git",
@@ -3980,7 +3980,7 @@ func TestRepoComponent_RemoteTree(t *testing.T) {
 		Private: true,
 		User:    user,
 		Path:    fmt.Sprintf("%s/%s", ns.Path, "repo_name"),
-		Source:  types.OpenCSGSource,
+		Source:  types.ModelHubSource,
 	}
 	repoComp.mocks.stores.RepoMock().EXPECT().FindByPath(mock.Anything, types.ModelRepo, ns.Path, repo.Name).Return(repo, nil)
 	repoComp.mocks.stores.FileMock().EXPECT().FindByParentPath(
@@ -4842,7 +4842,7 @@ func TestRepoComponent_DiffBetweenTwoCommits(t *testing.T) {
 		Private: true,
 		User:    user,
 		Path:    fmt.Sprintf("%s/%s", ns.Path, "repo_name"),
-		Source:  types.OpenCSGSource,
+		Source:  types.ModelHubSource,
 	}
 	repoComp.mocks.stores.RepoMock().EXPECT().FindByPath(mock.Anything, types.ModelRepo, ns.Path, repo.Name).Return(repo, nil)
 	commit := &types.Commit{ID: "zzz"}
@@ -4895,7 +4895,7 @@ func TestRepoComponent_Preupload(t *testing.T) {
 				Private: true,
 				User:    user,
 				Path:    fmt.Sprintf("%s/%s", ns.Path, "repo_name"),
-				Source:  types.OpenCSGSource,
+				Source:  types.ModelHubSource,
 			}
 
 			req := types.PreuploadReq{
@@ -5129,7 +5129,7 @@ func TestRepoComponent_CommitFiles(t *testing.T) {
 		Private: true,
 		User:    user,
 		Path:    fmt.Sprintf("%s/%s", ns.Path, "repo_name"),
-		Source:  types.OpenCSGSource,
+		Source:  types.ModelHubSource,
 	}
 
 	req := types.CommitFilesReq{
@@ -5187,7 +5187,7 @@ func TestRepoComponent_CommitFilesIgnoresPackageSyncFailure(t *testing.T) {
 		Private:        true,
 		User:           user,
 		Path:           fmt.Sprintf("%s/%s", ns.Path, "repo_name"),
-		Source:         types.OpenCSGSource,
+		Source:         types.ModelHubSource,
 		RepositoryType: types.SkillRepo,
 	}
 

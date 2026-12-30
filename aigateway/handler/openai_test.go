@@ -19,19 +19,19 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockcomp "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/component"
-	mocktoken "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/token"
-	mockdatabase "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	apicomp "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/component"
-	audioadapter "opencsg.com/csghub-server/aigateway/component/adapter/audio"
-	"opencsg.com/csghub-server/aigateway/component/adapter/text2image"
-	"opencsg.com/csghub-server/aigateway/component/adapter/text2video"
-	"opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/config"
-	commontypes "opencsg.com/csghub-server/common/types"
+	mockcomp "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/component"
+	mocktoken "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/token"
+	mockdatabase "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	apicomp "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/component"
+	audioadapter "github.com/taylorelley/modelhub-server/aigateway/component/adapter/audio"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/text2image"
+	"github.com/taylorelley/modelhub-server/aigateway/component/adapter/text2video"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/config"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 type testerOpenAIHandler struct {
@@ -744,7 +744,7 @@ func TestOpenAIHandler_GetVideo_PersistsLongCatDownloadURL(t *testing.T) {
 		ExternalModelInfo: types.ExternalModelInfo{Provider: "opencsg"},
 		InternalModelInfo: types.InternalModelInfo{
 			RuntimeFramework: "longcat-video",
-			CSGHubModelID:    "meituan-longcat/LongCat-Video-Avatar-1.5",
+			ModelHubModelID:  "meituan-longcat/LongCat-Video-Avatar-1.5",
 		},
 		Endpoint: downstream.URL,
 		Upstreams: []commontypes.UpstreamConfig{
@@ -1042,7 +1042,7 @@ func TestOpenAIHandler_GetVideoContent_LightX2VStreamsDirectly(t *testing.T) {
 	model := &types.Model{
 		BaseModel:         types.BaseModel{ID: "video-model", Task: "text-to-video"},
 		ExternalModelInfo: types.ExternalModelInfo{Provider: "opencsg"},
-		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", CSGHubModelID: "Wan-AI/Wan2.2-T2V-A14B"},
+		InternalModelInfo: types.InternalModelInfo{RuntimeFramework: "lightx2v", ModelHubModelID: "Wan-AI/Wan2.2-T2V-A14B"},
 		Endpoint:          downstream.URL,
 		Upstreams: []commontypes.UpstreamConfig{
 			{URL: downstream.URL, Enabled: true, ModelName: "video-model"},

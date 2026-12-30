@@ -13,13 +13,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"opencsg.com/csghub-server/aigateway/httparchive"
-	"opencsg.com/csghub-server/aigateway/sample"
-	"opencsg.com/csghub-server/aigateway/types"
-	prom "opencsg.com/csghub-server/builder/prometheus"
-	"opencsg.com/csghub-server/builder/store/cache"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
+	"github.com/taylorelley/modelhub-server/aigateway/httparchive"
+	"github.com/taylorelley/modelhub-server/aigateway/sample"
+	"github.com/taylorelley/modelhub-server/aigateway/types"
+	prom "github.com/taylorelley/modelhub-server/builder/prometheus"
+	"github.com/taylorelley/modelhub-server/builder/store/cache"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
 )
 
 const (

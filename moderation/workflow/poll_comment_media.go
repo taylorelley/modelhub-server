@@ -5,13 +5,13 @@ import (
 	"fmt"
 	"time"
 
+	modelhubTemporal "github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/moderation/workflow/activity"
+	"github.com/taylorelley/modelhub-server/moderation/workflow/common"
 	enums "go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/temporal"
 	"go.temporal.io/sdk/workflow"
-	csghubTemporal "opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/moderation/workflow/activity"
-	"opencsg.com/csghub-server/moderation/workflow/common"
 )
 
 const (
@@ -215,7 +215,7 @@ func (w *pollCommentMediaWorkflow) finalize(ctx workflow.Context, req common.Pol
 // StartCommentMediaModerationWorkflow starts a poll workflow for one comment.
 // The comment-derived workflow ID allows a new run after completion and replaces
 // an active run on a duplicate start. This requires Temporal Server v1.24 or later.
-func StartCommentMediaModerationWorkflow(ctx context.Context, temporalClient csghubTemporal.Client, req common.PollCommentMediaReq, timing common.PollCommentMediaOptions) error {
+func StartCommentMediaModerationWorkflow(ctx context.Context, temporalClient modelhubTemporal.Client, req common.PollCommentMediaReq, timing common.PollCommentMediaOptions) error {
 	if temporalClient == nil {
 		return fmt.Errorf("temporal client is not configured")
 	}

@@ -6,8 +6,8 @@ import (
 
 	parser "github.com/openfga/language/pkg/go/transformer"
 	"github.com/openfga/openfga/pkg/storage/sqlcommon"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // insertAuthorizationModel inserts an immutable OpenFGA authorization model version.

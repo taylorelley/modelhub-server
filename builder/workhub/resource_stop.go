@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // ResourceStopQueue isolates retryable runtime shutdown from other background work.

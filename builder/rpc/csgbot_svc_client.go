@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type CsgbotSvcClient interface {
@@ -123,7 +123,7 @@ type CreateOpenClawRequest map[string]any
 
 // CreateOpenClawResponse represents the response from creating an OpenClaw sandbox.
 type CreateOpenClawResponse struct {
-	ID       string         `json:"id"`       // CSGHub content ID
+	ID       string         `json:"id"`       // ModelHub content ID
 	Metadata map[string]any `json:"metadata"` // Metadata including endpoint URL and other fields
 }
 

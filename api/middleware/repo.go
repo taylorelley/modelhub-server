@@ -5,9 +5,9 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/common/utils/common"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/utils/common"
 )
 
 func RepoType(t types.RepositoryType) gin.HandlerFunc {
@@ -30,7 +30,7 @@ func RepoMapping(repo_type types.RepositoryType) gin.HandlerFunc {
 			branch = ctx.Param("ref")
 		}
 		mapping := GetMapping(ctx)
-		if mapping == types.CSGHubMapping {
+		if mapping == types.ModelHubMapping {
 			ctx.Next()
 			return
 		}
@@ -60,5 +60,5 @@ func GetMapping(ctx *gin.Context) types.Mapping {
 		return types.ModelScopeMapping
 	}
 	//csg
-	return types.CSGHubMapping
+	return types.ModelHubMapping
 }

@@ -3,7 +3,7 @@ package database
 import (
 	"context"
 
-	"opencsg.com/csghub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/errorx"
 )
 
 type accountAccessTokenRateStoreImpl struct {

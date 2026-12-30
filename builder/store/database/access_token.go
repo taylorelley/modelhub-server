@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type accessTokenStoreImpl struct {
@@ -73,7 +73,7 @@ type AccessToken struct {
 	CredentialKind    string `bun:",notnull,default:''" json:"-"`
 	UserID            int64  `bun:",notnull" json:"user_id"`
 	User              *User  `bun:"rel:belongs-to,join:user_id=id" json:"user"`
-	//example: csghub, starship
+	//example: modelhub, starship
 	Application types.AccessTokenApp `bun:"column:app," json:"application"`
 	Permission  string               `bun:"," json:"permission"`
 	IsActive    bool                 `bun:",default:true" json:"is_active"`

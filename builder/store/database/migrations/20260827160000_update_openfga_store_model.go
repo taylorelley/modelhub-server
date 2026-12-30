@@ -3,9 +3,9 @@ package migrations
 import (
 	"context"
 
+	modelopenfga "github.com/taylorelley/modelhub-server/builder/store/database/openfga"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	modelopenfga "opencsg.com/csghub-server/builder/store/database/openfga"
-	"opencsg.com/csghub-server/common/types"
 )
 
 // init registers the immutable OpenFGA authorization model version 1.1 migration.

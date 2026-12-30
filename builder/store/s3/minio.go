@@ -16,10 +16,10 @@ import (
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
 	"github.com/minio/sha256-simd"
+	"github.com/taylorelley/modelhub-server/common/config"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
-	"opencsg.com/csghub-server/common/config"
 )
 
 const (

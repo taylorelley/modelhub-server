@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 type accountDiscountStoreImpl struct {
@@ -739,7 +739,7 @@ func expireEndedDiscounts(ctx context.Context, tx bun.Tx) error {
 // uq_account_discount_target_active after the statement took its snapshot;
 // without a savepoint that failure aborts the whole transaction, which would
 // now also fail the Create that refreshes statuses before inserting.
-const discountActivationSavepoint = "csghub_discount_activation_sp"
+const discountActivationSavepoint = "modelhub_discount_activation_sp"
 
 // runWithDiscountSavepoint runs fn in a savepoint and rolls the savepoint back
 // when fn fails, so a recoverable statement failure cannot poison the caller's

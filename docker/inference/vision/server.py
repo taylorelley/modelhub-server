@@ -1,4 +1,4 @@
-"""CSGHub vision inference server.
+"""ModelHub vision inference server.
 
 Serves the zero-shot object detection (Grounding DINO / OWLv2) and automatic
 whole-image segmentation (SAM) endpoints used by the AIGateway /v1/detections
@@ -36,7 +36,7 @@ from decode_image import ImageValidationError, decode_image
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="CSGHub Vision Inference API", version="1.0.0")
+app = FastAPI(title="ModelHub Vision Inference API", version="1.0.0")
 
 
 def env_int(name, default):
@@ -781,7 +781,7 @@ def health():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CSGHub vision inference API server")
+    parser = argparse.ArgumentParser(description="ModelHub vision inference API server")
     parser.add_argument("--host", default="0.0.0.0", help="Bind host")
     parser.add_argument("--port", type=int, default=8000, help="Bind port")
     parser.add_argument("--device", default=os.getenv("VISION_DEVICE", "cuda"), help="cuda or cpu")

@@ -4,8 +4,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"opencsg.com/csghub-server/builder/store/database"
-	commontypes "opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func TestModelIDBuilder_To(t *testing.T) {
@@ -88,14 +88,14 @@ func TestModelIDBuilder_To(t *testing.T) {
 	}
 }
 
-func TestModelIDBuilder_ToLegacyCSGHubModelID(t *testing.T) {
+func TestModelIDBuilder_ToLegacyModelHubModelID(t *testing.T) {
 	builder := NewModelIDBuilder()
 
-	assert.Equal(t, "hf/model:svc-name", builder.ToLegacyCSGHubModelID(&database.Repository{
+	assert.Equal(t, "hf/model:svc-name", builder.ToLegacyModelHubModelID(&database.Repository{
 		HFPath: "hf/model",
 		Path:   "namespace/model",
 	}, "svc-name"))
-	assert.Equal(t, "namespace/model:svc-name", builder.ToLegacyCSGHubModelID(&database.Repository{
+	assert.Equal(t, "namespace/model:svc-name", builder.ToLegacyModelHubModelID(&database.Repository{
 		Path: "namespace/model",
 	}, "svc-name"))
 }
@@ -113,7 +113,7 @@ func TestModelIDBuilder_GetModelOwner(t *testing.T) {
 			name:       "serverless model owner",
 			deployType: commontypes.ServerlessType,
 			username:   "user1",
-			want:       "OpenCSG",
+			want:       "ModelHub",
 		},
 		{
 			name:       "inference model owner",

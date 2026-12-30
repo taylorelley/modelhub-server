@@ -23,17 +23,17 @@ import (
 	"github.com/stretchr/testify/assert"
 	mock "github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	mock_rpc "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/cache"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/api/httpbase"
+	"github.com/taylorelley/modelhub-server/builder/rpc"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/config"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/types"
 	"github.com/uptrace/bun"
 	"github.com/uptrace/bun/dialect/pgdialect"
-	mock_rpc "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/cache"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/api/httpbase"
-	"opencsg.com/csghub-server/builder/rpc"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/config"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/types"
 )
 
 func TestRestrictMultiSyncTokenToRead(t *testing.T) {
@@ -384,7 +384,7 @@ func TestUsesDelegatedAuth(t *testing.T) {
 	}
 }
 
-func TestIsValidAccessToken_CSGHubNamespaceUUID(t *testing.T) {
+func TestIsValidAccessToken_ModelHubNamespaceUUID(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 
 	const userUUID = "1413e7f5-5bf3-4614-bf35-0e8be73747ee"
@@ -395,12 +395,12 @@ func TestIsValidAccessToken_CSGHubNamespaceUUID(t *testing.T) {
 		expectedNSUUID string
 	}{
 		{
-			name:           "csghub token with empty ns_uuid falls back to user uuid",
+			name:           "modelhub token with empty ns_uuid falls back to user uuid",
 			tokenNSUUID:    "",
 			expectedNSUUID: userUUID,
 		},
 		{
-			name:           "csghub token with ns_uuid keeps it",
+			name:           "modelhub token with ns_uuid keeps it",
 			tokenNSUUID:    "org-ns-uuid",
 			expectedNSUUID: "org-ns-uuid",
 		},
@@ -413,15 +413,15 @@ func TestIsValidAccessToken_CSGHubNamespaceUUID(t *testing.T) {
 			ctx.Request = httptest.NewRequest(http.MethodGet, "/test", nil)
 
 			userSvcClient := mock_rpc.NewMockUserSvcClient(t)
-			userSvcClient.EXPECT().VerifyByAccessToken(mock.Anything, "csghub-token").Return(&types.CheckAccessTokenResp{
-				Application: types.AccessTokenAppCSGHub,
+			userSvcClient.EXPECT().VerifyByAccessToken(mock.Anything, "modelhub-token").Return(&types.CheckAccessTokenResp{
+				Application: types.AccessTokenAppModelHub,
 				Username:    "jun",
 				UserUUID:    userUUID,
 				NSUUID:      tt.tokenNSUUID,
 				TokenName:   "test-token",
 			}, nil)
 
-			valid, err := isValidAccessToken(ctx, userSvcClient, "csghub-token", false)
+			valid, err := isValidAccessToken(ctx, userSvcClient, "modelhub-token", false)
 			require.NoError(t, err)
 			assert.True(t, valid)
 			assert.Equal(t, "jun", httpbase.GetCurrentUser(ctx))
@@ -494,7 +494,7 @@ func TestBasicTokenIdentity(t *testing.T) {
 		namespace string
 		org       bool
 	}{
-		{app: types.AccessTokenAppCSGHub, authType: httpbase.AuthTypeAccessToken, namespace: "owner-uuid"},
+		{app: types.AccessTokenAppModelHub, authType: httpbase.AuthTypeAccessToken, namespace: "owner-uuid"},
 		{app: types.AccessTokenAppMirror, authType: httpbase.AuthTypeMultiSyncToken},
 
 		{app: types.AccessTokenAppStarship},
@@ -743,7 +743,7 @@ func TestGitJWTAuthenticatorRedisRecovery(t *testing.T) {
 
 // TestGitJWTAuthentication covers JWT identity, revocation, account freezing and legacy credentials.
 func TestGitJWTAuthentication(t *testing.T) {
-	claims := types.JWTClaims{UUID: "uuid", CurrentUser: "old-name", RegisteredClaims: jwt.RegisteredClaims{Issuer: "OpenCSG", ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}}
+	claims := types.JWTClaims{UUID: "uuid", CurrentUser: "old-name", RegisteredClaims: jwt.RegisteredClaims{Issuer: "ModelHub", ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))}}
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte("key"))
 	require.NoError(t, err)
 	for _, tc := range []struct {
@@ -826,7 +826,7 @@ func TestGitReadJWTReadScope(t *testing.T) {
 // TestGitJWTRejectsExpiredAndForeignTokens verifies JWTs cannot fall back to anonymous access.
 func TestGitJWTRejectsExpiredAndForeignTokens(t *testing.T) {
 	for _, key := range []string{"key", "foreign"} {
-		token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, types.JWTClaims{UUID: "user", RegisteredClaims: jwt.RegisteredClaims{Issuer: "OpenCSG", ExpiresAt: jwt.NewNumericDate(time.Now().Add(-time.Minute))}}).SignedString([]byte(key))
+		token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, types.JWTClaims{UUID: "user", RegisteredClaims: jwt.RegisteredClaims{Issuer: "ModelHub", ExpiresAt: jwt.NewNumericDate(time.Now().Add(-time.Minute))}}).SignedString([]byte(key))
 		require.NoError(t, err)
 		_, _, err = gitJWTIdentity("key", token)
 		require.Error(t, err)
@@ -895,7 +895,7 @@ func TestGitBasicJWTRejectsInvalidCredentials(t *testing.T) {
 	require.NoError(t, err)
 	foreign, _, err := signGitCredentialForTest("foreign-key", "uuid", "/models/ns/repo.git", time.Now().Add(time.Hour))
 	require.NoError(t, err)
-	expired, err := jwt.NewWithClaims(jwt.SigningMethodHS256, types.GitReadJWTClaims{Repository: "/models/ns/repo.git", RegisteredClaims: jwt.RegisteredClaims{Subject: "uuid", Issuer: "OpenCSG", Audience: jwt.ClaimStrings{types.GitReadJWTAudience}, ExpiresAt: jwt.NewNumericDate(time.Now().Add(-time.Minute))}}).SignedString([]byte("key"))
+	expired, err := jwt.NewWithClaims(jwt.SigningMethodHS256, types.GitReadJWTClaims{Repository: "/models/ns/repo.git", RegisteredClaims: jwt.RegisteredClaims{Subject: "uuid", Issuer: "ModelHub", Audience: jwt.ClaimStrings{types.GitReadJWTAudience}, ExpiresAt: jwt.NewNumericDate(time.Now().Add(-time.Minute))}}).SignedString([]byte("key"))
 	require.NoError(t, err)
 	for _, tc := range []struct {
 		name, token, username   string
@@ -931,7 +931,7 @@ func TestGitBasicJWTRejectsInvalidCredentials(t *testing.T) {
 // signGitCredentialForTest creates wire-format fixtures without importing user-service business logic.
 func signGitCredentialForTest(key, subject, repository string, expires time.Time) (string, time.Time, error) {
 	claims := types.GitReadJWTClaims{Repository: repository, RegisteredClaims: jwt.RegisteredClaims{
-		Subject: subject, Issuer: "OpenCSG", Audience: jwt.ClaimStrings{types.GitReadJWTAudience},
+		Subject: subject, Issuer: "ModelHub", Audience: jwt.ClaimStrings{types.GitReadJWTAudience},
 		ExpiresAt: jwt.NewNumericDate(expires),
 	}}
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(key))
@@ -945,13 +945,13 @@ func TestParseGitReadJWT(t *testing.T) {
 		expiry                                           *jwt.NumericDate
 		valid                                            bool
 	}{
-		{"valid", "user", "/datasets/org/repo.git", types.GitReadJWTAudience, "OpenCSG", "key", jwt.NewNumericDate(time.Now().Add(24 * time.Hour)), true},
-		{"foreign key", "user", "/datasets/org/repo.git", types.GitReadJWTAudience, "OpenCSG", "other", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
-		{"invalid repository", "user", "/models/../repo.git", types.GitReadJWTAudience, "OpenCSG", "key", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
-		{"expired", "user", "/models/org/repo.git", types.GitReadJWTAudience, "OpenCSG", "key", jwt.NewNumericDate(time.Now().Add(-time.Hour)), false},
-		{"missing expiry", "user", "/models/org/repo.git", types.GitReadJWTAudience, "OpenCSG", "key", nil, false},
-		{"missing identity", "", "/models/org/repo.git", types.GitReadJWTAudience, "OpenCSG", "key", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
-		{"wrong audience", "user", "/models/org/repo.git", "login", "OpenCSG", "key", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
+		{"valid", "user", "/datasets/org/repo.git", types.GitReadJWTAudience, "ModelHub", "key", jwt.NewNumericDate(time.Now().Add(24 * time.Hour)), true},
+		{"foreign key", "user", "/datasets/org/repo.git", types.GitReadJWTAudience, "ModelHub", "other", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
+		{"invalid repository", "user", "/models/../repo.git", types.GitReadJWTAudience, "ModelHub", "key", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
+		{"expired", "user", "/models/org/repo.git", types.GitReadJWTAudience, "ModelHub", "key", jwt.NewNumericDate(time.Now().Add(-time.Hour)), false},
+		{"missing expiry", "user", "/models/org/repo.git", types.GitReadJWTAudience, "ModelHub", "key", nil, false},
+		{"missing identity", "", "/models/org/repo.git", types.GitReadJWTAudience, "ModelHub", "key", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
+		{"wrong audience", "user", "/models/org/repo.git", "login", "ModelHub", "key", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
 		{"wrong issuer", "user", "/models/org/repo.git", types.GitReadJWTAudience, "other", "key", jwt.NewNumericDate(time.Now().Add(time.Hour)), false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -975,7 +975,7 @@ func TestParseGitReadJWT(t *testing.T) {
 // TestParseGitReadJWTRejectsOtherAlgorithms preserves the HS256-only credential boundary.
 func TestParseGitReadJWTRejectsOtherAlgorithms(t *testing.T) {
 	claims := types.GitReadJWTClaims{Repository: "/models/ns/repo.git", RegisteredClaims: jwt.RegisteredClaims{
-		Subject: "user", Issuer: "OpenCSG", Audience: jwt.ClaimStrings{types.GitReadJWTAudience},
+		Subject: "user", Issuer: "ModelHub", Audience: jwt.ClaimStrings{types.GitReadJWTAudience},
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour)),
 	}}
 	token, err := jwt.NewWithClaims(jwt.SigningMethodHS384, claims).SignedString([]byte("key"))
@@ -1026,7 +1026,7 @@ func TestOAuthExchangeDelegatedAuthentication(t *testing.T) {
 func TestGitalyCallbackAuthentication(t *testing.T) {
 	cfg := &config.Config{}
 	cfg.GitalyServer.JWTSecret = "callback-test-secret"
-	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Issuer: "OpenCSG", ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}).SignedString([]byte(cfg.GitalyServer.JWTSecret))
+	token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{Issuer: "ModelHub", ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))}).SignedString([]byte(cfg.GitalyServer.JWTSecret))
 	require.NoError(t, err)
 	r := gin.New()
 	r.Use(newAuthenticator(cfg, authenticatorDependencies{}))

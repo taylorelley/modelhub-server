@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"github.com/stretchr/testify/require"
-	"opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/common/errorx"
-	"opencsg.com/csghub-server/common/testutil"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/common/errorx"
+	"github.com/taylorelley/modelhub-server/common/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 // TestCSGLiteSubscriptionPeriodsAndCoexistence verifies product periods with a fixed month-end clock.
@@ -39,7 +39,7 @@ func TestCSGLiteSubscriptionPeriodsAndCoexistence(t *testing.T) {
 				user := phase4UUID().String()
 				require.NoError(t, accounts.Create(ctx, database.AccountUser{UserUUID: user, CashBalance: 50000}))
 				var previousID int64
-				for _, skuType := range []types.SKUType{types.SKUCSGHub, types.SKUCSGLite} {
+				for _, skuType := range []types.SKUType{types.SKUModelHub, types.SKUCSGLite} {
 					price, err := prices.Create(ctx, database.AccountPrice{SkuType: skuType, SkuPrice: 1000, SkuUnit: tc.months, ResourceID: phase4UUID().String(), SkuUnitType: types.UnitMonth, SkuKind: types.SKUTimeSpan, Discount: 1})
 					require.NoError(t, err)
 					req := &types.SubscriptionUpdateReq{UserUUID: user, OpUserUUID: user, SkuType: skuType, ResourceID: price.ResourceID, SkuUnitType: types.UnitMonth, EventUUID: phase4UUID()}
@@ -76,7 +76,7 @@ func TestCSGLiteSubscriptionPeriodsAndCoexistence(t *testing.T) {
 				stale.LastPeriodEnd = now.Add(-time.Hour)
 				require.ErrorIs(t, subs.Renew(ctx, &stale, types.SubscriptionRenewReq{EventUUID: phase4UUID(), License: license}), database.ErrSubscriptionRenewalSkipped)
 				require.Equal(t, types.SubscriptionStatusClosed, stale.Status)
-				hub, err := subs.StatusByUserUUID(ctx, user, types.SKUCSGHub)
+				hub, err := subs.StatusByUserUUID(ctx, user, types.SKUModelHub)
 				require.NoError(t, err)
 				require.Equal(t, types.SubscriptionStatusActive, hub.Status)
 			})

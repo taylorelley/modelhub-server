@@ -5,10 +5,10 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	mockcomponent "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/dataviewer/component"
-	"opencsg.com/csghub-server/builder/testutil"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/dataviewer/common"
+	mockcomponent "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/dataviewer/component"
+	"github.com/taylorelley/modelhub-server/builder/testutil"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/dataviewer/common"
 )
 
 type DatasetViewerTester struct {

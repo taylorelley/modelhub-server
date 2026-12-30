@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"opencsg.com/csghub-server/accounting/utils"
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/accounting/utils"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 type accountStatementDailySummaryStoreImpl struct {

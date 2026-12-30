@@ -10,7 +10,7 @@ import (
 
 	"github.com/minio/sha256-simd"
 
-	"opencsg.com/csghub-server/common/types"
+	"github.com/taylorelley/modelhub-server/common/types"
 )
 
 const (

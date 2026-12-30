@@ -9,12 +9,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
-	mockupstream "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/aigateway/component/upstream"
-	mockdb "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/store/database"
-	"opencsg.com/csghub-server/aigateway/component/router"
-	aigatewaytypes "opencsg.com/csghub-server/aigateway/types"
-	"opencsg.com/csghub-server/builder/store/database"
-	commontypes "opencsg.com/csghub-server/common/types"
+	mockupstream "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/aigateway/component/upstream"
+	mockdb "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/store/database"
+	"github.com/taylorelley/modelhub-server/aigateway/component/router"
+	aigatewaytypes "github.com/taylorelley/modelhub-server/aigateway/types"
+	"github.com/taylorelley/modelhub-server/builder/store/database"
+	commontypes "github.com/taylorelley/modelhub-server/common/types"
 )
 
 func newSyncComponent(t *testing.T) (
@@ -77,11 +77,11 @@ func TestSyncRunningDeploy_ExistingUpstreamWithValidLLMConfig_ReusesLLMConfigID(
 	existing := &database.Upstream{
 		ID:          999,
 		LLMConfigID: 42,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    100,
 		Enabled:     true,
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(100)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(100)).Return(existing, nil)
 
 	// llm_config still exists → reuse, no GetByModelName or Create expected.
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(42)).Return(&database.LLMConfig{ID: 42, ModelName: info.LegacyModelID}, nil)
@@ -96,7 +96,7 @@ func TestSyncRunningDeploy_ExistingUpstreamWithValidLLMConfig_ReusesLLMConfigID(
 			u.Provider == commontypes.ProviderTypeInference &&
 			u.Metadata != nil &&
 			u.Metadata.InternalModelInfo != nil &&
-			u.Metadata.InternalModelInfo.CSGHubModelID == "ns/model-a" &&
+			u.Metadata.InternalModelInfo.ModelHubModelID == "ns/model-a" &&
 			u.Metadata.InternalModelInfo.SourceDeployID == 100
 	})).Return(nil)
 
@@ -106,7 +106,7 @@ func TestSyncRunningDeploy_ExistingUpstreamWithValidLLMConfig_ReusesLLMConfigID(
 
 // =====================================================================
 // Re-sync must preserve admin-configured metadata (ResponsesChatAdapter,
-// Protocol) on an existing csghub upstream — only sync-owned fields
+// Protocol) on an existing modelhub upstream — only sync-owned fields
 // (InternalModelInfo) are rebuilt.
 // =====================================================================
 func TestSyncRunningDeploy_ExistingUpstream_PreservesAdminConfiguredMetadata(t *testing.T) {
@@ -123,7 +123,7 @@ func TestSyncRunningDeploy_ExistingUpstream_PreservesAdminConfiguredMetadata(t *
 	existing := &database.Upstream{
 		ID:          999,
 		LLMConfigID: 42,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    100,
 		Enabled:     true,
 		Metadata: &commontypes.UpstreamMetadata{
@@ -132,7 +132,7 @@ func TestSyncRunningDeploy_ExistingUpstream_PreservesAdminConfiguredMetadata(t *
 			InputMediaBilledSeparately: true,
 		},
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(100)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(100)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(42)).Return(&database.LLMConfig{ID: 42, ModelName: info.LegacyModelID}, nil)
 
 	mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
@@ -140,7 +140,7 @@ func TestSyncRunningDeploy_ExistingUpstream_PreservesAdminConfiguredMetadata(t *
 			return false
 		}
 		// Sync-owned field rebuilt from current deploy info.
-		if u.Metadata.InternalModelInfo.CSGHubModelID != "ns/model-a" ||
+		if u.Metadata.InternalModelInfo.ModelHubModelID != "ns/model-a" ||
 			u.Metadata.InternalModelInfo.SourceDeployID != 100 {
 			return false
 		}
@@ -167,10 +167,10 @@ func TestSyncRunningDeploy_ExistingUpstreamWithDeletedLLMConfig_DeletesAndRecrea
 	existing := &database.Upstream{
 		ID:          888,
 		LLMConfigID: 77,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    200,
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(200)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(200)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(77)).Return(nil, nil)
 
 	// Delete the orphaned upstream.
@@ -203,7 +203,7 @@ func TestSyncRunningDeploy_NoExistingUpstream_CreateNewLLMConfigAndUpstream(t *t
 	info := testInfo(100, "ns/model-a", "svc-100")
 
 	// Step 1: no upstream exists.
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(100)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(100)).Return(nil, nil)
 
 	// Step 2: llm_config does not exist → create.
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
@@ -216,7 +216,7 @@ func TestSyncRunningDeploy_NoExistingUpstream_CreateNewLLMConfigAndUpstream(t *t
 
 	// Upsert upstream.
 	mockUpstream.EXPECT().UpsertInternalDeployTarget(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
-		return u.Source == commontypes.UpstreamSourceCSGHubDeploy &&
+		return u.Source == commontypes.UpstreamSourceModelHubDeploy &&
 			u.SourceID == 100 &&
 			u.LLMConfigID == 42 &&
 			u.URL == "http://internal:8080/v1" &&
@@ -224,7 +224,7 @@ func TestSyncRunningDeploy_NoExistingUpstream_CreateNewLLMConfigAndUpstream(t *t
 			u.Provider == commontypes.ProviderTypeInference &&
 			u.Metadata != nil &&
 			u.Metadata.InternalModelInfo != nil &&
-			u.Metadata.InternalModelInfo.CSGHubModelID == "ns/model-a" &&
+			u.Metadata.InternalModelInfo.ModelHubModelID == "ns/model-a" &&
 			u.Metadata.InternalModelInfo.LegacyModelID == info.LegacyModelID &&
 			u.Metadata.InternalModelInfo.OwnerUUID == "user-uuid-1" &&
 			u.Metadata.InternalModelInfo.OwnerUsername == "user1" &&
@@ -243,7 +243,7 @@ func TestSyncRunningDeploy_NoExistingUpstream_ReuseExistingLLMConfig(t *testing.
 	info := testInfo(200, "ns/model-b", "svc-200")
 
 	// No upstream exists.
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(200)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(200)).Return(nil, nil)
 
 	// llm_config already exists — reuse it, no Create call expected.
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(&database.LLMConfig{ID: 77}, nil)
@@ -274,7 +274,7 @@ func TestSyncRunningDeploy_NewLLMConfigEnabledByDefault(t *testing.T) {
 			info.DeployType = deployType
 
 			// No upstream exists.
-			mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(300)).Return(nil, nil)
+			mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(300)).Return(nil, nil)
 
 			// llm_config does not exist → create with Enabled=true.
 			mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
@@ -304,7 +304,7 @@ func TestSyncRunningDeploy_DoesNotModifyExistingLLMConfigEnabled(t *testing.T) {
 	info := testInfo(400, "ns/model-e", "svc-400")
 
 	// No upstream exists.
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(400)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(400)).Return(nil, nil)
 
 	// An existing llm_config that an admin has already enabled — no Create
 	// call should be made, and its Enabled state must not be touched.
@@ -336,7 +336,7 @@ func TestSyncRunningDeploy_GetBySourceIDError(t *testing.T) {
 	info := testInfo(500, "ns/model-x", "svc-500")
 
 	dbErr := errors.New("connection refused")
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(500)).Return(nil, dbErr)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(500)).Return(nil, dbErr)
 
 	err := comp.SyncRunningDeploy(ctx, info)
 	assert.Error(t, err)
@@ -349,7 +349,7 @@ func TestSyncRunningDeploy_GetByModelNameError(t *testing.T) {
 	info := testInfo(500, "ns/model-x", "svc-500")
 
 	// No upstream exists.
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(500)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(500)).Return(nil, nil)
 
 	dbErr := errors.New("connection refused")
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, dbErr)
@@ -371,7 +371,7 @@ func TestSyncRunningDeploy_PersistsSecureLevel(t *testing.T) {
 		info := testInfo(600, "ns/model-f", "svc-600")
 		info.SecureLevel = commontypes.EndpointPrivate
 
-		mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(600)).Return(nil, nil)
+		mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(600)).Return(nil, nil)
 		mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
 		mockLLMConfig.EXPECT().Create(ctx, mock.Anything).Return(&database.LLMConfig{ID: 61}, nil)
 
@@ -394,11 +394,11 @@ func TestSyncRunningDeploy_PersistsSecureLevel(t *testing.T) {
 		existing := &database.Upstream{
 			ID:          999,
 			LLMConfigID: 42,
-			Source:      commontypes.UpstreamSourceCSGHubDeploy,
+			Source:      commontypes.UpstreamSourceModelHubDeploy,
 			SourceID:    100,
 			Enabled:     true,
 		}
-		mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(100)).Return(existing, nil)
+		mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(100)).Return(existing, nil)
 		mockLLMConfig.EXPECT().GetByID(ctx, int64(42)).Return(&database.LLMConfig{ID: 42, ModelName: info.LegacyModelID}, nil)
 
 		mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
@@ -422,8 +422,8 @@ func TestDisableDeployTarget_Success(t *testing.T) {
 	comp, _, mockUpstream, _, _ := newSyncComponent(t)
 	ctx := context.TODO()
 
-	existing := &database.Upstream{ID: 501, Source: commontypes.UpstreamSourceCSGHubDeploy, SourceID: 500, Enabled: true}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(500)).Return(existing, nil)
+	existing := &database.Upstream{ID: 501, Source: commontypes.UpstreamSourceModelHubDeploy, SourceID: 500, Enabled: true}
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(500)).Return(existing, nil)
 	mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
 		return u.ID == 501 && !u.Enabled
 	})).Return(nil)
@@ -436,7 +436,7 @@ func TestDisableDeployTarget_NotFound(t *testing.T) {
 	comp, _, mockUpstream, _, _ := newSyncComponent(t)
 	ctx := context.TODO()
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(404)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(404)).Return(nil, nil)
 
 	err := comp.DisableDeployTarget(ctx, 404)
 	require.NoError(t, err, "should skip silently when upstream not found")
@@ -446,8 +446,8 @@ func TestDeleteDeployTarget_Success(t *testing.T) {
 	comp, _, mockUpstream, _, _ := newSyncComponent(t)
 	ctx := context.TODO()
 
-	existing := &database.Upstream{ID: 601, Source: commontypes.UpstreamSourceCSGHubDeploy, SourceID: 600}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(600)).Return(existing, nil)
+	existing := &database.Upstream{ID: 601, Source: commontypes.UpstreamSourceModelHubDeploy, SourceID: 600}
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(600)).Return(existing, nil)
 	mockUpstream.EXPECT().Delete(ctx, int64(601)).Return(nil)
 
 	err := comp.DeleteDeployTarget(ctx, 600)
@@ -463,10 +463,10 @@ func TestDeleteDeployTarget_DeletesEmptyLLMConfig(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          601,
 		LLMConfigID: 42,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    600,
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(600)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(600)).Return(existing, nil)
 	mockUpstream.EXPECT().Delete(ctx, int64(601)).Return(nil)
 	// No upstreams remain under the llm_config → delete it.
 	mockUpstream.EXPECT().ListByLLMConfigID(ctx, int64(42)).Return([]*database.Upstream{}, nil)
@@ -485,10 +485,10 @@ func TestDeleteDeployTarget_KeepsLLMConfigWithRemainingUpstreams(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          601,
 		LLMConfigID: 42,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    600,
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(600)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(600)).Return(existing, nil)
 	mockUpstream.EXPECT().Delete(ctx, int64(601)).Return(nil)
 	mockUpstream.EXPECT().ListByLLMConfigID(ctx, int64(42)).Return([]*database.Upstream{
 		{ID: 602, LLMConfigID: 42, Source: commontypes.UpstreamSourceExternal},
@@ -504,7 +504,7 @@ func TestDeleteDeployTarget_NotFound(t *testing.T) {
 	comp, _, mockUpstream, _, _ := newSyncComponent(t)
 	ctx := context.TODO()
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(404)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(404)).Return(nil, nil)
 
 	err := comp.DeleteDeployTarget(ctx, 404)
 	require.NoError(t, err, "should skip silently when upstream not found")
@@ -517,10 +517,10 @@ func TestDeleteDeployTarget_ListRemainingError(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          601,
 		LLMConfigID: 42,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    600,
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(600)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(600)).Return(existing, nil)
 	mockUpstream.EXPECT().Delete(ctx, int64(601)).Return(nil)
 	mockUpstream.EXPECT().ListByLLMConfigID(ctx, int64(42)).Return(nil, errors.New("connection refused"))
 
@@ -536,10 +536,10 @@ func TestDeleteDeployTarget_LLMConfigDeleteError(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          601,
 		LLMConfigID: 42,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    600,
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(600)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(600)).Return(existing, nil)
 	mockUpstream.EXPECT().Delete(ctx, int64(601)).Return(nil)
 	mockUpstream.EXPECT().ListByLLMConfigID(ctx, int64(42)).Return([]*database.Upstream{}, nil)
 	mockLLMConfig.EXPECT().Delete(ctx, int64(42)).Return(errors.New("fk constraint"))
@@ -571,7 +571,7 @@ func TestReconcileUpstreams_SyncsRunningAndDisablesGhosts(t *testing.T) {
 		User:       &database.User{UUID: "uuid-1"},
 	}
 	mockDeploy.EXPECT().GetDeployByIDWithRelations(ctx, int64(1)).Return(deploy1Full, nil)
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(1)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(1)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, "model-1:1").Return(nil, nil)
 	mockLLMConfig.EXPECT().Create(ctx, mock.Anything).Return(&database.LLMConfig{ID: 11}, nil)
 	mockUpstream.EXPECT().UpsertInternalDeployTarget(ctx, mock.Anything).Return(nil)
@@ -583,17 +583,17 @@ func TestReconcileUpstreams_SyncsRunningAndDisablesGhosts(t *testing.T) {
 		User:       &database.User{UUID: "uuid-2"},
 	}
 	mockDeploy.EXPECT().GetDeployByIDWithRelations(ctx, int64(2)).Return(deploy2Full, nil)
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(2)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(2)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, "model-2:2").Return(nil, nil)
 	mockLLMConfig.EXPECT().Create(ctx, mock.Anything).Return(&database.LLMConfig{ID: 22}, nil)
 	mockUpstream.EXPECT().UpsertInternalDeployTarget(ctx, mock.Anything).Return(nil)
 
 	// ListEnabledBySource: upstream for deploy 1 (running), upstream for deploy 3 (ghost).
-	csghubUpstreams := []*database.Upstream{
-		{ID: 101, Source: commontypes.UpstreamSourceCSGHubDeploy, SourceID: 1, Enabled: true},
-		{ID: 102, Source: commontypes.UpstreamSourceCSGHubDeploy, SourceID: 3, Enabled: true},
+	modelhubUpstreams := []*database.Upstream{
+		{ID: 101, Source: commontypes.UpstreamSourceModelHubDeploy, SourceID: 1, Enabled: true},
+		{ID: 102, Source: commontypes.UpstreamSourceModelHubDeploy, SourceID: 3, Enabled: true},
 	}
-	mockUpstream.EXPECT().ListEnabledBySource(ctx, commontypes.UpstreamSourceCSGHubDeploy).Return(csghubUpstreams, nil)
+	mockUpstream.EXPECT().ListEnabledBySource(ctx, commontypes.UpstreamSourceModelHubDeploy).Return(modelhubUpstreams, nil)
 
 	// Deploy 3 is not in running set → disable.
 	mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
@@ -619,12 +619,12 @@ func TestReconcileUpstreams_NoGhosts(t *testing.T) {
 		User:       &database.User{UUID: "uuid-10"},
 	}
 	mockDeploy.EXPECT().GetDeployByIDWithRelations(ctx, int64(10)).Return(deployFull, nil)
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(10)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(10)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, "m10:a").Return(&database.LLMConfig{ID: 5}, nil)
 	mockUpstream.EXPECT().UpsertInternalDeployTarget(ctx, mock.Anything).Return(nil)
 
-	mockUpstream.EXPECT().ListEnabledBySource(ctx, commontypes.UpstreamSourceCSGHubDeploy).Return([]*database.Upstream{
-		{ID: 201, Source: commontypes.UpstreamSourceCSGHubDeploy, SourceID: 10, Enabled: true},
+	mockUpstream.EXPECT().ListEnabledBySource(ctx, commontypes.UpstreamSourceModelHubDeploy).Return([]*database.Upstream{
+		{ID: 201, Source: commontypes.UpstreamSourceModelHubDeploy, SourceID: 10, Enabled: true},
 	}, nil)
 
 	err := comp.ReconcileUpstreams(ctx)
@@ -774,7 +774,7 @@ func TestSyncRunningDeploy_LayaDeploy_SetsSystemOneProtocol(t *testing.T) {
 	info := testInfo(700, "ns/laya", "svc-700")
 	info.RuntimeFramework = "laya"
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(700)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(700)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
 	mockLLMConfig.EXPECT().Create(ctx, mock.MatchedBy(func(c database.LLMConfig) bool {
 		return c.ModelName == info.LegacyModelID
@@ -801,7 +801,7 @@ func TestSyncRunningDeploy_VLLMDecisionModel_SetsSystemOneProtocol(t *testing.T)
 	info.Task = string(commontypes.TypedDecisions)
 	info.ImageID = "opencsghq/vllm:v0.32.0"
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(901)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(901)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
 	mockLLMConfig.EXPECT().Create(ctx, mock.MatchedBy(func(c database.LLMConfig) bool {
 		return c.ModelName == info.LegacyModelID
@@ -823,7 +823,7 @@ func TestSyncRunningDeploy_NonLayaDeploy_LeavesProtocolEmpty(t *testing.T) {
 	info := testInfo(800, "ns/model-vllm", "svc-800")
 	// testInfo sets RuntimeFramework: "vllm" by default
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(800)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(800)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
 	mockLLMConfig.EXPECT().Create(ctx, mock.MatchedBy(func(c database.LLMConfig) bool {
 		return c.ModelName == info.LegacyModelID
@@ -849,14 +849,14 @@ func TestSyncRunningDeploy_LayaReSync_OverridesAdminProtocol(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          777,
 		LLMConfigID: 70,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    700,
 		Enabled:     true,
 		Metadata: &commontypes.UpstreamMetadata{
 			Protocol: "chat",
 		},
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(700)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(700)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(70)).Return(&database.LLMConfig{ID: 70, ModelName: info.LegacyModelID}, nil)
 
 	// Re-sync must override "chat" back to "systemone".
@@ -929,7 +929,7 @@ func TestSyncRunningDeploy_LlamaCppDecisionModel_SetsSystemOneProtocol(t *testin
 	info.RuntimeFramework = string(commontypes.LlamaCpp)
 	info.Task = string(commontypes.TypedDecisions)
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(900)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(900)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
 	mockLLMConfig.EXPECT().Create(ctx, mock.MatchedBy(func(c database.LLMConfig) bool {
 		return c.ModelName == info.LegacyModelID
@@ -959,7 +959,7 @@ func TestSyncRunningDeploy_LeavesTypedDecisions_DropsStaleProtocol(t *testing.T)
 	existing := &database.Upstream{
 		ID:          9020,
 		LLMConfigID: 92,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    902,
 		Enabled:     true,
 		Metadata: &commontypes.UpstreamMetadata{
@@ -969,7 +969,7 @@ func TestSyncRunningDeploy_LeavesTypedDecisions_DropsStaleProtocol(t *testing.T)
 			},
 		},
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(902)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(902)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(92)).Return(&database.LLMConfig{ID: 92, ModelName: info.LegacyModelID}, nil)
 
 	mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
@@ -999,7 +999,7 @@ func TestSyncRunningDeploy_OldVLLMImage_DropsStaleProtocol(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          9050,
 		LLMConfigID: 95,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    905,
 		Enabled:     true,
 		Metadata: &commontypes.UpstreamMetadata{
@@ -1009,7 +1009,7 @@ func TestSyncRunningDeploy_OldVLLMImage_DropsStaleProtocol(t *testing.T) {
 			},
 		},
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(905)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(905)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(95)).Return(&database.LLMConfig{ID: 95, ModelName: info.LegacyModelID}, nil)
 
 	mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
@@ -1036,7 +1036,7 @@ func TestSyncRunningDeploy_UndatableVLLMImage_KeepsProtocol(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          9060,
 		LLMConfigID: 96,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    906,
 		Enabled:     true,
 		Metadata: &commontypes.UpstreamMetadata{
@@ -1046,7 +1046,7 @@ func TestSyncRunningDeploy_UndatableVLLMImage_KeepsProtocol(t *testing.T) {
 			},
 		},
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(906)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(906)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(96)).Return(&database.LLMConfig{ID: 96, ModelName: info.LegacyModelID}, nil)
 
 	mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
@@ -1070,7 +1070,7 @@ func TestSyncRunningDeploy_NonDecisionModel_KeepsAdminProtocol(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          9030,
 		LLMConfigID: 93,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    903,
 		Enabled:     true,
 		Metadata: &commontypes.UpstreamMetadata{
@@ -1080,7 +1080,7 @@ func TestSyncRunningDeploy_NonDecisionModel_KeepsAdminProtocol(t *testing.T) {
 			},
 		},
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(903)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(903)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(93)).Return(&database.LLMConfig{ID: 93, ModelName: info.LegacyModelID}, nil)
 
 	mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
@@ -1104,7 +1104,7 @@ func TestSyncRunningDeploy_LeavesTypedDecisions_KeepsAdminProtocol(t *testing.T)
 	existing := &database.Upstream{
 		ID:          9040,
 		LLMConfigID: 94,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    904,
 		Enabled:     true,
 		Metadata: &commontypes.UpstreamMetadata{
@@ -1114,7 +1114,7 @@ func TestSyncRunningDeploy_LeavesTypedDecisions_KeepsAdminProtocol(t *testing.T)
 			},
 		},
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(904)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(904)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(94)).Return(&database.LLMConfig{ID: 94, ModelName: info.LegacyModelID}, nil)
 
 	mockUpstream.EXPECT().Update(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
@@ -1138,7 +1138,7 @@ func TestSyncRunningDeploy_ImageTextToText_TaskExpanded(t *testing.T) {
 	info := testInfo(100, "ns/vlm-model", "svc-100")
 	info.Task = string(commontypes.ImageText2Text)
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(100)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(100)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
 	mockLLMConfig.EXPECT().Create(ctx, mock.MatchedBy(func(c database.LLMConfig) bool {
 		return c.ModelName == info.LegacyModelID
@@ -1163,7 +1163,7 @@ func TestSyncRunningDeploy_ExistingUpstream_TaskExpandedOnResync(t *testing.T) {
 	existing := &database.Upstream{
 		ID:          999,
 		LLMConfigID: 42,
-		Source:      commontypes.UpstreamSourceCSGHubDeploy,
+		Source:      commontypes.UpstreamSourceModelHubDeploy,
 		SourceID:    100,
 		Enabled:     true,
 		Metadata: &commontypes.UpstreamMetadata{
@@ -1173,7 +1173,7 @@ func TestSyncRunningDeploy_ExistingUpstream_TaskExpandedOnResync(t *testing.T) {
 			},
 		},
 	}
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(100)).Return(existing, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(100)).Return(existing, nil)
 	mockLLMConfig.EXPECT().GetByID(ctx, int64(42)).Return(&database.LLMConfig{ID: 42}, nil)
 
 	// In-place update rewrites the sync-owned task labels; Task stays raw.
@@ -1198,7 +1198,7 @@ func TestSyncRunningDeploy_TypedDecisions_NotExpanded(t *testing.T) {
 	info.Task = string(commontypes.TypedDecisions)
 	info.RuntimeFramework = "vllm"
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(101)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(101)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(nil, nil)
 	mockLLMConfig.EXPECT().Create(ctx, mock.MatchedBy(func(c database.LLMConfig) bool {
 		return c.ModelName == info.LegacyModelID
@@ -1219,7 +1219,7 @@ func TestSyncRunningDeploy_OtherTasksKeptVerbatim(t *testing.T) {
 	info := testInfo(300, "ns/t2i-model", "svc-300")
 	info.Task = "text-to-image"
 
-	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceCSGHubDeploy, int64(300)).Return(nil, nil)
+	mockUpstream.EXPECT().GetBySourceID(ctx, commontypes.UpstreamSourceModelHubDeploy, int64(300)).Return(nil, nil)
 	mockLLMConfig.EXPECT().GetByModelName(ctx, info.LegacyModelID).Return(&database.LLMConfig{ID: 88}, nil)
 	mockUpstream.EXPECT().UpsertInternalDeployTarget(ctx, mock.MatchedBy(func(u *database.Upstream) bool {
 		return u.Metadata != nil && u.Metadata.InternalModelInfo != nil &&

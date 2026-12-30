@@ -8,15 +8,15 @@ import (
 
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	mocktemporal "github.com/taylorelley/modelhub-server/_mocks/github.com/taylorelley/modelhub-server/builder/temporal"
+	"github.com/taylorelley/modelhub-server/common/types"
+	"github.com/taylorelley/modelhub-server/moderation/workflow/activity"
+	"github.com/taylorelley/modelhub-server/moderation/workflow/common"
 	"go.temporal.io/api/enums/v1"
 	"go.temporal.io/sdk/client"
 	"go.temporal.io/sdk/testsuite"
 	"go.temporal.io/sdk/worker"
 	"go.temporal.io/sdk/workflow"
-	mocktemporal "opencsg.com/csghub-server/_mocks/opencsg.com/csghub-server/builder/temporal"
-	"opencsg.com/csghub-server/common/types"
-	"opencsg.com/csghub-server/moderation/workflow/activity"
-	"opencsg.com/csghub-server/moderation/workflow/common"
 )
 
 // TestStartCommentMediaModerationWorkflow_ReservesFinalizeAndDeleteBudget checks replacement policy and cleanup time.
