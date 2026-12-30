@@ -1,0 +1,15 @@
+upstream: https://github.com/OpenCSGs/csghub-server
+upstream_commit: fcf29ca
+companion_repos:
+  - url: https://github.com/taylorelley/modelhub
+    action: convert
+english: en-US
+zh_locale: remove
+package_origin: report
+regional_services: remove
+providers: {}
+features_removed: [telemetry, hub sync client, Aliyun moderation, SMS, Direct Mail, Feishu, WeChat login, Alipay and WeChat Pay, Amap location lookup, DashScope speech, issue moderation bots]
+security: fix
+timezone: UTC
+currency: USD
+rename: ModelHub (module, env prefixes, binaries, images)

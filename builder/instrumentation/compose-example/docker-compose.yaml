@@ -1,7 +1,7 @@
 version: '3'
 services:
   otel-collector:
-    image: otel/opentelemetry-collector:latest
+    image: otel/opentelemetry-collector:0.167.0
     volumes:
       - ./config/otel-collector.yaml:/etc/otel/config.yaml
     command:
@@ -16,7 +16,7 @@ services:
       - grafana
       
   loki:
-    image: grafana/loki:main
+    image: grafana/loki:3.1.0
     ports:
       - "3100:3100"
       - "3101:3101"
@@ -28,7 +28,7 @@ services:
       - grafana
       
   grafana:
-    image: grafana/grafana:latest
+    image: grafana/grafana:11.6.16
     environment:
       - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
       - GF_AUTH_ANONYMOUS_ENABLED=true
@@ -41,7 +41,7 @@ services:
       - grafana
       
   prometheus:
-    image: prom/prometheus:latest
+    image: prom/prometheus:v2.55.1
     command:
       - --config.file=/etc/prometheus.yaml
       - --web.enable-remote-write-receiver
@@ -57,7 +57,7 @@ services:
       - grafana
       
   tempo:
-    image: grafana/tempo:latest
+    image: grafana/tempo:2.10.11
     command: [ "-config.file=/etc/tempo.yaml" ]
     volumes:
       - ./config/tempo.yaml:/etc/tempo.yaml

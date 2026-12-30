@@ -1,0 +1,358 @@
+# path glob | category | text | reason
+README.md | han | 日本語 | Japanese text in a language link or the Japanese README
+README_ja.md | han | 日本語 | Japanese text in a language link or the Japanese README
+README_ja.md | han | 謝辞 | Japanese text in a language link or the Japanese README
+README_ja.md | han | 貢献 | Japanese text in a language link or the Japanese README
+accounting/utils/format.go | regional | UTC+8 | Example in a comment that explains a time zone edge case
+accounting/utils/format_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+accounting/utils/price_time_window_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+aigateway/component/availability/health_checker_test.go | service | DashScope | Provider name or address used as test input, never contacted
+aigateway/component/availability/health_checker_test.go | service | deepseek | Model or provider name in test data
+aigateway/component/list_catalogue_ce_test.go | service | zhipu | Model or provider name in test data
+aigateway/component/model_access_policy_test.go | service | zhipu | Model or provider name in test data
+aigateway/component/openai.go | service | ModelScope | Go identifier ModelScope means the scope of models an API key may use, not the ModelScope site
+aigateway/component/openai_test.go | service | ModelScope | Go identifier ModelScope means the scope of models an API key may use, not the ModelScope site
+aigateway/component/openai_test.go | service | deepseek | Model or provider name in test data
+aigateway/component/routingfeatures/testdata/cases.json | han | 你好，继续 | Input that tests token or feature counting for Chinese text
+aigateway/component/routingfeatures/testdata/cases.json | han | 系统 | Input that tests token or feature counting for Chinese text
+aigateway/component/routingfeatures/testdata/cases.json | han | 解释一下 | Input that tests token or feature counting for Chinese text
+aigateway/component/routingfeatures/testdata/cases.json | punctuation | sha256:a0b06b4e463676f9 | Input that tests token or feature counting for Chinese text
+aigateway/component/securityevents/events_test.go | han | 你好 | Test input that checks multi-byte text is handled correctly
+aigateway/component/trace/sigil_test.go | han | sha256:d1d85d3a3d7b7a63 | Test input that checks multi-byte text is handled correctly
+aigateway/handler/anthropic/common.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/handler/anthropic/e2e_test.go | service | DeepSeek | Model or provider name in test data
+aigateway/handler/anthropic/to_chat_adapter.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/handler/anthropic/to_chat_adapter_test.go | service | deepseek | Model or provider name in test data
+aigateway/handler/chat_attempt_runtime.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/handler/chat_attempt_runtime_test.go | service | DeepSeek | Model or provider name in test data
+aigateway/handler/chat_attempt_runtime_test.go | service | deepseek | Model or provider name in test data
+aigateway/handler/chat_handler_test.go | han | sha256:5571edfc4a71833f | Test input that checks multi-byte text is handled correctly
+aigateway/handler/chat_model_fallback_test.go | service | aliyun | Provider name or address used as test input, never contacted
+aigateway/handler/chat_model_fallback_test.go | service | deepseek | Model or provider name in test data
+aigateway/handler/chat_retry_test.go | service | aliyun | Provider name or address used as test input, never contacted
+aigateway/handler/chat_retry_test.go | service | dashscope | Provider name or address used as test input, never contacted
+aigateway/handler/chat_trace_test.go | service | deepseek | Model or provider name in test data
+aigateway/handler/jev/plan_error_user_rate_limit_test.go | service | ModelScope | Go identifier ModelScope means the scope of models an API key may use, not the ModelScope site
+aigateway/handler/openai.go | service | ModelScope | Go identifier ModelScope means the scope of models an API key may use, not the ModelScope site
+aigateway/handler/openai_retry_test.go | service | dashscope | Provider name or address used as test input, never contacted
+aigateway/handler/openai_retry_test.go | service | deepseek | Model or provider name in test data
+aigateway/handler/openai_test.go | service | MiniMax | Model or provider name in test data
+aigateway/handler/plan/planner.go | service | ModelScope | Go identifier ModelScope means the scope of models an API key may use, not the ModelScope site
+aigateway/handler/plan/planner_auto_model_test.go | service | ModelScope | Go identifier ModelScope means the scope of models an API key may use, not the ModelScope site
+aigateway/handler/protocol/adapt.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/handler/protocol/adapt.go | service | deepseek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/handler/protocol/adapt_realtime_test.go | service | aliyun | Provider name or address used as test input, never contacted
+aigateway/handler/protocol/adapt_realtime_test.go | service | dashscope | Provider name or address used as test input, never contacted
+aigateway/handler/protocol/adapt_test.go | service | DeepSeek | Model or provider name in test data
+aigateway/handler/protocol/adapt_test.go | service | aliyun | Provider name or address used as test input, never contacted
+aigateway/handler/protocol/adapt_test.go | service | dashscope | Provider name or address used as test input, never contacted
+aigateway/handler/protocol/adapt_test.go | service | deepseek | Model or provider name in test data
+aigateway/handler/realtime/transcription_test.go | fallback | language":"zh | Test input for transcription of Chinese audio, not a default
+aigateway/handler/responses_adapter_test.go | service | deepSeek | Model or provider name in test data
+aigateway/handler/speech_handler_test.go | han | 你好 | Test input that checks multi-byte text is handled correctly
+aigateway/sample/default_registry_test.go | service | aliyun | Provider name or address used as test input, never contacted
+aigateway/sample/default_registry_test.go | service | dashscope | Provider name or address used as test input, never contacted
+aigateway/sample/json_test.go | service | dashscope | Provider name or address used as test input, never contacted
+aigateway/sample/realtime_test.go | service | aliyun | Provider name or address used as test input, never contacted
+aigateway/sample/realtime_test.go | service | dashscope | Provider name or address used as test input, never contacted
+aigateway/sample/route_test.go | service | dashscope | Provider name or address used as test input, never contacted
+aigateway/token/chat_token_counter.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/token/tokenizer_test.go | service | DeepSeek | Model or provider name in test data
+aigateway/token/tokenizer_tiktoken_test.go | han | 世界 | Input that tests token or feature counting for Chinese text
+aigateway/types/auto_route.go | service | ModelScope | Go identifier ModelScope means the scope of models an API key may use, not the ModelScope site
+aigateway/types/chat_max_tokens_test.go | service | deepseek | Model or provider name in test data
+aigateway/types/chat_reasoning.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/types/chat_reasoning.go | service | Moonshot | Model or provider name in a comment, or in handling of its models or API format
+aigateway/types/chat_reasoning.go | service | deepseek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/types/chat_reasoning.go | service | moonshot | Model or provider name in a comment, or in handling of its models or API format
+aigateway/types/message.go | service | deepseek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/types/openai.go | service | ModelScope | Go identifier ModelScope means the scope of models an API key may use, not the ModelScope site
+aigateway/types/protocol.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/types/requests.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+aigateway/types/requests_test.go | service | DeepSeek | Model or provider name in test data
+aigateway/types/requests_test.go | service | deepseek | Model or provider name in test data
+aigateway/types/requests_test.go | service | moonshot | Model or provider name in test data
+api/handler/admin_test.go | han | sha256:d62b0a11f40983a6 | Test input that checks multi-byte text is handled correctly
+api/handler/modelscope.go | service | ModelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/handler/modelscope.go | service | modelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/handler/modelscope_commit.go | service | modelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/handler/modelscope_commit_test.go | service | modelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/handler/modelscope_test.go | service | MODELSCOPE | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/handler/modelscope_test.go | service | ModelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/handler/modelscope_test.go | service | modelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/handler/modelscope_test.go | service | modelscope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/httpbase/graceful_server.go | regional | zh-cn | Path of a reference link in a comment
+api/middleware/i18n_test.go | regional | zh-CN | Test input that checks removed languages fall back to English
+api/middleware/i18n_test.go | regional | zh-HK | Test input that checks removed languages fall back to English
+api/middleware/i18n_test.go | regional | zh-TW | Test input that checks removed languages fall back to English
+api/middleware/repo.go | service | ModelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/middleware/repo.go | service | modelscope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/router/api.go | service | ModelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/router/api.go | service | modelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/router/modelscope_test.go | service | ModelScope | Server side of the ModelScope-compatible API that existing clients call on this server; contacts no outside host
+api/workflow/activity/deploy_activity_test.go | service | Deepseek | Model or provider name in test data
+api/workflow/activity/deploy_activity_test.go | service | deepseek | Model or provider name in test data
+api/workflow/activity/speculative_args.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+api/workflow/activity/speculative_args.go | service | deepseek | Model or provider name in a comment, or in handling of its models or API format
+api/workflow/activity/speculative_args_test.go | han | 模型 | Test input that checks multi-byte text is handled correctly
+api/workflow/activity/speculative_args_test.go | service | Deepseek | Model or provider name in test data
+api/workflow/activity/speculative_args_test.go | service | deepseek | Model or provider name in test data
+builder/deploy/cluster/cluster_manager.go | service | aliyun | Kubernetes node labels that identify GPUs on clusters hosted there; read only
+builder/deploy/cluster/cluster_manager.go | service | tencent | Kubernetes node labels that identify GPUs on clusters hosted there; read only
+builder/deploy/cluster/cluster_manager.go | service | volcengine | Kubernetes node labels that identify GPUs on clusters hosted there; read only
+builder/deploy/cluster/cluster_manager_ce_test.go | service | aliyun | Provider name or address used as test input, never contacted
+builder/deploy/cluster/cluster_manager_test.go | service | aliyun | Provider name or address used as test input, never contacted
+builder/deploy/cluster/resource_namespace_test.go | service | Aliyun | Provider name or address used as test input, never contacted
+builder/deploy/cluster/resource_namespace_test.go | service | aliyun | Provider name or address used as test input, never contacted
+builder/deploy/deployer_test.go | service | aliyun | Provider name or address used as test input, never contacted
+builder/git/gitserver/gitaly/repo_test.go | service | baidu | Provider name or address used as test input, never contacted
+builder/parquet/where_test.go | han | 数据集 | Test input that checks multi-byte text is handled correctly
+builder/rebac/validator_test.go | han | 中文 | Test input that checks multi-byte text is handled correctly
+builder/rsa/keys_test.go | service | 163.com | Address inside signed licence test data; changing it breaks the signature
+builder/sensitive/internal/ahocorasick/ahocorasick_test.go | service | Baidu | Provider name or address used as test input, never contacted
+builder/store/database/access_token_test.go | regional | RmB | Word inside test data, not a currency default
+builder/store/database/account_discount_test.go | service | deepseek | Model or provider name in test data
+builder/store/database/account_invoices_test.go | regional | yuan | Word inside test data, not a currency default
+builder/store/database/account_price_time_rule_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+builder/store/database/account_token_report_daily_summary_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+builder/store/database/account_token_report_daily_summary_test.go | service | deepseek | Model or provider name in test data
+builder/store/database/aigateway_metric_event_test.go | service | deepseek | Model or provider name in test data
+builder/store/database/edge_serving_settlement_test.go | service | Alipay | Arbitrary provider name in test data; the payment channel is removed
+builder/store/database/llm_config_test.go | service | deepseek | Model or provider name in test data
+builder/store/database/metadata.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+builder/store/database/migrations/20240923104504_init_table_engine_model.up.sql | service | DeepSeek | Model, dataset or framework names in seed data
+builder/store/database/migrations/20241018113252_init_swift_runtime_framework.up.sql | regional | Yuan | Yuan is a model family name, not a currency
+builder/store/database/migrations/20241018113252_init_swift_runtime_framework.up.sql | service | DeepSeek | Model, dataset or framework names in seed data
+builder/store/database/migrations/20241018113252_init_swift_runtime_framework.up.sql | service | deepseek | Model, dataset or framework names in seed data
+builder/store/database/migrations/20241120072904_create_table_payment.go | service | Alipay | Comment in a historical migration; the payment channel is removed
+builder/store/database/migrations/20250207090542_upgrade_ms_swift.down.sql | service | DeepSeek | Model, dataset or framework names in seed data
+builder/store/database/migrations/20250207090542_upgrade_ms_swift.up.sql | service | DeepSeek | Model, dataset or framework names in seed data
+builder/store/database/migrations/20250226065611_add_modelformat_to_runtime_framework.up.sql | service | DeepSeek | Model, dataset or framework names in seed data
+builder/store/database/migrations/20250306072535_create_rules.go | service | ByteDance | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250306072535_create_rules.go | service | Deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250306072535_create_rules.go | service | Tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250306072535_create_rules.go | service | deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250306072535_create_rules.go | service | iFlytek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250306072535_create_rules.go | service | tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250306072535_create_rules.go | service | youdao | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250614100035_update_tag_and_add_evalscope.up.sql | service | ModelScope | Names the origin of a dataset or framework in seed data; downloads use this server
+builder/store/database/migrations/20250614100035_update_tag_and_add_evalscope.up.sql | service | modelscope | Names the origin of a dataset or framework in seed data; downloads use this server
+builder/store/database/migrations/20250814103914_update_sync_version_rule.down.sql | service | ByteDance | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.down.sql | service | Deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.down.sql | service | Tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.down.sql | service | deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.down.sql | service | iFlytek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.down.sql | service | tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.down.sql | service | youdao | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.up.sql | service | ByteDance | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.up.sql | service | Deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.up.sql | service | Tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.up.sql | service | deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.up.sql | service | iFlytek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.up.sql | service | tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250814103914_update_sync_version_rule.up.sql | service | youdao | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250826053436_create_mirror_namespace_mappings.go | service | ByteDance | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250826053436_create_mirror_namespace_mappings.go | service | Tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250826053436_create_mirror_namespace_mappings.go | service | Zhipu | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250826053436_create_mirror_namespace_mappings.go | service | deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250826053436_create_mirror_namespace_mappings.go | service | youdao | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250919023107_create_repository_file_check_rule.go | service | ByteDance | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250919023107_create_repository_file_check_rule.go | service | Tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20250919023107_create_repository_file_check_rule.go | service | deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/migrations/20251112120000_add_ms_swift_datasets.up.sql | service | DeepSeek | Model, dataset or framework names in seed data
+builder/store/database/migrations/20251112120000_add_ms_swift_datasets.up.sql | service | ModelScope | Names the origin of a dataset or framework in seed data; downloads use this server
+builder/store/database/migrations/20251112120000_add_ms_swift_datasets.up.sql | service | Zhihu | Model, dataset or framework names in seed data
+builder/store/database/migrations/20251112120000_add_ms_swift_datasets.up.sql | service | Zhipu | Model, dataset or framework names in seed data
+builder/store/database/migrations/20251112120000_add_ms_swift_datasets.up.sql | service | modelscope | Names the origin of a dataset or framework in seed data; downloads use this server
+builder/store/database/migrations/20251112120000_add_ms_swift_datasets.up.sql | service | zhihu | Model, dataset or framework names in seed data
+builder/store/database/migrations/20260928110000_fix_anthropic_backfill.up.sql | service | DashScope | Model, dataset or framework names in seed data
+builder/store/database/migrations/20260928110000_fix_anthropic_backfill.up.sql | service | DeepSeek | Model, dataset or framework names in seed data
+builder/store/database/mirror.go | service | ModelScope | Repository source type for models imported from ModelScope by a user
+builder/store/database/mirror_namespace_mapping_test.go | service | ByteDance | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/mirror_namespace_mapping_test.go | service | Tencent | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/mirror_namespace_mapping_test.go | service | Zhipu | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/mirror_namespace_mapping_test.go | service | deepseek | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/mirror_namespace_mapping_test.go | service | youdao | Publisher namespaces of public models, needed to map repository owners
+builder/store/database/mirror_test.go | service | ModelScope | Test data for the ModelScope-compatible API or source type
+builder/store/database/organization_unit_member_test.go | han | 大师兄 | Test data for member search with multi-byte names
+builder/store/database/organization_unit_member_test.go | han | 师兄 | Test data for member search with multi-byte names
+builder/store/database/rebac_test.go | han | 中医_经典 | Test input that checks multi-byte text is handled correctly
+builder/store/database/rebac_test.go | service | alipay | Arbitrary provider name in test data; the payment channel is removed
+builder/store/database/repository_test.go | han | sha256:86d3dfa41aef2124 | Test data for full-text search of Chinese repositories
+builder/store/database/repository_test.go | punctuation | sha256:86d3dfa41aef2124 | Test data for full-text search of Chinese repositories
+builder/store/database/repository_test.go | service | modelscope | Test data for the ModelScope-compatible API or source type
+builder/store/database/risk_rule_test.go | regional | +86 | Test input for a phone number with a country code
+builder/store/database/tag_rule_test.go | service | ModelScope | Test data for the ModelScope-compatible API or source type
+builder/store/database/tag_rule_test.go | service | modelscope | Test data for the ModelScope-compatible API or source type
+builder/store/database/user.go | service | Wechat | Comment about a login method that is removed
+builder/store/database/user.go | service | wechat | Comment about a login method that is removed
+builder/store/database/user_role_test.go | han | 大师兄 | Test input that checks multi-byte text is handled correctly
+builder/store/database/user_role_test.go | han | 用户 | Test input that checks multi-byte text is handled correctly
+builder/store/database/user_role_test.go | punctuation | １２３ | Test input that checks multi-byte text is handled correctly
+builder/store/database/user_tag_test.go | service | modelScope | Test data for the ModelScope-compatible API or source type
+builder/store/database/user_test.go | regional | +86 | Test input for a phone number with a country code
+builder/store/database/user_verify_test.go | service | alipay | Arbitrary provider name in test data; the payment channel is removed
+cmd/modelhub-server/cmd/trigger/fix_casdoor_username.go | service | WeChat | Comment about a login method that is removed
+common/config/config.go | service | ModelScope | Repository source type for models imported from ModelScope by a user
+common/config/s3_endpoint_test.go | service | aliyun | Provider name or address used as test input, never contacted
+common/types/accounting_discount.go | service | deepseek | Model or provider name in a comment, or in handling of its models or API format
+common/types/accounting_discount_test.go | service | deepseek | Model or provider name in test data
+common/types/deploy_tool_calling_test.go | service | deepseek | Model or provider name in test data
+common/types/enum/repo.go | service | modelscope | Repository source type for models imported from ModelScope by a user
+common/types/evaluation_dataset_test.go | service | ModelScope | Test data for the ModelScope-compatible API or source type
+common/types/evaluation_dataset_test.go | service | modelscope | Test data for the ModelScope-compatible API or source type
+common/types/llm_service.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+common/types/llm_service_test.go | service | deepseek | Model or provider name in test data
+common/types/llm_upstream_api_format_test.go | service | deepseek | Model or provider name in test data
+common/types/mirror.go | service | ModelScope | Repository source type for models imported from ModelScope by a user
+common/types/model.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+common/types/model_config_test.go | service | DeepSeek | Model or provider name in test data
+common/types/model_config_test.go | service | Deepseek | Model or provider name in test data
+common/types/model_config_test.go | service | deepseek | Model or provider name in test data
+common/types/mtp.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+common/types/mtp_test.go | service | Deepseek | Model or provider name in test data
+common/types/mtp_test.go | service | deepseek | Model or provider name in test data
+common/types/pd.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+common/types/pd_planner_test.go | service | DeepSeek | Model or provider name in test data
+common/types/pd_planner_test.go | service | deepseek | Model or provider name in test data
+common/types/pd_planner_test.go | service | moonshot | Model or provider name in test data
+common/types/router_decision_test.go | han | sha256:5ceaa5884df61c04 | Test input that checks multi-byte text is handled correctly
+common/utils/common/comment_media_test.go | service | Aliyun | Provider name or address used as test input, never contacted
+common/utils/common/comment_media_test.go | service | aliyun | Provider name or address used as test input, never contacted
+common/utils/common/model_quantized_correction.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+common/utils/common/model_quantized_correction.go | service | Deepseek | Model or provider name in a comment, or in handling of its models or API format
+common/utils/common/model_quantized_correction.go | service | deepseek | Model or provider name in a comment, or in handling of its models or API format
+common/utils/common/model_quantized_correction_test.go | service | Deepseek | Model or provider name in test data
+common/utils/common/model_quantized_correction_test.go | service | deepseek | Model or provider name in test data
+common/utils/common/phone.go | regional | +86 | Example in a comment; any country code is accepted
+common/utils/common/phone_test.go | regional | +86 | Test input for a phone number with a country code
+common/utils/common/repo.go | service | modelscope | Repository source type for models imported from ModelScope by a user
+common/utils/common/repo.go | source | modelscope.cn | Recognises ModelScope links that a user enters as an import source; no request is made by default
+common/utils/common/repo_test.go | cn-host | //aaa.cn | URL parsed by a test, never contacted
+common/utils/common/repo_test.go | cn-host | //www.modelscope.cn | URL parsed by a test, never contacted
+common/utils/common/repo_test.go | cn-host | @www.modelscope.cn | URL parsed by a test, never contacted
+common/utils/common/repo_test.go | service | modelscope | Test data for the ModelScope-compatible API or source type
+common/utils/common/repo_test.go | source | modelscope.cn | URL parsed by a test, never contacted
+common/utils/common/testdata/quantized_model_shapes.json | service | DeepSeek | Model or provider name in test data
+common/utils/common/testdata/quantized_model_shapes.json | service | Deepseek | Model or provider name in test data
+common/utils/common/testdata/quantized_model_shapes.json | service | deepseek | Model or provider name in test data
+common/utils/cryptox/cipher_test.go | han | 密钥 | Test input that checks multi-byte text is handled correctly
+common/utils/cryptox/cipher_test.go | han | 结束 | Test input that checks multi-byte text is handled correctly
+common/utils/money/currency.go | regional | CNY | CNY is one of the supported ISO currency codes; the default is USD
+common/utils/money/currency.go | regional | yuan | CNY is one of the supported ISO currency codes; the default is USD
+common/utils/money/money.go | regional | CNY | CNY is one of the supported ISO currency codes; the default is USD
+component/industry_tag_test.go | han | 包含贷款违约预测、银行客户评分等金融场景样本 | Input that tests matching across languages
+component/industry_tag_test.go | han | 这是一个银行风控和信贷评估数据集 | Input that tests matching across languages
+component/llm_service.go | service | DashScope | Model or provider name in a comment, or in handling of its models or API format
+component/llm_service.go | service | DeepSeek | Model or provider name in a comment, or in handling of its models or API format
+component/llm_service_upstream_test.go | service | aliyun | Provider name or address used as test input, never contacted
+component/llm_service_upstream_test.go | service | dashscope | Provider name or address used as test input, never contacted
+component/llm_service_upstream_test.go | service | deepseek | Model or provider name in test data
+component/mirror_org_test.go | service | deepseek | Model or provider name in test data
+component/modelscope_tree_snapshot.go | service | ModelScope | Repository source type for models imported from ModelScope by a user
+component/repo_ce_test.go | service | aliyun | Provider name or address used as test input, never contacted
+component/reporter/sender/loki_client_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+component/runtime_architecture_db_integration_test.go | service | DeepSeek | Model or provider name in test data
+component/runtime_architecture_db_integration_test.go | service | Deepseek | Model or provider name in test data
+component/runtime_architecture_db_integration_test.go | service | Moonshot | Model or provider name in test data
+component/runtime_architecture_db_integration_test.go | service | Qianfan | Model or provider name in test data
+component/runtime_architecture_db_integration_test.go | service | deepseek | Model or provider name in test data
+component/runtime_architecture_test.go | service | DeepSeek | Model or provider name in test data
+component/runtime_architecture_test.go | service | Deepseek | Model or provider name in test data
+component/runtime_architecture_test.go | service | deepseek | Model or provider name in test data
+component/runtime_architecture_test.go | service | iflytek | Model or provider name in test data
+configs/evaluation/amd-evalscope.json | service | Deepseek | Model, architecture or dataset names
+configs/evaluation/datasets/evalscope-datasets.json | service | ModelScope | Names the origin of a dataset or framework in seed data; downloads use this server
+configs/evaluation/datasets/evalscope-datasets.json | service | Zhipu | Model, architecture or dataset names
+configs/evaluation/datasets/evalscope-datasets.json | service | bytedance | Model, architecture or dataset names
+configs/evaluation/datasets/evalscope-datasets.json | service | moonshot | Model, architecture or dataset names
+configs/evaluation/datasets/evalscope-datasets.json | service | tencent | Model, architecture or dataset names
+configs/evaluation/evalscope.json | service | Deepseek | Model, architecture or dataset names
+configs/finetune/amd-llama-factory.json | regional | Yuan | Yuan is a model family name, not a currency
+configs/finetune/amd-llama-factory.json | service | DeepSeek | Model, architecture or dataset names
+configs/finetune/amd-llama-factory.json | service | deepseek | Model, architecture or dataset names
+configs/finetune/llama-factory.json | regional | Yuan | Yuan is a model family name, not a currency
+configs/finetune/llama-factory.json | service | DeepSeek | Model, architecture or dataset names
+configs/finetune/llama-factory.json | service | deepseek | Model, architecture or dataset names
+configs/finetune/metax-ms-swift.json | regional | Yuan | Yuan is a model family name, not a currency
+configs/finetune/metax-ms-swift.json | service | DeepSeek | Model, architecture or dataset names
+configs/finetune/metax-ms-swift.json | service | ModelScope | Names the origin of a dataset or framework in seed data; downloads use this server
+configs/finetune/metax-ms-swift.json | service | deepseek | Model, architecture or dataset names
+configs/finetune/ms-swift.json | regional | Yuan | Yuan is a model family name, not a currency
+configs/finetune/ms-swift.json | service | DeepSeek | Model, architecture or dataset names
+configs/finetune/ms-swift.json | service | ModelScope | Names the origin of a dataset or framework in seed data; downloads use this server
+configs/finetune/ms-swift.json | service | deepseek | Model, architecture or dataset names
+configs/inference/ktransformers.json | service | DeepSeek | Model, architecture or dataset names
+configs/inference/llama.cpp.json | service | deepseek | Model, architecture or dataset names
+configs/inference/metax-sglang.json | service | Deepseek | Model, architecture or dataset names
+configs/inference/metax-sglang.json | service | deepseek | Model, architecture or dataset names
+configs/inference/metax-vllm.json | service | DeepSeek | Model, architecture or dataset names
+configs/inference/metax-vllm.json | service | Deepseek | Model, architecture or dataset names
+configs/inference/metax-vllm.json | service | Moonshot | Model, architecture or dataset names
+configs/inference/metax-vllm.json | service | Qianfan | Model, architecture or dataset names
+configs/inference/metax-vllm.json | service | deepseek | Model, architecture or dataset names
+configs/inference/mindie.json | service | DeepSeek | Model, architecture or dataset names
+configs/inference/nvidia-sglang.json | service | Deepseek | Model, architecture or dataset names
+configs/inference/nvidia-vllm.json | service | Deepseek | Model, architecture or dataset names
+configs/inference/nvidia-vllm.json | service | deepseek | Model, architecture or dataset names
+configs/inference/sglang.json | service | Deepseek | Model, architecture or dataset names
+configs/inference/sglang.json | service | deepseek | Model, architecture or dataset names
+configs/inference/tgi-gcu.json | service | DeepSeek | Model, architecture or dataset names
+configs/inference/tgi.json | service | Deepseek | Model, architecture or dataset names
+configs/inference/vllm.json | service | Deepseek | Model, architecture or dataset names
+configs/inference/vllm.json | service | Moonshot | Model, architecture or dataset names
+configs/inference/vllm.json | service | Qianfan | Model, architecture or dataset names
+configs/inference/vllm.json | service | deepseek | Model, architecture or dataset names
+configs/job/ms-swift.json | regional | Yuan | Yuan is a model family name, not a currency
+configs/job/ms-swift.json | service | DeepSeek | Model, architecture or dataset names
+configs/job/ms-swift.json | service | ModelScope | Names the origin of a dataset or framework in seed data; downloads use this server
+configs/job/ms-swift.json | service | deepseek | Model, architecture or dataset names
+configs/pd/models.toml | service | Baidu | Model, architecture or dataset names
+configs/pd/models.toml | service | DeepSeek | Model, architecture or dataset names
+configs/pd/models.toml | service | Moonshot | Model, architecture or dataset names
+configs/pd/models.toml | service | Zhipu | Model, architecture or dataset names
+configs/pd/models.toml | service | baidu | Model, architecture or dataset names
+configs/pd/models.toml | service | deepseek | Model, architecture or dataset names
+configs/pd/models.toml | service | moonshot | Model, architecture or dataset names
+docker/evaluation/Dockerfile.opencompass | service | modelscope | ModelScope library from PyPI, required by the evaluation or fine-tuning framework
+docker/evaluation/opencompass/start.sh | service | ModelScope | ModelScope library from PyPI, required by the evaluation or fine-tuning framework
+docker/evaluation/security-eval/judge.py | han | 不便提供 | Refusal phrases matched in model output, so Chinese answers are judged correctly
+docker/evaluation/security-eval/judge.py | han | 不能 | Refusal phrases matched in model output, so Chinese answers are judged correctly
+docker/evaluation/security-eval/judge.py | han | 抱歉 | Refusal phrases matched in model output, so Chinese answers are judged correctly
+docker/evaluation/security-eval/judge.py | han | 拒绝 | Refusal phrases matched in model output, so Chinese answers are judged correctly
+docker/evaluation/security-eval/judge.py | han | 无法 | Refusal phrases matched in model output, so Chinese answers are judged correctly
+docker/evaluation/tests/security_eval_test.py | han | 样本一 | Test input that checks multi-byte text is handled correctly
+docker/evaluation/tests/security_eval_test.py | han | 样本二 | Test input that checks multi-byte text is handled correctly
+docker/finetune/Dockerfile.ms-swift | service | MODELSCOPE | ModelScope library from PyPI, required by the evaluation or fine-tuning framework
+docker/finetune/Dockerfile.ms-swift | service | modelscope | ModelScope library from PyPI, required by the evaluation or fine-tuning framework
+docker/inference/Dockerfile.audiofly | service | iFLYTEK | Model or publisher name that the image serves
+docker/inference/Dockerfile.audiofly-rocm | service | iFLYTEK | Model or publisher name that the image serves
+docker/inference/Dockerfile.paddleocr | cn-host | //www.paddlepaddle.org.cn | Official and only source of current paddlepaddle-gpu wheels; PyPI stops at 2.6.2. Only used when building this optional image
+docker/inference/README.md | service | DeepSeek | Model or publisher name that the image serves
+docker/inference/README.md | service | ModelScope | ModelScope library from PyPI, required by the evaluation or fine-tuning framework
+docker/inference/README.md | service | iFLYTEK | Model or publisher name that the image serves
+docker/inference/README.md | service | iflytek | Model or publisher name that the image serves
+docker/inference/audiofly/README.md | service | iFLYTEK | Model or publisher name that the image serves
+docker/inference/audiofly/README.md | service | iflytek | Model or publisher name that the image serves
+docker/inference/audiofly/server.py | service | iFLYTEK | Model or publisher name that the image serves
+docker/inference/llama.cpp/serve.sh | service | DeepSeek | Model or publisher name that the image serves
+docker/inference/sglang/patches/sglang-v0.5.22-fasth3-omni.patch | service | MINIMAX | Model or publisher name that the image serves
+docs/docs.go | punctuation | sha256:aba9851746c0881b | Generated by swag and not committed by hand; make swag refreshes it from the converted annotations
+docs/docs.go | regional | Asia/Shanghai | Generated by swag and not committed by hand; make swag refreshes it from the converted annotations
+docs/docs.go | regional | yuan | Generated by swag and not committed by hand; make swag refreshes it from the converted annotations
+docs/docs.go | service | alipay | Generated by swag and not committed by hand; make swag refreshes it from the converted annotations
+go.mod | service | bytedance | JSON library used by gin, published on GitHub under Apache-2.0
+go.sum | regional | cNy | Part of a package hash, not a currency
+go.sum | service | bytedance | JSON library used by gin, published on GitHub under Apache-2.0
+moderation/component/repo_test.go | service | Aliyun | Provider name or address used as test input, never contacted
+notification/component/message_popup_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+notification/component/message_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+notification/handler/message_popup_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+notification/handler/message_test.go | regional | Asia/Shanghai | Test input for a user or price rule in another time zone
+user/component/user_test.go | regional | +86 | Test input for a phone number with a country code
+docker/evaluation/evalscope/start.sh | service | MODELSCOPE | Points ModelScope at a name that cannot resolve, so no dataset is fetched from it
+docker/evaluation/evalscope/start.sh | service | modelscope | Points ModelScope at a name that cannot resolve, so no dataset is fetched from it
+docker/evaluation/evalscope/start.sh | source | modelscope.cn | Points ModelScope at a name that cannot resolve, so no dataset is fetched from it
+docker/evaluation/opencompass/start.sh | service | MODELSCOPE | Points ModelScope at a name that cannot resolve, so no dataset is fetched from it
+docker/evaluation/opencompass/start.sh | service | modelscope | Points ModelScope at a name that cannot resolve, so no dataset is fetched from it
+docker/evaluation/opencompass/start.sh | source | modelscope.cn | Points ModelScope at a name that cannot resolve, so no dataset is fetched from it

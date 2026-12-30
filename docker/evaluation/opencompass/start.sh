@@ -35,6 +35,8 @@ mkdir -p /workspace/data
 ANSWER_MODE=${ANSWER_MODE:-"gen"}
 # download model
 
+# Datasets come from this server only: a missing one must fail, not be fetched from modelscope.cn.
+export MODELSCOPE_DOMAIN=modelscope.invalid
 #fix: use local dataset
 export DATASET_SOURCE=ModelScope
 export COMPASS_DATA_CACHE=/workspace/data/

@@ -1,4 +1,6 @@
 #!/bin/bash
+# Datasets come from this server only: a missing one must fail, not be fetched from modelscope.cn.
+export MODELSCOPE_DOMAIN=modelscope.invalid
 
 download_model() {
     modelID=$1

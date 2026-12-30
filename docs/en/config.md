@@ -10,7 +10,6 @@ Passwords, tokens and signing keys have no working default. A service that needs
 | MODELHUB_SERVER_ENABLE_SWAGGER | false | Whether to serve the Swagger documentation |
 | MODELHUB_SERVER_API_TOKEN | none, required | API token, at least 128 characters long. Clients send it as a Bearer token |
 | MODELHUB_SERVER_SERVER_PORT | 8080 | Port the API server listens on |
-| MODELHUB_SERVER_SERVER_EXTERNAL_HOST | localhost | External host of the API server |
 | MODELHUB_SERVER_SERVER_DOCS_HOST | `http://localhost:6636` | Host of the Swagger documentation |
 | MODELHUB_DATABASE_DRIVER | pg | Database type |
 | MODELHUB_DATABASE_DSN | none | Database connection string, e.g. `postgresql://modelhub:<password>@localhost:5432/modelhub_server?sslmode=disable` |
