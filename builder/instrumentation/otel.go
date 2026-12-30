@@ -19,7 +19,7 @@ import (
 	"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc"
-	"go.opentelemetry.io/otel/log/global"
+
 	"go.opentelemetry.io/otel/propagation"
 	olog "go.opentelemetry.io/otel/sdk/log"
 	"go.opentelemetry.io/otel/sdk/metric"
@@ -170,7 +170,7 @@ func SetupOTelSDK(ctx context.Context, config *config.Config, serviceName string
 		slog.SetDefault(slog.New(commonlog.NewRedactingHandler(slogmulti.Fanout(handlers...))))
 
 		shutdownFuncs = append(shutdownFuncs, loggerProvider.Shutdown)
-		global.SetLoggerProvider(loggerProvider)
+		otel.SetLoggerProvider(loggerProvider)
 	}
 
 	err = runtime.Start(runtime.WithMinimumReadMemStatsInterval(10 * time.Second))
