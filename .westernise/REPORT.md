@@ -68,7 +68,7 @@ Both scans pass. 11 Parquet files used as test data are the only binary files le
 | Aliyun moderation | **Images, audio and video are not moderated.** Text is checked against word lists only |
 | SMS (all providers), Aliyun Direct Mail | Phone codes are unavailable. E-mail uses SMTP |
 | Feishu messages, WeChat and Paraview login | Use Casdoor with another login provider |
-| Alipay and WeChat Pay | PayPal and account balance remain |
+| Alipay and WeChat Pay settings and channel names | The payment service itself is private upstream code and was never in this repository, so **no payment provider works out of the box** |
 | Amap and GeoIP location lookup | No location lookup |
 | DashScope real-time speech, CTyun video | Other providers remain |
 | DeepSeek issue bots | None |
@@ -126,6 +126,6 @@ Each exception and its reason is in [allow.txt](allow.txt) and [security-allow.t
 - **Evaluation datasets:** the block on modelscope.cn was not tested in a real evaluation.
 - **LLM prompts** were translated but not compared on a real model.
 - **`ee` and `saas` builds** fail in upstream too, because their private code is not public. Only the community edition was checked.
-- Git over SSH, LFS, deployments to Kubernetes and payments were not tested.
+- Git over SSH, LFS and deployments to Kubernetes were not tested.
 - Translations were done by an AI and a sample was reviewed. No person has reviewed them.
 - Network traffic during install was not recorded. `gitleaks` and `osv-scanner` were not run.
